@@ -1,0 +1,14 @@
+[Unit]
+Description=AVYX unattended install (CI virtual machine only)
+After=local-fs.target getty@tty1.service
+ConditionPathExists=/sys/class/dmi/id/product_serial
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/avyx/avyx-autoinstall
+TimeoutStartSec=1500
+StandardOutput=null
+StandardError=null
+
+[Install]
+WantedBy=multi-user.target

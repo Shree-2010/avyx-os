@@ -17,6 +17,13 @@ export XDG_DATA_DIRS="${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 export XDG_CONFIG_DIRS="${XDG_CONFIG_DIRS:-/etc/xdg}"
 export PYTHONUNBUFFERED=1
 
+# keyboard layout chosen at install time
+if [ -r /etc/default/keyboard ]; then
+    . /etc/default/keyboard
+    [ -n "$XKBLAYOUT" ] && export XKB_DEFAULT_LAYOUT="$XKBLAYOUT"
+    [ -n "$XKBVARIANT" ] && export XKB_DEFAULT_VARIANT="$XKBVARIANT"
+fi
+
 mkdir -p "$HOME/.cache" "$HOME/.config/avyx" 2>/dev/null
 [ -n "$XDG_RUNTIME_DIR" ] || export XDG_RUNTIME_DIR="/run/user/$(id -u)"
 mkdir -p /run/avyx 2>/dev/null

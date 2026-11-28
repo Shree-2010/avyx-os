@@ -48,5 +48,6 @@ M desktop_idle "mem_used_mb=$(free -m | awk '/^Mem:/{print $3}') mem_total_mb=$(
 ( systemd-analyze 2>&1; systemd-analyze blame 2>&1 | head -15; systemctl --failed --no-legend 2>&1 ) | D systemd
 ( journalctl -b -p warning --no-pager 2>&1 | tail -40 ) | D journal_warnings
 ( plymouth --ping 2>&1; systemctl status plymouth-start.service --no-pager 2>&1 | head -12; free -m ) | D plymouth
+( echo "sudo -l for the live user:"; sudo -n -l -U avyx 2>&1 | head -8; echo; awk -F: '$3>=1000 && $3<60000 {print $1}' /etc/passwd | while read -r u; do passwd -S "$u" 2>&1; done; echo; cat /etc/fstab; echo; findmnt -n / ; ls /etc/avyx ) 2>&1 | D accounts
 M done
 sleep 600

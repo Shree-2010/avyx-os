@@ -198,7 +198,7 @@ class Launcher:
                 self.list.append(self._row(name, apps.icon_widget(icon, sz), cmd))
         elif self.cat == "system":
             for name, icon, cmd in SYSTEM:
-                if cmd == "installer" and not (os.path.exists("/run/avyx/live") or config.TEST):
+                if cmd == "installer" and not (os.path.exists("/etc/avyx/live.conf") or config.TEST):
                     continue
                 self.list.append(self._row(name, apps.icon_widget(icon, sz), cmd))
         elif self.cat == "settings":

@@ -327,16 +327,25 @@ def group_exists(name):
 
 
 def set_password(user, password):
-    """chpasswd (PAM) first; if that is not usable in the chroot, hash with Python's crypt and use usermod."""
+    """chpasswd (PAM) first; if that is not usable in the chroot, hash it ourselves and use usermod -p."""
     p = chroot("chpasswd", input="%s:%s\n" % (user, password), check=False)
     if p.returncode == 0:
         return
-    log("chpasswd failed; falling back to crypt")
+    log("chpasswd failed (%s); falling back" % (p.stderr or p.stdout).strip()[-200:])
+    hashed = None
     try:
-        import crypt
+        import crypt   # removed in Python 3.13, present in the image's Python 3.12
         hashed = crypt.crypt(password, crypt.mksalt(crypt.METHOD_SHA512))
-    except Exception as e:  # noqa: BLE001
-        raise Fail("Could not set the password: %s" % (p.stderr.strip() or e))
+    except Exception:  # noqa: BLE001
+        pass
+    if not hashed:
+        bb = shutil.which("busybox")
+        if bb:
+            q = subprocess.run([bb, "mkpasswd", "-m", "sha512", password], capture_output=True, text=True)
+            if q.returncode == 0 and q.stdout.strip().startswith("$"):
+                hashed = q.stdout.strip()
+    if not hashed:
+        raise Fail("Could not set the password: %s" % (p.stderr.strip() or "no hashing tool available"))
     chroot("usermod", "-p", hashed, user)
 
 
@@ -462,13 +471,13 @@ def install_bootloader(cfg, disk, esp, root, medium, mounts):
     else:
         bdir = TARGET + "/boot/extlinux"
         os.makedirs(bdir, exist_ok=True)
-        sysdirs = ["/usr/share/syslinux", "/usr/lib/syslinux/modules/bios", "/usr/lib/syslinux", "/usr/share/syslinux/modules/bios"]
+        sysdirs = [TARGET + "/usr/share/syslinux", "/usr/share/syslinux", "/usr/lib/syslinux/modules/bios",
+                   "/usr/lib/syslinux"]
+        if medium:
+            sysdirs += [medium + "/isolinux", medium]     # the live ISO carries ldlinux.c32 and the menu modules
 
         def syslinux_file(name):
             for d in sysdirs:
-                p = os.path.join(TARGET + d, name)
-                if os.path.exists(p):
-                    return p
                 if os.path.exists(os.path.join(d, name)):
                     return os.path.join(d, name)
             return None

@@ -186,6 +186,19 @@ list.items row:selected {{ background: rgba(255,138,31,0.30); }}
 .set-row .sub {{ font-size: {px(12)}px; color: {DIM}; }}
 .mono {{ font-family: "DejaVu Sans Mono", "Noto Sans Mono", monospace; }}
 
+/* ---------------------------------------------------------------- installer */
+.inst-title {{ font-size: {px(30)}px; font-weight: 700; }}
+.inst-text {{ font-size: {px(15)}px; color: rgba(246,241,255,0.82); }}
+.inst-note {{ font-size: {px(12)}px; color: {DIM}; }}
+.inst-warn {{ color: #ff8f84; font-size: {px(13)}px; margin-top: {px(10)}px; min-height: {px(18)}px; }}
+.inst-foot {{ padding: {px(14)}px {px(22)}px; border-top: 1px solid rgba(255,255,255,0.07); }}
+progressbar.inst trough {{ background: rgba(255,255,255,0.12); border-radius: 99px; min-height: {px(10)}px; border: none; }}
+progressbar.inst progress {{ background: linear-gradient(90deg, #ff9a2e, #ff6a10); border-radius: 99px; min-height: {px(10)}px; border: none; }}
+check, radio {{ background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.35); min-width: {px(18)}px; min-height: {px(18)}px; box-shadow: none; -gtk-icon-source: none; }}
+radio {{ border-radius: 99px; }}
+check {{ border-radius: {px(5)}px; }}
+check:checked, radio:checked {{ background: linear-gradient(#ff9a2e, #ff6a10); border-color: #ff9a2e; color: #1b1020; }}
+
 /* ---------------------------------------------------------------- calculator */
 window.calc {{ background: rgb(20,16,32); }}
 .calc-display {{ font-size: {px(46)}px; font-weight: 300; padding: {px(8)}px {px(18)}px {px(14)}px; }}

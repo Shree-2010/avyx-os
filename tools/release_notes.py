@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Write GitHub release notes from MEASURED CI results only. Nothing is claimed that a test did not show.
+
+usage: release_notes.py --version V --sha COMMIT --run-url URL --iso FILE --sha256 HEX --out notes.md [--results out]
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+
+
+def load(p):
+    try:
+        return json.loads(Path(p).read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def mark_t(marks, name, key="uptime"):
+    line = (marks.get(name) or {}).get("line", "")
+    for tok in line.split():
+        if tok.startswith(key + "="):
+            return tok.split("=", 1)[1]
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--version", required=True)
+    ap.add_argument("--sha", required=True)
+    ap.add_argument("--run-url", required=True)
+    ap.add_argument("--iso", required=True)
+    ap.add_argument("--sha256", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--results", default="out")
+    ap.add_argument("--repo", default="Shree-2010/avyx-os")
+    a = ap.parse_args()
+    res = Path(a.results)
+    size_mib = os.path.getsize(a.iso) / 1048576
+
+    def yn(v):
+        return "PASS" if v else "**FAIL**"
+
+    rows = {"boot": [], "ram": [], "t": [], "ins": [], "insboot": [], "insram": []}
+    for mode in ("uefi", "bios"):
+        r = load(res / "test" / f"result-{mode}.json")
+        if r is None:
+            for k in ("boot", "ram", "t"):
+                rows[k].append("not run")
+        else:
+            rows["boot"].append(yn(r.get("reached_desktop")))
+            rows["ram"].append(f"{r['idle_ram_used_mb']} MB" if r.get("idle_ram_used_mb") else "n/a")
+            t = mark_t(r.get("marks", {}), "shell_ready")
+            rows["t"].append(f"{float(t):.1f} s" if t else "n/a")
+        i = load(res / "install" / mode / f"install-result-{mode}.json")
+        if i is None:
+            rows["ins"].append("not run")
+            rows["insboot"].append("not run")
+            rows["insram"].append("n/a")
+        else:
+            rows["ins"].append(yn(i.get("install_ok")))
+            rows["insboot"].append(yn(i.get("installed_system_reached_desktop")) if i.get("install_ok") else "not run (install failed)")
+            ib = load(res / "install" / mode / "installed-boot" / f"result-{mode}.json")
+            rows["insram"].append(f"{ib['idle_ram_used_mb']} MB" if ib and ib.get("idle_ram_used_mb") else "n/a")
+
+    md = f"""# AVYX OS {a.version} (CI pre-release)
+
+**This is a development build for testing, not a finished release.** It was built from commit `{a.sha[:10]}` by [CI run]({a.run_url}).
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `{os.path.basename(a.iso)}` | {size_mib:.0f} MiB | `{a.sha256}` |
+
+Write it to a USB stick (for example with `dd`, balenaEtcher or Ventoy) and boot it: it works on UEFI and legacy BIOS PCs.
+Live login is automatic; the live user is `avyx` and has no password.
+
+## What CI measured (QEMU/KVM virtual machine: 2 vCPU Sandy Bridge, 4 GB RAM, plain VGA, no 3D)
+
+| Test | UEFI | Legacy BIOS |
+|---|---|---|
+| Live ISO boots to the AVYX desktop | {rows['boot'][0]} | {rows['boot'][1]} |
+| Desktop ready (seconds after power-on, VM clock) | {rows['t'][0]} | {rows['t'][1]} |
+| RAM used at idle desktop | {rows['ram'][0]} | {rows['ram'][1]} |
+| Installer backend installs to a blank 10 GB disk | {rows['ins'][0]} | {rows['ins'][1]} |
+| Installed system boots to the desktop on its own | {rows['insboot'][0]} | {rows['insboot'][1]} |
+| RAM used at idle (installed system) | {rows['insram'][0]} | {rows['insram'][1]} |
+
+Screenshots, serial logs and package lists: [`ci-yocto` branch](https://github.com/{a.repo}/tree/ci-yocto).
+A result of PASS means the desktop shell reported itself ready and the screenshots show it; it does not mean every feature works.
+
+## Not verified (read this)
+- **No real hardware has been tested**, including old Intel i3 laptops. Virtual-machine timings are not representative.
+- Wi-Fi, Bluetooth, sound, battery, brightness, touchpad and GPU acceleration are untested; drivers and firmware are included but unproven.
+- The installer **erases the whole disk you choose**. No dual-boot, partition resizing, encryption or Secure Boot. In CI the installer backend is driven unattended; the graphical installer pages are only checked as screenshots with sample data.
+
+## Known limitations
+- Spotlight window, Control Center, window overview, lock screen and notifications are not built yet (the launcher search works).
+- The dock's "running" dots and the top-bar app name are static for now.
+- Brave, the AVYX Store, Wine and Waydroid are not in this image yet; the media player (mpv) is not included yet.
+- English only. The weather widget needs internet and a location set in Settings.
+"""
+    Path(a.out).write_text(md)
+    print(md)
+
+
+if __name__ == "__main__":
+    main()

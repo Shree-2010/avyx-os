@@ -26,7 +26,7 @@ RDEPENDS:${PN} = " \
     e2fsprogs e2fsprogs-mke2fs e2fsprogs-e2fsck dosfstools exfatprogs parted \
     rsync zstd xz unzip zip tar \
     squashfs-tools \
-    syslinux syslinux-extlinux grub-efi \
+    syslinux syslinux-extlinux syslinux-mbr grub-efi efibootmgr \
     coreutils findutils grep gawk sed less nano procps psmisc \
     iproute2 iputils-ping curl ca-certificates tzdata \
     bash \

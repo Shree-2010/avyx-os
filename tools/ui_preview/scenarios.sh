@@ -39,5 +39,14 @@ app 16-editor avyx-editor "$DEMO/Documents/notes.txt"
 app 17-photos avyx-photos
 app 18-photo-view avyx-photos "$DEMO/Pictures/sunset.jpg"
 app 19-screenshot avyx-screenshot
+inst() {  # inst NAME PAGE [WAIT]
+    AVYX_INSTALLER_DEMO="$2" WAIT="${3:-5}" app "$1" avyx-installer
+}
+inst 20-installer-welcome welcome
+inst 21-installer-disk disk
+inst 22-installer-account account
+inst 23-installer-review review
+inst 24-installer-progress install 5
+inst 25-installer-done done 14
 
 ctl files 1

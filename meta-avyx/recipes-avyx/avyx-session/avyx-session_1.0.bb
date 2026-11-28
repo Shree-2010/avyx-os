@@ -15,11 +15,14 @@ SRC_URI = " \
     file://systemd/autologin.conf \
     file://50-avyx.rules \
     file://avyx-live.conf \
+    file://sudoers-live \
+    file://avyx-autoinstall \
+    file://systemd/avyx-autoinstall.service \
 "
 S = "${WORKDIR}"
 inherit systemd allarch
 
-SYSTEMD_SERVICE:${PN} = "avyx-boot-marker.service"
+SYSTEMD_SERVICE:${PN} = "avyx-boot-marker.service avyx-autoinstall.service"
 SYSTEMD_AUTO_ENABLE = "enable"
 
 do_install() {
@@ -44,6 +47,11 @@ do_install() {
     install -m 0644 ${WORKDIR}/50-avyx.rules ${D}${sysconfdir}/polkit-1/rules.d/50-avyx.rules
     install -d ${D}${sysconfdir}/avyx
     install -m 0644 ${WORKDIR}/avyx-live.conf ${D}${sysconfdir}/avyx/live.conf
+    # live session: the installer runs through sudo; the installer removes this on the installed system
+    install -d ${D}${sysconfdir}/sudoers.d
+    install -m 0440 ${WORKDIR}/sudoers-live ${D}${sysconfdir}/sudoers.d/90-avyx-live
+    install -m 0755 ${WORKDIR}/avyx-autoinstall ${D}${libexecdir}/avyx/avyx-autoinstall
+    install -m 0644 ${WORKDIR}/systemd/avyx-autoinstall.service ${D}${systemd_system_unitdir}/
 }
 
 FILES:${PN} = " \

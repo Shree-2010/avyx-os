@@ -61,7 +61,7 @@ class Qmp:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--iso", required=True)
+    ap.add_argument("--iso", default=None, help="ISO to boot (omit when --disk is given)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--mode", choices=["uefi", "bios"], required=True)
     ap.add_argument("--timeout", type=int, default=1500)
@@ -71,6 +71,8 @@ def main():
     ap.add_argument("--disk", default=None, help="boot from this disk image instead of the ISO")
     ap.add_argument("--size", default="1280x800")
     args = ap.parse_args()
+    if not args.iso and not args.disk:
+        sys.exit("need --iso or --disk")
 
     out = Path(args.out)
     shots_dir = out / f"shots-{args.mode}"

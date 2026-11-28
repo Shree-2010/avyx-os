@@ -7,6 +7,7 @@ on:
       - "meta-avyx/**"
       - "yocto/**"
       - "tools/qemu_boot.py"
+      - "tools/qemu_install.py"
       - ".github/workflows/yocto.yml"
   workflow_dispatch:
     inputs:
@@ -18,6 +19,9 @@ on:
         default: "285"
       skip_tests:
         description: "Skip the QEMU boot tests"
+        default: "false"
+      skip_install_tests:
+        description: "Skip the QEMU install tests"
         default: "false"
 
 permissions:
@@ -35,7 +39,7 @@ jobs:
     env:
       ATTEMPT: ${{ inputs.attempt || '1' }}
       BUDGET: ${{ inputs.budget_minutes || '285' }}
-      AVYX_VERSION: 0.1.0-dev+${{ github.run_number }}
+      AVYX_VERSION: 0.1.0-dev.${{ github.run_number }}
     steps:
       - uses: actions/checkout@v4
 
@@ -152,6 +156,37 @@ jobs:
         continue-on-error: true
         run: python3 tools/qemu_boot.py --iso out/AVYX-OS-*.iso --out out/test --mode bios --timeout 600
 
+      - name: Install test (UEFI, user student)
+        id: inst_uefi
+        if: steps.fin.outputs.done == 'true' && inputs.skip_install_tests != 'true'
+        continue-on-error: true
+        run: |
+          df -h /
+          python3 tools/qemu_install.py --iso out/AVYX-OS-*.iso --out out/install --mode uefi --user student
+
+      - name: Install test (legacy BIOS, user avyx)
+        id: inst_bios
+        if: steps.fin.outputs.done == 'true' && inputs.skip_install_tests != 'true'
+        continue-on-error: true
+        run: python3 tools/qemu_install.py --iso out/AVYX-OS-*.iso --out out/install --mode bios --user avyx
+
+      - name: Publish the ISO as a GitHub pre-release
+        id: release
+        if: always() && steps.fin.outputs.done == 'true' && github.ref_name == 'yocto'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          iso="$(ls out/AVYX-OS-*.iso | head -1)"
+          sum="$(cut -d' ' -f1 out/AVYX-OS-*.iso.sha256)"
+          python3 tools/release_notes.py --version "$AVYX_VERSION" --sha "$GITHUB_SHA" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --iso "$iso" --sha256 "$sum" --out notes.md --results out --repo "$GITHUB_REPOSITORY"
+          gh release delete yocto-latest --yes --cleanup-tag --repo "$GITHUB_REPOSITORY" || true
+          gh release create yocto-latest "$iso" out/AVYX-OS-*.iso.sha256 --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --prerelease --title "AVYX OS $AVYX_VERSION (CI build, testing only)" --notes-file notes.md
+          gh release view yocto-latest --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[]|"\(.name) \(.size)"'
+
       - name: Publish evidence to the ci-yocto branch
         if: always()
         env:
@@ -160,10 +195,12 @@ jobs:
           set +e
           ev="$(mktemp -d)"
           cp -r out/test "$ev/test" 2>/dev/null
+          cp -r out/install "$ev/install" 2>/dev/null
           tail -n 600 bitbake.log > "$ev/bitbake-tail.log" 2>/dev/null
           grep -E "^(ERROR|WARNING)" bitbake.log | sort | uniq -c | sort -rn | head -80 > "$ev/bitbake-problems.txt" 2>/dev/null
           ls -la out > "$ev/out-listing.txt" 2>/dev/null
           cp out/*.sha256 "$ev/" 2>/dev/null
+          cp notes.md "$ev/release-notes.md" 2>/dev/null
           ls -laL yocto/build/tmp/deploy/images/avyx-x86-64 > "$ev/deploy-listing.txt" 2>&1
           rf="$(ls -d yocto/build/tmp/work/*/avyx-image/*/rootfs 2>/dev/null | head -1)"
           if [ -n "$rf" ]; then
