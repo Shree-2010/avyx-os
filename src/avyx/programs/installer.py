@@ -96,7 +96,7 @@ class InstallerWindow(AppWindow):
     STEPS = ["welcome", "disk", "account", "review"]
 
     def __init__(self, app):
-        super().__init__(app, "Install AVYX OS", 900, 640)
+        super().__init__(app, "Install AVYX OS", 940, 740)
         t = Gtk.Label(label="Install AVYX OS", xalign=0, hexpand=True)
         t.add_css_class("app-title")
         t.set_margin_start(px(8))

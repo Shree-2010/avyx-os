@@ -28,6 +28,7 @@ class Shell:
         from .desktop import Desktop
         from .dock import Dock
         from .launcher import Launcher
+        from .spotlight import Spotlight
         from .toast import Toast
         from .topbar import TopBar
         self.ready_written = False
@@ -35,6 +36,7 @@ class Shell:
         self.topbar = TopBar(self)
         self.dock = Dock(self)
         self.launcher = Launcher(self)
+        self.spotlight = Spotlight(self)
         self.toast_win = Toast(self)
         self.extra = {}
 
@@ -72,7 +74,8 @@ class Shell:
         if name == "launcher":
             self.launcher.toggle()
         elif name == "spotlight":
-            self.launcher.show()
+            self.launcher.hide()
+            self.spotlight.show(arg) if arg or not self.spotlight.visible() else self.spotlight.hide()
         elif name == "open":
             a = apps.BY_ID.get(arg)
             if a:

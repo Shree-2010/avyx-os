@@ -10,6 +10,13 @@ shot 03-launcher
 ctl about 1.2
 shot 04-launcher-about
 ctl launcher 0.8
+ctl "spotlight:cal" 1.8
+shot 05-spotlight-apps
+ctl "spotlight:12*(3+4)" 1.5
+shot 06-spotlight-calc
+ctl "spotlight:hom" 1.5
+shot 07-spotlight-files
+ctl spotlight 0.8
 
 # ---- apps (run directly so their stderr is captured), with a demo home directory
 DEMO="$(mktemp -d)"

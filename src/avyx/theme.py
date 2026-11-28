@@ -193,7 +193,7 @@ list.items row:selected {{ background: rgba(255,138,31,0.30); }}
 .inst-warn {{ color: #ff8f84; font-size: {px(13)}px; margin-top: {px(10)}px; min-height: {px(18)}px; }}
 .inst-foot {{ padding: {px(14)}px {px(22)}px; border-top: 1px solid rgba(255,255,255,0.07); }}
 progressbar.inst trough {{ background: rgba(255,255,255,0.12); border-radius: 99px; min-height: {px(10)}px; border: none; }}
-progressbar.inst progress {{ background: linear-gradient(90deg, #ff9a2e, #ff6a10); border-radius: 99px; min-height: {px(10)}px; border: none; }}
+progressbar.inst progress {{ background: linear-gradient(90deg, #ff9a2e, #ff6a10); border-radius: 99px; min-height: {px(10)}px; min-width: 0; margin: 0; border: none; }}
 check, radio {{ background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.35); min-width: {px(18)}px; min-height: {px(18)}px; box-shadow: none; -gtk-icon-source: none; }}
 radio {{ border-radius: 99px; }}
 check {{ border-radius: {px(5)}px; }}
