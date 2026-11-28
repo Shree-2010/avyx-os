@@ -1,13 +1,15 @@
 #!/bin/sh
+# NOTE: the initramfs framework derives the function prefix from the file name with `cut -d- -f2`,
+# so for 91-avyx-overlay the functions must be called avyx_enabled / avyx_run.
 # AVYX live boot: the root image (squashfs) is read-only, so stack a tmpfs overlay on it.
 # Boot parameter  avyx.overlay=0  keeps the root as-is (used by the installed system).
 
-avyx_overlay_enabled() {
+avyx_enabled() {
 	[ "$bootparam_avyx_overlay" = "0" ] && return 1
 	return 0
 }
 
-avyx_overlay_run() {
+avyx_run() {
 	[ -n "$ROOTFS_DIR" ] || return 0
 	mountpoint -q "$ROOTFS_DIR" || return 0
 

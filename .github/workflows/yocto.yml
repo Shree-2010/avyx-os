@@ -167,7 +167,7 @@ jobs:
           ls -laL yocto/build/tmp/deploy/images/avyx-x86-64 > "$ev/deploy-listing.txt" 2>&1
           rf="$(ls -d yocto/build/tmp/work/*/avyx-image/*/rootfs 2>/dev/null | head -1)"
           if [ -n "$rf" ]; then
-            ( cd "$rf" && { ls -la boot; echo; find boot usr/lib/grub usr/share/syslinux usr/lib/syslinux -maxdepth 3 2>/dev/null; echo; du -sh . usr lib var etc 2>/dev/null; } ) > "$ev/rootfs-info.txt" 2>&1
+            ( cd "$rf" && { ls -la boot; echo; find boot usr/share/syslinux usr/lib/syslinux -maxdepth 3 2>/dev/null; echo; ls -la usr/lib/libwayland-client*; ls usr/lib/girepository-1.0 2>&1 | head -40; echo; grep -n include etc/sudoers; ls -la etc/sudoers.d; echo; cat etc/fstab; echo; ls -la usr/sbin/extlinux sbin/mke2fs* sbin/mkfs* usr/bin/rsync 2>&1; echo; du -sh . usr lib var etc 2>/dev/null; } ) > "$ev/rootfs-info.txt" 2>&1
           fi
           find yocto/build/tmp/deploy/images -maxdepth 2 -name '*.manifest' -exec cp {} "$ev/" \; 2>/dev/null
           find yocto/build/tmp/work -name 'run.do_*.*' -newer bitbake.log 2>/dev/null | head -0

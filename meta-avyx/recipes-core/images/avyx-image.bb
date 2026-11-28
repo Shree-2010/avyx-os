@@ -36,3 +36,14 @@ EXTRA_USERS_PARAMS = " \
     usermod -p '' avyx; \
     usermod -p '*' root; \
 "
+
+# gtk4-layer-shell (1.0.x) dlopen()s the unversioned "libwayland-client.so", which normally only exists in
+# the -dev package. Without it the AVYX shell dies at start-up with "failed to dlopen libwayland".
+avyx_fix_libwayland() {
+    if [ -e ${IMAGE_ROOTFS}${libdir}/libwayland-client.so.0 ] && [ ! -e ${IMAGE_ROOTFS}${libdir}/libwayland-client.so ]; then
+        ln -s libwayland-client.so.0 ${IMAGE_ROOTFS}${libdir}/libwayland-client.so
+    else
+        bbwarn "libwayland-client.so link not created"
+    fi
+}
+ROOTFS_POSTPROCESS_COMMAND += "avyx_fix_libwayland;"
