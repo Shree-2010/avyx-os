@@ -17,6 +17,9 @@ shot 06-spotlight-calc
 ctl "spotlight:hom" 1.5
 shot 07-spotlight-files
 ctl spotlight 0.8
+ctl cc 1.8
+shot 08-control-center
+ctl cc 0.8
 
 # ---- apps (run directly so their stderr is captured), with a demo home directory
 DEMO="$(mktemp -d)"

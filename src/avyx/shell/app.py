@@ -28,6 +28,7 @@ class Shell:
         from .desktop import Desktop
         from .dock import Dock
         from .launcher import Launcher
+        from .controlcenter import ControlCenter
         from .spotlight import Spotlight
         from .toast import Toast
         from .topbar import TopBar
@@ -37,6 +38,7 @@ class Shell:
         self.dock = Dock(self)
         self.launcher = Launcher(self)
         self.spotlight = Spotlight(self)
+        self.cc = ControlCenter(self)
         self.toast_win = Toast(self)
         self.extra = {}
 
@@ -124,7 +126,9 @@ class Shell:
             self.reload()
         elif name == "testhover" and config.TEST:
             self.dock.test_hover(int(arg))
-        elif name in ("cc", "overview", "window", "shortcuts"):
+        elif name == "cc":
+            self.cc.toggle()
+        elif name in ("overview", "window", "shortcuts"):
             self.toast("Not available yet")
         else:
             print("shell: unknown command", cmd, file=sys.stderr)
