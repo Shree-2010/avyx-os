@@ -1,10 +1,12 @@
 SUMMARY = "AVYX OS: base system (boot, network, audio, storage, tools)"
 LICENSE = "MIT"
+# These groups name packages that get renamed at packaging time (dbus -> dbus-1, libdrm -> libdrm2 ...), so
+# they cannot be allarch. PACKAGE_ARCH has to be set BEFORE packagegroup.bbclass is inherited, because the
+# class decides about allarch from the value at that moment.
+PACKAGE_ARCH = "${TUNE_PKGARCH}"
+
 inherit packagegroup
 
-# these groups name packages that get renamed at packaging time (libdrm -> libdrm2 ...),
-# so they cannot be allarch
-PACKAGE_ARCH = "${TUNE_PKGARCH}"
 
 RDEPENDS:${PN} = " \
     packagegroup-core-boot \
