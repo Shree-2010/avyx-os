@@ -47,12 +47,13 @@ class TopBar:
         left.set_margin_start(px(14))
         # the AVYX wordmark (letters of the supplied logo, transparent background) instead of the icon + "AVYX OS" text
         bw, bh = px(92), px(14)
-        tex = apps.texture("avyx-wordmark", bw * 2)
+        tex = apps.texture("avyx-wordmark", bw)
         if tex is not None:
             brand = Gtk.Picture.new_for_paintable(tex)
             brand.set_can_shrink(True)
             brand.set_content_fit(Gtk.ContentFit.CONTAIN)
             brand.set_size_request(bw, bh)
+            brand.set_halign(Gtk.Align.START)
         else:
             brand = Gtk.Label(label="AVYX")
             brand.add_css_class("brand-text")
