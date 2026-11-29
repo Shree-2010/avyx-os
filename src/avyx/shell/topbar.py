@@ -34,10 +34,12 @@ class TopBar:
     def __init__(self, shell):
         self.shell = shell
         self.win = layer_window(shell.app, "avyx-topbar", LAYER.TOP, anchors=(TOP, LEFT, RIGHT), exclusive="auto", keyboard=KB.NONE)
-        self.win.set_default_size(-1, px(30))
+        # The layer window is not resizable, so GTK would size it to the natural width of its content and the status
+        # icons would end up in the middle of the screen. Ask for the full width of the screen explicitly.
+        self.win.set_default_size(config.Screen.w, px(30))
         bar = Gtk.CenterBox()
         bar.add_css_class("topbar")
-        bar.set_size_request(-1, px(30))
+        bar.set_size_request(config.Screen.w, px(30))
         self.win.set_child(bar)
 
         # ---- left: brand + menus
