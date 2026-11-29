@@ -161,7 +161,7 @@ def main():
                         marks.setdefault(name, {"wall_s": round(elapsed, 1), "line": line.strip()})
                         print(f"[{elapsed:7.1f}s] {line.strip()}", flush=True)
 
-            interval = 3 if elapsed < 90 else 15
+            interval = 1 if elapsed < 14 else (3 if elapsed < 90 else 15)   # 1 s early on, to catch the boot splash
             if elapsed - last_shot >= interval:
                 screenshot(elapsed)
                 last_shot = elapsed
