@@ -18,4 +18,5 @@ RDEPENDS:${PN} = " \
     plymouth avyx-plymouth-theme \
     avyx-desktop \
     avyx-session \
+    brave-browser \
 "

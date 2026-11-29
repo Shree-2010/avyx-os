@@ -5,6 +5,7 @@ on:
     branches: [yocto]
     paths:
       - "meta-avyx/**"
+      - "src/**"
       - "yocto/**"
       - "tools/qemu_boot.py"
       - "tools/qemu_install.py"
