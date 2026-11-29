@@ -49,5 +49,6 @@ M desktop_idle "mem_used_mb=$(free -m | awk '/^Mem:/{print $3}') mem_total_mb=$(
 ( journalctl -b -p warning --no-pager 2>&1 | tail -40 ) | D journal_warnings
 ( plymouth --ping 2>&1; systemctl status plymouth-start.service --no-pager 2>&1 | head -12; free -m ) | D plymouth
 ( echo "sudo -l for the live user:"; sudo -n -l -U avyx 2>&1 | head -8; echo; awk -F: '$3>=1000 && $3<60000 {print $1}' /etc/passwd | while read -r u; do passwd -S "$u" 2>&1; done; echo; cat /etc/fstab; echo; findmnt -n / ; ls /etc/avyx ) 2>&1 | D accounts
+( echo "--- passwd (uid>=1000)"; awk -F: '$3>=1000 && $3<60000' /etc/passwd; echo "--- getty drop-ins"; for f in /etc/systemd/system/getty@tty1.service.d/* /usr/lib/systemd/system/getty@tty1.service.d/*; do echo "# $f"; cat "$f"; done; echo "--- getty@tty1"; systemctl status getty@tty1.service --no-pager 2>&1 | head -14; echo "--- sessions"; loginctl list-sessions --no-pager 2>&1; echo "--- login processes"; ps -eo pid,user,tty,args 2>&1 | grep -E 'agetty|login|avyx|labwc' | grep -v grep; echo "--- journal tty1/logind"; journalctl -b --no-pager -u getty@tty1.service -u systemd-logind.service 2>&1 | tail -15; echo "--- home"; ls -la /home/*/ 2>&1 | head -12 ) 2>&1 | D login
 M done
 sleep 600

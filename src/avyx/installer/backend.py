@@ -393,8 +393,10 @@ def configure(cfg, esp, root):
     # login: automatic, or the normal text login (which then starts the desktop)
     ddir = "/etc/systemd/system/getty@tty1.service.d"
     if cfg.get("autologin", True):
+        # "-f" is required: the installed account has a password, and without it login(1) would ask for it on tty1
+        # (the live image gets away without because its user has an empty password).
         write(ddir + "/autologin.conf",
-              "[Service]\nExecStart=\nExecStart=-/sbin/agetty -o '-p -- \\\\u' --noclear --autologin %s %%I $TERM\nType=idle\n" % user)
+              "[Service]\nExecStart=\nExecStart=-/sbin/agetty -o '-f -p -- \\\\u' --noclear --autologin %s %%I $TERM\nType=idle\n" % user)
     else:
         write(ddir + "/autologin.conf", "")
 
