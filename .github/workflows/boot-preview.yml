@@ -3,7 +3,7 @@ name: boot-preview
 # Fast feedback for the boot menus: takes the ISO of the latest yocto-latest release, swaps in the current
 # BIOS (syslinux) and UEFI (GRUB) boot-menu files, boots it in QEMU (UEFI and BIOS) and publishes the 1-second
 # screenshots to the ci-boot branch. It does NOT replace the Yocto build (the real image gets the same files
-# through meta-avyx); it only lets the boot screens be iterated in minutes.
+# through meta-avyx); it only lets the boot screens be iterated in minutes. (Runs on every push that touches the boot files.)
 
 on:
   push:
