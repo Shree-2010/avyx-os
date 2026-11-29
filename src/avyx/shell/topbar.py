@@ -45,14 +45,20 @@ class TopBar:
         # ---- left: brand + menus
         left = Gtk.Box(valign=Gtk.Align.CENTER)
         left.set_margin_start(px(14))
-        left.append(apps.icon_widget("avyx-mark", px(18)))
-        brand = Gtk.Label(label="AVYX OS")
-        brand.add_css_class("brand-text")
-        brand.set_margin_start(px(9))
+        # the AVYX wordmark (letters of the supplied logo, transparent background) instead of the icon + "AVYX OS" text
+        bw, bh = px(92), px(14)
+        tex = apps.texture("avyx-wordmark", bw * 2)
+        if tex is not None:
+            brand = Gtk.Picture.new_for_paintable(tex)
+            brand.set_can_shrink(True)
+            brand.set_content_fit(Gtk.ContentFit.CONTAIN)
+            brand.set_size_request(bw, bh)
+        else:
+            brand = Gtk.Label(label="AVYX")
+            brand.add_css_class("brand-text")
+        brand.set_valign(Gtk.Align.CENTER)
+        brand.set_margin_end(px(26))
         left.append(brand)
-        sep = Gtk.Box()
-        sep.add_css_class("brand-sep")
-        left.append(sep)
         self.app_btn = self._menu_button("Files", None, app=True)
         left.append(self.app_btn)
         for name, items in MENUS.items():

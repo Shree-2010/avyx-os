@@ -41,3 +41,15 @@ for x in range(96):
     s[:, x] = (255, 235, 200, int(220 * v))
 Image.fromarray(s, "RGBA").save(pl / "bar-glow.png")
 print("ok", crop.size)
+
+# top-bar wordmark: only the AVYX letters (no flare, no slogan), on a transparent background.
+# alpha comes from the brightness of the artwork, colour is the un-premultiplied silver, so it sits on any dark bar.
+letters = np.asarray(Image.open(root / "branding/avyx-boot-logo-original.png").convert("RGB").crop((498, 388, 1172, 489))).astype(np.float32)
+mx = letters.max(axis=2)
+alpha = np.clip((mx - 6.0) / (255.0 - 6.0), 0.0, 1.0)
+rgb = np.clip(letters * (255.0 / np.maximum(mx, 1.0))[..., None], 0, 255)
+wm = Image.fromarray(np.dstack([rgb, alpha * 255.0]).astype(np.uint8), "RGBA")
+wm = wm.resize((420, round(420 * wm.height / wm.width)), Image.LANCZOS)
+icons = root / "src/data/share/avyx/icons"
+wm.save(icons / "avyx-wordmark.png", optimize=True)
+print("wordmark", wm.size)
