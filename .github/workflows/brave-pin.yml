@@ -89,6 +89,8 @@ jobs:
           } > "$out/brave-needed.txt"
           cat "$out/brave-needed.txt"
           ls -la work/x | head -60
+          head -8 work/x/LICENSE
+          echo "LICMD5=$(md5sum work/x/LICENSE | cut -d' ' -f1)" >> "$GITHUB_ENV"
           ls work/x/locales 2>/dev/null | wc -l | sed 's/^/locale files: /'
           find work/x -maxdepth 2 \( -iname '*licen*' -o -iname '*credits*' -o -iname 'NOTICE*' \) | head
       - name: Write the pin and commit it
@@ -100,6 +102,7 @@ jobs:
           # Official release https://github.com/brave/brave-browser/releases/tag/$TAG
           BRAVE_VERSION = "$VERSION"
           BRAVE_ZIP_SHA256 = "$SHA"
+          BRAVE_LICENSE_MD5 = "$LICMD5"
           # Verified against: $CHECK
           EOF
           cat "$out/brave-pin.inc"

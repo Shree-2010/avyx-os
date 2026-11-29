@@ -41,17 +41,27 @@ def main():
     def yn(v):
         return "PASS" if v else "**FAIL**"
 
-    rows = {"boot": [], "ram": [], "t": [], "ins": [], "insboot": [], "insram": []}
+    rows = {"boot": [], "ram": [], "t": [], "ins": [], "insboot": [], "insram": [], "brave": []}
+    brave_ver = ""
+    brave_any = False
     for mode in ("uefi", "bios"):
         r = load(res / "test" / f"result-{mode}.json")
         if r is None:
-            for k in ("boot", "ram", "t"):
+            for k in ("boot", "ram", "t", "brave"):
                 rows[k].append("not run")
         else:
             rows["boot"].append(yn(r.get("reached_desktop")))
             rows["ram"].append(f"{r['idle_ram_used_mb']} MB" if r.get("idle_ram_used_mb") else "n/a")
             t = mark_t(r.get("marks", {}), "shell_ready")
             rows["t"].append(f"{float(t):.1f} s" if t else "n/a")
+            bm = r.get("marks", {})
+            if "brave_headless" in bm:
+                brave_any = True
+                rows["brave"].append("PASS" if bm["brave_headless"]["line"].rstrip().endswith("ok") else "**FAIL**")
+                bv = bm.get("brave_version", {}).get("line", "")
+                brave_ver = bv.split("brave_version", 1)[-1].strip() or brave_ver
+            else:
+                rows["brave"].append("not in image")
         i = load(res / "install" / mode / f"install-result-{mode}.json")
         if i is None:
             rows["ins"].append("not run")
@@ -63,6 +73,9 @@ def main():
             ib = load(res / "install" / mode / "installed-boot" / f"result-{mode}.json")
             rows["insram"].append(f"{ib['idle_ram_used_mb']} MB" if ib and ib.get("idle_ram_used_mb") else "n/a")
 
+    brave_line = (f"- Brave ({brave_ver or 'official release'}) is the unmodified official release; CI only checks that it starts and loads a page headless. "
+                  "Video/DRM playback, sync, extensions and GPU acceleration are untested, and it needs about 1 GB of RAM to be comfortable."
+                  if brave_any else "- Brave is not in this image yet.")
     md = f"""# AVYX OS {a.version} (CI pre-release)
 
 **This is a development build for testing, not a finished release.** It was built from commit `{a.sha[:10]}` by [CI run]({a.run_url}).
@@ -81,6 +94,7 @@ Live login is automatic; the live user is `avyx` and has no password.
 | Live ISO boots to the AVYX desktop | {rows['boot'][0]} | {rows['boot'][1]} |
 | Desktop ready (seconds after power-on, VM clock) | {rows['t'][0]} | {rows['t'][1]} |
 | RAM used at idle desktop | {rows['ram'][0]} | {rows['ram'][1]} |
+| Brave starts and loads a page (headless) | {rows['brave'][0]} | {rows['brave'][1]} |
 | Installer backend installs to a blank 10 GB disk | {rows['ins'][0]} | {rows['ins'][1]} |
 | Installed system boots to the desktop on its own | {rows['insboot'][0]} | {rows['insboot'][1]} |
 | RAM used at idle (installed system) | {rows['insram'][0]} | {rows['insram'][1]} |
@@ -94,9 +108,10 @@ A result of PASS means the desktop shell reported itself ready and the screensho
 - The installer **erases the whole disk you choose**. No dual-boot, partition resizing, encryption or Secure Boot. In CI the installer backend is driven unattended; the graphical installer pages are only checked as screenshots with sample data.
 
 ## Known limitations
-- Spotlight window, Control Center, window overview, lock screen and notifications are not built yet (the launcher search works).
+- Window overview, lock screen, notifications and a login screen are not built yet (the desktop logs in automatically).
 - The dock's "running" dots and the top-bar app name are static for now.
-- Brave, the AVYX Store, Wine and Waydroid are not in this image yet; the media player (mpv) is not included yet.
+{brave_line}
+- The AVYX Store, Wine and Waydroid are not in this image yet; the media player (mpv) is not included yet.
 - English only. The weather widget needs internet and a location set in Settings.
 """
     Path(a.out).write_text(md)
