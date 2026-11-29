@@ -434,6 +434,56 @@ def find_kernel(medium):
     raise Fail("No kernel image was found in the system to install")
 
 
+GRUB_PLAIN_HEADER = "set default=0\nset timeout=3\n\n"
+GRUB_THEME_FILES = ("avyx-theme.txt", "avyx-bg.png", "avyx-sel_c.png", "avyx-regular.pf2", "avyx-semibold.pf2")
+
+
+def grub_theme_header(medium, efi_dir):
+    """The branded AVYX boot menu of the live ISO for the installed system: the theme files are copied next to
+    BOOTX64.EFI and the header of the ISO's grub.cfg (everything before its first menuentry) is reused, so the live
+    and the installed menus share one definition. Falls back to a plain menu when the ISO does not carry them."""
+    try:
+        src = medium + "/EFI/BOOT"
+        names = {n.lower(): n for n in os.listdir(src)}
+        if not all(f in names for f in GRUB_THEME_FILES) or "grub.cfg" not in names:
+            return GRUB_PLAIN_HEADER
+        with open(os.path.join(src, names["grub.cfg"])) as f:
+            head = f.read().split("menuentry", 1)[0]
+        if "avyx-theme.txt" not in head:
+            return GRUB_PLAIN_HEADER
+        for f in GRUB_THEME_FILES:
+            shutil.copy2(os.path.join(src, names[f]), os.path.join(efi_dir, f))
+        return head.rstrip() + "\n\n"
+    except (OSError, TypeError):
+        return GRUB_PLAIN_HEADER
+
+
+def syslinux_theme_header(medium, bdir, syslinux_file):
+    """Same for the BIOS menu: reuse the style lines of the ISO's isolinux.cfg (everything before its first LABEL)
+    with vesamenu.c32 and the splash image. Returns "" when the ISO does not carry them."""
+    try:
+        iso = medium + "/isolinux"
+        cfgp = os.path.join(iso, "isolinux.cfg")
+        splash = os.path.join(iso, "splash.png")
+        vesa = syslinux_file("vesamenu.c32")
+        if not (os.path.exists(cfgp) and os.path.exists(splash) and vesa):
+            return ""
+        with open(cfgp) as f:
+            text = f.read()
+        head = re.split(r"^LABEL\b", text, maxsplit=1, flags=re.M | re.I)[0]
+        if "vesamenu.c32" not in head or "splash.png" not in head:
+            return ""
+        for src in (vesa, splash):
+            shutil.copy2(src, bdir + "/" + os.path.basename(src))
+        for name in ("libcom32.c32", "libutil.c32"):
+            f = syslinux_file(name)
+            if f:
+                shutil.copy2(f, bdir + "/" + name)
+        return head.rstrip() + "\n"
+    except (OSError, TypeError):
+        return ""
+
+
 def install_bootloader(cfg, disk, esp, root, medium, mounts):
     say(90, "Installing the bootloader")
     kernel = find_kernel(medium)
@@ -459,7 +509,8 @@ def install_bootloader(cfg, disk, esp, root, medium, mounts):
         if not cands:
             raise Fail("No UEFI boot loader was found in the system image")
         shutil.copy2(cands[0], efi_dir + "/BOOTX64.EFI")
-        cfgtxt = ("set default=0\nset timeout=3\n\n"
+        header = grub_theme_header(medium, efi_dir)
+        cfgtxt = (header +
                   "menuentry 'AVYX OS' {\n"
                   "    search --no-floppy --fs-uuid --set=root %s\n"
                   "    linux /boot/bzImage %s\n}\n\n"
@@ -492,11 +543,13 @@ def install_bootloader(cfg, disk, esp, root, medium, mounts):
             if f:
                 shutil.copy2(f, bdir + "/" + name)
         have_menu = all(os.path.exists(bdir + "/" + n) for n in ("menu.c32", "libcom32.c32", "libutil.c32"))
-        txt = "PROMPT 0\nTIMEOUT 30\nDEFAULT avyx\n"
-        if have_menu:
-            txt += "UI menu.c32\nMENU TITLE AVYX OS\n"
+        txt = syslinux_theme_header(medium, bdir, syslinux_file)
+        if not txt:
+            txt = "PROMPT 0\nTIMEOUT 30\nDEFAULT avyx\n"
+            if have_menu:
+                txt += "UI menu.c32\nMENU TITLE AVYX OS\n"
         txt += ("\nLABEL avyx\n  MENU LABEL AVYX OS\n  LINUX /boot/bzImage\n  APPEND %s\n"
-                "\nLABEL safe\n  MENU LABEL AVYX OS (safe graphics)\n  LINUX /boot/bzImage\n  APPEND %s avyx.gfx=basic\n") % (base, base)
+                "\nLABEL avyx-safe\n  MENU LABEL AVYX OS - safe graphics\n  LINUX /boot/bzImage\n  APPEND %s avyx.gfx=basic\n") % (base, base)
         with open(bdir + "/extlinux.conf", "w") as f:
             f.write(txt)
         run([first_existing(["extlinux"]), "--install", bdir])
