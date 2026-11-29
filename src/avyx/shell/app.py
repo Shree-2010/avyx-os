@@ -32,6 +32,7 @@ class Shell:
         from .spotlight import Spotlight
         from .notifications import Notifications
         from .toast import Toast
+        from .lockscreen import LockScreen
         from .topbar import TopBar
         self.ready_written = False
         self.desktop = Desktop(self)
@@ -42,6 +43,7 @@ class Shell:
         self.notifications = Notifications(self)
         self.cc = ControlCenter(self)
         self.toast_win = Toast(self)
+        self.lock = LockScreen(self)
         self.extra = {}
         from .toplevels import Toplevels
         self.toplevels = Toplevels(self)
@@ -50,7 +52,8 @@ class Shell:
 
     # ------------------------------------------------------------------ helpers
     def toast(self, text):
-        self.toast_win.show(text)
+        if not self.lock.locked:
+            self.toast_win.show(text)
 
     def running_ids(self):
         return self.toplevels.running_app_ids()
@@ -99,6 +102,8 @@ class Shell:
         if not cmd:
             return
         name, _, arg = cmd.partition(":")
+        if self.lock.locked and name not in ("lock", "lockpw", "notify", "toast"):
+            return                                   # nothing but the password field works while the screen is locked
         if name == "launcher":
             self.launcher.toggle()
         elif name == "spotlight":
@@ -119,7 +124,9 @@ class Shell:
         elif name == "settings":
             self.launch(apps.BY_ID["settings"], [arg] if arg else None)
         elif name == "lock":
-            config.spawn(["avyx-lock"]) or self.toast("Lock screen isn't available yet")
+            self.lock.lock()
+        elif name == "lockpw" and config.TEST:
+            self.lock.try_password(arg)
         elif name == "logout":
             config.spawn(["labwc", "--exit"])
         elif name == "poweroff":

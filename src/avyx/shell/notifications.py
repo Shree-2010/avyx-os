@@ -209,7 +209,8 @@ class Notifications:
         self.history = [n for n in self.history if n.id != nid]
         self.history.insert(0, note)
         del self.history[HISTORY_MAX:]
-        if self.dnd and urgency < 2:
+        locked = getattr(getattr(self.shell, "lock", None), "locked", False)
+        if (self.dnd or locked) and urgency < 2:      # no pop-ups over the lock screen or in Do Not Disturb, still in the history
             self._changed()
             return nid
         for i, n in enumerate(self.shown):

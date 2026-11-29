@@ -46,7 +46,7 @@ class TopBar:
         left = Gtk.Box(valign=Gtk.Align.CENTER)
         left.set_margin_start(px(14))
         # the AVYX wordmark (letters of the supplied logo, transparent background) instead of the icon + "AVYX OS" text
-        bw, bh = px(92), px(14)
+        bw, bh = px(62), px(9)         # about the cap height of the 13 px menu text
         tex = apps.texture("avyx-wordmark", bw)
         if tex is not None:
             brand = Gtk.Picture.new_for_paintable(tex)
@@ -58,7 +58,7 @@ class TopBar:
             brand = Gtk.Label(label="AVYX")
             brand.add_css_class("brand-text")
         brand.set_valign(Gtk.Align.CENTER)
-        brand.set_margin_end(px(26))
+        brand.set_margin_end(px(20))
         left.append(brand)
         self.app_btn = self._menu_button("Desktop", None, app=True)
         left.append(self.app_btn)

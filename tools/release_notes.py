@@ -41,13 +41,14 @@ def main():
     def yn(v):
         return "PASS" if v else "**FAIL**"
 
-    rows = {"boot": [], "ram": [], "t": [], "ins": [], "insboot": [], "insram": [], "brave": []}
+    rows = {"boot": [], "ram": [], "t": [], "ins": [], "insboot": [], "insram": [], "brave": [], "lock": []}
+    mpv_line = "- The media player (mpv) was not reported by the CI boot test."
     brave_ver = ""
     brave_any = False
     for mode in ("uefi", "bios"):
         r = load(res / "test" / f"result-{mode}.json")
         if r is None:
-            for k in ("boot", "ram", "t", "brave"):
+            for k in ("boot", "ram", "t", "brave", "lock"):
                 rows[k].append("not run")
         else:
             rows["boot"].append(yn(r.get("reached_desktop")))
@@ -55,6 +56,15 @@ def main():
             t = mark_t(r.get("marks", {}), "shell_ready")
             rows["t"].append(f"{float(t):.1f} s" if t else "n/a")
             bm = r.get("marks", {})
+            la = bm.get("lock_auth", {}).get("line", "")
+            if "lock_auth" in bm and "wrong_pw_rc=1" in la and "empty_pw_rc=0" in la:
+                rows["lock"].append("PASS")
+            elif "lock_auth" in bm:
+                rows["lock"].append("**FAIL** (" + la.split("lock_auth", 1)[-1].strip() + ")")
+            else:
+                rows["lock"].append("not checked")
+            if "mpv_version" in bm:
+                mpv_line = "- Media player: " + bm["mpv_version"]["line"].split("mpv_version", 1)[-1].strip() + " is installed and starts; playback of real media files is untested."
             if "brave_headless" in bm:
                 brave_any = True
                 rows["brave"].append("PASS" if bm["brave_headless"]["line"].rstrip().endswith("ok") else "**FAIL**")
@@ -95,6 +105,7 @@ Live login is automatic; the live user is `avyx` and has no password.
 | Desktop ready (seconds after power-on, VM clock) | {rows['t'][0]} | {rows['t'][1]} |
 | RAM used at idle desktop | {rows['ram'][0]} | {rows['ram'][1]} |
 | Brave starts and loads a page (headless) | {rows['brave'][0]} | {rows['brave'][1]} |
+| Lock-screen password check accepts the live account's empty password and rejects a wrong one | {rows['lock'][0]} | {rows['lock'][1]} |
 | Installer backend installs to a blank 10 GB disk | {rows['ins'][0]} | {rows['ins'][1]} |
 | Installed system boots to the desktop on its own | {rows['insboot'][0]} | {rows['insboot'][1]} |
 | RAM used at idle (installed system) | {rows['insram'][0]} | {rows['insram'][1]} |
@@ -108,10 +119,11 @@ A result of PASS means the desktop shell reported itself ready and the screensho
 - The installer **erases the whole disk you choose**. No dual-boot, partition resizing, encryption or Secure Boot. In CI the installer backend is driven unattended; the graphical installer pages are only checked as screenshots with sample data.
 
 ## Known limitations
-- Window overview, lock screen, notifications and a login screen are not built yet (the desktop logs in automatically).
-- The dock's "running" dots and the top-bar app name are static for now.
+- Window overview and a login screen are not built yet (the desktop logs in automatically). The lock screen is a full-screen overlay, not a compositor session lock: it keeps casual users out but is not a security boundary.
+- The boot menus (BIOS and UEFI) and the splash use your logo; they are checked only through QEMU screenshots, not on real screens.
 {brave_line}
-- The AVYX Store, Wine and Waydroid are not in this image yet; the media player (mpv) is not included yet.
+{mpv_line}
+- The AVYX Store, Wine and Waydroid are not in this image yet.
 - English only. The weather widget needs internet and a location set in Settings.
 """
     Path(a.out).write_text(md)

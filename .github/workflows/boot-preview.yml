@@ -32,7 +32,7 @@ jobs:
       - name: Packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends xorriso mtools dosfstools grub-efi-amd64-bin grub-common \
+          sudo apt-get -o Acquire::Retries=5 install -y --no-install-recommends xorriso mtools dosfstools grub-efi-amd64-bin grub-common \
             qemu-system-x86 qemu-utils ovmf imagemagick python3
       - name: Download the latest ISO
         env:

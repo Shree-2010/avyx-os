@@ -60,5 +60,30 @@ if [ -x /opt/brave.com/brave/brave ]; then
     echo "$BOUT" | D brave_headless
     case "$BOUT" in *brave-ok*) M brave_headless ok ;; *) M brave_headless FAIL ;; esac
 fi
+if command -v mpv >/dev/null 2>&1; then
+    M mpv_version "$(timeout 20 mpv --version 2>&1 | head -1)"
+fi
+
+# ---- lock screen: the password helper must work for the account, then the screen is locked on purpose so the
+# last screenshots show it (the CI VM is thrown away afterwards)
+BU=$(awk -F: '$3>=1000 && $3<60000 {print $1; exit}' /etc/passwd)
+LH=""
+for p in /sbin/unix_chkpwd /usr/sbin/unix_chkpwd /usr/libexec/unix_chkpwd /usr/lib/unix_chkpwd; do
+    [ -x "$p" ] && { LH="$p"; break; }
+done
+if [ -n "$LH" ] && [ -n "$BU" ]; then
+    R1=$(su -s /bin/sh "$BU" -c "printf '\\0' | $LH $BU nullok >/dev/null 2>&1; echo \$?")
+    R2=$(su -s /bin/sh "$BU" -c "printf 'wrongpw\\0' | $LH $BU nullok >/dev/null 2>&1; echo \$?")
+    M lock_auth "helper=$LH user=$BU empty_pw_rc=$R1 wrong_pw_rc=$R2"
+else
+    M lock_auth_FAIL "no password helper found (user=$BU)"
+fi
+LP=$(pgrep -u "$BU" -x labwc | head -1)
+if [ -n "$LP" ]; then
+    DB=$(tr '\0' '\n' < /proc/$LP/environ 2>/dev/null | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p')
+    LR=$(su -s /bin/sh "$BU" -c "DBUS_SESSION_BUS_ADDRESS='$DB' XDG_RUNTIME_DIR=/run/user/$(id -u "$BU") avyx-ctl lock" 2>&1 | tail -2 | tr '\n' ' ')
+    M lock_shown "$LR"
+    sleep 14
+fi
 M done
 sleep 600

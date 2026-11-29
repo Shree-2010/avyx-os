@@ -94,3 +94,15 @@ shot 41-control-center-notes
 ctl cc 0.8
 gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications \
     --method org.freedesktop.Notifications.GetServerInformation >>"$OUT/ctl.log" 2>&1
+
+# ---- lock screen: lock, wrong password, right password
+ctl lock 2
+shot 50-lock-screen
+ctl "lockpw:wrong" 1.2
+shot 51-lock-wrong-password
+ctl "lockpw:avyx" 1.8
+shot 52-unlocked
+ctl lock 1.5
+ctl "files" 1
+shot 53-locked-ignores-commands
+ctl "lockpw:avyx" 1.5

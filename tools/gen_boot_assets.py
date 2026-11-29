@@ -106,5 +106,5 @@ def make_pf2(ttf, px, name, family, weight, path):
 inter = Path("/usr/share/fonts/opentype/inter")
 if not (inter / "Inter-Regular.otf").exists():
     sys.exit("Inter fonts are needed to build the GRUB fonts")
-make_pf2(inter / "Inter-Regular.otf", 20, "Inter Regular 20", "Inter", "normal", out / "avyx-regular.pf2")
-make_pf2(inter / "Inter-SemiBold.otf", 20, "Inter SemiBold 20", "Inter", "bold", out / "avyx-semibold.pf2")
+make_pf2(inter / "Inter-Regular.otf", 24, "Inter Regular 24", "Inter", "normal", out / "avyx-regular.pf2")
+make_pf2(inter / "Inter-SemiBold.otf", 24, "Inter SemiBold 24", "Inter", "bold", out / "avyx-semibold.pf2")

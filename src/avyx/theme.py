@@ -125,6 +125,24 @@ scale.cc slider {{ background: #fff; border-radius: 99px; min-width: {px(18)}px;
 .toast {{ background: rgba(20,16,30,0.94); color: {TEXT}; border: 1px solid rgba(255,255,255,0.16); border-radius: 99px;
     padding: {px(10)}px {px(22)}px; font-size: {px(14)}px; font-weight: 500; box-shadow: 0 {px(8)}px {px(28)}px rgba(0,0,0,0.5); }}
 
+/* ---------------------------------------------------------------- lock screen */
+window.avyx-lock {{ background: #000; }}
+.lock-scrim {{ background: rgba(10,8,18,0.42); }}
+.lock-time {{ font-size: {px(104)}px; font-weight: 300; color: #fff; text-shadow: 0 {px(2)}px {px(24)}px rgba(0,0,0,0.35); }}
+.lock-date {{ font-size: {px(22)}px; font-weight: 500; color: rgba(255,255,255,0.88); }}
+.lock-avatar {{ min-width: {px(88)}px; min-height: {px(88)}px; border-radius: 99px; font-size: {px(38)}px; font-weight: 600; color: #20120a;
+    background: linear-gradient(#ffb04a, #ff7a14); box-shadow: 0 {px(6)}px {px(22)}px rgba(0,0,0,0.45); }}
+.lock-name {{ font-size: {px(19)}px; font-weight: 600; color: #fff; margin: {px(12)}px 0 {px(14)}px 0; }}
+.lock-field {{ background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); border-radius: 99px; padding: {px(4)}px {px(6)}px {px(4)}px {px(16)}px; }}
+.lock-field entry, .lock-field entry:focus {{ all: unset; color: #fff; font-size: {px(16)}px; min-height: {px(30)}px; }}
+.lock-field entry placeholder {{ color: rgba(255,255,255,0.6); }}
+button.lock-go {{ all: unset; min-width: {px(30)}px; min-height: {px(30)}px; border-radius: 99px; background: rgba(255,255,255,0.22); color: #fff; font-size: {px(16)}px; }}
+button.lock-go:hover {{ background: rgba(255,255,255,0.36); }}
+.lock-hint {{ margin-top: {px(14)}px; font-size: {px(13)}px; color: rgba(255,255,255,0.78); }}
+.lock-hint.err {{ color: #ffb4a8; font-weight: 600; }}
+button.lock-power {{ all: unset; padding: {px(7)}px {px(18)}px; border-radius: 99px; background: rgba(255,255,255,0.14); color: #fff; font-size: {px(13)}px; font-weight: 600; }}
+button.lock-power:hover {{ background: rgba(255,255,255,0.28); }}
+
 /* ---------------------------------------------------------------- generic app chrome */
 window.avyx-app {{ background: rgb(24,19,38); color: {TEXT}; border-radius: {px(14)}px;
     box-shadow: 0 {px(18)}px {px(52)}px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.10); }}
