@@ -80,3 +80,17 @@ shot 34-closed
 echo "calculator processes after close: $(pgrep -fc 'avyx-calculator')" >>"$OUT/ctl.log"
 pkill -f avyx-calculator; pkill -f avyx-files; sleep 1
 cat "$OUT/wm-direct.log" | head -40 >>"$OUT/ctl.log"
+
+# ---- notifications: D-Bus Notify -> pop-ups, history in the Control Center
+gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications \
+    --method org.freedesktop.Notifications.Notify "Files" 0 "avyx-files" "Download finished" "report.pdf was saved to your Downloads folder" "[]" "{}" 0 >>"$OUT/ctl.log" 2>&1
+sleep 0.6
+gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications \
+    --method org.freedesktop.Notifications.Notify "Calendar" 0 "" "Study session" "Maths revision starts in 10 minutes" "[]" "{}" 0 >>"$OUT/ctl.log" 2>&1
+sleep 1.5
+shot 40-notifications
+ctl cc 1.8
+shot 41-control-center-notes
+ctl cc 0.8
+gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications \
+    --method org.freedesktop.Notifications.GetServerInformation >>"$OUT/ctl.log" 2>&1

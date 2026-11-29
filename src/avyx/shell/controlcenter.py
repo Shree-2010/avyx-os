@@ -94,6 +94,28 @@ class ControlCenter:
         self.bri = self._slider("sun", "Brightness", self._bri_changed)
         outer.append(self.bri[0])
 
+        # ---- notifications
+        nh = Gtk.Box(spacing=px(8))
+        nt = Gtk.Label(label="Notifications", xalign=0, hexpand=True)
+        nt.add_css_class("cc-title")
+        nh.append(nt)
+        dl = Gtk.Label(label="Do not disturb")
+        dl.add_css_class("cc-sub")
+        nh.append(dl)
+        self.dnd_sw = Gtk.Switch(valign=Gtk.Align.CENTER)
+        self.dnd_sw.set_active(shell.notifications.dnd)
+        self.dnd_sw.connect("state-set", lambda sw, on: (shell.notifications.set_dnd(on), False)[1])
+        nh.append(self.dnd_sw)
+        clr = Gtk.Button(label="Clear")
+        clr.add_css_class("btn")
+        clr.connect("clicked", lambda *_: shell.notifications.clear())
+        nh.append(clr)
+        outer.append(nh)
+        self.nlist = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=px(6))
+        outer.append(self.nlist)
+        shell.notifications.listeners.append(self._notes_changed)
+        self._notes_changed()
+
         foot = Gtk.Box(spacing=px(8))
         st = Gtk.Button(label="Settings")
         st.add_css_class("btn")
@@ -114,6 +136,35 @@ class ControlCenter:
         self.win.add_controller(key)
         self.win.connect("notify::is-active", self._active_changed)
         self._busy = False
+
+    def _notes_changed(self):
+        c = self.nlist.get_first_child()
+        while c is not None:
+            n = c.get_next_sibling()
+            self.nlist.remove(c)
+            c = n
+        notes = self.shell.notifications.history[:4]
+        if not notes:
+            e = Gtk.Label(label="No new notifications", xalign=0)
+            e.add_css_class("cc-sub")
+            self.nlist.append(e)
+        for note in notes:
+            b = Gtk.Button()
+            b.add_css_class("cc-note")
+            col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+            from .notifications import plain
+            t = Gtk.Label(label="%s  -  %s" % (note.app or "Notification", plain(note.summary)), xalign=0)
+            t.add_css_class("notif-title")
+            t.set_ellipsize(3)
+            col.append(t)
+            if note.body:
+                bl = Gtk.Label(label=plain(note.body), xalign=0)
+                bl.add_css_class("notif-body")
+                bl.set_ellipsize(3)
+                col.append(bl)
+            b.set_child(col)
+            b.connect("clicked", lambda _b, i=note.id: self.shell.notifications.close(i, 2))
+            self.nlist.append(b)
 
     def _slider(self, glyph, name, cb):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=px(4))

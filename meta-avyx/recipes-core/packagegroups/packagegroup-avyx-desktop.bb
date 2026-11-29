@@ -19,4 +19,6 @@ RDEPENDS:${PN} = " \
     avyx-desktop \
     avyx-session \
     brave-browser \
+    avyx-wm \
+    mpv \
 "

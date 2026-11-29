@@ -30,6 +30,7 @@ class Shell:
         from .launcher import Launcher
         from .controlcenter import ControlCenter
         from .spotlight import Spotlight
+        from .notifications import Notifications
         from .toast import Toast
         from .topbar import TopBar
         self.ready_written = False
@@ -38,6 +39,7 @@ class Shell:
         self.dock = Dock(self)
         self.launcher = Launcher(self)
         self.spotlight = Spotlight(self)
+        self.notifications = Notifications(self)
         self.cc = ControlCenter(self)
         self.toast_win = Toast(self)
         self.extra = {}
@@ -151,6 +153,9 @@ class Shell:
             self.dock.test_hover(int(arg))
         elif name == "cc":
             self.cc.toggle()
+        elif name == "notify":
+            title, _, body = arg.partition("|")
+            self.notifications.post("AVYX", "", title, body)
         elif name == "window":
             self.window_action(arg)
         elif name in ("overview", "shortcuts"):

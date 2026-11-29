@@ -47,3 +47,18 @@ avyx_fix_libwayland() {
     fi
 }
 ROOTFS_POSTPROCESS_COMMAND += "avyx_fix_libwayland;"
+
+# Prebuilt programs (Brave) ask for the dynamic loader at /lib64/ld-linux-x86-64.so.2; Yocto only provides /lib/...
+avyx_fix_lib64() {
+    ld=""
+    for c in ${base_libdir}/ld-linux-x86-64.so.2 ${libdir}/ld-linux-x86-64.so.2; do
+        if [ -e ${IMAGE_ROOTFS}$c ]; then ld=$c; break; fi
+    done
+    if [ -z "$ld" ]; then
+        bbwarn "ld-linux-x86-64.so.2 not found, /lib64 link not created"
+    elif [ ! -e ${IMAGE_ROOTFS}/lib64/ld-linux-x86-64.so.2 ]; then
+        install -d ${IMAGE_ROOTFS}/lib64
+        ln -s $ld ${IMAGE_ROOTFS}/lib64/ld-linux-x86-64.so.2
+    fi
+}
+ROOTFS_POSTPROCESS_COMMAND += "avyx_fix_lib64;"

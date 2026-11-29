@@ -52,7 +52,7 @@ M desktop_idle "mem_used_mb=$(free -m | awk '/^Mem:/{print $3}') mem_total_mb=$(
 ( echo "--- passwd (uid>=1000)"; awk -F: '$3>=1000 && $3<60000' /etc/passwd; echo "--- getty drop-ins"; for f in /etc/systemd/system/getty@tty1.service.d/* /usr/lib/systemd/system/getty@tty1.service.d/*; do echo "# $f"; cat "$f"; done; echo "--- getty@tty1"; systemctl status getty@tty1.service --no-pager 2>&1 | head -14; echo "--- sessions"; loginctl list-sessions --no-pager 2>&1; echo "--- login processes"; ps -eo pid,user,tty,args 2>&1 | grep -E 'agetty|login|avyx|labwc' | grep -v grep; echo "--- journal tty1/logind"; journalctl -b --no-pager -u getty@tty1.service -u systemd-logind.service 2>&1 | tail -15; echo "--- home"; ls -la /home/*/ 2>&1 | head -12 ) 2>&1 | D login
 if [ -x /opt/brave.com/brave/brave ]; then
     BV=$(timeout 40 /opt/brave.com/brave/brave --version 2>&1 | head -2 | tr '\n' ' ')
-    ( echo "version file: $(cat /usr/share/licenses/brave-browser/VERSION 2>/dev/null)"; ldd /opt/brave.com/brave/brave 2>&1 | grep -i "not found"; echo "ldd check done"; echo "$BV" ) | D brave
+    ( echo "version file: $(cat /usr/share/licenses/brave-browser/VERSION 2>/dev/null)"; ls -la /lib64/ 2>&1 | head -3; LDSO=$(ls /lib64/ld-linux-x86-64.so.2 /lib/ld-linux-x86-64.so.2 2>/dev/null | head -1); [ -n "$LDSO" ] && $LDSO --list /opt/brave.com/brave/brave 2>&1 | grep -i "not found"; echo "library check done"; echo "$BV" ) | D brave
     M brave_version "$BV"
     BU=$(awk -F: '$3>=1000 && $3<60000 {print $1; exit}' /etc/passwd)
     BH=$(getent passwd "$BU" | cut -d: -f6)

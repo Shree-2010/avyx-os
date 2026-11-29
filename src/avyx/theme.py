@@ -113,6 +113,11 @@ button.spot-row:hover, button.spot-row.sel {{ background: rgba(255,138,31,0.28);
 .cc-tile.on {{ background: linear-gradient(#ff9a2e, #ff6a10); color: #20120a; }}
 .cc-tile label {{ font-size: {px(13)}px; font-weight: 600; }}
 .cc-sub {{ font-size: {px(11)}px; opacity: 0.7; }}
+.notif-app {{ font-size: {px(11)}px; opacity: 0.65; }}
+.notif-title {{ font-size: {px(14)}px; font-weight: 600; }}
+.notif-body {{ font-size: {px(12)}px; opacity: 0.85; }}
+button.cc-note {{ all: unset; background: rgba(255,255,255,0.07); border-radius: {px(12)}px; padding: {px(8)}px {px(12)}px; }}
+button.cc-note:hover {{ background: rgba(255,255,255,0.14); }}
 scale.cc trough {{ background: rgba(255,255,255,0.16); border-radius: 99px; min-height: {px(8)}px; }}
 scale.cc highlight {{ background: {ACC}; border-radius: 99px; }}
 scale.cc slider {{ background: #fff; border-radius: 99px; min-width: {px(18)}px; min-height: {px(18)}px; box-shadow: 0 1px 4px rgba(0,0,0,0.5); }}
