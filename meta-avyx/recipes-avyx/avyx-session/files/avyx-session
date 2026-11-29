@@ -51,6 +51,11 @@ fi
 export AVYX_GFX="$GFX"
 echo "$GFX" > /run/avyx/gfx-profile 2>/dev/null
 
+# never start the compositor while the boot splash still owns the display (the splash is held for a few seconds)
+if command -v plymouth >/dev/null 2>&1 && plymouth --ping 2>/dev/null; then
+    timeout 15 plymouth --wait 2>/dev/null
+fi
+
 avyx-mark session_starting "gfx=$GFX" 2>/dev/null
 
 LOG="${XDG_RUNTIME_DIR}/labwc.log"

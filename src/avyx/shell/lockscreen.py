@@ -132,7 +132,7 @@ class LockScreen:
 
         bottom = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, halign=Gtk.Align.CENTER, valign=Gtk.Align.END, spacing=px(14))
         bottom.set_margin_bottom(px(34))
-        wm = apps.texture("avyx-wordmark", px(92))   # lock screen: a little larger than in the top bar
+        wm = apps.texture("avyx-wordmark", px(92) * 2)   # lock screen: a little larger than in the top bar, sharp on HiDPI
         if wm is not None:
             pic = Gtk.Picture.new_for_paintable(wm)
             pic.set_can_shrink(True)
