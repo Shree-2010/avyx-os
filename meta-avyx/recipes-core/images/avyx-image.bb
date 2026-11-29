@@ -62,3 +62,22 @@ avyx_fix_lib64() {
     fi
 }
 ROOTFS_POSTPROCESS_COMMAND += "avyx_fix_lib64;"
+
+# ---- Branded boot menus ------------------------------------------------------------------------------------------
+# The stock image-live menus are plain text. Replace them with the AVYX ones (logo background, two entries):
+#   BIOS: syslinux vesamenu   /isolinux/isolinux.cfg + splash.png
+#   UEFI: GRUB gfxmenu theme  /EFI/BOOT/grub.cfg + avyx-theme.txt, avyx-bg.png, avyx-*.pf2, avyx-sel_c.png
+# (flat files only: efi_iso_populate copies /EFI/BOOT/* to efi.img without -r)
+AVYX_BOOT := "${THISDIR}/files/boot"
+do_bootimg[file-checksums] += "${AVYX_BOOT}:True"
+
+syslinux_iso_populate:append() {
+    install -m 0644 ${AVYX_BOOT}/isolinux.cfg $iso_dir${ISOLINUXDIR}/isolinux.cfg
+    install -m 0644 ${AVYX_BOOT}/syslinux-splash.png $iso_dir${ISOLINUXDIR}/splash.png
+}
+
+efi_populate:append() {
+    install -m 0644 ${AVYX_BOOT}/grub.cfg ${DEST}${EFIDIR}/grub.cfg
+    install -m 0644 ${AVYX_BOOT}/avyx-theme.txt ${AVYX_BOOT}/avyx-bg.png ${AVYX_BOOT}/avyx-sel_c.png \
+        ${AVYX_BOOT}/avyx-regular.pf2 ${AVYX_BOOT}/avyx-semibold.pf2 ${DEST}${EFIDIR}/
+}

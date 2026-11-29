@@ -1,0 +1,68 @@
+name: boot-preview
+
+# Fast feedback for the boot menus: takes the ISO of the latest yocto-latest release, swaps in the current
+# BIOS (syslinux) and UEFI (GRUB) boot-menu files, boots it in QEMU (UEFI and BIOS) and publishes the 1-second
+# screenshots to the ci-boot branch. It does NOT replace the Yocto build (the real image gets the same files
+# through meta-avyx); it only lets the boot screens be iterated in minutes.
+
+on:
+  push:
+    branches: [yocto]
+    paths:
+      - "meta-avyx/recipes-core/images/files/boot/**"
+      - "meta-avyx/recipes-bsp/grub/**"
+      - "tools/gen_boot_assets.py"
+      - "tools/boot_preview_iso.sh"
+      - ".github/workflows/boot-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: boot-preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xorriso mtools dosfstools grub-efi-amd64-bin grub-common \
+            qemu-system-x86 qemu-utils ovmf imagemagick python3
+      - name: Download the latest ISO
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p base
+          gh release download yocto-latest -p 'AVYX-OS-*.iso' -D base
+          ls -la base
+      - name: Rebuild the ISO with the current boot menus
+        run: |
+          mkdir -p out
+          bash tools/boot_preview_iso.sh base/AVYX-OS-*.iso out/preview.iso
+      - name: Boot test (UEFI)
+        continue-on-error: true
+        run: python3 tools/qemu_boot.py --iso out/preview.iso --out out/test --mode uefi --timeout 420
+      - name: Boot test (legacy BIOS)
+        continue-on-error: true
+        run: python3 tools/qemu_boot.py --iso out/preview.iso --out out/test --mode bios --timeout 420
+      - name: Publish screenshots to ci-boot
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          ev="$(mktemp -d)"
+          cp -r out/test "$ev/test" 2>/dev/null
+          find "$ev" \( -name '*.fd' -o -name '*.sock' \) -delete
+          echo "boot-preview run ${{ github.run_number }} commit ${{ github.sha }} at $(date -u +%FT%TZ)" > "$ev/RUN.txt"
+          cd "$ev" && git init -q -b ci-boot \
+            && git config user.name "avyx-ci" && git config user.email "ci@avyx.invalid" \
+            && git add -A && git commit -q -m "boot preview run ${{ github.run_number }}" \
+            && git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-boot
+          exit 0

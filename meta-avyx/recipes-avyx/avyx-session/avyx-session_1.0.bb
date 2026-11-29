@@ -18,6 +18,8 @@ SRC_URI = " \
     file://sudoers-live \
     file://avyx-autoinstall \
     file://systemd/avyx-autoinstall.service \
+    file://avyx-splash-hold \
+    file://systemd/plymouth-quit-hold.conf \
 "
 S = "${WORKDIR}"
 inherit systemd allarch
@@ -52,6 +54,10 @@ do_install() {
     install -m 0440 ${WORKDIR}/sudoers-live ${D}${sysconfdir}/sudoers.d/90-avyx-live
     install -m 0755 ${WORKDIR}/avyx-autoinstall ${D}${libexecdir}/avyx/avyx-autoinstall
     install -m 0644 ${WORKDIR}/systemd/avyx-autoinstall.service ${D}${systemd_system_unitdir}/
+    # keep the boot splash visible for a minimum time
+    install -m 0755 ${WORKDIR}/avyx-splash-hold ${D}${libexecdir}/avyx/avyx-splash-hold
+    install -d ${D}${systemd_system_unitdir}/plymouth-quit.service.d
+    install -m 0644 ${WORKDIR}/systemd/plymouth-quit-hold.conf ${D}${systemd_system_unitdir}/plymouth-quit.service.d/10-avyx-hold.conf
 }
 
 FILES:${PN} = " \
