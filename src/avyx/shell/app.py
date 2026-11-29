@@ -58,6 +58,7 @@ class Shell:
     def _windows_changed(self):
         act = self.toplevels.active()
         self.topbar.set_app_name(self.toplevels.name_of(act) if act else "Desktop")
+        self.dock.sync_windows()
         self.dock.area.queue_draw()
 
     def window_action(self, what):

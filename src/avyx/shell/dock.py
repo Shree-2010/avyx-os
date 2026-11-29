@@ -39,24 +39,9 @@ class Dock:
         self.pad = px(12)
         self.sep_w = px(18)
         self.mb = px(10)
+        self.extra_ids = []         # running apps that are not pinned to the dock (shown before the separator)
         self.items = []
-        for i in apps.DOCK_IDS:
-            if i == "|":
-                it = Item("|", None, "")
-            elif i == "launcher":
-                it = Item(i, "avyx-launcher", "Launcher")
-            elif i == "trash":
-                it = Item(i, "trash", "Recycle Bin")
-            else:
-                a = apps.BY_ID[i]
-                it = Item(i, a.icon, a.name, a)
-            self.items.append(it)
-        n_icons = sum(1 for i in self.items if i.id != "|")
-        self.base_w = n_icons * self.B + (len(self.items) - 1) * self.gap + self.sep_w - self.gap + 2 * self.pad
-        self.pill_h = self.B + 2 * self.pad
-        extra = int(self.B * (self.M - 1) * 3.2) + px(40)
-        self.win_w = int(self.base_w + extra)
-        self.win_h = int(self.B * self.M + 2 * self.pad + px(46))
+        self._measure()
         sw, sh = config.Screen.w, config.Screen.h
         self.win = layer_window(shell.app, "avyx-dock", LAYER.TOP, anchors=(BOTTOM,), margins={BOTTOM: self.mb},
                                 exclusive=self.pill_h + self.mb)
@@ -86,6 +71,57 @@ class Dock:
         self.win.connect("realize", self._on_realize)
         self.win.present()
         GLib.timeout_add(700, self._refresh_running)
+
+    # ------------------------------------------------------------------ items
+    def _build_items(self):
+        old = {it.id: it for it in self.items}
+        items = []
+        ids = list(apps.DOCK_IDS)
+        sep = ids.index("|") if "|" in ids else len(ids)
+        ids[sep:sep] = self.extra_ids
+        for i in ids:
+            if i == "|":
+                it = Item("|", None, "")
+            elif i == "launcher":
+                it = Item(i, "avyx-launcher", "Launcher")
+            elif i == "trash":
+                it = Item(i, "trash", "Recycle Bin")
+            else:
+                a = apps.BY_ID[i]
+                it = Item(i, a.icon, a.name, a)
+            if i in old:
+                it.scale, it.target, it.bounce_t0 = old[i].scale, old[i].target, old[i].bounce_t0
+            items.append(it)
+        return items
+
+    def _measure(self):
+        self.items = self._build_items()
+        n_icons = sum(1 for i in self.items if i.id != "|")
+        self.base_w = n_icons * self.B + (len(self.items) - 1) * self.gap + self.sep_w - self.gap + 2 * self.pad
+        self.pill_h = self.B + 2 * self.pad
+        extra = int(self.B * (self.M - 1) * 3.2) + px(40)
+        self.win_w = int(self.base_w + extra)
+        self.win_h = int(self.B * self.M + 2 * self.pad + px(46))
+
+    def sync_windows(self):
+        """Show running apps that are not pinned; called when the window list changes."""
+        want = []
+        tl = self.shell.toplevels
+        for a in apps.BUILTIN:
+            if a.id not in apps.DOCK_IDS and a.id != "installer" and tl.windows_of(a):
+                want.append(a.id)
+        if want == self.extra_ids:
+            return
+        self.extra_ids = want
+        self._measure()
+        if getattr(self, "area", None) is None:
+            return
+        sw, sh = config.Screen.w, config.Screen.h
+        self.area.set_content_width(self.win_w)
+        set_origin(self.win, (sw - self.win_w) / 2, sh - self.mb - self.win_h)
+        self._layout()
+        self._on_realize(self.win)
+        self.area.queue_draw()
 
     # ------------------------------------------------------------------ geometry
     def _on_realize(self, win):
