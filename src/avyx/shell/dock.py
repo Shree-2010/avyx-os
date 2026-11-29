@@ -205,7 +205,7 @@ class Dock:
         items = []
         if it.app is not None:
             items.append(("Open", "open:" + it.id, None))
-            if it.app.running():
+            if it.app.running() or it.id in self.shell.running_ids():
                 items.append(("Quit", "quit:" + it.id, None))
         elif it.id == "trash":
             items.append(("Open Recycle Bin", "path:trash:///", None))

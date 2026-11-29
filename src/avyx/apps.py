@@ -135,3 +135,50 @@ def app_icon_widget(app, size):
         img.set_from_icon_name("application-x-executable")
     img.set_pixel_size(size)
     return img
+
+# ---------------------------------------------------------------------------------------------- windows
+# Wayland app ids (lower case) that belong to each built-in app, as reported by the compositor.
+WM_IDS = {
+    "browser": ["brave-browser", "brave", "brave-browser-stable", "chromium", "firefox"],
+    "files": ["org.avyx.files"], "terminal": ["foot"], "settings": ["org.avyx.settings"],
+    "videos": ["mpv", "org.avyx.media"], "music": ["mpv", "org.avyx.media"], "photos": ["org.avyx.photos"],
+    "calculator": ["org.avyx.calculator"], "editor": ["org.avyx.editor"], "store": ["org.avyx.store"],
+    "screenshot": ["org.avyx.screenshot"],
+}
+
+
+def wm_ids(app):
+    """Lower-case window app ids for `app` (built-in or a .desktop application)."""
+    ids = set(WM_IDS.get(app.id, []))
+    ai = getattr(app, "appinfo", None)
+    if ai is not None:
+        try:
+            ids.add(ai.get_id().rsplit(".desktop", 1)[0].lower())
+            wmc = ai.get_string("StartupWMClass")
+            if wmc:
+                ids.add(wmc.lower())
+        except Exception:
+            pass
+    return ids
+
+
+def name_for_app_id(app_id, title=""):
+    """Human name for a window: built-in app name, installed .desktop name, else the app id / title."""
+    low = (app_id or "").lower()
+    special = {"brave-browser": "Brave", "brave": "Brave", "brave-browser-stable": "Brave", "mpv": "Media Player",
+               "org.avyx.media": "Media Player", "foot": "Terminal"}
+    if low in special:
+        return special[low]
+    for a in BUILTIN:
+        if low in WM_IDS.get(a.id, []):
+            return a.name
+    for cand in (app_id, low):
+        if not cand:
+            continue
+        try:
+            info = Gio.DesktopAppInfo.new(cand + ".desktop")
+        except Exception:
+            info = None
+        if info is not None:
+            return info.get_name()
+    return (app_id or title or "Desktop").split(".")[-1].replace("-", " ").title()

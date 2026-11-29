@@ -60,3 +60,23 @@ inst 24-installer-progress install 5
 inst 25-installer-done done 14
 
 ctl files 1
+
+# ---- window tracking (avyx-wm): dock running dots, top-bar app name, focus instead of a second launch, window actions
+( sleep 40 ) | avyx-wm >"$OUT/wm-direct.log" 2>&1 &
+HOME="$DEMO" XDG_CONFIG_HOME="$DEMO/.config" avyx-calculator >"$OUT/app-30-calc.log" 2>&1 &
+sleep 4
+HOME="$DEMO" XDG_CONFIG_HOME="$DEMO/.config" avyx-files >"$OUT/app-30-files.log" 2>&1 &
+sleep 5
+shot 30-windows-open
+ctl "open:calculator" 1.5
+echo "calculator processes after dock click: $(pgrep -fc 'avyx-calculator')" >>"$OUT/ctl.log"
+shot 31-focus-calculator
+ctl window:minimize 1.5
+shot 32-minimized
+ctl "open:calculator" 1.5
+shot 33-restored
+ctl window:close 1.5
+shot 34-closed
+echo "calculator processes after close: $(pgrep -fc 'avyx-calculator')" >>"$OUT/ctl.log"
+pkill -f avyx-calculator; pkill -f avyx-files; sleep 1
+cat "$OUT/wm-direct.log" | head -40 >>"$OUT/ctl.log"

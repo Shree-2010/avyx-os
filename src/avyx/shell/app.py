@@ -41,13 +41,34 @@ class Shell:
         self.cc = ControlCenter(self)
         self.toast_win = Toast(self)
         self.extra = {}
+        from .toplevels import Toplevels
+        self.toplevels = Toplevels(self)
+        self.toplevels.listeners.append(self._windows_changed)
+        self._windows_changed()
 
     # ------------------------------------------------------------------ helpers
     def toast(self, text):
         self.toast_win.show(text)
 
     def running_ids(self):
-        return set()
+        return self.toplevels.running_app_ids()
+
+    def _windows_changed(self):
+        act = self.toplevels.active()
+        self.topbar.set_app_name(self.toplevels.name_of(act) if act else "Desktop")
+        self.dock.area.queue_draw()
+
+    def window_action(self, what):
+        """Close / minimize / maximize the window that has focus."""
+        w = self.toplevels.active()
+        if w is None:
+            self.toast("No window is active")
+        elif what == "close":
+            self.toplevels.close(w)
+        elif what == "minimize":
+            self.toplevels.minimize(w)
+        elif what == "maximize":
+            self.toplevels.toggle_maximize(w)
 
     def launch(self, app, extra=None):
         if app.icon is None:                        # a .desktop application from the system
@@ -56,6 +77,8 @@ class Shell:
             return
         if not app.available():
             self.toast("%s isn't installed in this build yet" % app.name)
+            return
+        if not extra and self.toplevels.focus_app(app):          # already open: bring it forward instead of starting another
             return
         app.launch(extra)
 
@@ -84,7 +107,7 @@ class Shell:
                 self.launch(a)
         elif name == "quit":
             a = apps.BY_ID.get(arg)
-            if a and a.running():
+            if a and not self.toplevels.close_app(a) and a.running():
                 a.proc.terminate()
         elif name == "path":
             self.open_path(arg)
@@ -128,7 +151,9 @@ class Shell:
             self.dock.test_hover(int(arg))
         elif name == "cc":
             self.cc.toggle()
-        elif name in ("overview", "window", "shortcuts"):
+        elif name == "window":
+            self.window_action(arg)
+        elif name in ("overview", "shortcuts"):
             self.toast("Not available yet")
         else:
             print("shell: unknown command", cmd, file=sys.stderr)

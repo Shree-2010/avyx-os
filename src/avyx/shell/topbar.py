@@ -59,7 +59,7 @@ class TopBar:
         brand.set_valign(Gtk.Align.CENTER)
         brand.set_margin_end(px(26))
         left.append(brand)
-        self.app_btn = self._menu_button("Files", None, app=True)
+        self.app_btn = self._menu_button("Desktop", None, app=True)
         left.append(self.app_btn)
         for name, items in MENUS.items():
             left.append(self._menu_button(name, items))
