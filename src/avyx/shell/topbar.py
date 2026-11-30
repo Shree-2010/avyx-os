@@ -44,9 +44,10 @@ class TopBar:
 
         # ---- left: brand + menus
         left = Gtk.Box(valign=Gtk.Align.CENTER)
-        left.set_margin_start(px(14))
+        left.set_margin_start(px(20))
+        left.set_hexpand(False)
         # the AVYX wordmark (letters of the supplied logo, transparent background) instead of the icon + "AVYX OS" text
-        bw, bh = px(62), px(9)         # about the cap height of the 13 px menu text
+        bw, bh = px(56), px(8)         # about the cap height of the 13 px menu text
         tex = apps.texture("avyx-wordmark", bw)
         if tex is not None:
             brand = Gtk.Picture.new_for_paintable(tex)
@@ -54,11 +55,13 @@ class TopBar:
             brand.set_content_fit(Gtk.ContentFit.CONTAIN)
             brand.set_size_request(bw, bh)
             brand.set_halign(Gtk.Align.START)
+            brand.set_hexpand(False)      # a Picture would otherwise take the free space of the row and push the menus away
+            brand.set_vexpand(False)
         else:
             brand = Gtk.Label(label="AVYX")
             brand.add_css_class("brand-text")
         brand.set_valign(Gtk.Align.CENTER)
-        brand.set_margin_end(px(20))
+        brand.set_margin_end(px(12))   # + the menu button padding = the same gap as between the menu items
         left.append(brand)
         self.app_btn = self._menu_button("Desktop", None, app=True)
         left.append(self.app_btn)
@@ -68,7 +71,7 @@ class TopBar:
 
         # ---- right: status
         right = Gtk.Box(valign=Gtk.Align.CENTER, spacing=px(2))
-        right.set_margin_end(px(12))
+        right.set_margin_end(px(16))
         self.net = Glyph("wifi", px(17))
         self.bt = Glyph("bluetooth", px(16))
         self.vol = Glyph("volume", px(17))
@@ -114,6 +117,10 @@ class TopBar:
                           bounds.get_y(), bounds.get_height(), label), flush=True)
                 c = c.get_next_sibling()
         print("topbar-layout screen w=%d bar-allocated w=%d h=%d" % (config.Screen.w, self.win.get_width(), self.win.get_height()), flush=True)
+        for nm, bx in (("left-box", left), ("right-box", right)):
+            ok, b = bx.compute_bounds(self.win.get_child())
+            if ok:
+                print("topbar-layout %s x=%.0f w=%.0f" % (nm, b.get_x(), b.get_width()), flush=True)
         rows(left, "left")
         rows(right, "right")
         return False

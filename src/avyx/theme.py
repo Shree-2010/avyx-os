@@ -30,7 +30,7 @@ button.menu {{ padding: 0 {px(11)}px; border-radius: {px(7)}px; min-height: {px(
 button.menu label {{ font-size: {px(13)}px; font-weight: 500; }}
 button.menu.app label {{ font-weight: 700; }}
 button.menu:hover, button.menu.open {{ background: rgba(255,255,255,0.12); }}
-button.status {{ padding: 0 {px(7)}px; border-radius: {px(7)}px; min-height: {px(22)}px; }}
+button.status {{ padding: 0 {px(9)}px; border-radius: {px(7)}px; min-height: {px(22)}px; }}
 button.status:hover {{ background: rgba(255,255,255,0.12); }}
 .dot-accent {{ background: {ACC}; border-radius: 99px; min-width: {px(9)}px; min-height: {px(9)}px; box-shadow: 0 0 {px(8)}px rgba(255,138,31,0.8); }}
 .pill {{ background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.10); border-radius: 99px; padding: 0 {px(14)}px; min-height: {px(20)}px; }}
