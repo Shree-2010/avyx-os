@@ -46,6 +46,7 @@ class TopBar:
         left = Gtk.Box(valign=Gtk.Align.CENTER)
         left.set_margin_start(px(20))
         left.set_hexpand(False)
+        left.set_halign(Gtk.Align.START)      # take exactly the natural width: no spare space for GTK to spread between the items
         # the AVYX wordmark (letters of the supplied logo, transparent background) instead of the icon + "AVYX OS" text
         bw, bh = px(56), px(8)         # about the cap height of the 13 px menu text
         tex = apps.texture("avyx-wordmark", bw)
@@ -72,6 +73,7 @@ class TopBar:
         # ---- right: status
         right = Gtk.Box(valign=Gtk.Align.CENTER, spacing=px(2))
         right.set_margin_end(px(16))
+        right.set_halign(Gtk.Align.END)
         self.net = Glyph("wifi", px(17))
         self.bt = Glyph("bluetooth", px(16))
         self.vol = Glyph("volume", px(17))
