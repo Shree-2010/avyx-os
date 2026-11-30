@@ -93,12 +93,30 @@ class TopBar:
         bar.set_end_widget(right)
 
         self.win.connect("map", lambda *_: shell.on_bar_mapped())
+        if config.TEST:
+            GLib.timeout_add(2500, self._dump_layout, left, right, brand)
         self._last_clock = None
         self.tick()
         GLib.timeout_add(1000, self.tick)
         self.refresh_status()
         GLib.timeout_add_seconds(5, self.refresh_status)
         self.win.present()
+
+    def _dump_layout(self, left, right, brand):
+        """CI only: print where every top-bar item ended up (x, width), to check the alignment."""
+        def rows(box, name):
+            c = box.get_first_child()
+            while c is not None:
+                ok, bounds = c.compute_bounds(self.win.get_child())
+                if ok:
+                    label = c.get_child().get_label() if isinstance(c, Gtk.Button) and isinstance(c.get_child(), Gtk.Label) else type(c).__name__
+                    print("topbar-layout %s x=%.0f w=%.0f y=%.0f h=%.0f %s" % (name, bounds.get_x(), bounds.get_width(),
+                          bounds.get_y(), bounds.get_height(), label), flush=True)
+                c = c.get_next_sibling()
+        print("topbar-layout screen w=%d bar-allocated w=%d h=%d" % (config.Screen.w, self.win.get_width(), self.win.get_height()), flush=True)
+        rows(left, "left")
+        rows(right, "right")
+        return False
 
     # ------------------------------------------------------------------ building blocks
     def _menu_button(self, text, items, app=False):

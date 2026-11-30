@@ -15,6 +15,13 @@ on:
       - "tools/boot_preview_iso.sh"
       - ".github/workflows/boot-preview.yml"
   workflow_dispatch:
+    inputs:
+      grub:
+        description: "GRUB binary: iso (the one Yocto built, default) or ubuntu (Ubuntu's build with the same modules)"
+        default: iso
+      patch_rootfs:
+        description: "1 = also put the current avyx-boot-marker into the root file system (diagnostics without a Yocto build)"
+        default: "0"
 
 permissions:
   contents: write
@@ -33,7 +40,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get -o Acquire::Retries=5 install -y --no-install-recommends xorriso mtools dosfstools grub-efi-amd64-bin grub-common \
-            qemu-system-x86 qemu-utils ovmf imagemagick python3
+            qemu-system-x86 qemu-utils ovmf imagemagick python3 squashfs-tools
       - name: Download the latest ISO
         env:
           GH_TOKEN: ${{ github.token }}
@@ -44,7 +51,8 @@ jobs:
       - name: Rebuild the ISO with the current boot menus
         run: |
           mkdir -p out
-          bash tools/boot_preview_iso.sh base/AVYX-OS-*.iso out/preview.iso
+          GRUB_FROM="${{ inputs.grub || 'iso' }}" PATCH_ROOTFS="${{ inputs.patch_rootfs || '0' }}" \
+            bash tools/boot_preview_iso.sh base/AVYX-OS-*.iso out/preview.iso
       - name: Boot test (UEFI)
         continue-on-error: true
         run: python3 tools/qemu_boot.py --iso out/preview.iso --out out/test --mode uefi --timeout 420

@@ -57,7 +57,8 @@ def main():
             rows["t"].append(f"{float(t):.1f} s" if t else "n/a")
             bm = r.get("marks", {})
             la = bm.get("lock_auth", {}).get("line", "")
-            if "lock_auth" in bm and "wrong_pw_rc=1" in la and "empty_pw_rc=0" in la:
+            if "lock_auth" in bm and "probe_right_rc=0" in la and "probe_wrong_rc=" in la and "probe_wrong_rc=0" not in la \
+                    and "probe_wrong_rc=none" not in la:
                 rows["lock"].append("PASS")
             elif "lock_auth" in bm:
                 rows["lock"].append("**FAIL** (" + la.split("lock_auth", 1)[-1].strip() + ")")
@@ -105,7 +106,7 @@ Live login is automatic; the live user is `avyx` and has no password.
 | Desktop ready (seconds after power-on, VM clock) | {rows['t'][0]} | {rows['t'][1]} |
 | RAM used at idle desktop | {rows['ram'][0]} | {rows['ram'][1]} |
 | Brave starts and loads a page (headless) | {rows['brave'][0]} | {rows['brave'][1]} |
-| Lock-screen password check accepts the live account's empty password and rejects a wrong one | {rows['lock'][0]} | {rows['lock'][1]} |
+| Lock-screen password check accepts the right password and rejects a wrong one (throw-away test account) | {rows['lock'][0]} | {rows['lock'][1]} |
 | Installer backend installs to a blank 10 GB disk | {rows['ins'][0]} | {rows['ins'][1]} |
 | Installed system boots to the desktop on its own | {rows['insboot'][0]} | {rows['insboot'][1]} |
 | RAM used at idle (installed system) | {rows['insram'][0]} | {rows['insram'][1]} |

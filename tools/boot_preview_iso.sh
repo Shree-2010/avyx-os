@@ -28,9 +28,26 @@ set prefix=($root)/EFI/BOOT
 CFG
 efi="$(ls "$work/iso/EFI/BOOT" | grep -i '^bootx64\.efi$' | head -1)"
 [ -n "$efi" ] || { echo "no bootx64.efi in the base ISO"; exit 1; }
-grub-mkimage -O x86_64-efi -p /EFI/BOOT -c "$work/cfg" -d /usr/lib/grub/x86_64-efi -o "$work/iso/EFI/BOOT/$efi" $mods
+if [ "${GRUB_FROM:-iso}" = ubuntu ]; then
+    echo "--- using Ubuntu's GRUB build with the module list above"
+    grub-mkimage -O x86_64-efi -p /EFI/BOOT -c "$work/cfg" -d /usr/lib/grub/x86_64-efi -o "$work/iso/EFI/BOOT/$efi" $mods
+else
+    echo "--- keeping the GRUB (BOOTX64.EFI) of the base ISO (the one Yocto built): $(ls -la "$work/iso/EFI/BOOT/$efi")"
+fi
 install -m 0644 "$boot/grub.cfg" "$boot/avyx-theme.txt" "$boot/avyx-bg.png" "$boot/avyx-sel_c.png" \
     "$boot"/avyx-*.pf2 "$work/iso/EFI/BOOT/"
+
+# optional: put the current CI marker script into the root file system (fast Brave / lock-screen diagnosis without Yocto)
+if [ "${PATCH_ROOTFS:-0}" = 1 ]; then
+    echo "--- patching rootfs.img"
+    sudo rm -rf "$work/rootfs"
+    sudo unsquashfs -no-progress -d "$work/rootfs" "$work/iso/rootfs.img" > /dev/null
+    sudo install -m 0755 "$repo/meta-avyx/recipes-avyx/avyx-session/files/avyx-boot-marker" "$work/rootfs/usr/libexec/avyx/avyx-boot-marker"
+    sudo rm -f "$work/iso/rootfs.img"
+    sudo mksquashfs "$work/rootfs" "$work/iso/rootfs.img" -comp zstd -Xcompression-level 3 -noappend -no-progress > /dev/null
+    sudo rm -rf "$work/rootfs"
+    sudo chown "$(id -u):$(id -g)" "$work/iso/rootfs.img"
+fi
 
 # efi.img: what UEFI firmware boots from the CD (BOOTX64.EFI + grub.cfg + theme + kernel + initrd), as poky builds it
 mkdir -p "$work/efiroot"

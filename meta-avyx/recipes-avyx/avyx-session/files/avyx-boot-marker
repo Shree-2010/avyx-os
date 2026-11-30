@@ -56,9 +56,22 @@ if [ -x /opt/brave.com/brave/brave ]; then
     M brave_version "$BV"
     BU=$(awk -F: '$3>=1000 && $3<60000 {print $1; exit}' /etc/passwd)
     BH=$(getent passwd "$BU" | cut -d: -f6)
-    BOUT=$(su -s /bin/sh "$BU" -c "HOME=$BH timeout 90 /opt/brave.com/brave/brave --headless=new --disable-gpu --no-first-run --disable-extensions --user-data-dir=/tmp/brave-ci --dump-dom 'data:text/html,<p id=a>brave-ok</p>'" 2>&1 | tail -12)
+    ( echo "== namespaces"; cat /proc/sys/user/max_user_namespaces 2>&1; ls /proc/self/ns 2>&1 | tr '\n' ' '; echo
+      su -s /bin/sh "$BU" -c 'unshare -U -r true && echo userns-ok' 2>&1
+      echo "== seccomp"; grep -i seccomp /proc/self/status
+      echo "== shm"; ls -ld /dev/shm; df /dev/shm | tail -1
+      echo "== cpu"; grep -o -w -E 'sse3|ssse3|sse4_1|sse4_2|avx|avx2' /proc/cpuinfo | sort -u | tr '\n' ' '; echo
+      echo "== id / home"; id "$BU"; ls -ld "$BH" ) 2>&1 | D brave_env
+    brave_run() { # name extra-flags
+        su -s /bin/sh "$BU" -c "HOME=$BH timeout 90 /opt/brave.com/brave/brave --headless=new --disable-gpu --no-first-run --disable-extensions --enable-logging=stderr --user-data-dir=/tmp/brave-ci-$1 $2 --dump-dom 'data:text/html,<p id=a>brave-ok</p>'" 2>&1 | tail -30
+    }
+    BOUT=$(brave_run sandbox "")
     echo "$BOUT" | D brave_headless
-    case "$BOUT" in *brave-ok*) M brave_headless ok ;; *) M brave_headless FAIL ;; esac
+    case "$BOUT" in *brave-ok*) M brave_headless ok ;; *) M brave_headless FAIL
+        BOUT2=$(brave_run nosandbox "--no-sandbox")
+        echo "$BOUT2" | D brave_headless_nosandbox
+        case "$BOUT2" in *brave-ok*) M brave_headless_nosandbox ok ;; *) M brave_headless_nosandbox FAIL ;; esac ;;
+    esac
 fi
 if command -v mpv >/dev/null 2>&1; then
     M mpv_version "$(timeout 20 mpv --version 2>&1 | head -1)"
@@ -72,9 +85,16 @@ for p in /sbin/unix_chkpwd /usr/sbin/unix_chkpwd /usr/libexec/unix_chkpwd /usr/l
     [ -x "$p" ] && { LH="$p"; break; }
 done
 if [ -n "$LH" ] && [ -n "$BU" ]; then
-    R1=$(su -s /bin/sh "$BU" -c "printf '\\0' | $LH $BU nullok >/dev/null 2>&1; echo \$?")
-    R2=$(su -s /bin/sh "$BU" -c "printf 'wrongpw\\0' | $LH $BU nullok >/dev/null 2>&1; echo \$?")
-    M lock_auth "helper=$LH user=$BU empty_pw_rc=$R1 wrong_pw_rc=$R2"
+    # the real account (the live user has no password, so anything unlocks it) ...
+    R0=$(su -s /bin/sh "$BU" -c "printf 'x\\0' | $LH $BU nullok >/dev/null 2>&1; echo \$?")
+    # ... and a throw-away account with a real password: right one accepted, wrong one rejected
+    R1=none; R2=none
+    if useradd -M -s /bin/sh lockprobe 2>/dev/null && echo 'lockprobe:Probe-Pass-1' | chpasswd 2>/dev/null; then
+        R1=$(su -s /bin/sh lockprobe -c "printf 'Probe-Pass-1\\0' | $LH lockprobe nullok >/dev/null 2>&1; echo \$?")
+        R2=$(su -s /bin/sh lockprobe -c "printf 'wrong-pass\\0' | $LH lockprobe nullok >/dev/null 2>&1; echo \$?")
+        userdel lockprobe 2>/dev/null
+    fi
+    M lock_auth "helper=$LH user=$BU account_rc=$R0 probe_right_rc=$R1 probe_wrong_rc=$R2"
 else
     M lock_auth_FAIL "no password helper found (user=$BU)"
 fi
