@@ -55,7 +55,7 @@ if [ -x /opt/brave.com/brave/brave ]; then
     ( echo "version file: $(cat /usr/share/licenses/brave-browser/VERSION 2>/dev/null)"; ls -la /lib64/ 2>&1 | head -3; LDSO=$(ls /lib64/ld-linux-x86-64.so.2 /lib/ld-linux-x86-64.so.2 2>/dev/null | head -1); [ -n "$LDSO" ] && $LDSO --list /opt/brave.com/brave/brave 2>&1 | grep -i "not found"; echo "library check done"; echo "$BV" ) | D brave
     M brave_version "$BV"
     BU=$(awk -F: '$3>=1000 && $3<60000 {print $1; exit}' /etc/passwd)
-    BH=$(getent passwd "$BU" | cut -d: -f6)
+    BH=$(awk -F: -v u="$BU" '$1==u {print $6}' /etc/passwd)
     ( echo "== namespaces"; cat /proc/sys/user/max_user_namespaces 2>&1; ls /proc/self/ns 2>&1 | tr '\n' ' '; echo
       su -s /bin/sh "$BU" -c 'unshare -U -r true && echo userns-ok' 2>&1
       echo "== seccomp"; grep -i seccomp /proc/self/status
