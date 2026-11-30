@@ -121,6 +121,14 @@ class TopBar:
             ok, b = bx.compute_bounds(self.win.get_child())
             if ok:
                 print("topbar-layout %s x=%.0f w=%.0f" % (nm, b.get_x(), b.get_width()), flush=True)
+        try:
+            print("topbar-layout brand measure h(-1)=%s h(for=%d)=%s margin_end=%d spacing=%d expand=%s" % (
+                brand.measure(Gtk.Orientation.HORIZONTAL, -1)[:2], px(8), brand.measure(Gtk.Orientation.HORIZONTAL, px(8))[:2],
+                brand.get_margin_end(), left.get_spacing(), brand.get_hexpand()), flush=True)
+            print("topbar-layout app_btn measure=%s margin_start=%d hexpand=%s" % (
+                self.app_btn.measure(Gtk.Orientation.HORIZONTAL, -1)[:2], self.app_btn.get_margin_start(), self.app_btn.get_hexpand()), flush=True)
+        except Exception as e:
+            print("topbar-layout measure error", e, flush=True)
         rows(left, "left")
         rows(right, "right")
         return False
