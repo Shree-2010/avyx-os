@@ -218,7 +218,7 @@ class Launcher:
         s = Gtk.Label(label="BUILD BEYOND LIMITS")
         s.add_css_class("dim")
         box.append(s)
-        ver = "0.1.0"
+        ver = "27A1"
         try:
             with open("/etc/os-release") as f:
                 for line in f:

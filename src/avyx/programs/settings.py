@@ -344,7 +344,7 @@ class AboutPage:
         top.append(t)
         top.append(label("BUILD BEYOND LIMITS", "dim-label", xalign=0.5))
         self.box.append(top)
-        ver = "0.1.0"
+        ver = "27A1"
         try:
             with open("/etc/os-release") as f:
                 for ln in f:

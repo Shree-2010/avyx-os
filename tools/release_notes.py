@@ -36,6 +36,7 @@ def main():
     ap.add_argument("--results", default="out")
     ap.add_argument("--repo", default="Shree-2010/avyx-os")
     ap.add_argument("--manifest", default="")
+    ap.add_argument("--build", default="")
     a = ap.parse_args()
     res = Path(a.results)
     size_mib = os.path.getsize(a.iso) / 1048576
@@ -104,7 +105,7 @@ def main():
                   if brave_any else "- Brave is not in this image yet.")
     md = f"""# AVYX OS {a.version} (CI pre-release)
 
-**This is a development build for testing, not a finished release.** It was built from commit `{a.sha[:10]}` by [CI run]({a.run_url}).
+**This is a development build for testing, not a finished release.** It was built from commit `{a.sha[:10]}` by [CI run{(' #' + a.build) if a.build else ''}]({a.run_url}).
 
 | File | Size | SHA-256 |
 |---|---|---|
