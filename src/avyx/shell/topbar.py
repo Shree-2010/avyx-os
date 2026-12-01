@@ -9,6 +9,7 @@ from gi.repository import GLib, Gtk  # noqa: E402
 
 from .. import apps, config, sysinfo  # noqa: E402
 from ..gfx import Glyph  # noqa: E402
+from ..services import bg, power  # noqa: E402
 from .util import KB, LAYER, LEFT, RIGHT, TOP, Menu, layer_window  # noqa: E402
 
 px = config.px
@@ -70,31 +71,41 @@ class TopBar:
             left.append(self._menu_button(name, items))
         bar.set_start_widget(left)
 
-        # ---- right: status
+        # ---- right: status icons, each with its own panel (see popover.py / panels.py)
         right = Gtk.Box(valign=Gtk.Align.CENTER, spacing=px(2))
         right.set_margin_end(px(16))
         right.set_halign(Gtk.Align.END)
+        self.buttons = {}
         self.net = Glyph("wifi", px(17))
         self.bt = Glyph("bluetooth", px(16))
         self.vol = Glyph("volume", px(17))
+        self.bright = Glyph("sun", px(17))
         self.bat_glyph = Glyph("battery", px(21), 0.87)
-        self.bat_label = Gtk.Label(label="87%")
+        self.bat_label = Gtk.Label(label="")
         self.bat_label.set_margin_start(px(2))
-        for g in (self.net, self.bt, self.vol):
-            right.append(self._status_btn(g, lambda *_: shell.invoke("cc")))
+        right.append(self._status_btn("wifi", self.net))
+        right.append(self._status_btn("bluetooth", self.bt))
+        right.append(self._status_btn("volume", self.vol))
+        right.append(self._status_btn("brightness", self.bright))
         bat_box = Gtk.Box(spacing=px(4))
         bat_box.append(self.bat_glyph)
         bat_box.append(self.bat_label)
-        self.bat_btn = self._status_btn(bat_box, lambda *_: shell.invoke("cc"))
-        right.append(self.bat_btn)
+        right.append(self._status_btn("battery", bat_box))
         self.clock = Gtk.Label()
         self.clock.set_margin_start(px(8))
         self.clock.set_margin_end(px(8))
-        right.append(self._status_btn(self.clock, lambda *_: shell.invoke("cc")))
-        dot = Gtk.Box()
-        dot.add_css_class("dot-accent")
-        dot.set_valign(Gtk.Align.CENTER)
-        right.append(self._status_btn(dot, lambda *_: shell.invoke("cc")))
+        right.append(self._status_btn("clock", self.clock))
+        self.bell = Glyph("bell", px(16))
+        self.bell_count = Gtk.Label(label="")
+        self.bell_count.add_css_class("bell-count")
+        bell_box = Gtk.Box(spacing=px(4))
+        bell_box.append(self.bell)
+        bell_box.append(self.bell_count)
+        right.append(self._status_btn("notifications", bell_box))
+        right.append(self._status_btn("power", Glyph("power", px(16))))
+        self.buttons["brightness"].set_visible(False)       # shown only on machines with a backlight
+        self.buttons["bluetooth"].set_visible(config.TEST)
+        self.buttons["battery"].set_visible(config.TEST)
         bar.set_end_widget(right)
 
         self.win.connect("map", lambda *_: shell.on_bar_mapped())
@@ -151,12 +162,13 @@ class TopBar:
             b.connect("clicked", lambda *_: self.shell.invoke("spotlight"))
         return b
 
-    def _status_btn(self, child, cb):
+    def _status_btn(self, name, child):
         b = Gtk.Button()
         b.add_css_class("avx")
         b.add_css_class("status")
         b.set_child(child)
-        b.connect("clicked", cb)
+        b.connect("clicked", lambda *_: self.shell.panels.toggle(name, b))
+        self.buttons[name] = b
         return b
 
     # ------------------------------------------------------------------ state
@@ -173,20 +185,41 @@ class TopBar:
     def refresh_status(self):
         kind = sysinfo.network_kind()
         self.net.set_glyph({"wifi": "wifi", "ethernet": "ethernet"}.get(kind, "wifi-off"))
-        self.bt.set_visible(sysinfo.has_bluetooth_hw() or config.TEST)
-        b = sysinfo.battery()
-        if config.TEST:
-            b = (87, False)
-        if b is None:
-            self.bat_btn.set_visible(False)
-        else:
-            self.bat_btn.set_visible(True)
-            self.bat_glyph.set_value(b[0] / 100.0)
-            self.bat_label.set_label("%d%%" % b[0])
+        self.buttons["bluetooth"].set_visible(sysinfo.has_bluetooth_hw() or config.TEST)
 
         def work():
-            v = sysinfo.volume()
-            if v:
-                GLib.idle_add(lambda: self.vol.set_glyph("volume-mute" if (v[1] or v[0] <= 0.001) else "volume"))
-        threading.Thread(target=work, daemon=True).start()
+            return power.battery(), power.brightness(), self._volume()
+        bg(work, self._status_ready)
+        self.refresh_notes()
         return True
+
+    @staticmethod
+    def _volume():
+        from ..services import audio
+        return audio.get_volume()
+
+    def _status_ready(self, res):
+        if res is None:
+            return
+        bat, bright, vol = res
+        if bat is None:
+            self.buttons["battery"].set_visible(config.TEST)
+            if config.TEST:
+                self.bat_label.set_label("")
+        else:
+            self.buttons["battery"].set_visible(True)
+            self.bat_glyph.set_value(bat["percent"] / 100.0)
+            self.bat_label.set_label("%d%%" % bat["percent"])
+            (self.bat_glyph.add_css_class if bat["state"] == "charging" else self.bat_glyph.remove_css_class)("accent-glyph")
+        self.buttons["brightness"].set_visible(bright is not None)
+        if vol:
+            self.vol.set_glyph("volume-mute" if (vol[1] or vol[0] <= 0.001) else "volume")
+
+    def refresh_notes(self):
+        n = getattr(self.shell, "notifications", None)
+        if n is None:
+            return
+        self.bell.set_glyph("moon" if n.dnd else "bell")
+        count = len(n.history)
+        self.bell_count.set_label(str(count) if count and not n.dnd else "")
+        self.bell_count.set_visible(bool(count) and not n.dnd)

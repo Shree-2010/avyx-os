@@ -1,0 +1,70 @@
+name: boot-fonts
+
+# Builds the GRUB boot-menu fonts with GRUB's own grub-mkfont from the Inter font (SIL OFL), compares them with the
+# hand-made ones and commits them to meta-avyx/recipes-core/images/files/boot/ (grub.cfg / avyx-theme.txt font names
+# are updated to match). Run it when the boot-menu font needs to change.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fonts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: yocto
+      - name: Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get -o Acquire::Retries=5 install -y --no-install-recommends grub-common fonts-inter python3
+          ls /usr/share/fonts/opentype/inter/ | head -20
+      - name: Build the fonts with grub-mkfont
+        run: |
+          set -euo pipefail
+          F=/usr/share/fonts/opentype/inter
+          B=meta-avyx/recipes-core/images/files/boot
+          mkdir -p work
+          grub-mkfont --version
+          grub-mkfont -s 24 --range=0x20-0x7e,0xa0,0xb7,0x2022,0x2026 -o work/regular.pf2 "$F/Inter-Regular.otf"
+          grub-mkfont -s 24 --range=0x20-0x7e,0xa0,0xb7,0x2022,0x2026 -o work/semibold.pf2 "$F/Inter-SemiBold.otf"
+          python3 tools/pf2_info.py work/regular.pf2 "$B/avyx-regular.pf2" work/semibold.pf2 "$B/avyx-semibold.pf2"
+          reg=$(python3 - <<'PY'
+          import struct
+          b=open("work/regular.pf2","rb").read(); p=0
+          while True:
+              t=b[p:p+4]; l=struct.unpack(">I",b[p+4:p+8])[0]; p+=8
+              if t==b"NAME": print(b[p:p+l].rstrip(b"\0").decode()); break
+              p+=l
+          PY
+          )
+          semi=$(python3 - <<'PY'
+          import struct
+          b=open("work/semibold.pf2","rb").read(); p=0
+          while True:
+              t=b[p:p+4]; l=struct.unpack(">I",b[p+4:p+8])[0]; p+=8
+              if t==b"NAME": print(b[p:p+l].rstrip(b"\0").decode()); break
+              p+=l
+          PY
+          )
+          echo "regular font name: [$reg]"
+          echo "semibold font name: [$semi]"
+          cp work/regular.pf2 "$B/avyx-regular.pf2"
+          cp work/semibold.pf2 "$B/avyx-semibold.pf2"
+          sed -i "s/Inter SemiBold 24/@SEMI@/g; s/Inter Regular 24/@REG@/g" "$B/avyx-theme.txt"
+          sed -i "s/@SEMI@/$semi/g; s/@REG@/$reg/g" "$B/avyx-theme.txt"
+          cat "$B/avyx-theme.txt"
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add meta-avyx/recipes-core/images/files/boot
+          if git diff --cached --quiet; then echo "unchanged"; exit 0; fi
+          git commit -q -m "Boot-menu fonts built with grub-mkfont from Inter [skip ci]"
+          git pull -q --rebase origin yocto
+          git push -q origin HEAD:yocto

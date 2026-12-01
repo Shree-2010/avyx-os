@@ -25,11 +25,16 @@ def _pen(cr, w=0.09):
 
 # ---------------------------------------------------------------- glyphs (unit square, caller sets colour)
 def g_wifi(cr, v=None):
+    """Three arcs and a dot; with a value (signal 0..1) the arcs that the signal does not reach are dimmed."""
     _pen(cr, 0.11)
-    for r in (0.62, 0.40, 0.19):
+    r0, g0, b0, a0 = cr.get_source().get_rgba()
+    for i, r in enumerate((0.19, 0.40, 0.62)):
+        lit = v is None or v >= (0.12, 0.38, 0.65)[i]
+        cr.set_source_rgba(r0, g0, b0, a0 if lit else a0 * 0.3)
         cr.new_path()
         cr.arc(0.5, 0.86, r, math.radians(228), math.radians(312))
         cr.stroke()
+    cr.set_source_rgba(r0, g0, b0, a0)
     cr.new_path()
     cr.arc(0.5, 0.86, 0.065, 0, 2 * math.pi)
     cr.fill()
@@ -509,6 +514,152 @@ def g_dots(cr, v=None):
         cr.fill()
 
 
+
+def g_mic(cr, v=None):
+    _pen(cr, 0.09)
+    rrect(cr, 0.38, 0.08, 0.24, 0.46, 0.12)
+    cr.stroke()
+    cr.new_path()
+    cr.arc(0.5, 0.42, 0.27, 0, math.pi)
+    cr.stroke()
+    cr.move_to(0.5, 0.69)
+    cr.line_to(0.5, 0.9)
+    cr.move_to(0.36, 0.9)
+    cr.line_to(0.64, 0.9)
+    cr.stroke()
+
+
+def g_keyboard(cr, v=None):
+    _pen(cr, 0.08)
+    rrect(cr, 0.05, 0.24, 0.9, 0.52, 0.08)
+    cr.stroke()
+    for row_y, xs in ((0.38, (0.2, 0.35, 0.5, 0.65, 0.8)), (0.52, (0.2, 0.35, 0.5, 0.65, 0.8))):
+        for x in xs:
+            cr.new_path()
+            cr.arc(x, row_y, 0.025, 0, 2 * math.pi)
+            cr.fill()
+    cr.move_to(0.3, 0.65)
+    cr.line_to(0.7, 0.65)
+    cr.stroke()
+
+
+def g_mouse(cr, v=None):
+    _pen(cr, 0.09)
+    rrect(cr, 0.27, 0.07, 0.46, 0.86, 0.23)
+    cr.stroke()
+    cr.move_to(0.5, 0.07)
+    cr.line_to(0.5, 0.42)
+    cr.move_to(0.27, 0.42)
+    cr.line_to(0.73, 0.42)
+    cr.stroke()
+
+
+def g_user(cr, v=None):
+    _pen(cr, 0.09)
+    cr.new_path()
+    cr.arc(0.5, 0.32, 0.17, 0, 2 * math.pi)
+    cr.stroke()
+    cr.new_path()
+    cr.arc(0.5, 0.98, 0.34, math.pi * 1.12, math.pi * 1.88)
+    cr.stroke()
+
+
+def g_shield(cr, v=None):
+    _pen(cr, 0.09)
+    cr.move_to(0.5, 0.08)
+    cr.line_to(0.84, 0.2)
+    cr.line_to(0.84, 0.5)
+    cr.curve_to(0.84, 0.72, 0.66, 0.86, 0.5, 0.93)
+    cr.curve_to(0.34, 0.86, 0.16, 0.72, 0.16, 0.5)
+    cr.line_to(0.16, 0.2)
+    cr.close_path()
+    cr.stroke()
+    cr.move_to(0.36, 0.5)
+    cr.line_to(0.46, 0.6)
+    cr.line_to(0.66, 0.38)
+    cr.stroke()
+
+
+def g_globe(cr, v=None):
+    _pen(cr, 0.08)
+    cr.new_path()
+    cr.arc(0.5, 0.5, 0.4, 0, 2 * math.pi)
+    cr.stroke()
+    cr.save()
+    cr.translate(0.5, 0.5)
+    cr.scale(0.18, 0.4)
+    cr.new_path()
+    cr.arc(0, 0, 1, 0, 2 * math.pi)
+    cr.restore()
+    cr.stroke()
+    cr.move_to(0.1, 0.5)
+    cr.line_to(0.9, 0.5)
+    cr.move_to(0.17, 0.3)
+    cr.line_to(0.83, 0.3)
+    cr.move_to(0.17, 0.7)
+    cr.line_to(0.83, 0.7)
+    cr.stroke()
+
+
+def g_clock(cr, v=None):
+    _pen(cr, 0.09)
+    cr.new_path()
+    cr.arc(0.5, 0.5, 0.4, 0, 2 * math.pi)
+    cr.stroke()
+    cr.move_to(0.5, 0.26)
+    cr.line_to(0.5, 0.5)
+    cr.line_to(0.66, 0.6)
+    cr.stroke()
+
+
+def g_palette(cr, v=None):
+    _pen(cr, 0.08)
+    cr.new_path()
+    cr.arc(0.5, 0.5, 0.4, 0, 2 * math.pi)
+    cr.stroke()
+    for x, y in ((0.36, 0.38), (0.58, 0.32), (0.7, 0.5), (0.4, 0.62)):
+        cr.new_path()
+        cr.arc(x, y, 0.045, 0, 2 * math.pi)
+        cr.fill()
+
+
+def g_wrench(cr, v=None):
+    _pen(cr, 0.09)
+    cr.new_path()
+    cr.arc(0.66, 0.34, 0.2, math.radians(40), math.radians(320))
+    cr.stroke()
+    cr.move_to(0.52, 0.48)
+    cr.line_to(0.14, 0.86)
+    cr.stroke()
+
+
+def g_up(cr, v=None):
+    _pen(cr, 0.1)
+    cr.move_to(0.22, 0.62)
+    cr.line_to(0.5, 0.34)
+    cr.line_to(0.78, 0.62)
+    cr.stroke()
+
+
+def g_down(cr, v=None):
+    _pen(cr, 0.1)
+    cr.move_to(0.22, 0.38)
+    cr.line_to(0.5, 0.66)
+    cr.line_to(0.78, 0.38)
+    cr.stroke()
+
+
+def g_display(cr, v=None):
+    _pen(cr, 0.08)
+    rrect(cr, 0.07, 0.16, 0.86, 0.54, 0.06)
+    cr.stroke()
+    cr.move_to(0.5, 0.7)
+    cr.line_to(0.5, 0.84)
+    cr.move_to(0.3, 0.86)
+    cr.line_to(0.7, 0.86)
+    cr.stroke()
+
+
 GLYPHS = {
     "wifi": g_wifi, "wifi-off": g_wifi_off, "ethernet": g_ethernet, "bluetooth": g_bluetooth,
     "volume": g_volume, "volume-mute": g_volume_mute, "battery": g_battery, "search": g_search,
@@ -518,7 +669,9 @@ GLYPHS = {
     "power": g_power, "grid": g_grid, "list": g_list, "prev": g_prev, "next": g_next, "play": g_play,
     "pause": g_pause, "shuffle": g_shuffle, "repeat": g_repeat, "pin": g_pin, "activity": g_activity,
     "sun": g_sun, "moon": g_moon, "plus": g_plus, "cross": g_cross, "check": g_check, "bell": g_bell,
-    "cloud": g_cloud, "dots": g_dots,
+    "cloud": g_cloud, "dots": g_dots, "mic": g_mic, "keyboard": g_keyboard, "mouse": g_mouse, "user": g_user,
+    "shield": g_shield, "globe": g_globe, "clock": g_clock, "palette": g_palette, "wrench": g_wrench, "up": g_up, "down": g_down,
+    "display": g_display,
 }
 
 
