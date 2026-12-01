@@ -108,6 +108,7 @@ jobs:
             mkdir -p out
             cp -L "$iso" "out/AVYX-OS-${AVYX_VERSION}-x86_64.iso"
             (cd out && sha256sum AVYX-OS-*.iso > "AVYX-OS-${AVYX_VERSION}-x86_64.iso.sha256")
+            cp -L yocto/build/tmp/deploy/images/avyx-x86-64/avyx-image-avyx-x86-64.manifest "out/AVYX-OS-${AVYX_VERSION}-x86_64.packages.txt" 2>/dev/null || true
             ls -la out
           else
             echo "done=false" >> "$GITHUB_OUTPUT"
@@ -182,9 +183,10 @@ jobs:
           sum="$(cut -d' ' -f1 out/AVYX-OS-*.iso.sha256)"
           python3 tools/release_notes.py --version "$AVYX_VERSION" --sha "$GITHUB_SHA" \
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
-            --iso "$iso" --sha256 "$sum" --out notes.md --results out --repo "$GITHUB_REPOSITORY"
+            --iso "$iso" --sha256 "$sum" --out notes.md --results out --repo "$GITHUB_REPOSITORY" \
+            --manifest "$(ls out/AVYX-OS-*.packages.txt 2>/dev/null | head -1)"
           gh release delete yocto-latest --yes --cleanup-tag --repo "$GITHUB_REPOSITORY" || true
-          gh release create yocto-latest "$iso" out/AVYX-OS-*.iso.sha256 --repo "$GITHUB_REPOSITORY" \
+          gh release create yocto-latest "$iso" out/AVYX-OS-*.iso.sha256 $(ls out/AVYX-OS-*.packages.txt 2>/dev/null) --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" --prerelease --title "AVYX OS $AVYX_VERSION (CI build, testing only)" --notes-file notes.md
           gh release view yocto-latest --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[]|"\(.name) \(.size)"'
 

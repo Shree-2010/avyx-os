@@ -6,6 +6,7 @@ usage: release_notes.py --version V --sha COMMIT --run-url URL --iso FILE --sha2
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 
 
@@ -34,6 +35,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--results", default="out")
     ap.add_argument("--repo", default="Shree-2010/avyx-os")
+    ap.add_argument("--manifest", default="")
     a = ap.parse_args()
     res = Path(a.results)
     size_mib = os.path.getsize(a.iso) / 1048576
@@ -41,6 +43,19 @@ def main():
     def yn(v):
         return "PASS" if v else "**FAIL**"
 
+    # provenance, measured from the package manifest BitBake wrote for this very image
+    prov = "- The package manifest was not available for this build."
+    if a.manifest and os.path.exists(a.manifest):
+        names = []
+        for ln in Path(a.manifest).read_text().splitlines():
+            parts = ln.split()
+            if len(parts) >= 3:
+                names.append((parts[0], parts[2]))
+        foreign = [n for n, _v in names if n in ("dpkg", "apt", "apt-get", "opkg", "rpm", "snapd") or n.startswith(("ubuntu-", "debian-"))]
+        yocto_rev = sum(1 for _n, v in names if re.search(r"-r\d+$", v))
+        prov = (f"- The root file system holds **{len(names)} packages, {yocto_rev} of them with a Yocto recipe revision (`-rN`)**; the full list is the release file "
+                f"`{os.path.basename(a.manifest)}`.\n"
+                f"- Ubuntu/Debian packages or package managers (dpkg, apt, rpm, opkg) found in that list: **{len(foreign)}**.")
     rows = {"boot": [], "ram": [], "t": [], "ins": [], "insboot": [], "insram": [], "brave": [], "lock": []}
     mpv_line = "- The media player (mpv) was not reported by the CI boot test."
     brave_ver = ""
@@ -113,6 +128,11 @@ Live login is automatic; the live user is `avyx` and has no password.
 
 Screenshots, serial logs and package lists: [`ci-yocto` branch](https://github.com/{a.repo}/tree/ci-yocto).
 A result of PASS means the desktop shell reported itself ready and the screenshots show it; it does not mean every feature works.
+
+## How this ISO was built
+- Built with the **Yocto Project** (poky `scarthgap`, BitBake, distro `avyx`, image `avyx-image`, `image-live` ISO). Every package is compiled from source by BitBake recipes in `meta-avyx` plus `poky`, `meta-openembedded` and `meta-wayland`; the one exception is Brave, which is the official Brave release repackaged by a recipe.
+- BitBake needs some Linux machine to run on; here that is a GitHub-hosted Ubuntu 24.04 runner. It is only the workshop: nothing from it is copied into the ISO.
+{prov}
 
 ## Not verified (read this)
 - **No real hardware has been tested**, including old Intel i3 laptops. Virtual-machine timings are not representative.
