@@ -28,7 +28,8 @@ class Shell:
         from .desktop import Desktop
         from .dock import Dock
         from .launcher import Launcher
-        from .controlcenter import ControlCenter
+        from .popover import PanelManager
+        from . import panels as P
         from .spotlight import Spotlight
         from .notifications import Notifications
         from .toast import Toast
@@ -41,7 +42,11 @@ class Shell:
         self.launcher = Launcher(self)
         self.spotlight = Spotlight(self)
         self.notifications = Notifications(self)
-        self.cc = ControlCenter(self)
+        self.panels = PanelManager(self)            # one independent glass panel per top-bar icon (no Control Center)
+        for cls in (P.WifiPanel, P.BluetoothPanel, P.VolumePanel, P.BrightnessPanel, P.BatteryPanel, P.ClockPanel,
+                    P.NotificationsPanel, P.PowerPanel):
+            self.panels.register(cls.name, cls(self))
+        self.notifications.listeners.append(self.topbar.refresh_notes)
         self.toast_win = Toast(self)
         self.lock = LockScreen(self)
         self.extra = {}
@@ -104,6 +109,8 @@ class Shell:
         name, _, arg = cmd.partition(":")
         if self.lock.locked and name not in ("lock", "lockpw", "notify", "toast"):
             return                                   # nothing but the password field works while the screen is locked
+        if name in ("launcher", "spotlight") and self.panels.current is not None:
+            self.panels.close()
         if name == "launcher":
             self.launcher.toggle()
         elif name == "spotlight":
@@ -159,8 +166,9 @@ class Shell:
             self.reload()
         elif name == "testhover" and config.TEST:
             self.dock.test_hover(int(arg))
-        elif name == "cc":
-            self.cc.toggle()
+        elif name == "panel":
+            self.launcher.hide()
+            self.panels.toggle(arg, self.topbar.buttons.get(arg))
         elif name == "notify":
             title, _, body = arg.partition("|")
             self.notifications.post("AVYX", "", title, body)

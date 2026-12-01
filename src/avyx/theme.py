@@ -32,7 +32,6 @@ button.menu.app label {{ font-weight: 700; }}
 button.menu:hover, button.menu.open {{ background: rgba(255,255,255,0.12); }}
 button.status {{ padding: 0 {px(9)}px; border-radius: {px(7)}px; min-height: {px(22)}px; }}
 button.status:hover {{ background: rgba(255,255,255,0.12); }}
-.dot-accent {{ background: {ACC}; border-radius: 99px; min-width: {px(9)}px; min-height: {px(9)}px; box-shadow: 0 0 {px(8)}px rgba(255,138,31,0.8); }}
 .pill {{ background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.10); border-radius: 99px; padding: 0 {px(14)}px; min-height: {px(20)}px; }}
 .pill label {{ font-size: {px(12)}px; font-weight: 600; }}
 
@@ -107,17 +106,44 @@ button.row:hover, button.row:focus {{ background: rgba(255,255,255,0.10); }}
 button.spot-row {{ all: unset; padding: {px(8)}px {px(12)}px; border-radius: {px(10)}px; }}
 button.spot-row:hover, button.spot-row.sel {{ background: rgba(255,138,31,0.28); }}
 
-/* ---------------------------------------------------------------- control center */
-.cc-title {{ font-size: {px(13)}px; font-weight: 600; }}
-.cc-tile {{ all: unset; background: rgba(255,255,255,0.09); border-radius: {px(14)}px; padding: {px(10)}px {px(12)}px; }}
-.cc-tile.on {{ background: linear-gradient(#ff9a2e, #ff6a10); color: #20120a; }}
-.cc-tile label {{ font-size: {px(13)}px; font-weight: 600; }}
-.cc-sub {{ font-size: {px(11)}px; opacity: 0.7; }}
+
+/* ---------------------------------------------------------------- top-bar panels (one glass popover per icon) */
+.pop-title {{ font-size: {px(16)}px; font-weight: 700; }}
+.pop-big {{ font-size: {px(34)}px; font-weight: 300; }}
+.pop-sec {{ font-size: {px(11)}px; font-weight: 700; letter-spacing: 1px; color: {DIM}; }}
+.pop-sub {{ font-size: {px(12)}px; color: {DIM}; }}
+.pop-status {{ font-size: {px(13)}px; }}
+.pop-status.err, .pop-sub.err {{ color: #ff8a80; }}
+.pop-row-title {{ font-size: {px(14)}px; font-weight: 500; }}
+.pop-sep {{ background: rgba(255,255,255,0.12); min-height: 1px; margin: {px(2)}px 0; }}
+button.pop-row {{ all: unset; padding: {px(8)}px {px(10)}px; border-radius: {px(11)}px; }}
+button.pop-row:hover {{ background: rgba(255,255,255,0.10); }}
+button.pop-row.sel {{ background: rgba(255,138,31,0.20); }}
+button.pop-row.static:hover {{ background: transparent; }}
+button.pop-link {{ all: unset; padding: {px(9)}px {px(12)}px; border-radius: {px(10)}px; background: rgba(255,255,255,0.09);
+    font-size: {px(13)}px; font-weight: 600; }}
+button.pop-link:hover {{ background: rgba(255,255,255,0.16); }}
+button.pop-mini {{ all: unset; padding: {px(5)}px {px(12)}px; border-radius: 99px; background: rgba(255,255,255,0.12);
+    font-size: {px(12)}px; font-weight: 600; }}
+button.pop-mini:hover {{ background: rgba(255,255,255,0.22); }}
+button.pop-mini.primary {{ background: linear-gradient(#ff9a2e, #ff6a10); color: #20120a; }}
+entry.pop-entry {{ background: rgba(255,255,255,0.10); border-radius: 10px; padding: {px(7)}px {px(10)}px; color: {TEXT}; min-height: 0; }}
+.note-card {{ background: rgba(255,255,255,0.07); border-radius: {px(14)}px; padding: {px(10)}px {px(12)}px; }}
+.bell-count {{ font-size: {px(11)}px; font-weight: 700; }}
+.accent-glyph {{ color: {ACC}; }}
+calendar.pop-cal {{ background: transparent; color: {TEXT}; border: none; padding: 0; }}
+calendar.pop-cal > header {{ padding: {px(4)}px; }}
+calendar.pop-cal > header > button {{ all: unset; padding: {px(4)}px {px(8)}px; border-radius: 8px; }}
+calendar.pop-cal > header > button:hover {{ background: rgba(255,255,255,0.12); }}
+calendar.pop-cal > grid > label.day-number {{ padding: {px(5)}px; border-radius: 99px; }}
+calendar.pop-cal > grid > label.day-number:selected {{ background: linear-gradient(#ff9a2e, #ff6a10); color: #20120a; }}
+calendar.pop-cal > grid > label.day-number.other-month {{ opacity: 0.35; }}
+calendar.pop-cal > grid > label.day-name {{ color: {DIM}; font-size: {px(11)}px; }}
+
+/* ---------------------------------------------------------------- notifications */
 .notif-app {{ font-size: {px(11)}px; opacity: 0.65; }}
 .notif-title {{ font-size: {px(14)}px; font-weight: 600; }}
 .notif-body {{ font-size: {px(12)}px; opacity: 0.85; }}
-button.cc-note {{ all: unset; background: rgba(255,255,255,0.07); border-radius: {px(12)}px; padding: {px(8)}px {px(12)}px; }}
-button.cc-note:hover {{ background: rgba(255,255,255,0.14); }}
 scale.cc trough {{ background: rgba(255,255,255,0.16); border-radius: 99px; min-height: {px(8)}px; }}
 scale.cc highlight {{ background: {ACC}; border-radius: 99px; }}
 scale.cc slider {{ background: #fff; border-radius: 99px; min-width: {px(18)}px; min-height: {px(18)}px; box-shadow: 0 1px 4px rgba(0,0,0,0.5); }}

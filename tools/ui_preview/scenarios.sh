@@ -17,9 +17,21 @@ shot 06-spotlight-calc
 ctl "spotlight:hom" 1.5
 shot 07-spotlight-files
 ctl spotlight 0.8
-ctl cc 1.8
-shot 08-control-center
-ctl cc 0.8
+# ---- top-bar panels: every status icon opens its own panel (there is no Control Center any more)
+gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications \
+    --method org.freedesktop.Notifications.Notify "Files" 0 "" "Download finished" "archive.zip was saved to Downloads" "[]" "{}" 4000 >>"$OUT/ctl.log" 2>&1
+gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications \
+    --method org.freedesktop.Notifications.Notify "Calendar" 0 "" "Team sync at 15:00" "Room 4, bring the demo" "[]" "{}" 4000 >>"$OUT/ctl.log" 2>&1
+sleep 5
+for p in wifi bluetooth volume battery clock notifications power; do
+    ctl "panel:$p" 2.0
+    shot "08-panel-$p"
+    ctl "panel:$p" 0.8
+done
+ctl "panel:wifi" 1.0
+ctl "panel:volume" 1.5
+shot 08-panel-switch-closes-previous
+ctl "panel:volume" 0.8
 
 # ---- apps (run directly so their stderr is captured), with a demo home directory
 DEMO="$(mktemp -d)"

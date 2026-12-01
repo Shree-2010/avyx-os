@@ -166,11 +166,11 @@ class LockScreen:
     def lock(self):
         if self.locked:
             return
-        for name in ("launcher", "spotlight", "cc"):
+        for name in ("launcher", "spotlight", "panels"):
             comp = getattr(self.shell, name, None)
-            if comp is not None and hasattr(comp, "hide"):
+            if comp is not None and (hasattr(comp, "hide") or hasattr(comp, "close")):
                 try:
-                    comp.hide()
+                    (comp.hide if hasattr(comp, "hide") else comp.close)()
                 except Exception:
                     pass
         if self.win is None:
