@@ -1,0 +1,50 @@
+name: publish-iso
+
+# Puts the ISO of the published pre-release `yocto-latest` into this repository on the `iso` branch, stored with Git LFS
+# (GitHub refuses normal files over 100 MB). It downloads the release asset, checks its SHA-256, and force-pushes a branch that
+# holds only the ISO, its checksum and a README. Nothing is rebuilt.
+
+on:
+  push:
+    branches: [iso-publish]
+
+permissions:
+  contents: write
+
+env:
+  EXPECTED_SHA256: f065431ffa8b0d13f2a7892e9f0c1c51cb6263ab49283c7c75ad5b346322cdb5
+  ISO_NAME: AVYX-OS-0.1.0-dev.17-x86_64.iso
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the release ISO and check it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir work && cd work
+          gh release download yocto-latest -R "$GITHUB_REPOSITORY" -p "$ISO_NAME" -p "$ISO_NAME.sha256"
+          ls -l
+          echo "$EXPECTED_SHA256  $ISO_NAME" | sha256sum -c -
+          sha256sum -c "$ISO_NAME.sha256"
+      - name: Commit it on the iso branch with Git LFS and push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          mkdir pub && cd pub
+          git init -q -b iso
+          git config user.name "avyx-ci" && git config user.email "ci@avyx.invalid"
+          git lfs install --local
+          git lfs track "*.iso"
+          cp "../work/$ISO_NAME" "../work/$ISO_NAME.sha256" .
+          cp ../iso-readme/README.md .
+          git add -A
+          git lfs ls-files
+          git commit -q -m "Add AVYX OS 0.1.0-dev.17 live ISO (Git LFS) with SHA-256 and README"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push --force origin iso
+          git ls-remote origin iso
