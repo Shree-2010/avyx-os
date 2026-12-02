@@ -1,0 +1,3 @@
+00:00:00.004 [ERROR] [render/fx_renderer/util.c:14] drmGetDevices2 failed: No such file or directory
+00:00:00.004 [ERROR] [render/fx_renderer/fx_renderer.c:331] Cannot create GLES2 renderer: no DRM FD available
+00:00:00.004 [ERROR] [../src/server.c:842] unable to create SceneFX fx renderer (GLES2 + DRM render node required)
