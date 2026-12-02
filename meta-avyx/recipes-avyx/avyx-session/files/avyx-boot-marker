@@ -77,6 +77,18 @@ if command -v mpv >/dev/null 2>&1; then
     M mpv_version "$(timeout 20 mpv --version 2>&1 | head -1)"
 fi
 
+# ---- icon theme: installed, selected by default, and loadable (the SVG loader is what librsvg-gtk provides)
+T=/usr/share/icons/AVYX-Aura
+svg_ok=0
+python3 - <<'PYEOF' >/dev/null 2>&1 && svg_ok=1
+import gi
+gi.require_version("GdkPixbuf", "2.0")
+from gi.repository import GdkPixbuf
+p = GdkPixbuf.Pixbuf.new_from_file_at_size("/usr/share/icons/AVYX-Aura/scalable/apps/avyx-files.svg", 64, 64)
+assert p.get_width() > 0
+PYEOF
+M icon_theme "installed=$([ -f $T/index.theme ] && echo 1 || echo 0) svg=$(ls $T/scalable/*/*.svg 2>/dev/null | wc -l) png=$(ls $T/*x*/*/*.png 2>/dev/null | wc -l) svg_loader=$svg_ok gtk4_default=$(grep -c 'gtk-icon-theme-name=AVYX-Aura' /etc/gtk-4.0/settings.ini 2>/dev/null)"
+
 # ---- security self-audit (measured on this running system; see avyx-security-audit)
 if command -v avyx-security-audit >/dev/null 2>&1; then
     avyx-security-audit --marks 2>&1 | while IFS= read -r l; do

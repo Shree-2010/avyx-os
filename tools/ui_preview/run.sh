@@ -8,6 +8,7 @@ export XDG_RUNTIME_DIR="$(mktemp -d)"; chmod 700 "$XDG_RUNTIME_DIR"
 export WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=pixman
 export GDK_BACKEND=wayland GSK_RENDERER=cairo
 export PYTHONPATH="$ROOT/src" AVYX_DATA="$ROOT/src/data/share/avyx" AVYX_TEST=1 PYTHONUNBUFFERED=1
+export AVYX_ICON_PATH="$ROOT/meta-avyx/recipes-avyx/avyx-icon-theme/files"
 export XDG_DATA_DIRS="$ROOT/src/data/share:/usr/local/share:/usr/share"
 export PATH="$ROOT/src/bin:$ROOT/src/native:$PATH"
 export GI_TYPELIB_PATH="/usr/local/lib/x86_64-linux-gnu/girepository-1.0:${GI_TYPELIB_PATH:-}"

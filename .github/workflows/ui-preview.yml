@@ -10,6 +10,7 @@ on:
     paths:
       - "src/**"
       - "tools/ui_preview/**"
+      - "meta-avyx/recipes-avyx/avyx-icon-theme/**"
       - "tools/gen_*.py"
       - ".github/workflows/ui-preview.yml"
   workflow_dispatch:

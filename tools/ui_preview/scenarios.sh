@@ -107,6 +107,10 @@ ctl cc 0.8
 gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications \
     --method org.freedesktop.Notifications.GetServerInformation >>"$OUT/ctl.log" 2>&1
 
+# ---- icon theme: AVYX Aura selected, every icon resolves and loads
+python3 -I -c "import sys; sys.path.insert(0, '$ROOT/src'); exec(open('$ROOT/tools/ui_preview/icon_check.py').read())" >"$OUT/icon-theme.txt" 2>&1
+cat "$OUT/icon-theme.txt"
+
 # ---- lock screen: lock, wrong password, right password
 ctl lock 2
 shot 50-lock-screen

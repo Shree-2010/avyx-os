@@ -79,7 +79,7 @@ def main():
             t = mark_t(r.get("marks", {}), "shell_ready")
             rows["t"].append(f"{float(t):.1f} s" if t else "n/a")
             bm = r.get("marks", {})
-            secs[mode] = {k: kv(bm[k]["line"], k) for k in bm if k.startswith("security_")}
+            secs[mode] = {k: kv(bm[k]["line"], k) for k in bm if k.startswith("security_") or k == "icon_theme"}
             la = bm.get("lock_auth", {}).get("line", "")
             if "lock_auth" in bm and "probe_right_rc=0" in la and "probe_wrong_rc=" in la and "probe_wrong_rc=0" not in la \
                     and "probe_wrong_rc=none" not in la:
@@ -136,6 +136,11 @@ def main():
         d = s["security_accounts"]
         return yn(d["root_locked"] == "1" and d["ssh_server_installed"] == "0")
 
+    def icon_cell(s):
+        d = s["icon_theme"]
+        good = d["installed"] == "1" and int(d["svg"]) >= 70 and int(d["png"]) >= 200 and d["svg_loader"] == "1" and d["gtk4_default"] == "1"
+        return yn(good) + f" ({d['svg']} SVG, {d['png']} PNG)"
+
     sec_rows = [
         ("Kernel and network hardening settings (sysctl) read back from the running kernel", sysctl_cell),
         ("Firewall loaded, inbound and forwarding default-deny (`nft list ruleset`)", fw_cell),
@@ -169,6 +174,12 @@ Live login is automatic; the live user is `avyx` and has no password.
 | Installer backend installs to a blank 10 GB disk | {rows['ins'][0]} | {rows['ins'][1]} |
 | Installed system boots to the desktop on its own | {rows['insboot'][0]} | {rows['insboot'][1]} |
 | RAM used at idle (installed system) | {rows['insram'][0]} | {rows['insram'][1]} |
+
+## Icon theme (measured inside the same virtual machine)
+
+| Check | UEFI | Legacy BIOS |
+|---|---|---|
+| AVYX Aura theme installed in `/usr/share/icons`, selected as the GTK default, SVG loader works | {sec_cell("uefi", icon_cell)} | {sec_cell("bios", icon_cell)} |
 
 ## Security posture (measured inside the same virtual machine by `avyx-security-audit`)
 

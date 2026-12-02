@@ -24,6 +24,7 @@ class Shell:
         self.app = app
         config.Screen.init()
         theme.apply()
+        theme.apply_icon_theme()
         glass.get()
         from .desktop import Desktop
         from .dock import Dock

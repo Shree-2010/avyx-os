@@ -22,6 +22,7 @@ def setup_env():
         s.set_property("gtk-font-name", "Inter 10")
     except Exception:
         pass
+    theme.apply_icon_theme()
 
 
 class AppWindow(Gtk.ApplicationWindow):

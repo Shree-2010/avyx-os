@@ -270,6 +270,23 @@ textview.editor text {{ background: transparent; color: {TEXT}; }}
 
 _provider = None
 
+ICON_THEME = "AVYX-Aura"
+
+
+def apply_icon_theme():
+    """Select the AVYX Aura icon theme (installed in /usr/share/icons; AVYX_ICON_PATH adds a search folder for development)."""
+    display = Gdk.Display.get_default()
+    if display is None:
+        return
+    it = Gtk.IconTheme.get_for_display(display)
+    extra = os.environ.get("AVYX_ICON_PATH")
+    if extra:
+        it.add_search_path(extra)
+    try:
+        Gtk.Settings.get_default().set_property("gtk-icon-theme-name", ICON_THEME)
+    except Exception:
+        pass
+
 
 def apply():
     global _provider

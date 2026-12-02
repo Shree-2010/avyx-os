@@ -32,5 +32,5 @@ RDEPENDS:${PN} = " \
     coreutils findutils grep gawk sed less nano procps psmisc \
     iproute2 iputils-ping curl ca-certificates tzdata \
     bash \
-    avyx-branding avyx-fonts avyx-hardening nftables \
+    avyx-branding avyx-fonts avyx-icon-theme avyx-hardening nftables \
 "
