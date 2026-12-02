@@ -63,6 +63,21 @@ avyx_fix_lib64() {
 }
 ROOTFS_POSTPROCESS_COMMAND += "avyx_fix_lib64;"
 
+# ---- Account defaults: private home directories and strong password hashes (login.defs) --------------------------
+avyx_harden_rootfs() {
+    f=${IMAGE_ROOTFS}${sysconfdir}/login.defs
+    if [ ! -f $f ]; then
+        bbwarn "login.defs not found, account defaults not hardened"
+        return
+    fi
+    for kv in "HOME_MODE 0700" "ENCRYPT_METHOD SHA512" "SHA_CRYPT_MIN_ROUNDS 100000" "SHA_CRYPT_MAX_ROUNDS 100000" "LOGIN_RETRIES 5"; do
+        k=${kv%% *}
+        sed -i "/^#\?[[:space:]]*$k[[:space:]]/d" $f
+        echo "$kv" >> $f
+    done
+}
+ROOTFS_POSTPROCESS_COMMAND += "avyx_harden_rootfs;"
+
 # ---- Branded boot menus ------------------------------------------------------------------------------------------
 # The stock image-live menus are plain text. Replace them with the AVYX ones (logo background, two entries):
 #   BIOS: syslinux vesamenu   /isolinux/isolinux.cfg + splash.png

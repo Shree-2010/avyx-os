@@ -419,10 +419,14 @@ class BatteryPanel(Panel):
         b, mode, supported = res
         if b is None:
             self.pct.set_label("No battery")
+            self.pct.remove_css_class("pop-big")
+            self.pct.add_css_class("pop-title")
             self.state.set_label("This computer runs on mains power.")
             self.bar.set_visible(False)
         else:
             self.bar.set_visible(True)
+            self.pct.remove_css_class("pop-title")
+            self.pct.add_css_class("pop-big")
             self.pct.set_label("%d%%" % b["percent"])
             t = power.human_time(b["seconds"])
             txt = {"charging": "Charging" + (" · %s until full" % t if t else ""), "discharging": "On battery" + (" · %s remaining" % t if t else ""),

@@ -58,6 +58,13 @@ def main():
                 f"`{os.path.basename(a.manifest)}`.\n"
                 f"- Ubuntu/Debian packages or package managers (dpkg, apt, rpm, opkg) found in that list: **{len(foreign)}**.")
     rows = {"boot": [], "ram": [], "t": [], "ins": [], "insboot": [], "insram": [], "brave": [], "lock": []}
+    secs = {}
+
+    def kv(line, name):
+        """'AVYX_MARK security_x a=1 b=2 ...' -> {'a': '1', 'b': '2'}"""
+        tail = line.split(name, 1)[-1]
+        return dict(re.findall(r"(\w+)=(\S*)", tail))
+
     mpv_line = "- The media player (mpv) was not reported by the CI boot test."
     brave_ver = ""
     brave_any = False
@@ -72,6 +79,7 @@ def main():
             t = mark_t(r.get("marks", {}), "shell_ready")
             rows["t"].append(f"{float(t):.1f} s" if t else "n/a")
             bm = r.get("marks", {})
+            secs[mode] = {k: kv(bm[k]["line"], k) for k in bm if k.startswith("security_")}
             la = bm.get("lock_auth", {}).get("line", "")
             if "lock_auth" in bm and "probe_right_rc=0" in la and "probe_wrong_rc=" in la and "probe_wrong_rc=0" not in la \
                     and "probe_wrong_rc=none" not in la:
@@ -103,6 +111,41 @@ def main():
     brave_line = (f"- Brave ({brave_ver or 'official release'}) is the unmodified official release; CI only checks that it starts and loads a page headless. "
                   "Video/DRM playback, sync, extensions and GPU acceleration are untested, and it needs about 1 GB of RAM to be comfortable."
                   if brave_any else "- Brave is not in this image yet.")
+    def sec_cell(mode, fn):
+        s = secs.get(mode)
+        if not s:
+            return "not run"
+        try:
+            return fn(s)
+        except (KeyError, ValueError):
+            return "not reported"
+
+    def sysctl_cell(s):
+        d = s["security_sysctl"]
+        return ("PASS" if d["ok"] == d["total"] else "**%s of %s**" % (d["ok"], d["total"])) + f" ({d['ok']}/{d['total']} settings as intended)"
+
+    def fw_cell(s):
+        d = s["security_firewall"]
+        return yn(d["loaded"] == "1" and d["input_policy_drop"] == "1" and d["forward_policy_drop"] == "1")
+
+    def elf_cell(s):
+        d = s["security_elf"]
+        return f"{d['pie']}/{d['programs']} programs PIE, {d['full_relro']}/{d['programs']} full RELRO; stack canary in {d['stack_canary']} files"
+
+    def acc_cell(s):
+        d = s["security_accounts"]
+        return yn(d["root_locked"] == "1" and d["ssh_server_installed"] == "0")
+
+    sec_rows = [
+        ("Kernel and network hardening settings (sysctl) read back from the running kernel", sysctl_cell),
+        ("Firewall loaded, inbound and forwarding default-deny (`nft list ruleset`)", fw_cell),
+        ("Sockets listening for other machines (not loopback)", lambda s: s["security_listeners"]["count"]),
+        ("Setuid / setgid programs", lambda s: s["security_suid"]["count"]),
+        ("Compiler protections of the shipped binaries", elf_cell),
+        ("Root account locked and no SSH server installed", acc_cell),
+    ]
+    sec_table = "\n".join("| %s | %s | %s |" % (name, sec_cell("uefi", fn), sec_cell("bios", fn)) for name, fn in sec_rows)
+
     md = f"""# AVYX OS {a.version} (CI pre-release)
 
 **This is a development build for testing, not a finished release.** It was built from commit `{a.sha[:10]}` by [CI run{(' #' + a.build) if a.build else ''}]({a.run_url}).
@@ -127,6 +170,14 @@ Live login is automatic; the live user is `avyx` and has no password.
 | Installed system boots to the desktop on its own | {rows['insboot'][0]} | {rows['insboot'][1]} |
 | RAM used at idle (installed system) | {rows['insram'][0]} | {rows['insram'][1]} |
 
+## Security posture (measured inside the same virtual machine by `avyx-security-audit`)
+
+| Check | UEFI | Legacy BIOS |
+|---|---|---|
+{sec_table}
+
+These are measurements of this image, not a promise that it cannot be attacked. Details are in the `security_audit` and `firewall` diagnostics on the `ci-yocto` branch.
+
 Screenshots, serial logs and package lists: [`ci-yocto` branch](https://github.com/{a.repo}/tree/ci-yocto).
 A result of PASS means the desktop shell reported itself ready and the screenshots show it; it does not mean every feature works.
 
@@ -141,7 +192,8 @@ A result of PASS means the desktop shell reported itself ready and the screensho
 - The installer **erases the whole disk you choose**. No dual-boot, partition resizing, encryption or Secure Boot. In CI the installer backend is driven unattended; the graphical installer pages are only checked as screenshots with sample data.
 
 ## Known limitations
-- Window overview and a login screen are not built yet (the desktop logs in automatically). The lock screen is a full-screen overlay, not a compositor session lock: it keeps casual users out but is not a security boundary.
+- Window overview is not built yet. A system you install starts on the lock screen and asks for your password at every boot; the live session has no password. The lock screen is a full-screen overlay, not a compositor session lock: it keeps casual users out but is not a security boundary against someone with physical access.
+- **Security limits:** no Secure Boot, no full-disk encryption, no automatic security updates (a newer ISO is the update path), no application sandbox beyond Brave's own, and the firmware/bootloader are not verified. The live user has password-less `sudo`; the installed system does not. The system is open source (GPL) and is not obfuscated; its security does not depend on secrecy.
 - The boot menus (BIOS and UEFI) and the splash use your logo; they are checked only through QEMU screenshots, not on real screens.
 {brave_line}
 {mpv_line}

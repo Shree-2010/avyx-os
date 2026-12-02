@@ -77,6 +77,15 @@ if command -v mpv >/dev/null 2>&1; then
     M mpv_version "$(timeout 20 mpv --version 2>&1 | head -1)"
 fi
 
+# ---- security self-audit (measured on this running system; see avyx-security-audit)
+if command -v avyx-security-audit >/dev/null 2>&1; then
+    avyx-security-audit --marks 2>&1 | while IFS= read -r l; do
+        k=${l%% *}; M "$k ${l#* }"
+    done
+    avyx-security-audit 2>&1 | D security_audit
+fi
+( echo "--- loaded firewall rules"; nft list ruleset 2>&1 | head -60; echo "--- listening sockets"; ss -tulnp 2>&1 | head -20 ) | D firewall
+
 # ---- lock screen: the password helper must work for the account, then the screen is locked on purpose so the
 # last screenshots show it (the CI VM is thrown away afterwards)
 BU=$(awk -F: '$3>=1000 && $3<60000 {print $1; exit}' /etc/passwd)

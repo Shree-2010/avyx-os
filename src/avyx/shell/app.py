@@ -54,6 +54,22 @@ class Shell:
         self.toplevels = Toplevels(self)
         self.toplevels.listeners.append(self._windows_changed)
         self._windows_changed()
+        if self._should_lock_at_start():
+            GLib.idle_add(lambda: (self.lock.lock(), False)[1])
+
+    @staticmethod
+    def _should_lock_at_start():
+        """An installed system that logs the user in automatically starts on the lock screen, so the account password is
+        needed at every boot. The live session (no password) and the CI preview are exempt."""
+        if config.TEST or os.path.exists("/etc/avyx/live.conf") or not os.path.exists("/etc/avyx/installed"):
+            return False
+        if os.environ.get("AVYX_NO_LOCK_AT_START") or config.settings.get("lock_at_start", True) is False:
+            return False
+        try:
+            with open("/etc/systemd/system/getty@tty1.service.d/autologin.conf") as f:
+                return "--autologin" in f.read()      # no automatic login -> the text login already asked for the password
+        except OSError:
+            return False
 
     # ------------------------------------------------------------------ helpers
     def toast(self, text):
