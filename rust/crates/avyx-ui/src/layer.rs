@@ -7,7 +7,7 @@ pub fn layer_window(app: &gtk::Application, namespace: &str, layer: Layer, ancho
     let win = gtk::Window::builder().application(app).decorated(false).resizable(false).build();
     win.add_css_class("avyx-layer");
     win.init_layer_shell();
-    win.set_namespace(Some(namespace));
+    win.set_namespace(namespace);
     win.set_layer(layer);
     for e in [Edge::Top, Edge::Bottom, Edge::Left, Edge::Right] {
         win.set_anchor(e, anchors.contains(&e));
