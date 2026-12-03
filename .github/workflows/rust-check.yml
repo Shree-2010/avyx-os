@@ -7,6 +7,8 @@ on:
 jobs:
   check:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     timeout-minutes: 40
     container: debian:trixie
     steps:
@@ -37,3 +39,14 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with: { name: cargo-lock, path: rust/Cargo.lock }
+      - name: Publish the lock file to the ci-rust branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          d="$(mktemp -d)"; cp rust/Cargo.lock /tmp/check.log "$d"/ 2>/dev/null
+          cd "$d" && git init -q -b ci-rust && git config user.name avyx-ci && git config user.email ci@avyx.invalid \
+            && git config --global --add safe.directory "$d" && git add -A && git commit -q -m "lock and check log" \
+            && git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-rust
+          exit 0

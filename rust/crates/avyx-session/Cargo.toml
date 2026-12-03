@@ -20,5 +20,13 @@ path = "src/bin/avyx-ci.rs"
 name = "avyx-audit"
 path = "src/bin/avyx-audit.rs"
 
+[[bin]]
+name = "avyx-browser"
+path = "src/bin/avyx-browser.rs"
+
+[[bin]]
+name = "avyx-update"
+path = "src/bin/avyx-update.rs"
+
 [dependencies]
 avyx-core.workspace = true

@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/avyx-core", "crates/avyx-ui", "crates/avyx-shell", "crates/avyx-install", "crates/avyx-ctl"]
+members = ["crates/avyx-wm", "crates/avyx-session", "crates/avyx-core", "crates/avyx-ui", "crates/avyx-shell", "crates/avyx-install", "crates/avyx-ctl"]
 
 [workspace.package]
 version = "27.1.0"

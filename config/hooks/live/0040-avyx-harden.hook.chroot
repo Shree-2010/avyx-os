@@ -1,0 +1,20 @@
+#!/bin/sh
+# Hardening of the image itself. Everything here is measured later by avyx-audit in CI.
+set -e
+
+# login.defs: longer hashing work factor, tighter default file modes, 0700 home folders
+sed -i 's/^#\?\s*UMASK.*/UMASK           027/' /etc/login.defs
+grep -q '^HOME_MODE' /etc/login.defs && sed -i 's/^HOME_MODE.*/HOME_MODE 0700/' /etc/login.defs || echo 'HOME_MODE 0700' >> /etc/login.defs
+sed -i 's/^#\?\s*ENCRYPT_METHOD.*/ENCRYPT_METHOD YESCRYPT/' /etc/login.defs
+
+# no remote login service, no network discovery daemons, no printing
+for p in openssh-server avahi-daemon cups cups-daemon cups-browsed telnet rsh-server; do
+  dpkg -s "$p" >/dev/null 2>&1 && apt-get -y purge "$p" || true
+done
+
+# rarely needed SUID helpers that a local attacker could abuse
+for f in /usr/bin/chfn /usr/bin/chsh /usr/bin/newgrp; do [ -e "$f" ] && chmod u-s "$f" || true; done
+
+# the install medium keeps its own (non-secret) log; make sure nothing in /root or /etc is world readable by accident
+chmod 0700 /root
+chmod 0640 /etc/shadow /etc/gshadow 2>/dev/null || true

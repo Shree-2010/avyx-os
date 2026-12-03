@@ -1,0 +1,21 @@
+#!/bin/sh
+# Distribution identity: os-release, issue, GRUB naming.
+set -e
+VER="$(cat /etc/avyx-version 2>/dev/null || echo dev)"
+cat > /usr/lib/os-release <<EOT
+PRETTY_NAME="AVYX OS ${VER}"
+NAME="AVYX OS"
+VERSION_ID="${VER}"
+VERSION="${VER}"
+ID=avyx
+ID_LIKE=debian
+HOME_URL="https://github.com/Shree-2010/avyx-os"
+SUPPORT_URL="https://github.com/Shree-2010/avyx-os/issues"
+BUG_REPORT_URL="https://github.com/Shree-2010/avyx-os/issues"
+LOGO=avyx
+EOT
+ln -sf ../usr/lib/os-release /etc/os-release
+printf 'AVYX OS \\n \\l\n\n' > /etc/issue
+printf 'AVYX OS\n' > /etc/issue.net
+: > /etc/motd
+echo avyx > /etc/hostname
