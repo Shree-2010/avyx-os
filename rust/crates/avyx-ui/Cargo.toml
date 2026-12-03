@@ -1,0 +1,11 @@
+[package]
+name = "avyx-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+avyx-core.workspace = true
+gtk.workspace = true
+async-channel.workspace = true
+layer-shell.workspace = true

@@ -1,5 +1,0 @@
-# AVYX OS: commands run through sudo get their own pseudo-terminal (stops a program from injecting keystrokes
-# into the invoking terminal) and the password prompt is remembered for 5 minutes only.
-Defaults use_pty
-Defaults timestamp_timeout=5
-Defaults passwd_tries=3

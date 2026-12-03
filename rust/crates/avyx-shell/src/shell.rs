@@ -1,0 +1,329 @@
+//! Wires the shell together and routes every user action through `invoke()`.
+use avyx_core::apps;
+use avyx_core::config;
+use avyx_ui::catalog::{self, AppEntry};
+use avyx_ui::gtk::{self, gio, glib, prelude::*};
+use avyx_ui::theme;
+use std::cell::RefCell;
+use std::rc::Rc;
+
+use crate::desktop::Desktop;
+use crate::dock::Dock;
+use crate::launcher::Launcher;
+use crate::lock::LockScreen;
+use crate::notify::Notifications;
+use crate::panels::{self, Panels};
+use crate::runbox::RunBox;
+use crate::toast::Toast;
+use crate::topbar::TopBar;
+use crate::toplevels::Toplevels;
+
+const CTL_XML: &str = r#"<node><interface name="org.avyx.Shell">
+<method name="Invoke"><arg type="s" name="command" direction="in"/></method>
+</interface></node>"#;
+
+pub struct Shell {
+    app: gtk::Application,
+    _desktop: Desktop,
+    topbar: TopBar,
+    dock: Dock,
+    launcher: Launcher,
+    panels: Panels,
+    notes: Notifications,
+    lock: LockScreen,
+    toast: Toast,
+    runbox: RunBox,
+    wins: Toplevels,
+}
+
+thread_local! {
+    static SHELL: RefCell<Option<Rc<Shell>>> = const { RefCell::new(None) };
+}
+
+fn current() -> Option<Rc<Shell>> {
+    SHELL.with(|s| s.borrow().clone())
+}
+
+pub fn invoke(cmd: &str) {
+    if let Some(s) = current() {
+        s.invoke(cmd);
+    }
+}
+
+pub fn toast(text: &str) {
+    if let Some(s) = current() {
+        if !s.lock.locked() {
+            s.toast.show(text);
+        }
+    }
+}
+
+pub fn is_locked() -> bool {
+    current().map(|s| s.lock.locked()).unwrap_or(false)
+}
+
+pub fn refresh_status() {
+    if let Some(s) = current() {
+        s.topbar.w.refresh();
+    }
+}
+
+/// Start an application: bring its window forward when it is already open, otherwise launch it.
+pub fn launch_app(app: &AppEntry, extra: &[String]) {
+    let Some(s) = current() else { return };
+    if !app.available() {
+        s.toast.show(&format!("{} isn't installed in this build yet", app.name));
+        return;
+    }
+    if extra.is_empty() && s.wins.focus_app(&app.wm_ids()) {
+        return;
+    }
+    if !app.launch(extra) {
+        s.toast.show(&format!("Could not start {}", app.name));
+    }
+}
+
+pub fn start(app: &gtk::Application) {
+    let (w, _h) = theme::init_screen();
+    theme::apply();
+    let wins = Toplevels::new();
+    let desktop = Desktop::new(app);
+    let topbar = TopBar::new(app, w);
+    let dock = Dock::new(app, wins.clone());
+    let launcher = Launcher::new(app);
+    let notes = Notifications::new(app);
+    let panels = Panels::new();
+    for (name, builder) in [
+        ("wifi", panels::wifi as fn(&gtk::Button) -> panels::Panel),
+        ("bluetooth", panels::bluetooth),
+        ("volume", panels::volume),
+        ("brightness", panels::brightness),
+        ("battery", panels::battery),
+        ("clock", panels::clock),
+        ("power", panels::power_menu),
+    ] {
+        if let Some(b) = topbar.button(name) {
+            panels.register(name_static(name), builder(&b));
+        }
+    }
+    if let Some(b) = topbar.button("notifications") {
+        panels.register("notifications", panels::notifications(&b, notes.clone()));
+    }
+    let lock = LockScreen::new(app);
+    let toast = Toast::new(app);
+    let runbox = RunBox::new(app);
+
+    let shell = Rc::new(Shell { app: app.clone(), _desktop: desktop, topbar, dock, launcher, panels, notes: notes.clone(), lock, toast, runbox, wins: wins.clone() });
+    SHELL.with(|s| *s.borrow_mut() = Some(shell.clone()));
+
+    // keep the top bar's application name and the bell in step with the windows and notifications
+    let sh = shell.clone();
+    wins.on_change(move || {
+        let name = sh.wins.active().map(|w| sh.wins.name_of(&w)).unwrap_or_else(|| "Desktop".into());
+        sh.topbar.w.set_app_name(&name);
+    });
+    let sh = shell.clone();
+    notes.on_change(move || sh.topbar.w.set_notes(sh.notes.history().len(), sh.notes.dnd()));
+
+    export_control_interface(app);
+    if should_lock_at_start() {
+        let sh = shell.clone();
+        glib::idle_add_local_once(move || sh.lock.lock(sh.notes.history().len()));
+    }
+    // tell the CI / session scripts the shell is up
+    glib::timeout_add_local_once(std::time::Duration::from_millis(1500), || {
+        let _ = std::fs::create_dir_all("/run/avyx");
+        let _ = std::fs::write("/run/avyx/shell-ready", "shell");
+        config::spawn(&["avyx-mark", "shell_mapped"]);
+    });
+}
+
+fn name_static(n: &str) -> &'static str {
+    match n {
+        "wifi" => "wifi",
+        "bluetooth" => "bluetooth",
+        "volume" => "volume",
+        "brightness" => "brightness",
+        "battery" => "battery",
+        "clock" => "clock",
+        "power" => "power",
+        _ => "notifications",
+    }
+}
+
+/// An installed system that logs in automatically starts on the lock screen, so the password is asked at every boot.
+fn should_lock_at_start() -> bool {
+    if config::is_test() || config::is_live() || !config::is_installed() {
+        return false;
+    }
+    if std::env::var_os("AVYX_NO_LOCK_AT_START").is_some() || !config::settings().lock().unwrap().get_bool("lock_at_start", true) {
+        return false;
+    }
+    std::fs::read_to_string("/etc/systemd/system/getty@tty1.service.d/autologin.conf").map(|t| t.contains("--autologin")).unwrap_or(false)
+}
+
+fn export_control_interface(app: &gtk::Application) {
+    let Some(conn) = app.dbus_connection() else {
+        eprintln!("shell: no session bus connection, avyx-ctl will not work");
+        return;
+    };
+    let Ok(info) = gio::DBusNodeInfo::for_xml(CTL_XML) else { return };
+    let Some(iface) = info.lookup_interface("org.avyx.Shell") else { return };
+    let r = conn
+        .register_object("/org/avyx/ShellCtl", &iface)
+        .method_call(|_c, _sender, _path, _iface, method, params, inv| {
+            if method == "Invoke" {
+                if let Some((cmd,)) = params.get::<(String,)>() {
+                    glib::idle_add_local_once(move || invoke(&cmd));
+                }
+                inv.return_value(None);
+            } else {
+                inv.return_gerror(glib::Error::new(gio::IOErrorEnum::NotSupported, "unknown method"));
+            }
+        })
+        .build();
+    if let Err(e) = r {
+        eprintln!("shell: could not export the control interface: {e}");
+    }
+}
+
+impl Shell {
+    pub fn invoke(&self, cmd: &str) {
+        if cmd.is_empty() {
+            return;
+        }
+        let (name, arg) = cmd.split_once(':').unwrap_or((cmd, ""));
+        if self.lock.locked() && !matches!(name, "lock" | "notify" | "toast") {
+            return; // nothing but the password field works while the screen is locked
+        }
+        if matches!(name, "launcher") {
+            self.panels.close();
+        }
+        match name {
+            "launcher" | "spotlight" => {
+                self.runbox_hide();
+                self.launcher.toggle();
+            }
+            "run" => {
+                self.launcher.hide();
+                self.runbox.toggle();
+            }
+            "open" => {
+                if let Some(e) = catalog::find(arg) {
+                    launch_app(&e, &[]);
+                }
+            }
+            "quit" => {
+                if let Some(e) = catalog::find(arg) {
+                    self.wins.close_app(&e.wm_ids());
+                }
+            }
+            "path" => self.open_path(arg),
+            "cmd" => {
+                if let Ok(argv) = glib::shell_parse_argv(arg) {
+                    let v: Vec<String> = argv.iter().map(|s| s.to_string_lossy().into_owned()).collect();
+                    config::spawn_vec(&v);
+                }
+            }
+            "settings" => {
+                if let Some(e) = apps::by_id("settings").map(AppEntry::builtin) {
+                    let extra: Vec<String> = if arg.is_empty() { vec![] } else { vec![arg.to_string()] };
+                    launch_app(&e, &extra);
+                }
+            }
+            "lock" => {
+                self.panels.close();
+                self.lock.lock(self.notes.history().len());
+            }
+            "logout" => {
+                config::spawn(&["labwc", "--exit"]);
+            }
+            "poweroff" => {
+                config::spawn(&["systemctl", "poweroff"]);
+            }
+            "reboot" => {
+                config::spawn(&["systemctl", "reboot"]);
+            }
+            "suspend" => {
+                self.lock.lock(self.notes.history().len());
+                config::spawn(&["systemctl", "suspend"]);
+            }
+            "installer" => {
+                if !config::spawn(&["avyx-installer"]) {
+                    self.toast.show("The installer isn't available in this build");
+                }
+            }
+            "about" => {
+                if !config::spawn(&["avyx-settings", "about"]) {
+                    self.toast.show("Settings isn't available in this build");
+                }
+            }
+            "shortcuts" => self.toast.show("Super: applications · Super+E: Files · Super+R: Run · Super+L: lock · Alt+Tab: switch windows · Alt+F4: close"),
+            "screenshot" => {
+                if let Some(e) = apps::by_id("screenshot").map(AppEntry::builtin) {
+                    launch_app(&e, &[]);
+                }
+            }
+            "volume-up" => {
+                config::spawn(&["wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", "5%+"]);
+            }
+            "volume-down" => {
+                config::spawn(&["wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", "5%-"]);
+            }
+            "volume-mute" => {
+                config::spawn(&["wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle"]);
+            }
+            "brightness-up" | "brightness-down" => {
+                let cur = avyx_core::power::brightness().unwrap_or(50);
+                let n = if name == "brightness-up" { (cur + 5).min(100) } else { cur.saturating_sub(5).max(3) };
+                avyx_core::power::set_brightness(n);
+            }
+            "toast" => self.toast.show(arg),
+            "notify" => {
+                let (t, b) = arg.split_once('|').unwrap_or((arg, ""));
+                self.notes.post("AVYX", "", t, b, 0);
+            }
+            "panel" => {
+                self.launcher.hide();
+                self.panels.toggle(arg);
+            }
+            "window" => self.window_action(arg),
+            "reload" => {
+                config::settings().lock().unwrap().reload();
+                self.dock.magnify_enabled(config::settings().lock().unwrap().get_bool("magnify", true));
+                self.dock.rebuild();
+            }
+            "restart" => self.app.quit(),
+            "lockpw" if config::is_test() => self.lock.try_password(arg),
+            _ => eprintln!("shell: unknown command {cmd}"),
+        }
+    }
+
+    fn runbox_hide(&self) {
+        // the run box closes itself with Escape; opening the launcher just covers it
+    }
+
+    fn open_path(&self, path: &str) {
+        let p = if let Some(rest) = path.strip_prefix('~') { format!("{}{}", config::home().display(), rest) } else { path.to_string() };
+        match apps::by_id("files").map(AppEntry::builtin) {
+            Some(e) if e.available() => launch_app(&e, &[p]),
+            _ => {
+                self.toast.show("Files isn't installed in this build yet");
+            }
+        }
+    }
+
+    /// Close / minimise / maximise the window that has focus.
+    fn window_action(&self, what: &str) {
+        let Some(w) = self.wins.active() else {
+            self.toast.show("No window is active");
+            return;
+        };
+        match what {
+            "close" => self.wins.close(w.id),
+            "minimize" => self.wins.minimize(w.id),
+            "maximize" => self.wins.toggle_maximize(&w),
+            _ => {}
+        }
+    }
+}
