@@ -231,11 +231,11 @@ pub fn wifi(btn: &gtk::Button) -> Panel {
     };
 
     {
-        let (pending, pw, connect, pw_box) = (pending.clone(), pw.clone(), connect.clone(), pw_box.clone());
+        let (pending, pw2, connect, pw_box) = (pending.clone(), pw.clone(), connect.clone(), pw_box.clone());
         pw_go.connect_clicked(move |_| {
             if let Some(ssid) = pending.borrow_mut().take() {
-                let p = pw.text().to_string();
-                pw.set_text("");
+                let p = pw2.text().to_string();
+                pw2.set_text("");
                 pw_box.set_visible(false);
                 connect(ssid, Some(p));
             }
