@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Screenshot
+Comment=Capture the screen
+Exec=avyx-screenshot
+Icon=avyx-camera
+Terminal=false
+Categories=Utility;

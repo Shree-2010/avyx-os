@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Calculator
+Comment=Do calculations
+Exec=avyx-calculator
+Icon=avyx-calculator
+Terminal=false
+Categories=Utility;Calculator;
