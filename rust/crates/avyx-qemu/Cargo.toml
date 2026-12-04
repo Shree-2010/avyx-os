@@ -1,0 +1,10 @@
+[package]
+name = "avyx-qemu"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "CI test harness: boots the AVYX OS ISO / installed disk in QEMU, takes screenshots and records measured marks (not part of the ISO)"
+
+[dependencies]
+serde_json.workspace = true
