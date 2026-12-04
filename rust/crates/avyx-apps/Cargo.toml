@@ -1,0 +1,34 @@
+[package]
+name = "avyx-apps"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "AVYX OS applications (installer, calculator, system monitor, text editor, ...), all GTK4 + Rust"
+
+[lib]
+name = "avyx_apps"
+path = "src/lib.rs"
+
+[[bin]]
+name = "avyx-installer"
+path = "src/bin/avyx-installer.rs"
+
+[[bin]]
+name = "avyx-calculator"
+path = "src/bin/avyx-calculator.rs"
+
+[[bin]]
+name = "avyx-monitor"
+path = "src/bin/avyx-monitor.rs"
+
+[[bin]]
+name = "avyx-editor"
+path = "src/bin/avyx-editor.rs"
+
+[dependencies]
+avyx-core.workspace = true
+avyx-ui.workspace = true
+gtk.workspace = true
+serde_json.workspace = true
+async-channel.workspace = true
