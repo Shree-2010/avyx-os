@@ -2,7 +2,7 @@ name: rust-check
 # Compiles the Rust workspace on Debian 13 (the same base as the ISO) so errors show up in minutes.
 on:
   push:
-    branches: [debian]
+    branches: [debian, dev]
     paths: ["rust/**", ".github/workflows/rust-check.yml"]
 jobs:
   check:
