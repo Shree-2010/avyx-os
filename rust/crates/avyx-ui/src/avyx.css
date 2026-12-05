@@ -252,11 +252,14 @@ textview.editor text { background: transparent; color: #f6f1ff; }
 .photo-bg { background: #0c0914; }
 
 /* ---------------------------------------------------------------- dock (Rust shell) */
-.dock-plate { background-color: rgba(22,18,34,0.52); background-image: linear-gradient(rgba(255,255,255,0.16), rgba(255,255,255,0.04)); border: 1px solid rgba(255,255,255,0.18); border-radius: @22@px;
-    box-shadow: 0 @10@px @30@px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.18); }
+.dock-plate { background-color: rgba(44,32,74,0.40); background-image: linear-gradient(rgba(255,255,255,0.32), rgba(255,255,255,0.07) 55%, rgba(255,160,90,0.10)); border: 1px solid rgba(255,255,255,0.38); border-radius: @24@px;
+    box-shadow: 0 @14@px @36@px rgba(0,0,0,0.50), 0 0 @26@px rgba(255,138,31,0.12), inset 0 1px 0 rgba(255,255,255,0.60), inset 0 -1px 0 rgba(255,255,255,0.10); }
 button.dock-item { all: unset; padding: 0 @4@px; }
-.dock-dot { background: rgba(255,255,255,0.88); border-radius: 99px; min-width: @5@px; min-height: @5@px; }
-.dock-sep { background: rgba(255,255,255,0.18); min-width: 1px; margin: @8@px @6@px; }
+.dock-icon { -gtk-icon-shadow: 0 @3@px @6@px rgba(0,0,0,0.55); filter: saturate(1.25) contrast(1.06) drop-shadow(0 @3@px @5@px rgba(0,0,0,0.45)); transition: filter 120ms ease-out; }
+button.dock-item:hover .dock-icon { filter: saturate(1.4) brightness(1.14) drop-shadow(0 @5@px @9@px rgba(0,0,0,0.55)); }
+button.dock-item:active .dock-icon { filter: saturate(1.2) brightness(0.86); }
+.dock-dot { background: #ffb15c; border-radius: 99px; min-width: @6@px; min-height: @6@px; box-shadow: 0 0 @7@px rgba(255,138,31,0.95); }
+.dock-sep { background: rgba(255,255,255,0.32); min-width: 1px; margin: @8@px @6@px; }
 tooltip { background: rgba(20,16,30,0.94); color: #f6f1ff; border-radius: @8@px; }
 
 /* ---------------------------------------------------------------- launcher (Rust shell) */
