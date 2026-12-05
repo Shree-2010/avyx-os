@@ -102,7 +102,7 @@ pub fn wifi(ctx: &Rc<Ctx>) -> gtk::Widget {
                                     let (msg, ssid2) = (msg.clone(), ssid.clone());
                                     bg(move || net::connect(&ssid2, pw.as_deref()), {
                                         let ssid = ssid.clone();
-                                        move |r| ui::report(&msg, r.map(|_| String::new()), &format!("Connected to {ssid}"))
+                                        move |r: Result<(), String>| ui::report(&msg, r.map(|_| String::new()), &format!("Connected to {ssid}"))
                                     });
                                 }
                             };
