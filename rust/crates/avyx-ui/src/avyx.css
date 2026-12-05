@@ -252,7 +252,7 @@ textview.editor text { background: transparent; color: #f6f1ff; }
 .photo-bg { background: #0c0914; }
 
 /* ---------------------------------------------------------------- dock (Rust shell) */
-.dock-plate { background: rgba(22,18,34,0.58); border: 1px solid rgba(255,255,255,0.16); border-radius: @22@px;
+.dock-plate { background-color: rgba(22,18,34,0.52); background-image: linear-gradient(rgba(255,255,255,0.16), rgba(255,255,255,0.04)); border: 1px solid rgba(255,255,255,0.18); border-radius: @22@px;
     box-shadow: 0 @10@px @30@px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.18); }
 button.dock-item { all: unset; padding: 0 @4@px; }
 .dock-dot { background: rgba(255,255,255,0.88); border-radius: 99px; min-width: @5@px; min-height: @5@px; }
