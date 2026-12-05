@@ -1,0 +1,28 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0008 "AVYX" from HD(1,GPT,2747722F-EB63-490E-BBFF-1DED810529BE,0x1000,0x96000)/\EFI\AVYX\grubx64.efi
+BdsDxe: starting Boot0008 "AVYX" from HD(1,GPT,2747722F-EB63-490E-BBFF-1DED810529BE,0x1000,0x96000)/\EFI\AVYX\grubx64.efi
+AVYX_MARK multi_user uptime=5.42
+AVYX_MARK rootfs: /dev/vda2 ext4
+AVYX_MARK cmdline: BOOT_IMAGE=/boot/vmlinuz-6.12.117+deb13-amd64 root=UUID=d5661431-1822-42ca-a7be-025a4ae9f29c ro quiet splash
+AVYX_MARK plasmashell_started uptime=8.48
+AVYX_MARK desktop_idle uptime=68.49 mem_used_mb=969 mem_total_mb=3915
+AVYX_MARK analyze: Startup finished in 3.042s (kernel) + 2.370s (userspace) = 5.412s 
+AVYX_MARK renderer: 
+== top memory ==
+  RSS COMMAND
+451384 plasmashell
+258088 kwin_wayland
+145560 kded6
+130696 polkit-kde-auth
+129948 xdg-desktop-por
+123144 kaccess
+122312 ksmserver
+80248 Xwayland
+57324 org_kde_powerde
+46056 startplasma-way
+42560 kactivitymanage
+== errors this boot ==
+Dec 05 12:50:26 avyx-pc systemd-udevd[350]: /usr/lib/udev/rules.d/90-alsa-restore.rules:18 GOTO="alsa_restore_std" has no matching label, ignoring.
+Dec 05 12:50:26 avyx-pc systemd-udevd[350]: /usr/lib/udev/rules.d/90-alsa-restore.rules:22 GOTO="alsa_restore_std" has no matching label, ignoring.
+Dec 05 12:50:34 avyx-pc obexd[1196]: Unable to acquire registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Unit evolution-source-registry.service not found.
+Dec 05 12:50:34 avyx-pc obexd[1196]: Unable to acquire registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Unit evolution-source-registry.service not found.
+AVYX_MARK done

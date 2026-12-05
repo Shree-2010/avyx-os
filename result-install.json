@@ -1,0 +1,62 @@
+{
+  "disk_gb": 20,
+  "phase_a": {
+    "live_desktop": true,
+    "installer_launched": true,
+    "install_finished": true,
+    "marks": {
+      "multi_user": 17.0,
+      "rootfs": 17.0,
+      "cmdline": 17.0,
+      "plasmashell_started": 20.5,
+      "calamares_launch": 29.0,
+      "desktop_idle": 80.4,
+      "analyze": 80.4,
+      "renderer": 80.4,
+      "done": 80.4,
+      "install_exec_done": 170.5,
+      "calamares_exit": 178.8,
+      "install_log_done": 178.8
+    },
+    "screenshots": [
+      "install-001-live-boot.png",
+      "install-002-installer-starting.png",
+      "install-003-installer-starting.png",
+      "install-004-installer-starting.png",
+      "install-005-welcome.png",
+      "install-006-location.png",
+      "install-007-keyboard.png",
+      "install-008-partitions.png",
+      "install-009-users-empty.png",
+      "install-010-users-filled.png",
+      "install-011-summary.png",
+      "install-012-confirm.png",
+      "install-013-installing.png",
+      "install-014-installing.png",
+      "install-015-finished-page.png"
+    ]
+  },
+  "phase_b": {
+    "desktop": true,
+    "marks": {
+      "multi_user": 12.5,
+      "rootfs": 12.5,
+      "cmdline": 12.5,
+      "plasmashell_started": 15.5,
+      "desktop_idle": 75.6,
+      "analyze": 75.6,
+      "renderer": 75.6,
+      "done": 75.6
+    },
+    "screenshots": [
+      "installed-001-installed-boot.png",
+      "installed-002-installed-desktop.png",
+      "installed-003-final.png"
+    ],
+    "rootfs": "AVYX_MARK rootfs: /dev/vda2 ext4",
+    "boots_from_disk": true,
+    "idle_ram_used_mb": 969
+  },
+  "installed_ok": true,
+  "accel": "kvm"
+}
