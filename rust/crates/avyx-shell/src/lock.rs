@@ -16,6 +16,9 @@ struct Inner {
     user: String,
     locked: Cell<bool>,
     busy: Cell<bool>,
+    /// wrong passwords since the last successful unlock; from the third one the next try is delayed
+    fails: Cell<u32>,
+    wait_until: Cell<Option<std::time::Instant>>,
 }
 
 #[derive(Clone)]
@@ -79,7 +82,7 @@ impl LockScreen {
         overlay.add_overlay(&bottom);
         win.set_child(Some(&overlay));
 
-        let l = LockScreen(Rc::new(Inner { win, time, date, entry, msg, notes, user, locked: Cell::new(false), busy: Cell::new(false) }));
+        let l = LockScreen(Rc::new(Inner { win, time, date, entry, msg, notes, user, locked: Cell::new(false), busy: Cell::new(false), fails: Cell::new(0), wait_until: Cell::new(None) }));
         let me = l.clone();
         l.0.entry.connect_activate(move |e| {
             let pw = e.text().to_string();
@@ -129,7 +132,7 @@ impl LockScreen {
     }
 
     pub fn try_password(&self, pw: &str) {
-        if !self.0.locked.get() || self.0.busy.get() {
+        if !self.0.locked.get() || self.0.busy.get() || self.0.wait_until.get().map(|t| t > std::time::Instant::now()).unwrap_or(false) {
             return;
         }
         self.0.busy.set(true);
@@ -139,14 +142,47 @@ impl LockScreen {
         bg(move || avyx_core::auth::check_password(&user, &pw), move |ok| {
             me.0.busy.set(false);
             if ok {
+                me.0.fails.set(0);
                 me.0.locked.set(false);
                 me.0.entry.set_text("");
                 me.0.win.set_visible(false);
             } else {
                 me.0.entry.set_text("");
-                me.0.msg.set_label("Wrong password. Try again.");
-                me.0.entry.grab_focus();
+                let fails = me.0.fails.get() + 1;
+                me.0.fails.set(fails);
+                if fails >= 3 {
+                    // 5, 10, 20, 40, then 60 seconds between tries: guessing a password gets slow
+                    let secs = (5u64 << (fails - 3).min(4)).min(60);
+                    me.0.wait_until.set(Some(std::time::Instant::now() + std::time::Duration::from_secs(secs)));
+                    me.0.entry.set_sensitive(false);
+                    me.countdown();
+                } else {
+                    me.0.msg.set_label("Wrong password. Try again.");
+                    me.0.entry.grab_focus();
+                }
             }
         });
+    }
+
+    /// Shows the remaining waiting time and re-enables the password field when it is over.
+    fn countdown(&self) {
+        let me = self.clone();
+        let show = move || -> bool {
+            let left = me.0.wait_until.get().map(|t| t.saturating_duration_since(std::time::Instant::now()).as_secs() + 1).unwrap_or(0);
+            let over = me.0.wait_until.get().map(|t| t <= std::time::Instant::now()).unwrap_or(true);
+            if over {
+                me.0.wait_until.set(None);
+                me.0.entry.set_sensitive(true);
+                me.0.msg.set_label("");
+                me.0.entry.grab_focus();
+                false
+            } else {
+                me.0.msg.set_label(&format!("Wrong password. Too many tries: wait {left} s."));
+                true
+            }
+        };
+        if show() {
+            glib::timeout_add_seconds_local(1, move || if show() { glib::ControlFlow::Continue } else { glib::ControlFlow::Break });
+        }
     }
 }
