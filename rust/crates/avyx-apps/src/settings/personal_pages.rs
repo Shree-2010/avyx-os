@@ -101,6 +101,16 @@ pub fn wallpaper(ctx: &Rc<Ctx>) -> gtk::Widget {
     let c = ui::card();
     c.append(&ui::value_row("Style", "AVYX Dark (the only style in this version)"));
     p.append(&c);
+
+    p.append(&ui::head("Desktop widgets"));
+    let c = ui::card();
+    let (wc, ws) = {
+        let st = settings().lock().unwrap();
+        (st.get_bool("widget_clock", true), st.get_bool("widget_system", true))
+    };
+    c.append(&ui::switch_row("Clock", "A large clock and the date on the desktop.", wc, |v| set_bool("widget_clock", v)));
+    c.append(&ui::switch_row("System", "Processor load, memory in use and how long the computer has been running.", ws, |v| set_bool("widget_system", v)));
+    p.append(&c);
     p.upcast()
 }
 

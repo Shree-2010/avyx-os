@@ -10,6 +10,7 @@ mod shell;
 mod toast;
 mod topbar;
 mod toplevels;
+mod widgets;
 
 use avyx_ui::gtk::{self, gio, glib, prelude::*};
 use std::os::unix::process::CommandExt;
