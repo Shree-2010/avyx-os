@@ -88,7 +88,22 @@ jobs:
             && git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-debian
           exit 0
 
-      - name: Keep the built ISO as a pre-release
+      - name: Write release notes from the measured results (Rust)
+        if: always()
+        run: |
+          set +e
+          iso="$(ls out/AVYX-OS-*.iso 2>/dev/null | head -1)"
+          if [ -z "$iso" ] || [ ! -x /tmp/avyx-qemu-target/release/avyx-qemu ]; then
+            echo "verdict=failed" > out/verdict.txt
+            echo "UNVERIFIED BUILD: the ISO or the test harness was not built. See $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > out/notes.md
+            exit 0
+          fi
+          sha="$(cut -d' ' -f1 "$iso.sha256")"
+          /tmp/avyx-qemu-target/release/avyx-qemu notes --results out --version "$AVYX_VERSION" --sha "$GITHUB_SHA" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --iso "$iso" --sha256 "$sha" --out out/notes.md | tee out/verdict.txt
+          exit 0
+
+      - name: Keep the built ISO as a pre-release (verified and failed builds are kept apart)
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
@@ -97,15 +112,18 @@ jobs:
           cd out && iso="$(ls AVYX-OS-*.iso 2>/dev/null | head -1)"
           [ -n "$iso" ] || exit 0
           size=$(stat -c %s "$iso")
-          gh release delete debian-latest --cleanup-tag -y --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1
+          if grep -q 'verdict=verified' verdict.txt 2>/dev/null; then
+            tag=debian-latest; title="AVYX OS $AVYX_VERSION (CI pre-release; automated QEMU tests passed)"
+          else
+            tag=debian-failed; title="AVYX OS $AVYX_VERSION - UNVERIFIED, automated tests FAILED"
+          fi
+          gh release delete "$tag" --cleanup-tag -y --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1
           files=("$iso.sha256")
           if [ "$size" -gt 2000000000 ]; then
             split -b 1900M -d -a 2 "$iso" "$iso.part"; files+=("$iso".part*)
-            note="The ISO is split (GitHub limits release files to 2 GiB). Join: cat $iso.part* > $iso, then check the SHA-256."
+            printf '\nThe ISO is split (GitHub limits release files to 2 GiB). Join: cat %s.part* > %s, then check the SHA-256.\n' "$iso" "$iso" >> notes.md
           else
-            files+=("$iso"); note=""
+            files+=("$iso")
           fi
-          gh release create debian-latest "${files[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "AVYX OS $AVYX_VERSION (CI pre-release, Debian 13 + Rust desktop)" --prerelease \
-            --notes "Development build of commit $GITHUB_SHA. Test evidence: https://github.com/$GITHUB_REPOSITORY/tree/ci-debian. $note"
+          gh release create "$tag" "${files[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$title" --prerelease --notes-file notes.md
           exit 0

@@ -91,10 +91,10 @@ fn boot_marker() {
     diag("accounts", &sh("sudo -n -l -U avyx 2>&1 | head -8; awk -F: '$3>=1000 && $3<60000 {print $1}' /etc/passwd | while read u; do passwd -S \"$u\" 2>&1; done; cat /etc/fstab; findmnt -n /; ls /etc/avyx"));
     diag("login", &sh("systemctl status getty@tty1.service --no-pager 2>&1 | head -14; loginctl list-sessions --no-pager 2>&1; ps -eo pid,user,tty,args | grep -E 'agetty|login|avyx|labwc' | grep -v grep"));
     // measured security posture
-    for l in sh("avyx-audit --marks 2>&1").lines() {
+    for l in sh("sudo -n avyx-audit --marks 2>&1 || avyx-audit --marks 2>&1").lines() {
         m(l);
     }
-    diag("security_audit", &sh("avyx-audit 2>&1"));
+    diag("security_audit", &sh("sudo -n avyx-audit 2>&1 || avyx-audit 2>&1"));
     // the Aura icon theme: installed, complete, selected
     let svgs = sh("find /usr/share/icons/AVYX-Aura -name '*.svg' | wc -l");
     let idx = Path::new("/usr/share/icons/AVYX-Aura/index.theme").exists();

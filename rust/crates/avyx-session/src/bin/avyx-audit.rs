@@ -177,7 +177,8 @@ fn audit_accounts(r: &mut Report) {
 
 fn audit_platform(r: &mut Report) {
     let aa = read("/sys/module/apparmor/parameters/enabled").unwrap_or("N".into());
-    let profiles = read("/sys/kernel/security/apparmor/profiles").map(|t| t.lines().count()).unwrap_or(0);
+    // the profile list is readable by root only: say so instead of reporting 0 when a normal user runs the check
+    let profiles = read("/sys/kernel/security/apparmor/profiles").map(|t| t.lines().count().to_string()).unwrap_or_else(|| "unreadable_without_root".into());
     r.mark("apparmor", &format!("enabled={aa} profiles={profiles}"));
     r.line(format!("AppArmor enabled={aa}, profiles loaded={profiles}"));
     let lockdown = read("/sys/kernel/security/lockdown").unwrap_or("unavailable".into());
