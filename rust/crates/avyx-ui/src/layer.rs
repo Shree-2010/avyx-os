@@ -4,7 +4,16 @@ pub use layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
 
 /// Create a window that is a layer-shell surface. `exclusive` is the exclusive zone (0 = none, -1 = ignore others).
 pub fn layer_window(app: &gtk::Application, namespace: &str, layer: Layer, anchors: &[Edge], exclusive: i32, kb: KeyboardMode) -> gtk::Window {
-    let win = gtk::Window::builder().application(app).decorated(false).resizable(false).build();
+    // Not `resizable(false)`: GTK would then ignore the size the compositor gives a surface that is anchored to all four
+    // edges and size it from its content (a 16:9 wallpaper became 720 px high on a 16:10 screen and the lock screen left
+    // the bottom of the screen, with the dock, uncovered).
+    let win = gtk::Window::builder().application(app).decorated(false).build();
+    if anchors.len() == 4 {
+        if let Some(m) = gtk::gdk::Display::default().and_then(|d| d.monitors().item(0)).and_then(|o| o.downcast::<gtk::gdk::Monitor>().ok()) {
+            let g = m.geometry();
+            win.set_default_size(g.width(), g.height());
+        }
+    }
     win.add_css_class("avyx-layer");
     win.init_layer_shell();
     win.set_namespace(namespace);
