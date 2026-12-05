@@ -1,21 +1,15 @@
 # AVYX OS — BUILD BEYOND LIMITS
 
-AVYX OS is a Yocto-built Linux distribution with a Wayland desktop (labwc compositor + the AVYX GTK4/Python shell).
+A lightweight desktop operating system for old laptops: Debian 13 base, Wayland (labwc), and a desktop written entirely in Rust (GTK4).
 
-- `meta-avyx/` — Yocto layer (distro `avyx`, machine `avyx-x86-64`, kernel, images, desktop recipes)
-- `yocto/` — pinned layer list, setup script, build configuration templates
-- `src/` — AVYX desktop source (shell, apps, assets)
-- `tools/` — asset generators and CI test tooling
-- `.github/workflows/` — CI: Yocto build, boot tests in QEMU (UEFI + BIOS), UI preview
+- `rust/` — all AVYX programs: `avyx-shell` (top bar, dock, launcher, lock screen, panels), `avyx-session`, `avyx-wm`, `avyx-settings`, `avyx-installer` / `avyx-install`, Files, Photos, Media, Editor, Calculator, System Monitor, Screenshot, `avyx-ctl`, `avyx-audit`, `avyx-update`
+- `config/` — live-build configuration (package lists, hooks, files copied into the image)
+- `data/` — icon theme (AVYX Aura), wallpaper, branding
+- `tools/` — build script (`ci-build.sh`) and asset generators (developer tools only, never shipped)
+- `.github/workflows/` — CI: builds the ISO in a Debian 13 container, boots it in QEMU (UEFI and BIOS), installs it to a blank disk, boots the installed disk, and writes release notes from the measured results
 
-Build locally (needs a normal Yocto host):
+The `yocto` branch holds an earlier Yocto-based attempt; the product is the Debian + Rust build on the `debian` branch.
 
-    yocto/setup.sh
-    source yocto/sources/poky/oe-init-build-env yocto/build
-    bitbake avyx-image
+Test results, screenshots and logs of every build are on the `ci-debian` branch. The release notes list what was measured and what was **not** verified (for example real hardware and Secure Boot).
 
-The result is a hybrid BIOS/UEFI live ISO in `yocto/build/tmp/deploy/images/avyx-x86-64/`.
-
-Earlier experiments with a Debian/KDE base are kept on the `archive-debian-kde` branch only; the product is Yocto-only.
-
-Licenses: AVYX code is MIT. Third-party components keep their own licenses (see the license manifest inside the image).
+Licences: AVYX code is MIT. Everything else keeps its own licence; see `config/includes.chroot_after_packages/usr/share/doc/avyx/NOTICE.md`.
