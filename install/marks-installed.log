@@ -1,0 +1,485 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0008 "AVYX" from HD(1,GPT,F4B33987-9FCB-4D8C-A1A6-86F06FD65C0C,0x1000,0x96000)/\EFI\AVYX\grubx64.efi
+BdsDxe: starting Boot0008 "AVYX" from HD(1,GPT,F4B33987-9FCB-4D8C-A1A6-86F06FD65C0C,0x1000,0x96000)/\EFI\AVYX\grubx64.efi
+AVYX_MARK multi_user uptime=4.82
+AVYX_MARK rootfs: /dev/vda2 ext4
+AVYX_MARK cmdline: BOOT_IMAGE=/boot/vmlinuz-6.12.118+deb13-amd64 root=UUID=28cc3883-899c-4219-85e6-e9e47424b017 ro quiet splash
+AVYX_MARK plasmashell_started uptime=6.87
+AVYX_MARK desktop_idle uptime=66.87 mem_used_mb=1011 mem_total_mb=3915
+AVYX_MARK layout_applied uptime=69.88
+AVYX_MARK layout: start 12:55:25 via=systemd bus=unix:path=/run/user/1000/bus wayland=wayland-0 plasmashell reachable=1 after 1s panels now: ('top,bottom',) ('glass:2',) layout already present (built by the look-and-feel package) result code: 0 
+== layout diagnostics ==
+/etc/xdg/autostart:
+total 64
+drwxr-xr-x 2 root root 4096 Dec  5 12:54 .
+drwxr-xr-x 5 root root 4096 Dec  5 12:36 ..
+-rw-r--r-- 1 root root  147 Dec  5 12:36 avyx-ci-install.desktop
+-rw-r--r-- 1 root root  134 Dec  5 12:36 avyx-layout.desktop
+-rw-r--r-- 1 root root 2397 Apr 12  2025 baloo_file.desktop
+-rw-r--r-- 1 root root 1833 Jul  8  2025 gmenudbusmenuproxy.desktop
+-rw-r--r-- 1 root root 3048 Jul  8  2025 kaccess.desktop
+-rw-r--r-- 1 root root 1724 Jul 14  2025 kglobalacceld.desktop
+-rw-r--r-- 1 root root 2304 Jul 21  2025 org.kde.plasma-fallback-session-restore.desktop
+-rw-r--r-- 1 root root 3457 Jul 21  2025 org.kde.plasmashell.desktop
+-rw-r--r-- 1 root root 6012 Jul 19  2025 polkit-kde-authentication-agent-1.desktop
+-rw-r--r-- 1 root root 7205 Jul 19  2025 powerdevil.desktop
+-rw-r--r-- 1 root root  212 Dec 20  2024 xdg-user-dirs.desktop
+-rw-r--r-- 1 root root 1749 Jul  8  2025 xembedsniproxy.desktop
+
+/usr/share/plasma/look-and-feel/org.avyx.desktop/contents:
+total 20
+drwxr-xr-x 4 root root 4096 Dec  5 12:39 .
+drwxr-xr-x 3 root root 4096 Dec  5 12:36 ..
+-rw-r--r-- 1 root root  190 Dec  5 12:36 defaults
+drwxr-xr-x 2 root root 4096 Dec  5 12:39 layouts
+drwxr-xr-x 3 root root 4096 Dec  5 12:36 splash
+
+/usr/share/plasma/look-and-feel/org.avyx.desktop/contents/layouts:
+total 12
+drwxr-xr-x 2 root root 4096 Dec  5 12:39 .
+drwxr-xr-x 4 root root 4096 Dec  5 12:39 ..
+-rw-r--r-- 1 root root 1898 Dec  5 12:39 org.kde.plasma.desktop-layout.js
+--- /home/avyx
+/home/avyx/.config/avyx:
+total 8
+drwxrwxr-x 2 avyx avyx 4096 Dec  5 12:55 .
+drwxrwxr-x 8 avyx avyx 4096 Dec  5 12:55 ..
+-rw-rw-r-- 1 avyx avyx    0 Dec  5 12:55 glass-applied-v1
+-rw-rw-r-- 1 avyx avyx    0 Dec  5 12:55 layout-applied-v1
+total 27188
+drwxrwxr-x  9 avyx avyx     4096 Dec  5 12:55 .
+drwx------ 13 avyx avyx     4096 Dec  5 12:55 ..
+-rw-rw-r--  1 avyx avyx        0 Dec  5 12:55 avyx-layout.lock
+-rw-rw-r--  1 avyx avyx      227 Dec  5 12:55 avyx-layout.log
+drwxrwxr-x  4 avyx avyx     4096 Dec  5 12:55 ksplash
+-rw-------  1 avyx avyx    19909 Dec  5 12:55 ksvg-elements
+-rw-rw-r--  1 avyx avyx   347895 Dec  5 12:55 ksycoca6_en_Dqh5MZmMGc6JtFqey4Pw0xAq_aY=
+drwxrwxr-x  3 avyx avyx     4096 Dec  5 12:55 kwin
+drwx------  2 avyx avyx     4096 Dec  5 12:55 mesa_shader_cache
+drwx------ 52 avyx avyx     4096 Dec  5 12:55 mesa_shader_cache_db
+drwx------  2 avyx avyx     4096 Dec  5 12:55 obexd
+-rw-rw-r--  1 avyx avyx 10547304 Dec  5 12:55 org.kde.dirmodel-qml.kcache
+drwxrwxr-x  5 avyx avyx     4096 Dec  5 12:55 plasmashell
+-rw-rw-r--  1 avyx avyx 16875624 Dec  5 12:55 plasma_theme_default.kcache
+drwxrwxr-x  2 avyx avyx     4096 Dec  5 12:55 qtshadercache-x86_64-little_endian-lp64
+plasma-localerc
+plasma-org.kde.plasma.desktop-appletsrc
+plasmashellrc
+-- user units
+  app-avyx\x2dci\x2dinstall@autostart.service                                                                            loaded    inactive dead      AVYX CI installer launcher
+  app-avyx\x2dlayout@autostart.service                                                                                   loaded    inactive dead      AVYX layout
+  app-org.kde.plasma\x2dfallback\x2dsession\x2drestore@autostart.service                                                 loaded    inactive dead      Plasma Session Restore
+  app-xdg\x2duser\x2ddirs@autostart.service                                                                              loaded    inactive dead      User folders update
+  avyx-layout.service                                                                                                    loaded    inactive dead      AVYX desktop layout (first login safety net)
+● plasma-foreground-booster.service                                                                                      not-found inactive dead      plasma-foreground-booster.service
+  plasma-gmenudbusmenuproxy.service                                                                                      loaded    active   running   Proxies GTK DBus menus to a Plasma readable format
+  plasma-kaccess.service                                                                                                 loaded    active   running   KAccess
+  plasma-kactivitymanagerd.service                                                                                       loaded    active   running   KActivityManager Activity manager Service
+  plasma-kcminit-phase1.service                                                                                          loaded    inactive dead      KDE Configuration Module Initialization (Phase 1)
+  plasma-kcminit.service                                                                                                 loaded    inactive dead      KDE Config Module Initialization
+  plasma-kded6.service                                                                                                   loaded    active   running   KDE Daemon 6
+  plasma-kglobalaccel.service                                                                                            loaded    inactive dead      KDE Global Shortcuts Server
+  plasma-ksmserver.service                                                                                               loaded    active   running   KDE Session Management Server
+  plasma-ksplash-ready.service                                                                                           loaded    inactive dead      KSplash "ready" Stage
+● plasma-kwallet-pam.service                                                                                             not-found inactive dead      plasma-kwallet-pam.service
+  plasma-kwin_wayland.service                                                                                            loaded    active   running   KDE Window Manager
+  plasma-plasmashell.service                                                                                             loaded    active   running   KDE Plasma Workspace
+  plasma-polkit-agent.service                                                                                            loaded    active   running   KDE PolicyKit Authentication Agent
+  plasma-powerdevil.service                                                                                              loaded    active   running   Powerdevil
+  plasma-restoresession.service                                                                                          loaded    inactive dead      KDE Session Restoration
+  plasma-xdg-desktop-portal-kde.service                                                                                  loaded    active   running   Xdg Desktop Portal For KDE
+  plasma-xembedsniproxy.service                                                                                          loaded    active   running   Handle legacy xembed system tray icons
+  graphical-session-pre.target                                                                                           loaded    active   active    Session services which should run early before the graphical session is brought up
+  graphical-session.target                                                                                               loaded    active   active    Current graphical user session
+  plasma-core.target                                                                                                     loaded    active   active    KDE Plasma Workspace Core
+  plasma-workspace-wayland.target                                                                                        loaded    active   active    plasma-workspace-wayland.target
+  plasma-workspace.target                                                                                                loaded    active   active    KDE Plasma Workspace
+  xdg-desktop-autostart.target                                                                                           loaded    active   active    Startup of XDG autostart applications
+-- user journal (layout)
+Dec 05 12:55:25 avyx-pc plasma-fallback-session-restore[1154]: kmsro: driver missing
+Dec 05 12:55:25 avyx-pc plasma-fallback-session-restore[1154]: libEGL warning: egl: failed to create dri2 screen
+Dec 05 12:55:26 avyx-pc kded6[953]: kf.modemmanagerqt: Failed enumerating MM objects: "org.freedesktop.DBus.Error.ServiceUnknown"
+Dec 05 12:55:26 avyx-pc kded6[953]:  "The name org.freedesktop.ModemManager1 was not provided by any .service files"
+Dec 05 12:55:26 avyx-pc dbus-daemon[830]: [session uid=1000 pid=830 pidfd=5] Activating via systemd: service name='org.bluez.obex' unit='obex.service' requested by ':1.21' (uid=1000 pid=953 comm="/usr/bin/kded6")
+Dec 05 12:55:26 avyx-pc systemd[812]: Starting obex.service - Bluetooth OBEX service...
+Dec 05 12:55:26 avyx-pc kded6[953]: org.kde.pulseaudio: No object for name "auto_null.monitor"
+Dec 05 12:55:26 avyx-pc obexd[1223]: OBEX daemon 5.82
+Dec 05 12:55:26 avyx-pc dbus-daemon[830]: [session uid=1000 pid=830 pidfd=5] Successfully activated service 'org.bluez.obex'
+Dec 05 12:55:26 avyx-pc systemd[812]: Started obex.service - Bluetooth OBEX service.
+Dec 05 12:55:26 avyx-pc dbus-daemon[830]: [session uid=1000 pid=830 pidfd=5] Activating via systemd: service name='org.gnome.evolution.dataserver.Sources5' unit='evolution-source-registry.service' requested by ':1.47' (uid=1000 pid=1223 comm="/usr/libexec/bluetooth/obexd")
+Dec 05 12:55:26 avyx-pc dbus-daemon[830]: [session uid=1000 pid=830 pidfd=5] Activation via systemd failed for unit 'evolution-source-registry.service': Unit evolution-source-registry.service not found.
+Dec 05 12:55:26 avyx-pc obexd[1223]: Unable to acquire registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Unit evolution-source-registry.service not found.
+Dec 05 12:55:26 avyx-pc dbus-daemon[830]: [session uid=1000 pid=830 pidfd=5] Activating via systemd: service name='org.gnome.evolution.dataserver.Sources5' unit='evolution-source-registry.service' requested by ':1.47' (uid=1000 pid=1223 comm="/usr/libexec/bluetooth/obexd")
+Dec 05 12:55:26 avyx-pc dbus-daemon[830]: [session uid=1000 pid=830 pidfd=5] Activation via systemd failed for unit 'evolution-source-registry.service': Unit evolution-source-registry.service not found.
+Dec 05 12:55:26 avyx-pc obexd[1223]: Unable to acquire registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Unit evolution-source-registry.service not found.
+Dec 05 12:55:26 avyx-pc plasmashell[977]: This plugin does not support setting window opacity
+Dec 05 12:55:26 avyx-pc plasmashell[977]: This plugin does not support setting window opacity
+Dec 05 12:55:26 avyx-pc plasmashell[977]: kde.plasmashell: Activity added twice "ab54a190-92f4-4240-b93a-8b4cd4e0b73f"
+Dec 05 12:55:27 avyx-pc plasmashell[977]: virtual QStringList Solid::Backends::UPower::UPowerManager::allDevices()  error:  QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name org.freedesktop.UPower was not provided by any .service files")
+Dec 05 12:55:27 avyx-pc plasmashell[977]: org.kde.plasma.kicker: Entry is not valid "org.kde.kontact.desktop" 0x55fcce34a8e0
+Dec 05 12:55:27 avyx-pc plasmashell[977]: org.kde.plasma.kicker: Entry is not valid "org.kde.discover.desktop" 0x55fcce34a8e0
+Dec 05 12:55:27 avyx-pc plasmashell[977]: org.kde.plasma.kicker: Entry is not valid "org.kde.kontact.desktop" 0x55fcce34a8e0
+Dec 05 12:55:27 avyx-pc plasmashell[977]: org.kde.plasma.kicker: Entry is not valid "org.kde.discover.desktop" 0x55fcce34a8e0
+Dec 05 12:55:28 avyx-pc systemd[812]: Finished plasma-ksplash.service - Splash screen shown during boot.
+Dec 05 12:55:28 avyx-pc systemd[812]: plasma-ksplash.service: Consumed 746ms CPU time, 131.8M memory peak.
+Dec 05 12:55:28 avyx-pc kwin_wayland_wrapper[869]: kwin_wayland_drm: Failed to create framebuffer: Invalid argument
+Dec 05 12:55:28 avyx-pc plasmashell[977]: org.kde.pulseaudio: No object for name "auto_null.monitor"
+Dec 05 12:55:51 avyx-pc kded6[953]: kf.bluezqt: PendingCall Error: "Failed to activate service 'org.bluez': timed out (service_start_timeout=25000ms)"
+Dec 05 12:56:27 avyx-pc (sd-pam)[1302]: pam_unix(login:session): session closed for user avyx
+AVYX_MARK analyze: Startup finished in 2.847s (kernel) + 1.954s (userspace) = 4.802s 
+AVYX_MARK renderer: 
+== top memory ==
+  RSS COMMAND
+486756 plasmashell
+258420 kwin_wayland
+145524 kded6
+130980 polkit-kde-auth
+130164 xdg-desktop-por
+123132 kaccess
+122488 ksmserver
+80208 Xwayland
+57356 org_kde_powerde
+45988 startplasma-way
+42812 kactivitymanage
+== look diagnostics ==
+icons theme: AVYX
+decoration: __aurorae__svg__AVYX
+AVYXrc	   decoration.svg  metadata.desktop  restore.svg
+close.svg  maximize.svg    minimize.svg
+/usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/packagestructure/kwin_aurorae.so
+/usr/lib/x86_64-linux-gnu/qt6/plugins/org.kde.kdecoration3/org.kde.kwin.aurorae.so
+/usr/lib/x86_64-linux-gnu/qt6/plugins/org.kde.kdecoration3.kcm/kcm_auroraedecoration.so
+/usr/share/knsrcfiles/aurorae.knsrc
+/usr/share/kwin/aurorae
+/usr/share/kwin/aurorae/AuroraeButton.qml
+/usr/share/kwin/aurorae/aurorae.qml
+/usr/share/kwin/aurorae/AuroraeButtonGroup.qml
+/usr/share/kwin/aurorae/AuroraeMaximizeButton.qml
+/usr/share/aurorae
+breeze-dark  breeze-light  default
+-- panel config
+7:[Containments][1]
+13:location=0
+20:[Containments][18]
+25:location=4
+49:[Containments][2]
+54:location=3
+103:[Containments][8]
+108:location=3
+-- plasmashellrc
+[PlasmaViews][Panel 18]
+floating=1
+panelLengthMode=1
+panelVisibility=2
+
+[PlasmaViews][Panel 18][Defaults]
+thickness=64
+
+[PlasmaViews][Panel 2]
+floating=0
+
+[Updates]
+performed=/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/klipper_clear_config.js,/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/migrate_font_weights.js,/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/maintain_existing_desktop_icon_sizes.js,/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/containmentactions_middlebutton.js,/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/systemloadviewer_systemmonitor.js,/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/folderview_fix_recursive_screenmapping.js,/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/digitalclock_rename_timezonedisplay_key.js,/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/unlock_widgets.js,/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/keyboardlayout_migrateiconsetting.js,/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/keyboardlayout_remove_shortcut.js,/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/mediaframe_migrate_useBackground_setting.js,/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/digitalclock_migrate_showseconds_setting.js,/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/move_desktop_layout_config.js,/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/no_middle_click_paste_on_panels.js,/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/digitalclock_migrate_font_settings.js
+-- default theme files (panel/dialog backgrounds)
+-- default/widgets/panel-background.svgz element ids
+ id="svg2"  id="namedview108"  id="grid988"  id="defs15"  id="current-color-scheme"  id="shadow-side"  id="stop1762"  id="stop1760"  id="stop1758"  id="stop1756"  id="stop1754"  id="shadow-corner"  id="stop11958"  id="stop11960"  id="stop11962"  id="stop11966"  id="stop11968"  id="stop11970"  id="radialGradient3268-6-6"  id="linearGradient4945"  id="linearGradient1734"  id="linearGradient1984"  id="linearGradient8667"  id="radialGradient3268"  id="radialGradient3268-4"  id="radialGradient3268-6"  id="shadow-bottomright-9"  id="thick-center"  id="thick-hint-right-margin"  id="thick-hint-left-margin"  id="thick-hint-top-margin"  id="thick-hint-bottom-margin"  id="hint-tile-center"  id="top"  id="rect4152"  id="path1337"  id="bottom"  id="rect4148"  id="path1671"  id="left"  id="rect4144"  id="path1785"  id="right"  id="rect4140"  id="path1902"  id="center"  id="rect4138"  id="topleft"  id="path3115"  id="topright"  id="path3118"  id="bottomleft"  id="path3124"  id="bottomright"  id="path3121"  id="hint-top-margin"  id="hint-bottom-margin"  id="hint-right-margin"  id="hint-left-margin"  id="hint-top-inset"  id="hint-bottom-inset"  id="hint-left-inset"  id="hint-right-inset"  id="mask-top"  id="mask-center"  id="mask-bottom"  id="mask-left"  id="mask-right"  id="mask-topleft"  id="shadow-center"  id="rect4908"  id="path838"  id="shadow-topleft"  id="path95-4-2"  id="path2368-7-5"  id="shadow-top"  id="st"  id="rect1546"  id="shadow-bottom"  id="rect1546-6"  id="sb"  id="shadow-left"  id="sl"  id="rect1546-3-7"  id="shadow-right"  id="rect1546-3"  id="sr"  id="shadow-hint-top-margin"  id="shadow-hint-bottom-margin"  id="shadow-hint-right-margin"  id="shadow-hint-left-margin"  id="shadow-hint-top-inset"  id="shadow-hint-bottom-inset"  id="shadow-hint-right-inset"  id="shadow-hint-left-inset"  id="shadow-bottomright"  id="path95"  id="path2368"  id="shadow-bottomleft"  id="path95-1"  id="path2368-0"  id="shadow-topright"  id="path95-4"  id="path2368-7"  id="mask-topright"  id="mask-bottomright"  id="mask-bottomleft"  id="text1204"  id="tspan1202"  id="tspan1358"  id="tspan1360"  id="tspan1362"  id="tspan1364" 
+-- default/translucent/widgets/panel-background.svgz element ids
+ id="svg2"  id="namedview108"  id="grid988"  id="defs15"  id="current-color-scheme"  id="shadow-side"  id="stop1762"  id="stop1760"  id="stop1758"  id="stop1756"  id="stop1754"  id="shadow-corner"  id="stop11958"  id="stop11960"  id="stop11962"  id="stop11966"  id="stop11968"  id="stop11970"  id="linearGradient1734"  id="linearGradient1984"  id="linearGradient4945"  id="linearGradient8667"  id="radialGradient3268"  id="radialGradient3268-4"  id="radialGradient3268-6"  id="radialGradient3268-6-6"  id="hint-tile-center"  id="top"  id="rect4152"  id="path1337"  id="bottom"  id="rect4148"  id="path1671"  id="left"  id="rect4144"  id="path1785"  id="right"  id="rect4140"  id="path1902"  id="center"  id="rect4138"  id="topleft"  id="path3115"  id="topright"  id="path3118"  id="bottomleft"  id="path3124"  id="bottomright"  id="path3121"  id="hint-top-margin"  id="hint-bottom-margin"  id="hint-right-margin"  id="hint-left-margin"  id="hint-top-inset"  id="hint-bottom-inset"  id="hint-left-inset"  id="hint-right-inset"  id="mask-top"  id="mask-center"  id="mask-bottom"  id="mask-left"  id="mask-right"  id="mask-topleft"  id="shadow-center"  id="rect4908"  id="shadow-topleft"  id="path95-4-2"  id="path2368-7-5"  id="shadow-top"  id="st"  id="rect1546"  id="shadow-bottom"  id="rect1546-6"  id="sb"  id="path838"  id="shadow-left"  id="sl"  id="rect1546-3-7"  id="shadow-right"  id="rect1546-3"  id="sr"  id="shadow-hint-top-margin"  id="shadow-hint-bottom-margin"  id="shadow-hint-right-margin"  id="shadow-hint-left-margin"  id="shadow-hint-top-inset"  id="shadow-hint-bottom-inset"  id="shadow-hint-right-inset"  id="shadow-hint-left-inset"  id="shadow-bottomright"  id="path95"  id="path2368"  id="shadow-bottomright-9"  id="shadow-bottomleft"  id="path95-1"  id="path2368-0"  id="shadow-topright"  id="path95-4"  id="path2368-7"  id="thick-center"  id="thick-hint-right-margin"  id="thick-hint-left-margin"  id="thick-hint-top-margin"  id="thick-hint-bottom-margin"  id="mask-topright"  id="mask-bottomright"  id="mask-bottomleft"  id="text1204"  id="tspan1202"  id="tspan1358"  id="tspan1360"  id="tspan1362"  id="tspan1364" 
+-- default/opaque/widgets/panel-background.svgz element ids
+ id="svg2"  id="defs4"  id="current-color-scheme"  id="base"  id="grid3336"  id="metadata7"  id="layer1"  id="hint-tile-center"  id="center"  id="rect4401"  id="rect4138"  id="topright"  id="rect4177"  id="path4842"  id="mask-top"  id="rect4265"  id="mask-topleft"  id="path4277"  id="mask-topright"  id="path4287"  id="mask-bottom"  id="rect4291"  id="mask-bottomleft"  id="path4303"  id="mask-bottomright"  id="path4313"  id="mask-left"  id="rect4317"  id="mask-right"  id="rect4323"  id="mask-center"  id="rect4329"  id="rect4331"  id="right"  id="rect4140"  id="rect4902-0"  id="top"  id="rect3146"  id="rect3148"  id="bottom"  id="rect3152"  id="rect3154"  id="left"  id="rect3164"  id="rect3166"  id="bottomright"  id="path3176"  id="path3178"  id="bottomleft"  id="path3182"  id="path3184"  id="topleft"  id="path3188"  id="path3190"  id="thick-hint-top-margin"  id="thick-hint-bottom-margin"  id="thick-hint-right-margin"  id="thick-hint-left-margin"  id="hint-bottom-margin"  id="hint-right-margin"  id="hint-left-margin"  id="hint-top-margin"  id="thick-center" 
+-- default/translucent/widgets/panel-background.svg (head)
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   id="svg2"
+   height="64"
+   viewBox="0 0 157 64"
+   width="157"
+   inkscape:version="1.2.1 (9c6d41e410, 2022-07-14)"
+   sodipodi:docname="panel-background.svg"
+   version="1.1"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview108"
+     pagecolor="#ffffff"
+     bordercolor="#111111"
+     borderopacity="1"
+     inkscape:pageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:blackoutopacity="0.0"
+     showgrid="true"
+     inkscape:current-layer="svg2"
+     inkscape:showpageshadow="2"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="8.0527682"
+     inkscape:cx="113.81179"
+     inkscape:cy="31.479858"
+     inkscape:window-width="1920"
+     inkscape:window-height="1119"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1">
+    <inkscape:grid
+       type="xygrid"
+       id="grid988"
+       originx="0"
+       originy="4" />
+  </sodipodi:namedview>
+  <defs
+     id="defs15">
+    <style
+       type="text/css"
+       id="current-color-scheme">
+            .ColorScheme-Text {
+                color:#232629;
+                stop-color:#232629;
+            }
+            .ColorScheme-Background {
+                color:#eff0f1;
+                stop-color:#eff0f1;
+            }
+        </style>
+    <linearGradient
+       id="shadow-side"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         id="stop1762"
+         offset="0"
+         style="stop-color:#000;stop-opacity:.2" />
+      <stop
+         id="stop1760"
+         offset=".3333333333"
+         style="stop-color:#000;stop-opacity:.1" />
+      <stop
+         id="stop1758"
+         offset=".5"
+         style="stop-color:#000;stop-opacity:.05" />
+      <stop
+         id="stop1756"
+         offset=".5833333333"
+         style="stop-color:#000;stop-opacity:.025" />
+      <stop
+         id="stop1754"
+         offset="1"
+         style="stop-color:#000;stop-opacity:0" />
+    </linearGradient>
+    <linearGradient
+       id="shadow-corner"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         id="stop11958"
+         offset="0"
+         style="stop-color:#000;stop-opacity:1" />
+      <stop
+         id="stop11960"
+         offset=".2857142857"
+         style="stop-color:#000;stop-opacity:.2" />
+      <stop
+         id="stop11962"
+         offset=".5238095238"
+         style="stop-color:#000;stop-opacity:.1" />
+      <stop
+         id="stop11966"
+         offset=".6428571429"
+         style="stop-color:#000;stop-opacity:.05" />
+      <stop
+         id="stop11968"
+         offset=".7023809524"
+         style="stop-color:#000;stop-opacity:.025" />
+      <stop
+         id="stop11970"
+         offset="1"
+         style="stop-color:#000;stop-opacity:0" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#shadow-side"
+       id="linearGradient1734"
+       gradientUnits="userSpaceOnUse"
+       x1="16"
+       y1="6"
+       x2="16"
+       y2="16" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#shadow-side"
+       id="linearGradient1984"
+       gradientUnits="userSpaceOnUse"
+       x1="12"
+       y1="16"
+       x2="2"
+       y2="16" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#shadow-side"
+       id="linearGradient4945"
+       gradientUnits="userSpaceOnUse"
+       x1="15.9999990463"
+       y1="13.9999980927"
+       x2="15.9999990463"
+       y2="4" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#shadow-side"
+       id="linearGradient8667"
+       gradientUnits="userSpaceOnUse"
+       x1="4"
+       y1="16"
+       x2="14"
+       y2="16" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#shadow-corner"
+       id="radialGradient3268"
+       cx="95"
+       cy="50"
+       fx="95"
+       fy="50"
+       r="6.5"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0,2.15384615385,-2.15384615385,0,107.692307692,-202.615384615)" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#shadow-corner"
+       id="radialGradient3268-4"
+       cx="95"
+       cy="50"
+       fx="95"
+       fy="50"
+       r="6.5"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0,2.15384615385,-2.15384615385,0,107.692307692,-202.615384615)" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#shadow-corner"
+       id="radialGradient3268-6"
+       cx="93.1428604126"
+       cy="50"
+       fx="93.1428604126"
+       fy="50"
+       r="6.5"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0,2.15384615385,-2.15384615385,0,107.692307692,-202.615384615)" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#shadow-corner"
+       id="radialGradient3268-6-6"
+       cx="93.1428604126"
+       cy="50"
+       fx="93.1428604126"
+       fy="50"
+       r="6.5"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0,2.15384615385,-2.15384615385,0,107.692307692,-202.615384615)" />
+  </defs>
+  <rect
+     id="hint-tile-center"
+     height="5"
+     style="fill:#ff6600"
+     width="5"
+     x="0"
+     y="0" />
+  <g
+     id="top"
+     transform="translate(6,10)">
+    <rect
+       id="rect4152"
+       height="6"
+       style="opacity:0.85;fill:currentColor"
+       class="ColorScheme-Background"
+       width="32"
+       x="0"
+       y="0" />
+    <path
+       style="opacity:0.5"
+       d="M 0,0 V 1 H 32 V 0 Z"
+       id="path1337"
+       class="ColorScheme-Background"
+       fill="currentColor" />
+  </g>
+  <g
+     id="bottom"
+     transform="translate(6,48)">
+    <rect
+       id="rect4148"
+       height="6"
+       style="opacity:0.85;fill:currentColor"
+       class="ColorScheme-Background"
+       width="32"
+       x="0"
+       y="0" />
+    <path
+       style="opacity:0.5"
+       d="M 0,5 V 6 H 32 V 5 Z"
+       id="path1671"
+       class="ColorScheme-Background"
+       fill="currentColor" />
+  </g>
+  <g
+     id="left"
+     transform="translate(0,16)">
+    <rect
+       id="rect4144"
+       height="32"
+       style="opacity:0.85;fill:currentColor"
+       class="ColorScheme-Background"
+       width="6"
+       x="0"
+       y="0" />
+    <path
+       style="opacity:0.5"
+       d="M 0,32 H 1 V 0 H 0 Z"
+       id="path1785"
+       class="ColorScheme-Background"
+       fill="currentColor" />
+  </g>
+  <g
+     id="right"
+     transform="translate(38,16)">
+    <rect
+       id="rect4140"
+       height="32"
+       style="opacity:0.85;fill:currentColor"
+       class="ColorScheme-Background"
+       width="6"
+       x="0"
+       y="0" />
+    <path
+       style="opacity:0.5"
+       d="M 
+AVYX_MARK showcase_ready uptime=114.15 windows: konsole dolphin
+-- showcase app logs
+==> /tmp/avyx-showcase-konsole.log <==
+QLayout: Cannot add a null widget to QHBoxLayout/
+Program to run not set.
+
+==> /tmp/avyx-showcase-dolphin.log <==
+"applications.menu"  not found in  QList("/etc/xdg/menus")
+"applications.menu"  not found in  QList("/etc/xdg/menus")
+"applications.menu"  not found in  QList("/etc/xdg/menus")
+"applications.menu"  not found in  QList("/etc/xdg/menus")
+"applications.menu"  not found in  QList("/etc/xdg/menus")
+"applications.menu"  not found in  QList("/etc/xdg/menus")
+"applications.menu"  not found in  QList("/etc/xdg/menus")
+"applications.menu"  not found in  QList("/etc/xdg/menus")
+"applications.menu"  not found in  QList("/etc/xdg/menus")
+"applications.menu"  not found in  QList("/etc/xdg/menus")
+"applications.menu"  not found in  QList("/etc/xdg/menus")
+"applications.menu"  not found in  QList("/etc/xdg/menus")
+"applications.menu"  not found in  QList("/etc/xdg/menus")
+"applications.menu"  not found in  QList("/etc/xdg/menus")
+"applications.menu"  not found in  QList("/etc/xdg/menus")
+-- kwin windows
+([('0_{d8a940f8-573f-41c1-8b69-c0044dc2fd5b}', '/ : bash — Konsole', 'utilities-terminal', 100, 0.80000000000000004, {'subtext': <'Activate running window on Desktop 1'>}), ('0_{d0955319-5619-4c5d-9ab0-9ec6e195713e}', 'Home — Dolphin', 'org.kde.dolphin', 100, 0.80000000000000004, {'subtext': <'Activate running window on Desktop 1'>}), ('0_{d8a940f8-573f-41c1-8b69-c0044dc2fd5b}', '/ : bash — Konsole', 'utilities-terminal', 30, 0.5, {'subtext': <'Activate running window on Desktop 1'>}), ('0_{d0955319-5619-4c5d-9ab0-9ec6e195713e}', 'Home — Dolphin', 'org.kde.dolphin', 30, 0.5, {'subtext': <'Activate running window on Desktop 1'>})],)
+
+== errors this boot ==
+Dec 05 12:55:21 avyx-pc systemd-udevd[352]: /usr/lib/udev/rules.d/90-alsa-restore.rules:18 GOTO="alsa_restore_std" has no matching label, ignoring.
+Dec 05 12:55:21 avyx-pc systemd-udevd[352]: /usr/lib/udev/rules.d/90-alsa-restore.rules:22 GOTO="alsa_restore_std" has no matching label, ignoring.
+Dec 05 12:55:26 avyx-pc obexd[1223]: Unable to acquire registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Unit evolution-source-registry.service not found.
+Dec 05 12:55:26 avyx-pc obexd[1223]: Unable to acquire registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Unit evolution-source-registry.service not found.
+AVYX_MARK done
