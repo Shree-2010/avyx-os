@@ -1,0 +1,115 @@
+    Checking avyx-core v27.1.0 (/__w/avyx-os/avyx-os/rust/crates/avyx-core)
+    Checking avyx-ctl v27.1.0 (/__w/avyx-os/avyx-os/rust/crates/avyx-ctl)
+    Checking avyx-qemu v27.1.0 (/__w/avyx-os/avyx-os/rust/crates/avyx-qemu)
+    Checking avyx-wm v27.1.0 (/__w/avyx-os/avyx-os/rust/crates/avyx-wm)
+    Checking avyx-install v27.1.0 (/__w/avyx-os/avyx-os/rust/crates/avyx-install)
+warning: value assigned to `last` is never read
+  --> crates/avyx-qemu/src/main.rs:70:17
+   |
+70 |         let mut last = String::new();
+   |                 ^^^^
+   |
+   = help: maybe it is overwritten before being read?
+   = note: `#[warn(unused_assignments)]` on by default
+
+warning: field `mode` is never read
+   --> crates/avyx-qemu/src/main.rs:160:5
+    |
+159 | struct VmSpec<'a> {
+    |        ------ field in this struct
+160 |     mode: &'a str,
+    |     ^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: `avyx-qemu` (bin "avyx-qemu") generated 2 warnings
+    Checking avyx-ui v27.1.0 (/__w/avyx-os/avyx-os/rust/crates/avyx-ui)
+    Checking avyx-session v27.1.0 (/__w/avyx-os/avyx-os/rust/crates/avyx-session)
+    Checking avyx-apps v27.1.0 (/__w/avyx-os/avyx-os/rust/crates/avyx-apps)
+    Checking avyx-shell v27.1.0 (/__w/avyx-os/avyx-os/rust/crates/avyx-shell)
+warning: unused import: `Edge`
+ --> crates/avyx-shell/src/runbox.rs:4:36
+  |
+4 | use avyx_ui::layer::{layer_window, Edge, KeyboardMode, Layer};
+  |                                    ^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+error[E0282]: type annotations needed
+   --> crates/avyx-apps/src/settings/net_pages.rs:105:47
+    |
+105 | ...                   move |r| ui::report(&msg, r.map(|_| String::new()), &format!("Connected to {ssid}"))
+    |                             ^                   - type must be known at this point
+    |
+help: consider giving this closure parameter an explicit type
+    |
+105 |                                         move |r: /* Type */| ui::report(&msg, r.map(|_| String::new()), &format!("Connected to {ssid}"))
+    |                                                ++++++++++++
+
+For more information about this error, try `rustc --explain E0282`.
+error: could not compile `avyx-apps` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+warning: field `win` is never read
+ --> crates/avyx-shell/src/desktop.rs:8:9
+  |
+7 | pub struct Desktop {
+  |            ------- field in this struct
+8 |     pub win: gtk::Window,
+  |         ^^^
+  |
+  = note: `#[warn(dead_code)]` on by default
+
+warning: fields `id`, `entry`, `pinned`, and `running` are never read
+  --> crates/avyx-shell/src/dock.rs:17:5
+   |
+16 | struct Item {
+   |        ---- fields in this struct
+17 |     id: String,
+   |     ^^
+18 |     entry: Option<AppEntry>,
+   |     ^^^^^
+19 |     pinned: bool,
+   |     ^^^^^^
+20 |     running: bool,
+   |     ^^^^^^^
+
+warning: method `icon_center` is never used
+   --> crates/avyx-shell/src/dock.rs:379:12
+    |
+53  | impl Dock {
+    | --------- method in this implementation
+...
+379 |     pub fn icon_center(&self, id: &str) -> Option<(f64, f64)> {
+    |            ^^^^^^^^^^^
+
+warning: field `time` is never read
+  --> crates/avyx-shell/src/notify.rs:31:9
+   |
+25 | pub struct Note {
+   |            ---- field in this struct
+...
+31 |     pub time: i64,
+   |         ^^^^
+   |
+   = note: `Note` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `win` is never read
+  --> crates/avyx-shell/src/topbar.rs:23:9
+   |
+22 | pub struct TopBar {
+   |            ------ field in this struct
+23 |     pub win: gtk::Window,
+   |         ^^^
+
+warning: field `full` is never read
+  --> crates/avyx-shell/src/toplevels.rs:19:9
+   |
+12 | pub struct Win {
+   |            --- field in this struct
+...
+19 |     pub full: bool,
+   |         ^^^^
+   |
+   = note: `Win` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: `avyx-shell` (bin "avyx-shell") generated 7 warnings (run `cargo fix --bin "avyx-shell"` to apply 1 suggestion)
