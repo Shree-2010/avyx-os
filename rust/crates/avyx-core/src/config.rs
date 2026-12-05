@@ -64,7 +64,10 @@ pub fn px(n: i32) -> i32 {
 
 /// Scale factor for a screen of w x h pixels.
 pub fn scale_for(w: i32, h: i32) -> f64 {
-    ((w as f64 / 1536.0).min(h as f64 / 1024.0) * 1.04).clamp(0.78, 1.35)
+    let auto = ((w as f64 / 1536.0).min(h as f64 / 1024.0) * 1.04).clamp(0.78, 1.35);
+    // "Interface size" in Settings (percent of the automatic size)
+    let user = settings().lock().map(|s| s.get_i64("ui_scale", 100)).unwrap_or(100).clamp(70, 150) as f64 / 100.0;
+    (auto * user).clamp(0.6, 1.8)
 }
 
 pub fn wallpaper_path() -> Option<PathBuf> {
@@ -113,6 +116,18 @@ impl Settings {
             .get(k)
             .and_then(|v| v.as_array())
             .map(|a| a.iter().filter_map(|x| x.as_str().map(|s| s.to_string())).collect())
+    }
+    pub fn remove(&mut self, k: &str) {
+        if self.data.remove(k).is_some() {
+            self.set_raw_save();
+        }
+    }
+    fn set_raw_save(&self) {
+        let _ = std::fs::create_dir_all(self.path.parent().unwrap());
+        let tmp = self.path.with_extension("json.tmp");
+        if std::fs::write(&tmp, serde_json::to_string_pretty(&Value::Object(self.data.clone())).unwrap_or_default()).is_ok() {
+            let _ = std::fs::rename(&tmp, &self.path);
+        }
     }
     pub fn set(&mut self, k: &str, v: Value) {
         self.data.insert(k.to_string(), v);

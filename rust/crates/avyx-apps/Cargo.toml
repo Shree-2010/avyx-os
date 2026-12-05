@@ -42,6 +42,10 @@ path = "src/bin/avyx-screenshot.rs"
 name = "avyx-media"
 path = "src/bin/avyx-media.rs"
 
+[[bin]]
+name = "avyx-settings"
+path = "src/bin/avyx-settings.rs"
+
 [dependencies]
 avyx-core.workspace = true
 avyx-ui.workspace = true

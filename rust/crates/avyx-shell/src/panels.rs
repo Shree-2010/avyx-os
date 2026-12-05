@@ -592,6 +592,7 @@ pub fn notifications(btn: &gtk::Button, notes: crate::notify::Notifications) -> 
         sw.connect_state_set(move |_, s| {
             if !updating.get() {
                 notes.set_dnd(s);
+                avyx_core::config::settings().lock().unwrap().set("dnd", serde_json::json!(s));
             }
             glib::Propagation::Proceed
         });

@@ -279,3 +279,19 @@ passwordentry.lock-entry, .lock-entry { background: rgba(255,255,255,0.14); bord
     padding: @8@px @16@px; color: #fff; }
 .lock-msg { font-size: @13@px; color: #ff9a8f; min-height: @18@px; }
 .note-pop { background: rgba(26,20,40,0.94); border: 1px solid rgba(255,255,255,0.12); border-radius: @14@px; }
+
+/* ---------------------------------------------------------------- settings */
+.set-page { padding: @10@px @30@px @26@px; }
+.set-title { font-size: @24@px; font-weight: 700; margin-bottom: @6@px; }
+.set-head { font-size: @12@px; font-weight: 700; letter-spacing: @1@px; color: rgba(246,241,255,0.62); margin: @16@px @4@px @4@px; }
+.set-card { background: rgba(255,255,255,0.055); border: 1px solid rgba(255,255,255,0.09); border-radius: @13@px; }
+.set-row { padding: @11@px @16@px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.set-row:last-child { border-bottom: none; }
+.set-name { font-size: @14@px; font-weight: 600; }
+.set-hint { font-size: @12@px; color: rgba(246,241,255,0.6); }
+.set-ok { color: #7be0a0; }
+.set-warn { color: #ffb15c; }
+.set-bad { color: #ff8a7a; }
+.wall-pick { all: unset; border-radius: @10@px; padding: @3@px; }
+.wall-pick:hover { background: rgba(255,255,255,0.12); }
+.wall-pick.sel { background: rgba(255,150,40,0.75); }

@@ -3,6 +3,8 @@ use avyx_core::config::px;
 use gtk::glib;
 use gtk::prelude::*;
 
+pub mod settings;
+
 
 /// Starts a GTK application with the AVYX theme and a window with the AVYX header bar (close / minimise / maximise
 /// circles on the left). `build` fills the window and returns its content.

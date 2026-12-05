@@ -36,8 +36,9 @@ fn gfx_profile() -> &'static str {
 }
 
 fn main() {
+    let conf_dir = avyx_core::labwc_conf::generate();
     let mut cmd = Command::new("labwc");
-    cmd.arg("-C").arg("/usr/share/avyx/labwc");
+    cmd.arg("-C").arg(&conf_dir);
     let envs: &[(&str, &str)] = &[
         ("XDG_SESSION_TYPE", "wayland"),
         ("XDG_CURRENT_DESKTOP", "AVYX"),
@@ -73,6 +74,14 @@ fn main() {
             }
         }
     }
+    // keyboard layout chosen in Settings (per user) overrides the system one
+    {
+        let st = avyx_core::config::settings().lock().unwrap();
+        if let Some(l) = st.get_str("kb_layout").filter(|l| l.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == ',')) {
+            cmd.env("XKB_DEFAULT_LAYOUT", l);
+            cmd.env_remove("XKB_DEFAULT_VARIANT");
+        }
+    }
     let home = std::env::var("HOME").unwrap_or_default();
     let _ = fs::create_dir_all(format!("{home}/.cache"));
     let _ = fs::create_dir_all(format!("{home}/.config/avyx"));
@@ -105,7 +114,7 @@ fn main() {
         cmd.exec()
     } else {
         let mut c = Command::new("dbus-run-session");
-        c.arg("--").arg("labwc").arg("-C").arg("/usr/share/avyx/labwc");
+        c.arg("--").arg("labwc").arg("-C").arg(&conf_dir);
         for (k, v) in cmd.get_envs() {
             if let Some(v) = v {
                 c.env(k, v);

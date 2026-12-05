@@ -1,0 +1,239 @@
+//! Wallpaper & Appearance, Personalization, Notifications, Applications and Dock pages.
+use super::{ui, Ctx};
+use avyx_core::apps;
+use avyx_core::config::{data_dir, px, settings, spawn, wallpaper_path};
+use avyx_ui::widgets::label;
+use gtk::gio;
+use gtk::prelude::*;
+use std::cell::RefCell;
+use std::path::PathBuf;
+use std::rc::Rc;
+
+fn reload_shell() {
+    spawn(&["avyx-ctl", "reload"]);
+}
+
+pub fn set_bool(key: &str, v: bool) {
+    settings().lock().unwrap().set(key, serde_json::json!(v));
+    reload_shell();
+}
+
+fn is_picture(p: &std::path::Path) -> bool {
+    p.extension().and_then(|e| e.to_str()).map(|e| matches!(e.to_lowercase().as_str(), "jpg" | "jpeg" | "png" | "webp")).unwrap_or(false)
+}
+
+pub fn wallpaper(ctx: &Rc<Ctx>) -> gtk::Widget {
+    let p = ui::page("Wallpaper & Appearance");
+    p.append(&ui::head("Wallpaper"));
+    let mut files: Vec<PathBuf> = std::fs::read_dir(data_dir().join("wallpapers")).map(|rd| rd.flatten().map(|e| e.path()).filter(|p| is_picture(p)).collect()).unwrap_or_default();
+    files.sort();
+    let current = wallpaper_path();
+    let flow = gtk::FlowBox::new();
+    flow.set_selection_mode(gtk::SelectionMode::None);
+    flow.set_max_children_per_line(4);
+    flow.set_column_spacing(px(10) as u32);
+    flow.set_row_spacing(px(10) as u32);
+    flow.set_homogeneous(true);
+    let buttons: Rc<RefCell<Vec<(PathBuf, gtk::Button)>>> = Rc::new(RefCell::new(Vec::new()));
+
+    let choose: Rc<dyn Fn(PathBuf)> = {
+        let buttons = buttons.clone();
+        Rc::new(move |path: PathBuf| {
+            settings().lock().unwrap().set("wallpaper", serde_json::json!(path.to_string_lossy()));
+            for (bp, b) in buttons.borrow().iter() {
+                if *bp == path {
+                    b.add_css_class("sel");
+                } else {
+                    b.remove_css_class("sel");
+                }
+            }
+            reload_shell();
+        })
+    };
+    let (tw, th) = (px(150), px(94));
+    for f in &files {
+        let b = gtk::Button::new();
+        b.add_css_class("wall-pick");
+        if Some(f) == current.as_ref() {
+            b.add_css_class("sel");
+        }
+        // decoded at thumbnail size, so many wallpapers do not cost much memory
+        match gtk::gdk_pixbuf::Pixbuf::from_file_at_scale(f, tw * 2, th * 2, true) {
+            Ok(pb) => {
+                let pic = gtk::Picture::for_paintable(&gtk::gdk::Texture::for_pixbuf(&pb));
+                pic.set_content_fit(gtk::ContentFit::Cover);
+                pic.set_size_request(tw, th);
+                pic.set_can_shrink(true);
+                b.set_child(Some(&pic));
+            }
+            Err(_) => b.set_child(Some(&label(&f.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default(), ""))),
+        }
+        let (ch, fp) = (choose.clone(), f.clone());
+        b.connect_clicked(move |_| ch(fp.clone()));
+        flow.append(&b);
+        buttons.borrow_mut().push((f.clone(), b));
+    }
+    p.append(&flow);
+
+    let own = crate::button("Choose your own picture…", "");
+    own.set_halign(gtk::Align::Start);
+    own.set_margin_top(px(8));
+    let (ctx2, ch) = (ctx.clone(), choose.clone());
+    own.connect_clicked(move |_| {
+        let dlg = gtk::FileDialog::new();
+        dlg.set_title("Choose a wallpaper");
+        let f = gtk::FileFilter::new();
+        f.set_name(Some("Pictures"));
+        f.add_mime_type("image/*");
+        let fl = gio::ListStore::new::<gtk::FileFilter>();
+        fl.append(&f);
+        dlg.set_filters(Some(&fl));
+        let ch = ch.clone();
+        dlg.open(Some(&ctx2.win), gio::Cancellable::NONE, move |r| {
+            if let Some(path) = r.ok().and_then(|f| f.path()) {
+                ch(path);
+            }
+        });
+    });
+    p.append(&own);
+
+    p.append(&ui::head("Appearance"));
+    let c = ui::card();
+    c.append(&ui::value_row("Style", "AVYX Dark (the only style in this version)"));
+    p.append(&c);
+    p.upcast()
+}
+
+pub fn personalization(_ctx: &Rc<Ctx>) -> gtk::Widget {
+    let p = ui::page("Personalization");
+    p.append(&ui::head("Lock screen"));
+    let c = ui::card();
+    let on = settings().lock().unwrap().get_bool("lock_at_start", true);
+    c.append(&ui::switch_row("Ask for the password when the desktop starts", "Shows the lock screen right after sign-in. Keep this on when the computer signs in automatically.", on, |v| set_bool("lock_at_start", v)));
+    p.append(&c);
+
+    p.append(&ui::head("Reset"));
+    let c = ui::card();
+    let b = crate::button("Reset", "danger");
+    b.connect_clicked(|_| {
+        {
+            let mut s = settings().lock().unwrap();
+            for k in ["wallpaper", "ui_scale", "magnify", "clock24", "lock_at_start", "dnd", "dock_pinned"] {
+                s.remove(k);
+            }
+        }
+        reload_shell();
+    });
+    c.append(&ui::row("Reset personalization", "Wallpaper, dock, clock format, notifications mode and interface size go back to the defaults. Your files and accounts are not touched.", Some(b.upcast_ref())));
+    p.append(&c);
+    p.upcast()
+}
+
+pub fn notifications(_ctx: &Rc<Ctx>) -> gtk::Widget {
+    let p = ui::page("Notifications");
+    let c = ui::card();
+    let on = settings().lock().unwrap().get_bool("dnd", false);
+    c.append(&ui::switch_row("Do Not Disturb", "Notifications are collected in the notification panel but do not pop up.", on, |v| set_bool("dnd", v)));
+    p.append(&c);
+    p.upcast()
+}
+
+fn pretty(ai: &gio::AppInfo) -> String {
+    ai.display_name().to_string()
+}
+
+pub fn applications(_ctx: &Rc<Ctx>) -> gtk::Widget {
+    let p = ui::page("Applications");
+    p.append(&ui::head("Default applications"));
+    let c = ui::card();
+    let kinds: &[(&str, &[&str])] = &[
+        ("Web browser", &["x-scheme-handler/https", "x-scheme-handler/http", "text/html"]),
+        ("Folders", &["inode/directory"]),
+        ("Text files", &["text/plain", "text/markdown", "application/json"]),
+        ("Pictures", &["image/png", "image/jpeg", "image/gif", "image/svg+xml", "image/webp"]),
+        ("Videos", &["video/mp4", "video/x-matroska", "video/webm"]),
+        ("Music", &["audio/mpeg", "audio/flac", "audio/ogg"]),
+    ];
+    for (name, mimes) in kinds {
+        let apps = gio::AppInfo::recommended_for_type(mimes[0]);
+        if apps.is_empty() {
+            c.append(&ui::value_row(name, "no application installed"));
+            continue;
+        }
+        let names: Vec<String> = apps.iter().map(pretty).collect();
+        let refs: Vec<&str> = names.iter().map(|s| s.as_str()).collect();
+        let cur = gio::AppInfo::default_for_type(mimes[0], false).and_then(|d| apps.iter().position(|a| a.id() == d.id())).unwrap_or(0) as u32;
+        let mimes: Vec<String> = mimes.iter().map(|m| m.to_string()).collect();
+        let apps2 = apps.clone();
+        let d = ui::dropdown(&refs, cur, move |i| {
+            if let Some(app) = apps2.get(i as usize) {
+                for m in &mimes {
+                    let _ = app.set_as_default_for_type(m);
+                }
+            }
+        });
+        c.append(&ui::row(name, "", Some(d.upcast_ref())));
+    }
+    p.append(&c);
+
+    p.append(&ui::head("Installed"));
+    let c = ui::card();
+    let all = avyx_ui::catalog::all_apps();
+    c.append(&ui::value_row("Applications", &format!("{} installed", all.len())));
+    p.append(&c);
+    p.append(&ui::note("To add or remove applications, open the Store."));
+    p.upcast()
+}
+
+pub fn dock(_ctx: &Rc<Ctx>) -> gtk::Widget {
+    let p = ui::page("Dock & Taskbar");
+    p.append(&ui::head("Dock"));
+    let c = ui::card();
+    let on = settings().lock().unwrap().get_bool("magnify", true);
+    c.append(&ui::switch_row("Magnify icons under the pointer", "", on, |v| set_bool("magnify", v)));
+    p.append(&c);
+
+    p.append(&ui::head("Pinned applications"));
+    let holder = ui::card();
+    let fill: Rc<RefCell<Option<Rc<dyn Fn()>>>> = Rc::new(RefCell::new(None));
+    let f: Rc<dyn Fn()> = {
+        let (holder, fill) = (holder.clone(), fill.clone());
+        Rc::new(move || {
+            while let Some(c) = holder.first_child() {
+                holder.remove(&c);
+            }
+            let pinned: Vec<String> = settings().lock().unwrap().get_list("dock_pinned").unwrap_or_else(|| {
+                let mut v = vec!["launcher".to_string()];
+                v.extend(apps::DEFAULT_DOCK.iter().map(|s| s.to_string()));
+                v
+            });
+            for id in pinned.iter().filter(|i| i.as_str() != "launcher" && i.as_str() != "|") {
+                let name = avyx_ui::catalog::find(id).map(|e| e.name.clone()).unwrap_or_else(|| id.clone());
+                let b = crate::button("Unpin", "");
+                let (id2, fill, pinned2) = (id.clone(), fill.clone(), pinned.clone());
+                b.connect_clicked(move |_| {
+                    let v: Vec<serde_json::Value> = pinned2.iter().filter(|x| **x != id2).map(|x| serde_json::json!(x)).collect();
+                    settings().lock().unwrap().set("dock_pinned", serde_json::Value::Array(v));
+                    reload_shell();
+                    if let Some(f) = fill.borrow().as_ref() {
+                        f();
+                    }
+                });
+                holder.append(&ui::row(&name, "", Some(b.upcast_ref())));
+            }
+        })
+    };
+    *fill.borrow_mut() = Some(f.clone());
+    f();
+    p.append(&holder);
+    p.append(&ui::note("Right-click an icon in the dock to pin it, or drag icons to change their order."));
+    let reset = crate::button("Restore the default dock", "");
+    reset.set_halign(gtk::Align::Start);
+    reset.connect_clicked(move |_| {
+        settings().lock().unwrap().remove("dock_pinned");
+        reload_shell();
+        f();
+    });
+    p.append(&reset);
+    p.upcast()
+}

@@ -126,3 +126,5 @@ nftables
 apparmor
 apparmor-profiles
 libpam-modules
+wlr-randr
+systemd-timesyncd

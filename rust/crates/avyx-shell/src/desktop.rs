@@ -6,6 +6,7 @@ use avyx_ui::widgets::{menu_popover, mi};
 
 pub struct Desktop {
     pub win: gtk::Window,
+    pic: gtk::Picture,
 }
 
 impl Desktop {
@@ -44,6 +45,14 @@ impl Desktop {
         });
         pic.add_controller(click);
         win.present();
-        Desktop { win }
+        Desktop { win, pic }
+    }
+
+    /// Shows the wallpaper chosen in Settings (the settings file has been re-read before this is called).
+    pub fn reload_wallpaper(&self) {
+        match config::wallpaper_path() {
+            Some(p) => self.pic.set_filename(Some(p)),
+            None => self.pic.set_paintable(None::<&gtk::gdk::Paintable>),
+        }
     }
 }
