@@ -1,0 +1,33 @@
+# AVYX OS GRUB theme: the supplied boot artwork as background, the entries below the logo.
+title-text: ""
+desktop-color: "#000000"
+desktop-image: "avyx-bg.png"
+desktop-image-scale-method: "padding"
+terminal-font: "Inter Regular 24"
+
++ boot_menu {
+    left = 31%
+    width = 38%
+    top = 66%
+    height = 22%
+    item_font = "Inter Regular 24"
+    selected_item_font = "Inter SemiBold 24"
+    item_color = "#a8a8a8"
+    selected_item_color = "#ffffff"
+    selected_item_pixmap_style = "avyx-sel_*.png"
+    item_height = 44
+    item_padding = 14
+    item_spacing = 8
+    scrollbar = false
+}
+
++ label {
+    id = "__timeout__"
+    left = 0
+    width = 100%
+    top = 91%
+    align = "center"
+    font = "Inter Regular 24"
+    color = "#909090"
+    text = "Starting AVYX OS in %d s"
+}

@@ -1,0 +1,57 @@
+#!/bin/sh
+# CI only. In the QEMU test the virtual machine's DMI product serial is "AVYX-CI-INSTALL-<username>";
+# then this installs AVYX OS unattended onto the first eligible disk and powers off.
+# On real hardware the serial never matches, so this does nothing.
+serial="$(cat /sys/class/dmi/id/product_serial 2>/dev/null)"
+case "$serial" in
+    AVYX-CI-INSTALL-*) ;;
+    *) exit 0 ;;
+esac
+user="${serial#AVYX-CI-INSTALL-}"
+mkdir -p /run/avyx
+chmod 666 /dev/ttyS1 2>/dev/null
+M() { echo "AVYX_MARK $*" > /dev/ttyS1 2>/dev/null; }
+
+M install_start "user=$user firmware=$([ -d /sys/firmware/efi ] && echo uefi || echo bios)"
+disk=""
+i=0
+while [ $i -lt 40 ]; do
+    disk="$(avyx-install --pick-disk 2>/dev/null)"
+    [ -n "$disk" ] && break
+    i=$((i+1)); sleep 1
+done
+if [ -z "$disk" ]; then
+    M install_failed "no eligible disk found"
+    lsblk 2>&1 | while read -r l; do M install_log "$l"; done
+    sleep 2; systemctl poweroff; exit 1
+fi
+M install_disk "$disk"
+
+printf '{"disk":"%s","username":"%s","fullname":"CI User","password":"avyx-ci-pass","hostname":"avyx-ci","timezone":"Asia/Kolkata","keyboard":"us","autologin":true,"extra_cmdline":"console=ttyS0,115200"}' "$disk" "$user" > /run/avyx/install.json
+: > /run/avyx/install.out
+rm -f /run/avyx/install.finished
+(
+    last=0
+    while [ ! -e /run/avyx/install.finished ]; do
+        n=$(wc -l < /run/avyx/install.out)
+        if [ "$n" -gt "$last" ]; then
+            sed -n "$((last+1)),${n}p" /run/avyx/install.out | while read -r l; do M install_log "$l"; done
+            last=$n
+        fi
+        sleep 2
+    done
+) &
+avyx-install --run < /run/avyx/install.json > /run/avyx/install.out 2>&1
+rc=$?
+touch /run/avyx/install.finished
+sleep 3
+if [ $rc -eq 0 ]; then
+    M install_done
+else
+    M install_failed "rc=$rc $(tail -n 3 /run/avyx/install.out | tr '\n' ' ')"
+    tail -n 80 /tmp/avyx-install.log 2>/dev/null | while read -r l; do M install_logfile "$l"; done
+fi
+sync
+sleep 2
+systemctl poweroff
+exit $rc

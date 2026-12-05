@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""avyx-security-audit - measure the security settings of THIS running system. Nothing here is assumed: every value is
+read from the kernel, the file system or the firewall.
+
+  avyx-security-audit            human readable report
+  avyx-security-audit --marks    one "key=value ..." line per topic (what CI puts into the release notes)
+"""
+import glob
+import os
+import struct
+import subprocess
+import sys
+
+SYSCTL = [
+    ("kernel.kptr_restrict", "2"), ("kernel.dmesg_restrict", "1"), ("kernel.unprivileged_bpf_disabled", "1|2"),
+    ("net.core.bpf_jit_harden", "2"), ("kernel.yama.ptrace_scope", "1"), ("kernel.randomize_va_space", "2"),
+    ("kernel.kexec_load_disabled", "1"), ("fs.suid_dumpable", "0"), ("fs.protected_hardlinks", "1"),
+    ("fs.protected_symlinks", "1"), ("fs.protected_fifos", "2"), ("fs.protected_regular", "2"),
+    ("net.ipv4.tcp_syncookies", "1"), ("net.ipv4.conf.all.accept_redirects", "0"),
+    ("net.ipv4.conf.all.send_redirects", "0"), ("net.ipv4.conf.all.accept_source_route", "0"),
+    ("net.ipv6.conf.all.accept_redirects", "0"), ("net.ipv4.conf.all.rp_filter", "2"),
+]
+
+
+def run(cmd, timeout=20):
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout).stdout
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def sysctl_value(key):
+    try:
+        with open("/proc/sys/" + key.replace(".", "/")) as f:
+            return f.read().strip()
+    except OSError:
+        return None
+
+
+def audit_sysctl():
+    ok, bad = 0, []
+    for key, want in SYSCTL:
+        got = sysctl_value(key)
+        if got in want.split("|"):
+            ok += 1
+        else:
+            bad.append("%s=%s(want %s)" % (key, got if got is not None else "missing", want))
+    return ok, len(SYSCTL), bad
+
+
+def audit_firewall():
+    out = run(["/usr/sbin/nft", "list", "ruleset"])
+    return {"loaded": "table inet avyx_filter" in out, "input_policy_drop": "hook input priority filter; policy drop" in out,
+            "forward_policy_drop": "hook forward priority filter; policy drop" in out}
+
+
+def audit_listeners():
+    """TCP/UDP sockets that accept connections from other machines (not bound to loopback)."""
+    out = run(["ss", "-H", "-tulnp"]) or run(["ss", "-H", "-tuln"])
+    found = []
+    for ln in out.splitlines():
+        p = ln.split()
+        if len(p) < 5:
+            continue
+        local = p[4]
+        host = local.rsplit(":", 1)[0].strip("[]")
+        if host in ("127.0.0.1", "::1") or host.startswith("127."):
+            continue
+        # firewall: an unconnected UDP socket on a port that is dropped is not reachable; still list it, honestly
+        found.append("%s %s %s" % (p[0], local, p[-1] if "users:" in p[-1] else ""))
+    return found
+
+
+def audit_suid():
+    out = run(["find", "/usr", "/bin", "/sbin", "/opt", "-xdev", "-type", "f", "(", "-perm", "-4000", "-o", "-perm", "-2000", ")"], 60)
+    return sorted(set(x for x in out.split("\n") if x))
+
+
+def audit_hashes():
+    """Hash type of the password of every real account: $6$ = SHA-512, $y$ = yescrypt, '' = no password (live user)."""
+    uids = set()
+    try:
+        with open("/etc/passwd") as f:
+            for ln in f:
+                p = ln.split(":")
+                if len(p) > 2 and p[2].isdigit() and 1000 <= int(p[2]) < 60000:
+                    uids.add(p[0])
+        res = []
+        with open("/etc/shadow") as f:
+            for ln in f:
+                p = ln.split(":")
+                if p[0] in uids:
+                    h = p[1]
+                    res.append("%s:%s" % (p[0], "none" if h == "" else (h.split("$")[1] if h.startswith("$") else "locked")))
+        return res
+    except OSError:
+        return []
+
+
+def audit_accounts():
+    root_locked = False
+    try:
+        with open("/etc/shadow") as f:
+            for ln in f:
+                p = ln.split(":")
+                if p[0] == "root":
+                    root_locked = p[1] in ("*", "!", "!!", "") and p[1] != ""
+    except OSError:
+        pass
+    return root_locked, os.path.exists("/usr/sbin/sshd") or os.path.exists("/usr/bin/sshd") or os.path.exists("/usr/sbin/dropbear")
+
+
+# ---------------------------------------------------------------- ELF
+PT_INTERP, PT_DYNAMIC, PT_GNU_STACK, PT_GNU_RELRO = 3, 2, 0x6474E551, 0x6474E552
+
+
+def elf_info(path):
+    """None if not a 64-bit little-endian ELF executable/library, else a dict of protections."""
+    try:
+        with open(path, "rb") as f:
+            h = f.read(64)
+            if len(h) < 64 or h[:4] != b"\x7fELF" or h[4] != 2 or h[5] != 1:
+                return None
+            e_type = struct.unpack_from("<H", h, 16)[0]
+            if e_type not in (2, 3):
+                return None
+            e_phoff, e_shoff = struct.unpack_from("<QQ", h, 32)[0], struct.unpack_from("<Q", h, 40)[0]
+            e_phentsize, e_phnum = struct.unpack_from("<HH", h, 54)
+            e_shentsize, e_shnum = struct.unpack_from("<HH", h, 58)
+            f.seek(e_phoff)
+            ph = f.read(e_phentsize * e_phnum)
+            has_interp = relro = False
+            nx = False
+            dyn = None
+            for i in range(e_phnum):
+                p_type, p_flags, p_off, _va, _pa, p_filesz = struct.unpack_from("<IIQQQQ", ph, i * e_phentsize)
+                if p_type == PT_INTERP:
+                    has_interp = True
+                elif p_type == PT_GNU_RELRO:
+                    relro = True
+                elif p_type == PT_GNU_STACK:
+                    nx = not (p_flags & 1)
+                elif p_type == PT_DYNAMIC:
+                    dyn = (p_off, p_filesz)
+            now = pie_flag = False
+            if dyn:
+                f.seek(dyn[0])
+                d = f.read(min(dyn[1], 65536))
+                for i in range(0, len(d) - 15, 16):
+                    tag, val = struct.unpack_from("<qQ", d, i)
+                    if tag == 0:
+                        break
+                    if tag == 24:
+                        now = True
+                    elif tag == 30 and val & 8:
+                        now = True
+                    elif tag == 0x6FFFFFFB:
+                        if val & 1:
+                            now = True
+                        if val & 0x08000000:
+                            pie_flag = True
+            canary = None
+            if e_shoff and e_shnum:
+                f.seek(e_shoff)
+                sh = f.read(e_shentsize * e_shnum)
+                canary = False
+                for i in range(e_shnum):
+                    s_type = struct.unpack_from("<I", sh, i * e_shentsize + 4)[0]
+                    if s_type != 11:            # SHT_DYNSYM
+                        continue
+                    s_off, s_size, s_link = struct.unpack_from("<QQI", sh, i * e_shentsize + 24)
+                    st_off, st_size = struct.unpack_from("<QQ", sh, s_link * e_shentsize + 24)
+                    f.seek(st_off)
+                    strtab = f.read(min(st_size, 4 << 20))
+                    canary = b"__stack_chk_fail\0" in strtab
+                    break
+        exe = has_interp or pie_flag
+        return {"exe": exe, "pie": e_type == 3 and exe, "relro": relro, "full_relro": relro and now, "nx": nx, "canary": canary}
+    except (OSError, struct.error):
+        return None
+
+
+def audit_elf():
+    roots = ["/usr/bin", "/usr/sbin", "/usr/libexec", "/usr/lib", "/opt"]
+    n = {"files": 0, "exe": 0, "pie": 0, "full_relro": 0, "nx": 0, "canary": 0, "canary_known": 0}
+    worst = []
+    seen = set()
+    for r in roots:
+        for dp, _dn, fn in os.walk(r):
+            for name in fn:
+                p = os.path.join(dp, name)
+                if os.path.islink(p) or not os.path.isfile(p):
+                    continue
+                try:
+                    st = os.stat(p)
+                except OSError:
+                    continue
+                if (st.st_dev, st.st_ino) in seen or st.st_size < 64:
+                    continue
+                seen.add((st.st_dev, st.st_ino))
+                if name.endswith((".py", ".pyc", ".png", ".svg", ".txt", ".h", ".json", ".xml", ".gz", ".mo", ".ttf", ".otf", ".pak")):
+                    continue
+                info = elf_info(p)
+                if info is None:
+                    continue
+                n["files"] += 1
+                if info["nx"]:
+                    n["nx"] += 1
+                if info["canary"] is not None:
+                    n["canary_known"] += 1
+                    n["canary"] += 1 if info["canary"] else 0
+                if info["exe"]:
+                    n["exe"] += 1
+                    n["pie"] += 1 if info["pie"] else 0
+                    n["full_relro"] += 1 if info["full_relro"] else 0
+                    if not (info["pie"] and info["full_relro"] and info["nx"]):
+                        worst.append("%s%s%s%s" % (p, "" if info["pie"] else " no-PIE", "" if info["full_relro"] else " no-full-RELRO",
+                                                   "" if info["nx"] else " executable-stack"))
+    return n, worst
+
+
+def main():
+    marks = "--marks" in sys.argv
+    out = []
+
+    def say(key, text, human=None):
+        out.append((key, text, human or text))
+
+    ok, total, bad = audit_sysctl()
+    say("security_sysctl", "ok=%d total=%d%s" % (ok, total, (" bad=" + ",".join(bad)) if bad else ""))
+    fw = audit_firewall()
+    say("security_firewall", " ".join("%s=%s" % (k, int(v)) for k, v in fw.items()))
+    lis = audit_listeners()
+    say("security_listeners", "count=%d %s" % (len(lis), "; ".join(lis[:8])))
+    suid = audit_suid()
+    say("security_suid", "count=%d %s" % (len(suid), " ".join(suid[:12])))
+    root_locked, sshd = audit_accounts()
+    say("security_accounts", "root_locked=%d ssh_server_installed=%d password_hash=%s" % (int(root_locked), int(sshd), ",".join(audit_hashes()) or "n/a"))
+    n, worst = audit_elf()
+    say("security_elf", "files=%d programs=%d pie=%d full_relro=%d nx=%d stack_canary=%d/%d" %
+        (n["files"], n["exe"], n["pie"], n["full_relro"], n["nx"], n["canary"], n["canary_known"]))
+    for key, text, human in out:
+        print("%s %s" % (key, text) if marks else "%-20s %s" % (key, text))
+    if not marks:
+        if worst:
+            print("\nPrograms missing PIE / full RELRO / NX (%d):" % len(worst))
+            for w in worst[:40]:
+                print("  " + w)
+        if bad:
+            print("\nSettings that differ: " + ", ".join(bad))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

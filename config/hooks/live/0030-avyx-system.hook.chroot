@@ -20,7 +20,7 @@ echo Asia/Kolkata > /etc/timezone
 
 systemctl set-default multi-user.target
 for u in NetworkManager.service bluetooth.service zramswap.service earlyoom.service avyx-firewall.service \
-         avyx-boot-marker.service avyx-autoinstall.service avyx-update.timer apparmor.service; do
+         avyx-boot-marker.service avyx-autoinstall.service avyx-update.timer apparmor.service avyx-apparmor.service; do
   systemctl enable "$u" 2>&1 || echo "WARN: could not enable $u"
 done
 # no package timers that wake the disk on a live system; the AVYX update timer replaces them
