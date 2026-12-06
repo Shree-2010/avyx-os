@@ -1,9 +1,9 @@
 name: glass-lab
 
-# EXPERIMENT, not part of the ISO build. Builds a pinned labwc fork that renders a live backdrop blur and a refractive
-# "liquid" material in the compositor (wlroots 0.20 + SceneFX), runs a small test client against it in a headless Wayland
-# session and publishes screenshots plus measurements to the ci-glass branch. Purpose: prove (or disprove) with evidence that
-# real live glass is possible, before anyone changes the compositor of the AVYX image.
+# EXPERIMENT, not part of the ISO build. Builds a pinned labwc fork (wlroots 0.20 + SceneFX) that renders a compositor-side
+# "liquid" glass material, loads an original AVYX refraction-only shader into it, runs a test client in a headless Wayland session
+# on a software GL device and publishes screenshots plus measurements to the ci-glass branch.
+# Purpose: prove (or disprove) with evidence that refraction without blur works, before the compositor of the AVYX image is touched.
 
 on:
   workflow_dispatch:
@@ -13,58 +13,36 @@ on:
 permissions:
   contents: write
 
-env:
-  LABWC_FORK: https://github.com/singularityos-lab/labwc.git
-  LABWC_REV: 56dbcff215f2af31afb9331e9523e2e2959dbcaa
-
 jobs:
   lab:
     runs-on: ubuntu-24.04
-    container: debian:testing
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
-      - name: Base packages
-        run: |
-          apt-get update
-          apt-get install -y --no-install-recommends git ca-certificates
       - uses: actions/checkout@v4
-      - name: Build dependencies
+
+      - name: A virtual DRM device (render node) for the software renderer
         run: |
-          apt-get install -y --no-install-recommends \
-            gcc g++ meson ninja-build pkgconf cmake scdoc gettext \
-            libwayland-dev libwayland-bin wayland-protocols libxkbcommon-dev libinput-dev libdrm-dev libgbm-dev \
-            libpixman-1-dev libegl-dev libgles-dev libseat-dev libudev-dev libdisplay-info-dev libliftoff-dev hwdata \
-            libxml2-dev liblzma-dev libglib2.0-dev libcairo2-dev libpango1.0-dev libpng-dev librsvg2-dev libsfdo-dev \
-            libgl1-mesa-dri libegl1 libgles2 mesa-libgallium \
-            grim wtype python3 python3-pil
-      - name: Build the compositor (pinned fork)
-        run: |
-          git clone "$LABWC_FORK" /tmp/lw
-          git -C /tmp/lw checkout "$LABWC_REV"
-          meson setup /tmp/lw/build /tmp/lw -Dxwayland=disabled -Dman-pages=disabled -Dnls=disabled -Dlabnag=disabled \
-            -Dsystemd-session=disabled --prefix=/usr/local
-          ninja -C /tmp/lw/build
-          ninja -C /tmp/lw/build install
-          labwc --version
-      - name: Build the test client
-        run: |
-          mkdir -p /tmp/cb && cd /tmp/cb
-          P=/tmp/lw/protocols
-          for x in singularity-blur-unstable-v1 wlr-layer-shell-unstable-v1; do
-            wayland-scanner client-header "$P/$x.xml" "$x-client-protocol.h"
-            wayland-scanner private-code "$P/$x.xml" "$x-protocol.c"
-          done
-          X=/usr/share/wayland-protocols/stable/xdg-shell/xdg-shell.xml
-          wayland-scanner client-header $X xdg-shell-client-protocol.h
-          wayland-scanner private-code $X xdg-shell-protocol.c
-          gcc -O2 -o /usr/local/bin/glass_client "$GITHUB_WORKSPACE/tools/glass_lab/glass_client.c" ./*-protocol.c -I. \
-            $(pkg-config --cflags --libs wayland-client) -lm
-      - name: Run the glass lab
+          mkdir -p out
+          {
+            echo "kernel: $(uname -r)"
+            echo "--- /dev/dri before"; ls -l /dev/dri 2>&1 || true
+            sudo modprobe vgem 2>&1 || {
+              echo "modprobe vgem failed, trying the extra modules package"
+              sudo apt-get update -qq && sudo apt-get install -y -qq "linux-modules-extra-$(uname -r)" 2>&1 | tail -3
+              sudo modprobe vgem 2>&1 || true
+            }
+            echo "--- lsmod"; lsmod | grep -E "vgem|drm" || true
+            echo "--- /dev/dri after"; ls -l /dev/dri 2>&1 || true
+          } 2>&1 | tee out/probe.txt
+          sudo chmod 666 /dev/dri/* 2>/dev/null || true
+
+      - name: Build the compositor and run the lab (Debian 13 container)
         id: lab
         continue-on-error: true
         run: |
-          mkdir -p out
-          bash tools/glass_lab/run_lab.sh out
+          docker run --rm --privileged -v /dev:/dev -v "$PWD":/work -w /work debian:trixie \
+            bash /work/tools/glass_lab/in_container.sh /work/out 2>&1 | tee out/lab-console.log
+
       - name: Publish evidence to ci-glass
         if: always()
         env:
@@ -73,16 +51,9 @@ jobs:
           set +e
           ev="$(mktemp -d)"
           cp -r out/* "$ev/" 2>/dev/null
-          echo "run ${{ github.run_number }} commit ${{ github.sha }} fork $LABWC_REV at $(date -u +%FT%TZ)" > "$ev/RUN.txt"
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          echo "run ${{ github.run_number }} commit ${{ github.sha }} at $(date -u +%FT%TZ)" > "$ev/RUN.txt"
           cd "$ev" && git init -q -b ci-glass \
             && git config user.name "avyx-ci" && git config user.email "ci@avyx.invalid" \
             && git add -A && git commit -q -m "glass lab run ${{ github.run_number }}" \
             && git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-glass
           exit 0
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: glass-lab
-          path: out
-          retention-days: 7

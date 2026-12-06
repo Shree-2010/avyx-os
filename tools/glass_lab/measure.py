@@ -1,79 +1,129 @@
-"""Numbers for the glass lab screenshots. Output is plain text; PASS/FAIL lines are what the claims rest on."""
+"""Numbers for the glass lab screenshots (CI only). Plain-text output; the PASS/FAIL lines are what the claims rest on.
+
+For each compositor session the same translucent panel sits over the same busy window, once without an effect (baseline)
+and once with it. What is measured:
+  * no blur  : detail (edge energy) of the backdrop seen through the interior of the panel stays close to the baseline
+  * refraction: the pixels along the rim of the panel differ strongly from the baseline, the interior does not
+  * live     : moving the window behind the panel changes what is seen through it, and moving it back restores it
+  * crisp    : opaque content drawn on the glass is not touched
+"""
 import os
 import sys
 
-from PIL import Image, ImageChops, ImageFilter, ImageStat
+import numpy as np
+from PIL import Image
 
 out = sys.argv[1]
-W, H = 1280, 720                      # headless output default; the layer surface is centred
-GW, GH = 560, 240
-GX, GY = (W - GW) // 2, (H - GH) // 2
-PILL = (GX + GW // 2 - 90, GY + GH // 2 - 16, GX + GW // 2 + 90, GY + GH // 2 + 16)
-
-
-def load(n):
-    p = os.path.join(out, n + ".png")
-    if not os.path.exists(p):
-        return None
-    im = Image.open(p).convert("RGB")
-    return im.resize((W, H)) if im.size != (W, H) else im
-
-
-def region(im, box_inset=60):
-    """Inside of the glass panel without its rim and corners, and without the label pill."""
-    b = (GX + box_inset, GY + box_inset, GX + GW - box_inset, GY + GH - box_inset)
-    return im.crop(b), b
-
-
-def detail(im):
-    """Mean absolute gradient (edge energy) of the region above the label pill: blur lowers it."""
-    c = im.crop((GX + 60, GY + 40, GX + GW - 60, GY + 90)).convert("L")
-    dx = ImageChops.difference(c, c.transform(c.size, Image.AFFINE, (1, 0, 1, 0, 1, 0)))
-    dy = ImageChops.difference(c, c.transform(c.size, Image.AFFINE, (1, 0, 0, 0, 1, 1)))
-    return (ImageStat.Stat(dx).mean[0] + ImageStat.Stat(dy).mean[0]) / 2
-
-
-def diff(a, b):
-    ra, _ = region(a)
-    rb, _ = region(b)
-    return ImageStat.Stat(ImageChops.difference(ra, rb)).mean
-
-
 lines, ok_all = [], True
 
 
-def check(name, cond, detail_txt):
+def load(name):
+    p = os.path.join(out, name + ".png")
+    return np.asarray(Image.open(p).convert("RGB")).astype(np.float32) if os.path.exists(p) else None
+
+
+def lum(a):
+    return a @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+
+
+def check(name, cond, txt):
     global ok_all
     ok_all = ok_all and cond
-    lines.append("%s  %s  (%s)" % ("PASS" if cond else "FAIL", name, detail_txt))
+    lines.append("%s  %s  (%s)" % ("PASS" if cond else "FAIL", name, txt))
 
 
-none, blur, liquid = load("10-none"), load("10-blur"), load("10-liquid")
-moved, back = load("11-liquid-after-window-moved"), load("12-liquid-window-back")
-backdrop = load("00-backdrop-only")
-if None in (none, blur, liquid, backdrop):
-    print("FAIL  screenshots missing:", [n for n, v in (("10-none", none), ("10-blur", blur), ("10-liquid", liquid), ("00", backdrop)) if v is None])
-    sys.exit(0)
+def geometry(img, pw, ph):
+    h, w = img.shape[:2]
+    return (w - pw) // 2, (h - ph) // 2
 
-dn, db, dl = detail(none), detail(blur), detail(liquid)
-lines.append("edge energy above the label: none=%.2f blur=%.2f liquid=%.2f" % (dn, db, dl))
-check("the window behind is visible through the panel with no effect", dn > 3.0, "edge energy %.2f" % dn)
-check("blur removes detail of what is behind the panel", db < dn * 0.6, "blur %.2f vs none %.2f" % (db, dn))
-check("liquid material also reduces detail (blur under refraction)", dl < dn * 0.9, "liquid %.2f vs none %.2f" % (dl, dn))
-bg = ImageStat.Stat(blur.crop((GX + 60, GY + 40, GX + GW - 60, GY + 90))).mean
-check("colour of the window behind is still recognisable through the blur (not an opaque fill)", max(bg) - min(bg) > 15, "channel spread %.0f" % (max(bg) - min(bg)))
 
-if moved is not None:
-    d = diff(liquid, moved)
-    check("moving the window behind the glass changes what is seen through it (live backdrop)", max(d) > 8, "mean change per channel %s" % [round(x, 1) for x in d])
-else:
-    check("moved-window screenshot exists", False, "missing")
-if back is not None and moved is not None:
-    d2 = diff(liquid, back)
-    check("moving it back restores the view (the effect follows the backdrop both ways)", max(d2) < max(diff(liquid, moved)) * 0.4, "difference after return %s" % [round(x, 1) for x in d2])
+def sdf_inside(shape, gx, gy, pw, ph, r):
+    """Signed distance (negative inside) to the panel's rounded rectangle for every pixel."""
+    h, w = shape[:2]
+    ys, xs = np.mgrid[0:h, 0:w].astype(np.float32)
+    px, py = xs + 0.5 - (gx + pw / 2.0), ys + 0.5 - (gy + ph / 2.0)
+    qx, qy = np.abs(px) - pw / 2.0 + r, np.abs(py) - ph / 2.0 + r
+    return np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) - r
 
-pill = liquid.crop(PILL)
-ps = ImageStat.Stat(pill).stddev
-check("opaque content drawn on the glass stays crisp (label pill)", max(ps) < 12, "stddev %s" % [round(x, 1) for x in ps])
+
+def detail(a, mask):
+    g = lum(a)
+    gx = np.abs(np.diff(g, axis=1, append=g[:, -1:]))
+    gy = np.abs(np.diff(g, axis=0, append=g[-1:, :]))
+    return float(((gx + gy) / 2)[mask].mean())
+
+
+def mad(a, b, mask):
+    return float(np.abs(a - b)[mask].mean())
+
+
+def sheet(name, session, tags, gx, gy, pw, ph):
+    """Side by side crops (3x) of the given shots, for looking at."""
+    crops = []
+    for t in tags:
+        a = load("%s-%s" % (session, t))
+        if a is None:
+            return
+        c = Image.fromarray(a[gy - 24:gy + ph + 24, gx - 24:gx + pw + 24].astype(np.uint8))
+        crops.append(c)
+    w = sum(c.width for c in crops) + 8 * (len(crops) - 1)
+    im = Image.new("RGB", (w, crops[0].height), (0, 0, 0))
+    x = 0
+    for c in crops:
+        im.paste(c, (x, 0))
+        x += c.width + 8
+    im.save(os.path.join(out, name + ".png"))
+
+
+PW, PH, PR = 560, 240, 44
+for session in ("default", "avyx0", "avyx1"):
+    none, liq = load(session + "-panel-none"), load(session + "-panel-liquid")
+    lines.append("== session %s" % session)
+    if none is None or liq is None:
+        check("[%s] screenshots exist" % session, False, "panel-none or panel-liquid missing")
+        continue
+    gx, gy = geometry(none, PW, PH)
+    d = sdf_inside(none.shape, gx, gy, PW, PH, PR)
+    pill = (slice(gy + PH // 2 - 20, gy + PH // 2 + 20), slice(gx + PW // 2 - 94, gx + PW // 2 + 94))
+    interior = d < -60
+    interior[pill] = False
+    ring = (d < -3) & (d > -30)
+    ring[pill] = False
+
+    dn, dl = detail(none, interior), detail(liq, interior)
+    check("[%s] the window behind is visible through the panel (baseline)" % session, dn > 2.0, "detail %.2f" % dn)
+    if session == "default":
+        blur = load("default-panel-blur")
+        if blur is not None:
+            db = detail(blur, interior)
+            check("[default] blur mode removes detail (platform check, stock look)", db < dn * 0.6, "blur %.2f vs none %.2f" % (db, dn))
+        lines.append("stock liquid: interior detail %.2f vs baseline %.2f" % (dl, dn))
+    else:
+        check("[%s] no blur: the interior keeps its detail" % session, dl >= dn * 0.85, "liquid %.2f vs none %.2f" % (dl, dn))
+        di, de = mad(none, liq, interior), mad(none, liq, ring)
+        check("[%s] refraction: the rim differs from the baseline, the interior does not" % session,
+              de >= 6.0 and de >= 2.5 * max(di, 0.5), "rim change %.1f, interior change %.1f" % (de, di))
+        moved, back = load(session + "-panel-liquid-moved"), load(session + "-panel-liquid-back")
+        if moved is not None and back is not None:
+            dm = mad(liq, moved, interior | ring)
+            db2 = mad(liq, back, interior | ring)
+            check("[%s] live: moving the window behind the glass changes what is seen" % session, dm > 6.0, "change %.1f" % dm)
+            check("[%s] live: moving it back restores the view" % session, db2 < dm * 0.4, "after return %.1f" % db2)
+        else:
+            check("[%s] moved-window shots exist" % session, False, "missing")
+        ps = float(liq[pill].std(axis=(0, 1)).max())
+        check("[%s] opaque content on the glass stays crisp" % session, ps < 12, "stddev %.1f" % ps)
+    sheet("compare-" + session, session, ["panel-none", "panel-liquid"] + (["panel-blur"] if session == "default" else []), gx, gy, PW, PH)
+
+for session in ("avyx0", "avyx1"):
+    none, liq = load(session + "-dock-none"), load(session + "-dock-liquid")
+    if none is None or liq is None:
+        continue
+    gx, gy = geometry(none, 640, 84)
+    d = sdf_inside(none.shape, gx, gy, 640, 84, 28)
+    ring = (d < -2) & (d > -22)
+    lines.append("[%s] dock-shaped panel: rim change %.1f, interior change %.1f" % (session, mad(none, liq, ring), mad(none, liq, d < -30)))
+    sheet("compare-dock-" + session, session, ["dock-none", "dock-liquid"], gx, gy, 640, 84)
+
 lines.append("OVERALL: " + ("PASS" if ok_all else "FAIL"))
 print("\n".join(lines))

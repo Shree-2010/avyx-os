@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <core><windowAnimations>yes</windowAnimations></core>
+  <!-- AVYX glass: no blur. Almost no blur passes, colours of the backdrop untouched, refraction only. -->
+  <blur><passes>1</passes><radius>1</radius><noise>0</noise><brightness>1.0</brightness><contrast>1.0</contrast><saturation>1.0</saturation></blur>
+  <liquid><refraction>1.7</refraction><saturation>1.0</saturation><highlight>0.6</highlight></liquid>
+  <shaders><liquid>avyx-liquid.frag</liquid></shaders>
+  <keyboard>
+    <keybind key="W-1"><action name="MoveTo" x="120" y="140"/></keybind>
+    <keybind key="W-2"><action name="MoveTo" x="800" y="430"/></keybind>
+  </keyboard>
+  <windowRules>
+    <windowRule identifier="glasslab-back"><action name="MoveTo" x="120" y="140"/></windowRule>
+  </windowRules>
+</labwc_config>
