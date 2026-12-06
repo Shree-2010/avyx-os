@@ -21,6 +21,28 @@ echo "render nodes visible in the container:"; ls -l /dev/dri 2>&1 || true
 
 git clone -q "$LABWC_FORK" /tmp/lw
 git -C /tmp/lw checkout -q "$LABWC_REV"
+# LAB ONLY: the CI machine's virtual DRM device (vgem) has no hardware driver, so the software rasteriser must allocate its buffers
+# through the primary node; the compositor insists on a render node. Fetch the bundled SceneFX and let it accept the primary node.
+(cd /tmp/lw && meson subprojects download scenefx >/dev/null 2>&1 || true)
+U=/tmp/lw/subprojects/scenefx/render/fx_renderer/util.c
+if [ -f "$U" ]; then
+    sed -n 55,110p "$U" > "$OUT/scenefx-util-before.txt"
+    python3 - "$U" <<'PY'
+import re, sys
+p = sys.argv[1]
+lines = open(p).read().split("\n")
+for i, l in enumerate(lines):
+    if "is not a DRM render node" in l:
+        j = i
+        while j > 0 and not lines[j].lstrip().startswith("if ("):
+            j -= 1
+        print("lab patch: replacing line %d: %s" % (j + 1, lines[j].strip()))
+        lines[j] = lines[j].split("if (")[0] + "if (0) {"
+        break
+open(p, "w").write("\n".join(lines))
+PY
+    sed -n 55,110p "$U" > "$OUT/scenefx-util-after.txt"
+fi
 # Debian 13 has pixman 0.44, wlroots 0.20 needs 0.46: build it as a bundled static subproject.
 cat > /tmp/lw/subprojects/pixman.wrap <<'WRAP'
 [wrap-git]
