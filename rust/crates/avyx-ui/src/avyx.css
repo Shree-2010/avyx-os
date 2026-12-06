@@ -308,3 +308,10 @@ window.widgets { background: transparent; }
 .widget-caption { font-size: @12@px; font-weight: 600; letter-spacing: 1px; color: rgba(255,255,255,0.68); }
 .widget-value { font-size: @13@px; font-weight: 600; color: #ffffff; }
 progressbar.mem progress { background: linear-gradient(90deg, #a78bfa, #7c5cf0); }
+
+/* ---------------------------------------------------------------- AVYX Pill */
+.avyx-pill { background-color: rgba(8,6,16,0.90); border: 1px solid rgba(255,255,255,0.18); border-radius: 99px; padding: @9@px @20@px; box-shadow: 0 @8@px @24@px rgba(0,0,0,0.45); transition: opacity 250ms ease-out; color: #ffffff; }
+.avyx-pill.pill-out { opacity: 0; }
+.avyx-pill label { font-size: @13@px; font-weight: 600; }
+progressbar.pill-bar trough { min-height: @6@px; background: rgba(255,255,255,0.18); border-radius: 99px; }
+progressbar.pill-bar progress { min-height: @6@px; background: #ffffff; border-radius: 99px; }

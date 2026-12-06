@@ -5,6 +5,7 @@ mod launcher;
 mod lock;
 mod notify;
 mod panels;
+mod pill;
 mod runbox;
 mod shell;
 mod toast;
