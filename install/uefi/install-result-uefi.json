@@ -1,0 +1,15 @@
+{
+  "mode": "uefi",
+  "user": "student",
+  "install_ok": true,
+  "reason": "guest powered off",
+  "wall_seconds": 35.8,
+  "accel": "kvm",
+  "install_marks": {
+    "install_start": "AVYX_MARK install_start user=student firmware=uefi",
+    "install_disk": "AVYX_MARK install_disk /dev/vda",
+    "install_done": "AVYX_MARK install_done"
+  },
+  "installed_system_boot_exit": 0,
+  "installed_system_reached_desktop": true
+}

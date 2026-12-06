@@ -1,0 +1,23 @@
+total 3671724
+drwxr-xr-x 2 runner runner      4096 Dec  6 05:57 .
+drwxr-xr-x 3 runner runner      4096 Dec  6 05:53 ..
+-rw-r--r-- 2 runner runner 939524096 Dec  6 05:57 avyx-image-avyx-x86-64-20261206054906.iso
+-rw-r--r-- 2 runner runner     83924 Dec  6 05:56 avyx-image-avyx-x86-64-20261206054906.manifest
+-rw-r--r-- 2 runner runner 893829120 Dec  6 05:57 avyx-image-avyx-x86-64-20261206054906.squashfs-zst
+-rw-r--r-- 2 runner runner    270049 Dec  6 05:56 avyx-image-avyx-x86-64-20261206054906.testdata.json
+-rw-r--r-- 2 runner runner 939524096 Dec  6 05:57 avyx-image-avyx-x86-64.iso
+-rw-r--r-- 2 runner runner     83924 Dec  6 05:56 avyx-image-avyx-x86-64.manifest
+-rw-r--r-- 2 runner runner 893829120 Dec  6 05:57 avyx-image-avyx-x86-64.squashfs-zst
+-rw-r--r-- 2 runner runner    270049 Dec  6 05:56 avyx-image-avyx-x86-64.testdata.json
+-rw-r--r-- 2 runner runner   9454733 Dec  6 05:55 avyx-initramfs-avyx-x86-64-20261206054906.cpio.gz
+-rw-r--r-- 2 runner runner      1668 Dec  6 05:55 avyx-initramfs-avyx-x86-64-20261206054906.manifest
+-rw-r--r-- 2 runner runner    271783 Dec  6 05:55 avyx-initramfs-avyx-x86-64-20261206054906.testdata.json
+-rw-r--r-- 2 runner runner   9454733 Dec  6 05:55 avyx-initramfs-avyx-x86-64.cpio.gz
+-rw-r--r-- 2 runner runner      1668 Dec  6 05:55 avyx-initramfs-avyx-x86-64.manifest
+-rw-r--r-- 2 runner runner    271783 Dec  6 05:55 avyx-initramfs-avyx-x86-64.testdata.json
+-rw-r--r-- 2 runner runner  11191296 Nov 29 19:57 bzImage
+-rw-r--r-- 2 runner runner  11191296 Nov 29 19:57 bzImage--6.6.151+git0+dd201eb6ec_5ae544e131-r0-avyx-x86-64-20261129191942.bin
+-rw-r--r-- 2 runner runner  11191296 Nov 29 19:57 bzImage-avyx-x86-64.bin
+-rw-r--r-- 2 runner runner    835584 Nov 29 19:33 grub-efi-bootx64.efi
+-rw-r--r-- 2 runner runner  20054384 Nov 29 19:57 modules--6.6.151+git0+dd201eb6ec_5ae544e131-r0-avyx-x86-64-20261129191942.tgz
+-rw-r--r-- 2 runner runner  20054384 Nov 29 19:57 modules-avyx-x86-64.tgz

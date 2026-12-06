@@ -1,0 +1,97 @@
+total 10944
+drwxr-xr-x  3 runner runner     4096 Mar  9  2018 .
+drwxr-xr-x 18 runner runner     4096 Mar  9  2018 ..
+drwxr-xr-x  3 runner runner     4096 Mar  9  2018 EFI
+lrwxrwxrwx  1 runner runner       30 Mar  9  2018 bzImage -> bzImage-6.6.151-yocto-standard
+-rw-r--r--  1 runner runner 11191296 Mar  9  2018 bzImage-6.6.151-yocto-standard
+
+boot
+boot/EFI
+boot/EFI/BOOT
+boot/EFI/BOOT/bootx64.efi
+boot/EFI/BOOT/grub.cfg
+boot/bzImage-6.6.151-yocto-standard
+boot/bzImage
+usr/share/syslinux
+usr/share/syslinux/mbr.bin
+
+lrwxrwxrwx 1 runner runner    22 Mar  9  2018 usr/lib/libwayland-client.so -> libwayland-client.so.0
+lrwxrwxrwx 1 runner runner    27 Mar  9  2018 usr/lib/libwayland-client.so.0 -> libwayland-client.so.0.22.0
+-rwxr-xr-x 1 runner runner 72448 Mar  9  2018 usr/lib/libwayland-client.so.0.22.0
+Atk-1.0.typelib
+Atspi-2.0.typelib
+DBus-1.0.typelib
+DBusGLib-1.0.typelib
+GDesktopEnums-3.0.typelib
+GIRepository-2.0.typelib
+GL-1.0.typelib
+GLib-2.0.typelib
+GModule-2.0.typelib
+GObject-2.0.typelib
+GUdev-1.0.typelib
+Gdk-3.0.typelib
+Gdk-4.0.typelib
+GdkPixbuf-2.0.typelib
+GdkPixdata-2.0.typelib
+GdkWayland-4.0.typelib
+Gio-2.0.typelib
+Graphene-1.0.typelib
+Gsk-4.0.typelib
+Gtk-3.0.typelib
+Gtk-4.0.typelib
+Gtk4LayerShell-1.0.typelib
+HarfBuzz-0.0.typelib
+NM-1.0.typelib
+Pango-1.0.typelib
+PangoCairo-1.0.typelib
+PangoFT2-1.0.typelib
+PangoFc-1.0.typelib
+PangoOT-1.0.typelib
+Polkit-1.0.typelib
+PolkitAgent-1.0.typelib
+Rsvg-2.0.typelib
+UPowerGlib-1.0.typelib
+Vulkan-1.0.typelib
+Wp-0.5.typelib
+cairo-1.0.typelib
+fontconfig-2.0.typelib
+freetype2-2.0.typelib
+libxml2-2.0.typelib
+win32-1.0.typelib
+
+13:## Groups of machines. These may include host names (optionally with wildcards),
+139:@includedir /etc/sudoers.d
+total 12
+drwxr-x---  2 runner runner 4096 Mar  9  2018 .
+drwxr-xr-x 41 runner runner 4096 Mar  9  2018 ..
+-rw-r-----  1 runner runner  205 Mar  9  2018 90-avyx-live
+
+# stock fstab - you probably want to override this with a machine specific one
+
+/dev/root            /                    auto       defaults              1  1
+proc                 /proc                proc       defaults              0  0
+devpts               /dev/pts             devpts     mode=0620,ptmxmode=0666,gid=5      0  0
+tmpfs                /run                 tmpfs      mode=0755,nodev,nosuid,strictatime 0  0
+tmpfs                /var/volatile        tmpfs      defaults              0  0
+
+# uncomment this if your device has a SD/MMC/Transflash slot
+#/dev/mmcblk0p1       /media/card          auto       defaults,sync,noauto  0  0
+
+
+lrwxrwxrwx 1 runner runner     26 Mar  9  2018 sbin/mke2fs -> /usr/sbin/mke2fs.e2fsprogs
+-rwxr-xr-x 4 runner runner 141720 Mar  9  2018 sbin/mke2fs.e2fsprogs
+-rwxr-xr-x 1 runner runner  14448 Mar  9  2018 sbin/mkfs
+-rwxr-xr-x 1 runner runner  51256 Mar  9  2018 sbin/mkfs.cramfs
+-rwxr-xr-x 1 runner runner  51320 Mar  9  2018 sbin/mkfs.exfat
+lrwxrwxrwx 1 runner runner     29 Mar  9  2018 sbin/mkfs.ext2 -> /usr/sbin/mkfs.ext2.e2fsprogs
+-rwxr-xr-x 4 runner runner 141720 Mar  9  2018 sbin/mkfs.ext2.e2fsprogs
+-rwxr-xr-x 4 runner runner 141720 Mar  9  2018 sbin/mkfs.ext3
+-rwxr-xr-x 4 runner runner 141720 Mar  9  2018 sbin/mkfs.ext4
+-rwxr-xr-x 1 runner runner  60064 Mar  9  2018 sbin/mkfs.fat
+lrwxrwxrwx 1 runner runner      8 Mar  9  2018 sbin/mkfs.msdos -> mkfs.fat
+lrwxrwxrwx 1 runner runner     30 Mar  9  2018 sbin/mkfs.vfat -> /usr/sbin/mkfs.vfat.dosfstools
+lrwxrwxrwx 1 runner runner      8 Mar  9  2018 sbin/mkfs.vfat.dosfstools -> mkfs.fat
+-rwxr-xr-x 1 runner runner 563424 Mar  9  2018 usr/bin/rsync
+-rwxr-xr-x 1 runner runner 228592 Mar  9  2018 usr/sbin/extlinux
+
+2.2G	.

@@ -1,0 +1,276 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00013 " from PciRoot(0x0)/Pci(0x4,0x0)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00013 " from PciRoot(0x0)/Pci(0x4,0x0)/Sata(0x0,0xFFFF,0x0)
+error: syntax error.
+error: Incorrect command.
+error: syntax error.
+AVYX_MARK userspace uptime=7.07
+AVYX_MARK rootfs type=ext4 src=/dev/sda2
+AVYX_MARK cmdline BOOT_IMAGE=/boot/bzImage root=PARTUUID=28103d98-ebff-4b54-b949-7647ebbd123f rw rootwait quiet splash loglevel=3 vt.global_cursor_default=0 console=tty0 console=ttyS0,115200
+AVYX_MARK kernel 6.6.151-yocto-standard
+AVYX_MARK getty_active uptime=7.11
+AVYX_MARK session_starting gfx=basic
+AVYX_MARK labwc_started wayland=wayland-0
+AVYX_MARK shell_mapped
+AVYX_MARK shell_ready uptime=10.12 shell
+AVYX_MARK gfx_profile basic
+AVYX_MARK desktop_idle mem_used_mb=196 mem_total_mb=3925 uptime=35.13
+AVYX_MARK diag_begin processes
+AVYX_DIAG c1 1000 student seat0 tty1 active no -
+AVYX_DIAG 
+AVYX_DIAG     PID USER       RSS COMMAND
+AVYX_DIAG     594 student  102292 python3
+AVYX_DIAG     561 student  26164 labwc
+AVYX_DIAG       1 root     11624 systemd
+AVYX_DIAG     490 root     11096 NetworkManager
+AVYX_DIAG     554 student  10524 systemd
+AVYX_DIAG     180 root      9056 systemd-udevd
+AVYX_DIAG     198 systemd+  8916 systemd-network
+AVYX_DIAG     129 root      8468 systemd-journal
+AVYX_DIAG     489 root      8116 systemd-logind
+AVYX_DIAG     573 polkitd   8096 polkitd
+AVYX_DIAG     474 systemd+  7932 systemd-resolve
+AVYX_DIAG     614 student   7888 avyx-wm
+AVYX_DIAG     475 systemd+  7636 systemd-timesyn
+AVYX_DIAG     171 root      7140 systemd-userwor
+AVYX_MARK diag_end processes
+AVYX_MARK diag_begin labwc_log
+AVYX_DIAG total 4
+AVYX_DIAG drwx------ 5 student student 200 Dec  6 11:37 .
+AVYX_DIAG drwxr-xr-x 3 root    root     60 Dec  6 11:37 ..
+AVYX_DIAG drwx------ 2 student student  60 Dec  6 11:37 at-spi
+AVYX_DIAG -rw-r--r-- 1 student student   0 Dec  6 11:37 avyx-shell.log
+AVYX_DIAG srw-rw-rw- 1 student student   0 Dec  6 11:37 bus
+AVYX_DIAG drwx------ 3 student student  60 Dec  6 11:37 dbus-1
+AVYX_DIAG -rw-r--r-- 1 student student  49 Dec  6 11:37 labwc.log
+AVYX_DIAG drwxr-xr-x 5 student student 140 Dec  6 11:37 systemd
+AVYX_DIAG srwxr-xr-x 1 student student   0 Dec  6 11:37 wayland-0
+AVYX_DIAG -rw-r----- 1 student student   0 Dec  6 11:37 wayland-0.lock
+AVYX_DIAG 
+AVYX_DIAG Environment variable $DISPLAY not set, ignoring.
+AVYX_MARK diag_end labwc_log
+AVYX_MARK diag_begin shell_log
+AVYX_MARK diag_end shell_log
+AVYX_MARK diag_begin drm
+AVYX_DIAG card0
+AVYX_DIAG card0-Virtual-1
+AVYX_DIAG version
+AVYX_DIAG /sys/bus/pci/drivers/bochs-drm
+AVYX_DIAG [    0.000000] ACPI: HPET 0x000000007FB77000 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+AVYX_DIAG [    0.000000] ACPI: MCFG 0x000000007FB76000 00003C (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+AVYX_DIAG [    0.000000] ACPI: WAET 0x000000007FB75000 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+AVYX_DIAG [    0.133736] pci 0000:00:01.0: BAR 0: assigned to efifb
+AVYX_DIAG [    0.453353] ACPI: bus type drm_connector registered
+AVYX_DIAG [    0.453365] bochs-drm 0000:00:01.0: vgaarb: deactivate vga console
+AVYX_DIAG [    0.453525] [drm] Found bochs VGA, ID 0xb0c5.
+AVYX_DIAG [    0.453526] [drm] Framebuffer size 16384 kB @ 0x80000000, mmio @ 0x810a3000.
+AVYX_DIAG [    0.458390] [drm] Found EDID data blob.
+AVYX_DIAG [    0.458480] [drm] Initialized bochs-drm 1.0.0 20130925 for 0000:00:01.0 on minor 0
+AVYX_DIAG [    0.459508] fbcon: bochs-drmdrmfb (fb0) is primary device
+AVYX_DIAG [    0.479725] bochs-drm 0000:00:01.0: [drm] fb0: bochs-drmdrmfb frame buffer device
+AVYX_DIAG [    1.445150] systemd[1]: Starting Load Kernel Module drm...
+AVYX_DIAG [    1.470727] systemd[1]: modprobe@drm.service: Deactivated successfully.
+AVYX_DIAG [    1.470791] systemd[1]: Finished Load Kernel Module drm.
+AVYX_MARK diag_end drm
+AVYX_MARK diag_begin systemd
+AVYX_DIAG Startup finished in 1.292s (kernel) + 5.786s (userspace) = 7.079s 
+AVYX_DIAG multi-user.target reached after 5.769s in userspace.
+AVYX_DIAG 4.609s plymouth-quit-wait.service
+AVYX_DIAG 4.607s plymouth-quit.service
+AVYX_DIAG  502ms dev-sda2.device
+AVYX_DIAG  321ms systemd-networkd.service
+AVYX_DIAG  178ms ldconfig.service
+AVYX_DIAG  150ms plymouth-start.service
+AVYX_DIAG  127ms systemd-udev-trigger.service
+AVYX_DIAG   89ms NetworkManager.service
+AVYX_DIAG   82ms user@1000.service
+AVYX_DIAG   69ms systemd-remount-fs.service
+AVYX_DIAG   63ms systemd-timesyncd.service
+AVYX_DIAG   62ms systemd-journald.service
+AVYX_DIAG   60ms systemd-logind.service
+AVYX_DIAG   55ms systemd-journal-catalog-update.service
+AVYX_DIAG   52ms systemd-resolved.service
+AVYX_MARK diag_end systemd
+AVYX_MARK diag_begin journal_warnings
+AVYX_DIAG Dec 06 11:36:59 avyx-ci kernel: tsc: Unable to calibrate against PIT
+AVYX_DIAG Dec 06 11:36:59 avyx-ci systemd-vconsole-setup[403]: KD_FONT_OP_GET failed while trying to get the font metadata: Invalid argument
+AVYX_DIAG Dec 06 11:36:59 avyx-ci systemd-vconsole-setup[403]: Fonts will not be copied to remaining consoles
+AVYX_DIAG Dec 06 11:37:00 avyx-ci (syslogd)[486]: busybox-syslog.service: Referenced but unset environment variable evaluates to an empty string: OPTIONS
+AVYX_DIAG Dec 06 11:37:00 avyx-ci kernel[485]: tsc: Unable to calibrate against PIT
+AVYX_DIAG Dec 06 11:37:00 avyx-ci pipewire[488]: spa.dbus: Failed to connect to session bus: Using X11 for dbus-daemon autolaunch was disabled at compile time, set your DBUS_SESSION_BUS_ADDRESS instead
+AVYX_DIAG Dec 06 11:37:00 avyx-ci pipewire[488]: mod.portal: Failed to connect to session bus: Input/output error
+AVYX_DIAG Dec 06 11:37:00 avyx-ci kernel: pipewire[488]: memfd_create() called without MFD_EXEC or MFD_NOEXEC_SEAL set
+AVYX_DIAG Dec 06 11:37:00 avyx-ci kernel[485]: pipewire[488]: memfd_create() called without MFD_EXEC or MFD_NOEXEC_SEAL set
+AVYX_DIAG Dec 06 11:37:03 avyx-ci kernel: IPv4: martian source 255.255.255.255 from 10.0.2.2, on dev enp0s2
+AVYX_DIAG Dec 06 11:37:03 avyx-ci kernel: ll header: 00000000: ff ff ff ff ff ff 52 55 0a 00 02 02 08 00
+AVYX_DIAG Dec 06 11:37:03 avyx-ci kernel: IPv4: martian source 255.255.255.255 from 10.0.2.2, on dev enp0s2
+AVYX_DIAG Dec 06 11:37:03 avyx-ci kernel: ll header: 00000000: ff ff ff ff ff ff 52 55 0a 00 02 02 08 00
+AVYX_DIAG Dec 06 11:37:03 avyx-ci kernel[485]: IPv4: martian source 255.255.255.255 from 10.0.2.2, on dev enp0s2
+AVYX_DIAG Dec 06 11:37:03 avyx-ci kernel[485]: ll header: 00000000: ff ff ff ff ff ff 52 55 0a 00 02 02 08 00
+AVYX_DIAG Dec 06 11:37:03 avyx-ci kernel[485]: IPv4: martian source 255.255.255.255 from 10.0.2.2, on dev enp0s2
+AVYX_DIAG Dec 06 11:37:03 avyx-ci kernel[485]: ll header: 00000000: ff ff ff ff ff ff 52 55 0a 00 02 02 08 00
+AVYX_DIAG Dec 06 11:37:03 avyx-ci kernel: IPv4: martian source 255.255.255.255 from 10.0.2.2, on dev enp0s2
+AVYX_DIAG Dec 06 11:37:03 avyx-ci kernel: ll header: 00000000: ff ff ff ff ff ff 52 55 0a 00 02 02 08 00
+AVYX_DIAG Dec 06 11:37:03 avyx-ci kernel: IPv4: martian source 255.255.255.255 from 10.0.2.2, on dev enp0s2
+AVYX_DIAG Dec 06 11:37:03 avyx-ci kernel: ll header: 00000000: ff ff ff ff ff ff 52 55 0a 00 02 02 08 00
+AVYX_DIAG Dec 06 11:37:03 avyx-ci kernel[485]: IPv4: martian source 255.255.255.255 from 10.0.2.2, on dev enp0s2
+AVYX_DIAG Dec 06 11:37:03 avyx-ci kernel[485]: ll header: 00000000: ff ff ff ff ff ff 52 55 0a 00 02 02 08 00
+AVYX_DIAG Dec 06 11:37:03 avyx-ci kernel[485]: IPv4: martian source 255.255.255.255 from 10.0.2.2, on dev enp0s2
+AVYX_DIAG Dec 06 11:37:03 avyx-ci kernel[485]: ll header: 00000000: ff ff ff ff ff ff 52 55 0a 00 02 02 08 00
+AVYX_DIAG Dec 06 11:37:03 avyx-ci NetworkManager[490]: <warn>  [1796537223.5925] dns-sd-resolved[f94e2e0b80398ab8]: send-updates SetLinkDomains@3 failed: GDBus.Error:org.freedesktop.resolve1.LinkBusy: Link enp0s2 is managed.
+AVYX_DIAG Dec 06 11:37:05 avyx-ci systemd-logind[489]: Failed to read LoaderConfigTimeoutOneShot variable, ignoring: Operation not supported
+AVYX_DIAG Dec 06 11:37:05 avyx-ci systemd-logind[489]: Failed to read LoaderEntryOneShot variable, ignoring: Operation not supported
+AVYX_MARK diag_end journal_warnings
+AVYX_MARK diag_begin plymouth
+AVYX_DIAG * plymouth-start.service - Show Plymouth Boot Screen
+AVYX_DIAG      Loaded: loaded (/usr/lib/systemd/system/plymouth-start.service; static)
+AVYX_DIAG      Active: active (exited) since Sun 2026-12-06 11:36:59 IST; 35s ago
+AVYX_DIAG     Process: 188 ExecStart=/usr/sbin/plymouthd --mode=boot --kernel-command-line=splash plymouth.ignore-serial-consoles --pid-file=/run/plymouth/pid --attach-to-session (code=exited, status=0/SUCCESS)
+AVYX_DIAG     Process: 332 ExecStartPost=/usr/bin/plymouth show-splash (code=exited, status=0/SUCCESS)
+AVYX_DIAG    Main PID: 281 (code=exited, status=0/SUCCESS)
+AVYX_DIAG         CPU: 397ms
+AVYX_DIAG 
+AVYX_DIAG Dec 06 11:36:59 avyx-ci systemd[1]: Starting Show Plymouth Boot Screen...
+AVYX_DIAG Dec 06 11:36:59 avyx-ci systemd[1]: Started Show Plymouth Boot Screen.
+AVYX_DIAG                total        used        free      shared  buff/cache   available
+AVYX_DIAG Mem:            3925         199        3643          17         146        3725
+AVYX_DIAG Swap:              0           0           0
+AVYX_MARK diag_end plymouth
+AVYX_MARK diag_begin accounts
+AVYX_DIAG sudo -l for the live user:
+AVYX_DIAG sudo: unknown user avyx
+AVYX_DIAG 
+AVYX_DIAG student P 2026-12-06 0 99999 7 -1
+AVYX_DIAG 
+AVYX_DIAG UUID=afa0c3a2-40ff-454b-9af7-12684f16a346 / ext4 defaults,noatime 0 1
+AVYX_DIAG UUID=B658-C5F3 /boot/efi vfat umask=0077,shortname=winnt 0 2
+AVYX_DIAG # stock fstab - you probably want to override this with a machine specific one
+AVYX_DIAG 
+AVYX_DIAG proc                 /proc                proc       defaults              0  0
+AVYX_DIAG devpts               /dev/pts             devpts     mode=0620,ptmxmode=0666,gid=5      0  0
+AVYX_DIAG tmpfs                /run                 tmpfs      mode=0755,nodev,nosuid,strictatime 0  0
+AVYX_DIAG tmpfs                /var/volatile        tmpfs      defaults              0  0
+AVYX_DIAG 
+AVYX_DIAG # uncomment this if your device has a SD/MMC/Transflash slot
+AVYX_DIAG #/dev/mmcblk0p1       /media/card          auto       defaults,sync,noauto  0  0
+AVYX_DIAG 
+AVYX_DIAG /      /dev/sda2 ext4   rw,noatime
+AVYX_DIAG installed
+AVYX_MARK diag_end accounts
+AVYX_MARK diag_begin login
+AVYX_DIAG --- passwd (uid>=1000)
+AVYX_DIAG student:x:1000:1000:CI User:/home/student:/bin/bash
+AVYX_DIAG --- getty drop-ins
+AVYX_DIAG # /etc/systemd/system/getty@tty1.service.d/autologin.conf
+AVYX_DIAG [Service]
+AVYX_DIAG ExecStart=
+AVYX_DIAG ExecStart=-/sbin/agetty -o '-f -p -- \\u' --noclear --autologin student %I $TERM
+AVYX_DIAG Type=idle
+AVYX_DIAG # /usr/lib/systemd/system/getty@tty1.service.d/autologin.conf
+AVYX_DIAG [Service]
+AVYX_DIAG ExecStart=
+AVYX_DIAG ExecStart=-/sbin/agetty -o '-p -- \\u' --noclear --autologin avyx %I $TERM
+AVYX_DIAG Type=idle
+AVYX_DIAG --- getty@tty1
+AVYX_DIAG * getty@tty1.service - Getty on tty1
+AVYX_DIAG      Loaded: loaded (/usr/lib/systemd/system/getty@.service; enabled; preset: enabled)
+AVYX_DIAG     Drop-In: /etc/systemd/system/getty@tty1.service.d
+AVYX_DIAG              `-autologin.conf
+AVYX_DIAG      Active: active (running) since Sun 2026-12-06 11:37:05 IST; 30s ago
+AVYX_DIAG        Docs: man:agetty(8)
+AVYX_DIAG              man:systemd-getty-generator(8)
+AVYX_DIAG              https://0pointer.de/blog/projects/serial-console.html
+AVYX_DIAG    Main PID: 524 (login)
+AVYX_DIAG       Tasks: 0 (limit: 4667)
+AVYX_DIAG      Memory: 1.6M (peak: 1.9M)
+AVYX_DIAG         CPU: 35ms
+AVYX_DIAG      CGroup: /system.slice/system-getty.slice/getty@tty1.service
+AVYX_DIAG              > 524 /bin/login -f -p --
+AVYX_DIAG --- sessions
+AVYX_DIAG SESSION  UID USER    SEAT  TTY  STATE  IDLE SINCE
+AVYX_DIAG      c1 1000 student seat0 tty1 active no   -
+AVYX_DIAG 
+AVYX_DIAG 1 sessions listed.
+AVYX_DIAG --- login processes
+AVYX_DIAG     489 root     ?        /usr/lib/systemd/systemd-logind
+AVYX_DIAG     524 root     tty1     /bin/login -f -p --
+AVYX_DIAG     526 root     ttyS0    /sbin/agetty -8 -L ttyS0 115200 linux
+AVYX_DIAG     529 root     ?        /bin/sh /usr/libexec/avyx/avyx-boot-marker
+AVYX_DIAG     561 student  tty1     labwc -C /usr/share/avyx/labwc
+AVYX_DIAG     593 student  ?        sh /usr/share/avyx/labwc/autostart
+AVYX_DIAG     594 student  ?        /usr/bin/python3 /usr/bin/avyx-shell
+AVYX_DIAG     614 student  ?        /usr/bin/avyx-wm
+AVYX_DIAG     727 root     ?        /bin/sh /usr/libexec/avyx/avyx-boot-marker
+AVYX_DIAG     728 root     ?        /bin/sh /usr/libexec/avyx/avyx-boot-marker
+AVYX_DIAG --- journal tty1/logind
+AVYX_DIAG Dec 06 11:37:00 avyx-ci systemd[1]: Starting User Login Management...
+AVYX_DIAG Dec 06 11:37:00 avyx-ci systemd-logind[489]: New seat seat0.
+AVYX_DIAG Dec 06 11:37:00 avyx-ci systemd-logind[489]: Watching system buttons on /dev/input/event0 (Power Button)
+AVYX_DIAG Dec 06 11:37:00 avyx-ci systemd-logind[489]: Watching system buttons on /dev/input/event1 (AT Translated Set 2 keyboard)
+AVYX_DIAG Dec 06 11:37:00 avyx-ci systemd[1]: Started User Login Management.
+AVYX_DIAG Dec 06 11:37:05 avyx-ci systemd[1]: Started Getty on tty1.
+AVYX_DIAG Dec 06 11:37:05 avyx-ci systemd-logind[489]: New session c1 of user student.
+AVYX_DIAG Dec 06 11:37:05 avyx-ci systemd-logind[489]: Failed to read LoaderConfigTimeoutOneShot variable, ignoring: Operation not supported
+AVYX_DIAG Dec 06 11:37:05 avyx-ci systemd-logind[489]: Failed to read LoaderEntryOneShot variable, ignoring: Operation not supported
+AVYX_DIAG --- home
+AVYX_DIAG total 24
+AVYX_DIAG drwxr-xr-x 4 student student 4096 Dec  6 11:37 .
+AVYX_DIAG drwxr-xr-x 3 root    root    4096 Dec  6 11:36 ..
+AVYX_DIAG -rwxr-xr-x 1 student student  410 Mar  9  2018 .bashrc
+AVYX_DIAG drwxr-xr-x 3 student student 4096 Dec  6 11:37 .cache
+AVYX_DIAG drwxr-xr-x 4 student student 4096 Dec  6 11:37 .config
+AVYX_DIAG -rwxr-xr-x 1 student student  241 Mar  9  2018 .profile
+AVYX_MARK diag_end login
+AVYX_MARK diag_begin brave
+AVYX_DIAG version file: 1.100.59
+AVYX_DIAG total 8
+AVYX_DIAG drwxr-xr-x  2 root root 4096 Mar  9  2018 .
+AVYX_DIAG drwxr-xr-x 19 root root 4096 Mar  9  2018 ..
+AVYX_DIAG library check done
+AVYX_DIAG Brave Browser 158.1.100.59 unknown 
+AVYX_MARK diag_end brave
+AVYX_MARK brave_version Brave Browser 158.1.100.59 unknown 
+AVYX_MARK diag_begin brave_env
+AVYX_DIAG == namespaces
+AVYX_DIAG 15558
+AVYX_DIAG cgroup ipc mnt net pid pid_for_children time time_for_children user uts 
+AVYX_DIAG userns-ok
+AVYX_DIAG == seccomp
+AVYX_DIAG Seccomp:	0
+AVYX_DIAG Seccomp_filters:	0
+AVYX_DIAG == shm
+AVYX_DIAG drwxrwxrwt 2 root root 40 Dec  6 11:37 /dev/shm
+AVYX_DIAG tmpfs            2009896   192   2009704   1% /dev/shm
+AVYX_DIAG == cpu
+AVYX_DIAG avx sse4_1 sse4_2 ssse3 
+AVYX_DIAG == id / home
+AVYX_DIAG uid=1000(student) gid=1000(student) groups=1000(student),19(input),29(audio),44(video),46(plugdev),80(wheel),100(users),999(render)
+AVYX_DIAG drwxr-xr-x 4 student student 4096 Dec  6 11:37 /home/student
+AVYX_MARK diag_end brave_env
+AVYX_MARK diag_begin brave_headless
+AVYX_DIAG [826:826:1206/113736.206179:WARNING:sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+AVYX_DIAG [869:1:1206/113736.476300:WARNING:content/child/runtime_features.cc:511] UserMediaElement cannot be enabled in this configuration. Use --enable-features=UserMediaElement instead.
+AVYX_DIAG [788:788:1206/113736.532562:WARNING:ui/base/idle/idle_linux.cc:111] None of the known D-Bus ScreenSaver services could be used.
+AVYX_DIAG [887:1:1206/113736.552755:WARNING:content/child/runtime_features.cc:511] UserMediaElement cannot be enabled in this configuration. Use --enable-features=UserMediaElement instead.
+AVYX_DIAG [788:788:1206/113739.340883:WARNING:brave/browser/brave_stats/brave_stats_updater_params.cc:114] Couldn't find the time of first run. This should only happen when running tests, but never in production code.
+AVYX_DIAG [788:788:1206/113905.924608:WARNING:content/common/zygote/zygote_communication_linux.cc:335] Error reading message from zygote: Connection reset by peer (104)
+AVYX_DIAG [788:788:1206/113905.925526:ERROR:content/common/zygote/zygote_communication_linux.cc:318] Failed to send GetTerminationStatus message to zygote: Broken pipe (32)
+AVYX_DIAG [1206/113905.932816:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq: No such file or directory (2)
+AVYX_DIAG [1206/113905.932878:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq: No such file or directory (2)
+AVYX_MARK diag_end brave_headless
+AVYX_MARK brave_headless FAIL
+AVYX_MARK diag_begin brave_headless_nosandbox
+AVYX_DIAG [1286:1286:1206/113906.144424:WARNING:sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+AVYX_DIAG [1330:1330:1206/113906.194799:WARNING:content/child/runtime_features.cc:511] UserMediaElement cannot be enabled in this configuration. Use --enable-features=UserMediaElement instead.
+AVYX_DIAG [1248:1248:1206/113906.226664:WARNING:ui/base/idle/idle_linux.cc:111] None of the known D-Bus ScreenSaver services could be used.
+AVYX_DIAG [1343:1343:1206/113906.235830:WARNING:content/child/runtime_features.cc:511] UserMediaElement cannot be enabled in this configuration. Use --enable-features=UserMediaElement instead.
+AVYX_DIAG [1248:1248:1206/113909.115326:WARNING:brave/browser/brave_stats/brave_stats_updater_params.cc:114] Couldn't find the time of first run. This should only happen when running tests, but never in production code.
+AVYX_DIAG [1248:1248:1206/114036.041356:ERROR:content/common/zygote/zygote_communication_linux.cc:318] Failed to send GetTerminationStatus message to zygote: Broken pipe (32)
+AVYX_DIAG [1206/114036.051890:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq: No such file or directory (2)
+AVYX_DIAG [1206/114036.051954:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq: No such file or directory (2)
+AVYX_DIAG [1248:1248:1206/114036.055708:ERROR:content/common/zygote/zygote_communication_linux.cc:318] Failed to send GetTerminationStatus message to zygote: Broken pipe (32)
+AVYX_MARK diag_end brave_headless_nosandbox
+AVYX_MARK brave_headless_nosandbox FAIL
+AVYX_MARK mpv_version mpv 0.35.1 Copyright © 2000-2023 mpv/MPlayer/mplayer2 projects
+AVYX_MARK lock_auth helper=/sbin/unix_chkpwd user=student account_rc=7 probe_right_rc=0 probe_wrong_rc=7
+AVYX_MARK lock_shown 
+AVYX_MARK done

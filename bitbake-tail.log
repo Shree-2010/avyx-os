@@ -1,0 +1,600 @@
+NOTE: recipe python3-flit-core-native-3.9.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libgcc-13.5.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe python3-flit-core-native-3.9.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe glibc-2.39+git-r1: task do_packagedata_setscene: Succeeded
+NOTE: Running setscene task 2417 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-extended/unzip/unzip_6.0.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 2420 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/python/python3-installer_0.7.0.bb:do_recipe_qa_setscene)
+NOTE: recipe libgcc-13.5.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2422 of 2606 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_6.6.bb:do_packagedata_setscene)
+NOTE: recipe glibc-2.39+git-r1: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2423 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/python/python3-flit-core_3.9.0.bb:do_recipe_qa_setscene)
+NOTE: recipe unzip-native-1_6.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe linux-libc-headers-6.6-r0: task do_packagedata_setscene: Started
+NOTE: recipe python3-installer-native-0.7.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe python3-flit-core-native-3.9.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe unzip-native-1_6.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe linux-libc-headers-6.6-r0: task do_packagedata_setscene: Succeeded
+NOTE: recipe python3-installer-native-0.7.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2426 of 2606 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/systemd/systemd-systemctl-native.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 2429 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-extended/unzip/unzip_6.0.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 2434 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/rpm/rpm_4.19.1.1.bb:do_populate_sysroot_setscene)
+NOTE: recipe python3-flit-core-native-3.9.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2435 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/dwarfsrcfiles/dwarfsrcfiles.bb:do_populate_sysroot_setscene)
+NOTE: recipe systemd-systemctl-native-1.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe unzip-native-1_6.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe rpm-native-1_4.19.1.1-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe systemd-systemctl-native-1.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2441 of 2606 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_6.6.bb:do_populate_sysroot_setscene)
+NOTE: recipe unzip-native-1_6.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe dwarfsrcfiles-native-1.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: Running setscene task 2442 of 2606 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/glibc/glibc_2.39.bb:do_recipe_qa_setscene)
+NOTE: recipe dwarfsrcfiles-native-1.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2447 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/dwarfsrcfiles/dwarfsrcfiles.bb:do_recipe_qa_setscene)
+NOTE: recipe linux-libc-headers-6.6-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe rpm-native-1_4.19.1.1-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2450 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/elfutils/elfutils_0.191.bb:do_populate_sysroot_setscene)
+NOTE: recipe glibc-2.39+git-r1: task do_recipe_qa_setscene: Started
+NOTE: recipe dwarfsrcfiles-native-1.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe glibc-2.39+git-r1: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2451 of 2606 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/gcc/gcc-source_13.5.bb:do_recipe_qa_setscene)
+NOTE: recipe linux-libc-headers-6.6-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2453 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/python/python3_3.12.14.bb:do_populate_sysroot_setscene)
+NOTE: recipe dwarfsrcfiles-native-1.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2454 of 2606 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/systemd/systemd-systemctl-native.bb:do_recipe_qa_setscene)
+NOTE: recipe gcc-source-13.5.0-13.5.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe elfutils-native-0.191-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe gcc-source-13.5.0-13.5.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe systemd-systemctl-native-1.0-r0: task do_recipe_qa_setscene: Started
+NOTE: Running setscene task 2455 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/file/file_5.45.bb:do_populate_sysroot_setscene)
+NOTE: recipe systemd-systemctl-native-1.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2456 of 2606 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/binutils/binutils-cross_2.42.bb:do_populate_sysroot_setscene)
+NOTE: recipe elfutils-native-0.191-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2457 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-support/libgcrypt/libgcrypt_1.10.4.bb:do_populate_sysroot_setscene)
+NOTE: recipe python3-native-3.12.14-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe file-native-5.45-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe binutils-cross-x86_64-2.42-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libgcrypt-native-1.10.4-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe file-native-5.45-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2460 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/lua/lua_5.4.6.bb:do_populate_sysroot_setscene)
+NOTE: recipe libgcrypt-native-1.10.4-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2461 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-support/popt/popt_1.19.bb:do_populate_sysroot_setscene)
+NOTE: recipe binutils-cross-x86_64-2.42-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2463 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-support/attr/acl_2.3.2.bb:do_populate_sysroot_setscene)
+NOTE: recipe lua-native-5.4.6-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe python3-native-3.12.14-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2467 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-extended/libnsl/libnsl2_git.bb:do_populate_sysroot_setscene)
+NOTE: recipe popt-native-1.19-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe lua-native-5.4.6-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2477 of 2606 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/binutils/binutils-cross_2.42.bb:do_recipe_qa_setscene)
+NOTE: recipe acl-native-2.3.2-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe popt-native-1.19-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2480 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/elfutils/elfutils_0.191.bb:do_recipe_qa_setscene)
+NOTE: recipe libnsl2-native-2.0.1-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe binutils-cross-x86_64-2.42-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe acl-native-2.3.2-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2481 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/libedit/libedit_20230828-3.1.bb:do_populate_sysroot_setscene)
+NOTE: recipe libnsl2-native-2.0.1-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2483 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/flex/flex_2.6.4.bb:do_populate_sysroot_setscene)
+NOTE: recipe binutils-cross-x86_64-2.42-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2485 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/rpm/rpm_4.19.1.1.bb:do_recipe_qa_setscene)
+NOTE: recipe elfutils-native-0.191-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe elfutils-native-0.191-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2486 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-extended/lzip/lzlib_1.14.bb:do_populate_sysroot_setscene)
+NOTE: recipe libedit-native-20230828-3.1-r1: task do_populate_sysroot_setscene: Started
+NOTE: recipe flex-native-2.6.4-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe rpm-native-1_4.19.1.1-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe libedit-native-20230828-3.1-r1: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2487 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-support/libcap/libcap_2.69.bb:do_populate_sysroot_setscene)
+NOTE: recipe flex-native-2.6.4-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2488 of 2606 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_6.6.bb:do_recipe_qa_setscene)
+NOTE: recipe lzlib-native-1.14-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe rpm-native-1_4.19.1.1-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2489 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-support/libffi/libffi_3.4.6.bb:do_populate_sysroot_setscene)
+NOTE: recipe lzlib-native-1.14-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2491 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/expat/expat_2.8.3.bb:do_populate_sysroot_setscene)
+NOTE: recipe libcap-native-2.69-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe linux-libc-headers-6.6-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe linux-libc-headers-6.6-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2493 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-extended/libtirpc/libtirpc_1.3.4.bb:do_populate_sysroot_setscene)
+NOTE: recipe libffi-native-3.4.6-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libcap-native-2.69-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2494 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-support/libgpg-error/libgpg-error_1.48.bb:do_populate_sysroot_setscene)
+NOTE: recipe expat-native-2.8.3-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libffi-native-3.4.6-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2498 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/patch/patch_2.7.6.bb:do_populate_sysroot_setscene)
+NOTE: recipe expat-native-2.8.3-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe libtirpc-native-1.3.4-r0: task do_populate_sysroot_setscene: Started
+NOTE: Running setscene task 2499 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-support/libgcrypt/libgcrypt_1.10.4.bb:do_recipe_qa_setscene)
+NOTE: recipe libgpg-error-native-1.48-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe patch-native-2.7.6-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libtirpc-native-1.3.4-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2500 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/lua/lua_5.4.6.bb:do_recipe_qa_setscene)
+NOTE: recipe libgcrypt-native-1.10.4-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe libgpg-error-native-1.48-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2502 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/util-linux/util-linux-libuuid_2.39.3.bb:do_populate_sysroot_setscene)
+NOTE: recipe libgcrypt-native-1.10.4-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2504 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/file/file_5.45.bb:do_recipe_qa_setscene)
+NOTE: recipe patch-native-2.7.6-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2506 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-extended/libtirpc/libtirpc_1.3.4.bb:do_recipe_qa_setscene)
+NOTE: recipe lua-native-5.4.6-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe util-linux-libuuid-native-2.39.3-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe file-native-5.45-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe lua-native-5.4.6-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2507 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/readline/readline_8.2.bb:do_populate_sysroot_setscene)
+NOTE: recipe libtirpc-native-1.3.4-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe util-linux-libuuid-native-2.39.3-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2508 of 2606 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/cmake/cmake-native_3.28.3.bb:do_populate_sysroot_setscene)
+NOTE: recipe file-native-5.45-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2510 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/libedit/libedit_20230828-3.1.bb:do_recipe_qa_setscene)
+NOTE: recipe libtirpc-native-1.3.4-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2516 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-support/attr/attr_2.5.1.bb:do_populate_sysroot_setscene)
+NOTE: recipe readline-native-8.2-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe cmake-native-3.28.3-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libedit-native-20230828-3.1-r1: task do_recipe_qa_setscene: Started
+NOTE: recipe readline-native-8.2-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe attr-native-2.5.1-r0: task do_populate_sysroot_setscene: Started
+NOTE: Running setscene task 2517 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/python/python3_3.12.14.bb:do_recipe_qa_setscene)
+NOTE: recipe libedit-native-20230828-3.1-r1: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2524 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/flex/flex_2.6.4.bb:do_recipe_qa_setscene)
+NOTE: recipe attr-native-2.5.1-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2528 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-extended/lzip/lzlib_1.14.bb:do_recipe_qa_setscene)
+NOTE: recipe flex-native-2.6.4-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe lzlib-native-1.14-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe flex-native-2.6.4-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2529 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-support/libffi/libffi_3.4.6.bb:do_recipe_qa_setscene)
+NOTE: recipe python3-native-3.12.14-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe cmake-native-3.28.3-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2530 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-support/popt/popt_1.19.bb:do_recipe_qa_setscene)
+NOTE: recipe lzlib-native-1.14-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2532 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-support/attr/acl_2.3.2.bb:do_recipe_qa_setscene)
+NOTE: recipe python3-native-3.12.14-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2533 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_populate_sysroot_setscene)
+NOTE: recipe libffi-native-3.4.6-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe popt-native-1.19-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe libffi-native-3.4.6-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2534 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-support/libcap/libcap_2.69.bb:do_recipe_qa_setscene)
+NOTE: recipe acl-native-2.3.2-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe popt-native-1.19-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2535 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-support/libgpg-error/libgpg-error_1.48.bb:do_recipe_qa_setscene)
+NOTE: recipe bzip2-native-1.0.8-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe acl-native-2.3.2-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2536 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-extended/libnsl/libnsl2_git.bb:do_recipe_qa_setscene)
+NOTE: recipe libcap-native-2.69-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe bzip2-native-1.0.8-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2538 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/readline/readline_8.2.bb:do_recipe_qa_setscene)
+NOTE: recipe libcap-native-2.69-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe libgpg-error-native-1.48-r0: task do_recipe_qa_setscene: Started
+NOTE: Running setscene task 2541 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/ncurses/ncurses_6.4.bb:do_populate_sysroot_setscene)
+NOTE: recipe libnsl2-native-2.0.1-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe libgpg-error-native-1.48-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2542 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/expat/expat_2.8.3.bb:do_recipe_qa_setscene)
+NOTE: recipe readline-native-8.2-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe libnsl2-native-2.0.1-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2544 of 2606 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/cmake/cmake-native_3.28.3.bb:do_recipe_qa_setscene)
+NOTE: recipe ncurses-native-6.4-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe readline-native-8.2-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2546 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-extended/zstd/zstd_1.5.5.bb:do_populate_sysroot_setscene)
+NOTE: recipe cmake-native-3.28.3-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe expat-native-2.8.3-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe ncurses-native-6.4-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2548 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/util-linux/util-linux-libuuid_2.39.3.bb:do_recipe_qa_setscene)
+NOTE: recipe expat-native-2.8.3-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2549 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-connectivity/openssl/openssl_3.5.8.bb:do_populate_sysroot_setscene)
+NOTE: recipe cmake-native-3.28.3-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2550 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/patch/patch_2.7.6.bb:do_recipe_qa_setscene)
+NOTE: recipe zstd-native-1.5.5-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe zstd-native-1.5.5-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2552 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-support/attr/attr_2.5.1.bb:do_recipe_qa_setscene)
+NOTE: recipe util-linux-libuuid-native-2.39.3-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe openssl-native-3.5.8-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe patch-native-2.7.6-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe util-linux-libuuid-native-2.39.3-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2556 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-extended/xz/xz_5.4.7.bb:do_populate_sysroot_setscene)
+NOTE: recipe patch-native-2.7.6-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2558 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/ncurses/ncurses_6.4.bb:do_recipe_qa_setscene)
+NOTE: recipe openssl-native-3.5.8-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2559 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-extended/zstd/zstd_1.5.5.bb:do_recipe_qa_setscene)
+NOTE: recipe attr-native-2.5.1-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe xz-native-5.4.7-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe attr-native-2.5.1-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2560 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_recipe_qa_setscene)
+NOTE: recipe ncurses-native-6.4-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe zstd-native-1.5.5-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe ncurses-native-6.4-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2562 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-connectivity/openssl/openssl_3.5.8.bb:do_recipe_qa_setscene)
+NOTE: recipe zstd-native-1.5.5-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2563 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/perl/perl_5.38.4.bb:do_populate_sysroot_setscene)
+NOTE: recipe xz-native-5.4.7-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2565 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-extended/xz/xz_5.4.7.bb:do_recipe_qa_setscene)
+NOTE: recipe bzip2-native-1.0.8-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe bzip2-native-1.0.8-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe openssl-native-3.5.8-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe perl-native-5.38.4-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe xz-native-5.4.7-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe openssl-native-3.5.8-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe xz-native-5.4.7-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running task 23 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/binutils/binutils-cross_2.42.bb:do_fetch)
+NOTE: Running task 44 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/gcc/gcc-source_13.5.bb:do_fetch)
+NOTE: recipe perl-native-5.38.4-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2568 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-support/gdbm/gdbm_1.23.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 2569 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/zlib/zlib_1.3.1.bb:do_populate_sysroot_setscene)
+NOTE: recipe gcc-source-13.5.0-13.5.0-r0: task do_fetch: Started
+NOTE: recipe binutils-cross-x86_64-2.42-r0: task do_fetch: Started
+NOTE: recipe gcc-source-13.5.0-13.5.0-r0: task do_fetch: Succeeded
+NOTE: Running setscene task 2570 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/make/make_4.4.1.bb:do_populate_sysroot_setscene)
+NOTE: recipe binutils-cross-x86_64-2.42-r0: task do_fetch: Succeeded
+NOTE: Running setscene task 2572 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/perl/perl_5.38.4.bb:do_recipe_qa_setscene)
+NOTE: recipe zlib-native-1.3.1-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe gdbm-native-1.23-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe zlib-native-1.3.1-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2575 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/zlib/zlib_1.3.1.bb:do_recipe_qa_setscene)
+NOTE: recipe make-native-4.4.1-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe gdbm-native-1.23-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2577 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-support/gdbm/gdbm_1.23.bb:do_recipe_qa_setscene)
+NOTE: recipe perl-native-5.38.4-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe make-native-4.4.1-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2580 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/make/make_4.4.1.bb:do_recipe_qa_setscene)
+NOTE: recipe zlib-native-1.3.1-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe perl-native-5.38.4-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2581 of 2606 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/libtool/libtool-native_2.4.7.bb:do_populate_sysroot_setscene)
+NOTE: recipe gdbm-native-1.23-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe zlib-native-1.3.1-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running task 74 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/binutils/binutils-cross_2.42.bb:do_unpack)
+NOTE: recipe libtool-native-2.4.7-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe make-native-4.4.1-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe gdbm-native-1.23-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe make-native-4.4.1-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe libtool-native-2.4.7-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe binutils-cross-x86_64-2.42-r0: task do_unpack: Started
+NOTE: Running setscene task 2588 of 2606 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/m4/m4-native_1.4.19.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 2589 of 2606 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/libtool/libtool-native_2.4.7.bb:do_recipe_qa_setscene)
+NOTE: recipe m4-native-1.4.19-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libtool-native-2.4.7-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe libtool-native-2.4.7-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe m4-native-1.4.19-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2594 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/gnu-config/gnu-config_git.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 2595 of 2606 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-extended/texinfo-dummy-native/texinfo-dummy-native.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 2596 of 2606 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/gettext/gettext-minimal-native_0.22.5.bb:do_populate_sysroot_setscene)
+NOTE: recipe texinfo-dummy-native-1.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe gettext-minimal-native-0.22.5-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe gnu-config-native-20240101+git-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe texinfo-dummy-native-1.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2598 of 2606 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/m4/m4-native_1.4.19.bb:do_recipe_qa_setscene)
+NOTE: recipe gettext-minimal-native-0.22.5-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2600 of 2606 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-extended/texinfo-dummy-native/texinfo-dummy-native.bb:do_recipe_qa_setscene)
+NOTE: recipe gnu-config-native-20240101+git-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2601 of 2606 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/gettext/gettext-minimal-native_0.22.5.bb:do_recipe_qa_setscene)
+NOTE: recipe m4-native-1.4.19-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe texinfo-dummy-native-1.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe gettext-minimal-native-0.22.5-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe m4-native-1.4.19-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2603 of 2606 (virtual:native:/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/gnu-config/gnu-config_git.bb:do_recipe_qa_setscene)
+NOTE: recipe texinfo-dummy-native-1.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe gettext-minimal-native-0.22.5-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 2604 of 2606 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/quilt/quilt-native_0.67.bb:do_populate_sysroot_setscene)
+NOTE: recipe quilt-native-0.67-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe gnu-config-native-20240101+git-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe gnu-config-native-20240101+git-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe quilt-native-0.67-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 2606 of 2606 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/quilt/quilt-native_0.67.bb:do_recipe_qa_setscene)
+NOTE: recipe quilt-native-0.67-r0: task do_recipe_qa_setscene: Started
+NOTE: Running task 411 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-graphics/wayland/wayland-protocols_1.33.bb:do_fetch)
+NOTE: recipe quilt-native-0.67-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe wayland-protocols-1.33-r0: task do_fetch: Started
+NOTE: recipe wayland-protocols-1.33-r0: task do_fetch: Succeeded
+NOTE: Running task 602 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/gcc/gcc-source_13.5.bb:do_unpack)
+NOTE: recipe gcc-source-13.5.0-13.5.0-r0: task do_unpack: Started
+NOTE: Running task 1209 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-graphics/wayland/wayland-protocols_1.33.bb:do_unpack)
+NOTE: recipe wayland-protocols-1.33-r0: task do_unpack: Started
+NOTE: recipe wayland-protocols-1.33-r0: task do_unpack: Succeeded
+NOTE: Running task 1416 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-graphics/wayland/wayland-protocols_1.33.bb:do_patch)
+NOTE: recipe wayland-protocols-1.33-r0: task do_patch: Started
+NOTE: recipe wayland-protocols-1.33-r0: task do_patch: Succeeded
+NOTE: Running task 2023 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-gnome/hicolor-icon-theme/hicolor-icon-theme_0.17.bb:do_fetch)
+NOTE: recipe hicolor-icon-theme-0.17-r0: task do_fetch: Started
+NOTE: Running task 2185 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-support/ca-certificates/ca-certificates_20260816.bb:do_fetch)
+NOTE: recipe hicolor-icon-theme-0.17-r0: task do_fetch: Succeeded
+NOTE: Running task 2186 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-gnome/hicolor-icon-theme/hicolor-icon-theme_0.17.bb:do_unpack)
+NOTE: recipe ca-certificates-20260816-r0: task do_fetch: Started
+NOTE: recipe ca-certificates-20260816-r0: task do_fetch: Succeeded
+NOTE: recipe hicolor-icon-theme-0.17-r0: task do_unpack: Started
+NOTE: recipe hicolor-icon-theme-0.17-r0: task do_unpack: Succeeded
+NOTE: Running task 2267 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-gnome/gnome/adwaita-icon-theme_45.0.bb:do_fetch)
+NOTE: Running task 2268 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-gnome/hicolor-icon-theme/hicolor-icon-theme_0.17.bb:do_patch)
+NOTE: recipe hicolor-icon-theme-0.17-r0: task do_patch: Started
+NOTE: recipe adwaita-icon-theme-45.0-r0: task do_fetch: Started
+NOTE: recipe adwaita-icon-theme-45.0-r0: task do_fetch: Succeeded
+NOTE: recipe hicolor-icon-theme-0.17-r0: task do_patch: Succeeded
+NOTE: Running noexec task 2319 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/os-release/os-release.bb:do_fetch)
+NOTE: Running task 2321 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/update-rc.d/update-rc.d_0.8.bb:do_fetch)
+NOTE: Running task 2323 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/volatile-binds/volatile-binds.bb:do_fetch)
+NOTE: recipe update-rc.d-0.8+git-r0: task do_fetch: Started
+NOTE: recipe volatile-binds-1.0-r0: task do_fetch: Started
+NOTE: recipe volatile-binds-1.0-r0: task do_fetch: Succeeded
+NOTE: Running task 2353 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-graphics/ttf-fonts/liberation-fonts_2.1.5.bb:do_fetch)
+NOTE: recipe liberation-fonts-1_2.1.5-r0: task do_fetch: Started
+NOTE: recipe liberation-fonts-1_2.1.5-r0: task do_fetch: Succeeded
+NOTE: Running task 2354 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-support/ca-certificates/ca-certificates_20260816.bb:do_unpack)
+NOTE: recipe ca-certificates-20260816-r0: task do_unpack: Started
+NOTE: recipe ca-certificates-20260816-r0: task do_unpack: Succeeded
+NOTE: Running task 2355 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-support/ca-certificates/ca-certificates_20260816.bb:do_patch)
+NOTE: recipe ca-certificates-20260816-r0: task do_patch: Started
+NOTE: recipe ca-certificates-20260816-r0: task do_patch: Succeeded
+NOTE: Running task 2415 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-avyx/avyx-desktop/avyx-desktop_1.0.bb:do_fetch)
+NOTE: recipe avyx-desktop-1.0-r0: task do_fetch: Started
+NOTE: recipe avyx-desktop-1.0-r0: task do_fetch: Succeeded
+NOTE: Running task 2429 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-multimedia/alsa/alsa-ucm-conf_1.2.11.bb:do_fetch)
+NOTE: recipe alsa-ucm-conf-1.2.11-r0: task do_fetch: Started
+NOTE: recipe alsa-ucm-conf-1.2.11-r0: task do_fetch: Succeeded
+NOTE: Running task 2435 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/run-postinsts/run-postinsts_1.0.bb:do_fetch)
+NOTE: recipe run-postinsts-1.0-r0: task do_fetch: Started
+NOTE: recipe run-postinsts-1.0-r0: task do_fetch: Succeeded
+NOTE: recipe update-rc.d-0.8+git-r0: task do_fetch: Succeeded
+NOTE: Running task 2446 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-gnome/gnome/adwaita-icon-theme_45.0.bb:do_unpack)
+NOTE: Running noexec task 2474 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/os-release/os-release.bb:do_unpack)
+NOTE: Running task 2476 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/update-rc.d/update-rc.d_0.8.bb:do_unpack)
+NOTE: recipe adwaita-icon-theme-45.0-r0: task do_unpack: Started
+NOTE: recipe update-rc.d-0.8+git-r0: task do_unpack: Started
+NOTE: recipe update-rc.d-0.8+git-r0: task do_unpack: Succeeded
+NOTE: Running task 2478 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/volatile-binds/volatile-binds.bb:do_unpack)
+NOTE: recipe volatile-binds-1.0-r0: task do_unpack: Started
+NOTE: recipe volatile-binds-1.0-r0: task do_unpack: Succeeded
+NOTE: Running noexec task 2480 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/os-release/os-release.bb:do_patch)
+NOTE: Running task 2482 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/update-rc.d/update-rc.d_0.8.bb:do_patch)
+NOTE: recipe binutils-cross-x86_64-2.42-r0: task do_unpack: Succeeded
+NOTE: Running task 2483 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/binutils/binutils-cross_2.42.bb:do_patch)
+NOTE: recipe adwaita-icon-theme-45.0-r0: task do_unpack: Succeeded
+NOTE: Running task 2484 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-gnome/gnome/adwaita-icon-theme_45.0.bb:do_patch)
+NOTE: recipe update-rc.d-0.8+git-r0: task do_patch: Started
+NOTE: recipe update-rc.d-0.8+git-r0: task do_patch: Succeeded
+NOTE: Running task 2486 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/volatile-binds/volatile-binds.bb:do_patch)
+NOTE: recipe binutils-cross-x86_64-2.42-r0: task do_patch: Started
+NOTE: recipe adwaita-icon-theme-45.0-r0: task do_patch: Started
+NOTE: recipe adwaita-icon-theme-45.0-r0: task do_patch: Succeeded
+NOTE: recipe volatile-binds-1.0-r0: task do_patch: Started
+NOTE: recipe volatile-binds-1.0-r0: task do_patch: Succeeded
+NOTE: Running task 2558 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-graphics/ttf-fonts/liberation-fonts_2.1.5.bb:do_unpack)
+NOTE: Running task 2575 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-kernel/linux-firmware/linux-firmware_20240909.bb:do_fetch)
+NOTE: recipe liberation-fonts-1_2.1.5-r0: task do_unpack: Started
+NOTE: recipe liberation-fonts-1_2.1.5-r0: task do_unpack: Succeeded
+NOTE: Running task 2576 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-graphics/ttf-fonts/liberation-fonts_2.1.5.bb:do_patch)
+NOTE: recipe linux-firmware-1_20240909-r0: task do_fetch: Started
+NOTE: recipe liberation-fonts-1_2.1.5-r0: task do_patch: Started
+NOTE: recipe linux-firmware-1_20240909-r0: task do_fetch: Succeeded
+NOTE: Running task 2577 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-extended/timezone/tzdata.bb:do_fetch)
+NOTE: recipe liberation-fonts-1_2.1.5-r0: task do_patch: Succeeded
+NOTE: recipe tzdata-2026c-r0: task do_fetch: Started
+NOTE: Running task 2589 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-kernel/wireless-regdb/wireless-regdb_2026.09.03.bb:do_fetch)
+NOTE: recipe tzdata-2026c-r0: task do_fetch: Succeeded
+NOTE: Running task 2597 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-multimedia/alsa/alsa-topology-conf_1.2.5.1.bb:do_fetch)
+NOTE: recipe wireless-regdb-2026.09.03-r0: task do_fetch: Started
+NOTE: recipe wireless-regdb-2026.09.03-r0: task do_fetch: Succeeded
+NOTE: recipe alsa-topology-conf-1.2.5.1-r0: task do_fetch: Started
+NOTE: recipe alsa-topology-conf-1.2.5.1-r0: task do_fetch: Succeeded
+NOTE: Running task 2609 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/netbase/netbase_6.4.bb:do_fetch)
+NOTE: Running task 2632 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/run-postinsts/run-postinsts_1.0.bb:do_unpack)
+NOTE: recipe netbase-1_6.4-r0: task do_fetch: Started
+NOTE: recipe netbase-1_6.4-r0: task do_fetch: Succeeded
+NOTE: recipe run-postinsts-1.0-r0: task do_unpack: Started
+NOTE: Running task 2635 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-avyx/avyx-desktop/avyx-desktop_1.0.bb:do_unpack)
+NOTE: recipe run-postinsts-1.0-r0: task do_unpack: Succeeded
+NOTE: Running task 2636 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/run-postinsts/run-postinsts_1.0.bb:do_patch)
+NOTE: recipe avyx-desktop-1.0-r0: task do_unpack: Started
+NOTE: recipe run-postinsts-1.0-r0: task do_patch: Started
+NOTE: recipe avyx-desktop-1.0-r0: task do_unpack: Succeeded
+NOTE: Running task 2650 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-multimedia/alsa/alsa-ucm-conf_1.2.11.bb:do_unpack)
+NOTE: recipe run-postinsts-1.0-r0: task do_patch: Succeeded
+NOTE: Running task 2653 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-avyx/avyx-desktop/avyx-desktop_1.0.bb:do_patch)
+NOTE: recipe alsa-ucm-conf-1.2.11-r0: task do_unpack: Started
+NOTE: recipe alsa-ucm-conf-1.2.11-r0: task do_unpack: Succeeded
+NOTE: Running task 2667 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-multimedia/alsa/alsa-ucm-conf_1.2.11.bb:do_patch)
+NOTE: recipe avyx-desktop-1.0-r0: task do_patch: Started
+NOTE: recipe alsa-ucm-conf-1.2.11-r0: task do_patch: Started
+NOTE: recipe avyx-desktop-1.0-r0: task do_patch: Succeeded
+NOTE: recipe alsa-ucm-conf-1.2.11-r0: task do_patch: Succeeded
+NOTE: Running task 2675 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb:do_fetch)
+NOTE: Running task 2714 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-kernel/linux-firmware/linux-firmware_20240909.bb:do_unpack)
+NOTE: recipe initramfs-framework-1.0-r0: task do_fetch: Started
+NOTE: recipe initramfs-framework-1.0-r0: task do_fetch: Succeeded
+NOTE: Running task 2715 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-extended/timezone/tzdata.bb:do_unpack)
+NOTE: recipe tzdata-2026c-r0: task do_unpack: Started
+NOTE: recipe linux-firmware-1_20240909-r0: task do_unpack: Started
+NOTE: recipe tzdata-2026c-r0: task do_unpack: Succeeded
+NOTE: Running task 2727 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-kernel/wireless-regdb/wireless-regdb_2026.09.03.bb:do_unpack)
+NOTE: recipe wireless-regdb-2026.09.03-r0: task do_unpack: Started
+NOTE: recipe wireless-regdb-2026.09.03-r0: task do_unpack: Succeeded
+NOTE: Running task 2741 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-extended/timezone/tzdata.bb:do_patch)
+NOTE: recipe tzdata-2026c-r0: task do_patch: Started
+NOTE: recipe tzdata-2026c-r0: task do_patch: Succeeded
+NOTE: Running task 2753 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-kernel/wireless-regdb/wireless-regdb_2026.09.03.bb:do_patch)
+NOTE: recipe wireless-regdb-2026.09.03-r0: task do_patch: Started
+NOTE: recipe wireless-regdb-2026.09.03-r0: task do_patch: Succeeded
+NOTE: Running task 2761 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-multimedia/alsa/alsa-topology-conf_1.2.5.1.bb:do_unpack)
+NOTE: recipe alsa-topology-conf-1.2.5.1-r0: task do_unpack: Started
+NOTE: recipe alsa-topology-conf-1.2.5.1-r0: task do_unpack: Succeeded
+NOTE: Running task 2773 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/netbase/netbase_6.4.bb:do_unpack)
+NOTE: recipe netbase-1_6.4-r0: task do_unpack: Started
+NOTE: recipe netbase-1_6.4-r0: task do_unpack: Succeeded
+NOTE: Running task 2783 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-multimedia/alsa/alsa-topology-conf_1.2.5.1.bb:do_patch)
+NOTE: recipe alsa-topology-conf-1.2.5.1-r0: task do_patch: Started
+NOTE: recipe alsa-topology-conf-1.2.5.1-r0: task do_patch: Succeeded
+NOTE: Running task 2795 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/netbase/netbase_6.4.bb:do_patch)
+NOTE: recipe netbase-1_6.4-r0: task do_patch: Started
+NOTE: recipe netbase-1_6.4-r0: task do_patch: Succeeded
+NOTE: Running task 2855 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb:do_unpack)
+NOTE: recipe initramfs-framework-1.0-r0: task do_unpack: Started
+NOTE: recipe initramfs-framework-1.0-r0: task do_unpack: Succeeded
+NOTE: Running task 2856 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb:do_patch)
+NOTE: recipe initramfs-framework-1.0-r0: task do_patch: Started
+NOTE: recipe initramfs-framework-1.0-r0: task do_patch: Succeeded
+NOTE: Running task 2923 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/initrdscripts/initramfs-module-setup-live_1.0.bb:do_fetch)
+NOTE: recipe initramfs-module-setup-live-1.0-r0: task do_fetch: Started
+NOTE: recipe initramfs-module-setup-live-1.0-r0: task do_fetch: Succeeded
+NOTE: Running task 2934 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-avyx/avyx-desktop/avyx-desktop_1.0.bb:do_deploy_source_date_epoch)
+NOTE: recipe avyx-desktop-1.0-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe binutils-cross-x86_64-2.42-r0: task do_patch: Succeeded
+NOTE: Running task 2992 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-avyx/avyx-desktop/avyx-desktop_1.0.bb:do_prepare_recipe_sysroot)
+NOTE: recipe avyx-desktop-1.0-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 3034 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/initrdscripts/initramfs-module-setup-live_1.0.bb:do_unpack)
+NOTE: recipe avyx-desktop-1.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe avyx-desktop-1.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 3035 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-avyx/avyx-desktop/avyx-desktop_1.0.bb:do_configure)
+NOTE: recipe initramfs-module-setup-live-1.0-r0: task do_unpack: Started
+NOTE: recipe initramfs-module-setup-live-1.0-r0: task do_unpack: Succeeded
+NOTE: Running task 3037 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/initrdscripts/initramfs-module-setup-live_1.0.bb:do_patch)
+NOTE: recipe avyx-desktop-1.0-r0: task do_configure: Started
+NOTE: recipe initramfs-module-setup-live-1.0-r0: task do_patch: Started
+NOTE: recipe avyx-desktop-1.0-r0: task do_configure: Succeeded
+NOTE: Running task 3038 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-avyx/avyx-desktop/avyx-desktop_1.0.bb:do_compile)
+NOTE: recipe initramfs-module-setup-live-1.0-r0: task do_patch: Succeeded
+NOTE: recipe avyx-desktop-1.0-r0: task do_compile: Started
+NOTE: recipe avyx-desktop-1.0-r0: task do_compile: Succeeded
+NOTE: Running task 3136 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-avyx/avyx-desktop/avyx-desktop_1.0.bb:do_install)
+NOTE: recipe avyx-desktop-1.0-r0: task do_install: Started
+NOTE: Running task 3284 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/os-release/os-release.bb:do_populate_lic)
+NOTE: recipe os-release-1.0-r0: task do_populate_lic: Started
+NOTE: recipe avyx-desktop-1.0-r0: task do_install: Succeeded
+NOTE: Running task 3285 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-avyx/avyx-desktop/avyx-desktop_1.0.bb:do_package)
+NOTE: recipe avyx-desktop-1.0-r0: task do_package: Started
+NOTE: recipe os-release-1.0-r0: task do_populate_lic: Succeeded
+NOTE: Running task 3287 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/update-rc.d/update-rc.d_0.8.bb:do_populate_lic)
+NOTE: recipe update-rc.d-0.8+git-r0: task do_populate_lic: Started
+NOTE: recipe avyx-desktop-1.0-r0: task do_package: Succeeded
+NOTE: Running task 3288 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-avyx/avyx-desktop/avyx-desktop_1.0.bb:do_packagedata)
+NOTE: recipe update-rc.d-0.8+git-r0: task do_populate_lic: Succeeded
+NOTE: recipe avyx-desktop-1.0-r0: task do_packagedata: Started
+NOTE: recipe avyx-desktop-1.0-r0: task do_packagedata: Succeeded
+NOTE: Running task 3290 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/volatile-binds/volatile-binds.bb:do_populate_lic)
+NOTE: Running task 3299 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-support/ca-certificates/ca-certificates_20260816.bb:do_populate_lic)
+NOTE: recipe volatile-binds-1.0-r0: task do_populate_lic: Started
+NOTE: recipe ca-certificates-20260816-r0: task do_populate_lic: Started
+NOTE: recipe ca-certificates-20260816-r0: task do_populate_lic: Succeeded
+NOTE: recipe volatile-binds-1.0-r0: task do_populate_lic: Succeeded
+NOTE: recipe gcc-source-13.5.0-13.5.0-r0: task do_unpack: Succeeded
+NOTE: Running task 4792 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/gcc/gcc-cross_13.5.bb:do_populate_lic)
+NOTE: Running task 4799 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/binutils/binutils-cross_2.42.bb:do_populate_lic)
+NOTE: Running task 4810 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-devtools/run-postinsts/run-postinsts_1.0.bb:do_populate_lic)
+NOTE: recipe binutils-cross-x86_64-2.42-r0: task do_populate_lic: Started
+NOTE: recipe gcc-cross-x86_64-13.5.0-r0: task do_populate_lic: Started
+NOTE: recipe run-postinsts-1.0-r0: task do_populate_lic: Started
+NOTE: recipe binutils-cross-x86_64-2.42-r0: task do_populate_lic: Succeeded
+NOTE: recipe gcc-cross-x86_64-13.5.0-r0: task do_populate_lic: Succeeded
+NOTE: recipe run-postinsts-1.0-r0: task do_populate_lic: Succeeded
+NOTE: Running task 5064 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-gnome/hicolor-icon-theme/hicolor-icon-theme_0.17.bb:do_populate_lic)
+NOTE: Running task 5129 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-graphics/wayland/wayland-protocols_1.33.bb:do_populate_lic)
+NOTE: Running task 5137 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-avyx/avyx-desktop/avyx-desktop_1.0.bb:do_populate_lic)
+NOTE: recipe hicolor-icon-theme-0.17-r0: task do_populate_lic: Started
+NOTE: recipe avyx-desktop-1.0-r0: task do_populate_lic: Started
+NOTE: recipe wayland-protocols-1.33-r0: task do_populate_lic: Started
+NOTE: recipe hicolor-icon-theme-0.17-r0: task do_populate_lic: Succeeded
+NOTE: recipe wayland-protocols-1.33-r0: task do_populate_lic: Succeeded
+NOTE: recipe avyx-desktop-1.0-r0: task do_populate_lic: Succeeded
+NOTE: Running task 5147 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-gnome/gnome/adwaita-icon-theme_45.0.bb:do_populate_lic)
+NOTE: Running task 5169 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-extended/timezone/tzdata.bb:do_populate_lic)
+NOTE: Running task 5185 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-kernel/wireless-regdb/wireless-regdb_2026.09.03.bb:do_populate_lic)
+NOTE: recipe adwaita-icon-theme-45.0-r0: task do_populate_lic: Started
+NOTE: recipe tzdata-2026c-r0: task do_populate_lic: Started
+NOTE: recipe wireless-regdb-2026.09.03-r0: task do_populate_lic: Started
+NOTE: recipe adwaita-icon-theme-45.0-r0: task do_populate_lic: Succeeded
+NOTE: recipe tzdata-2026c-r0: task do_populate_lic: Succeeded
+NOTE: recipe wireless-regdb-2026.09.03-r0: task do_populate_lic: Succeeded
+NOTE: Running task 5188 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-multimedia/alsa/alsa-ucm-conf_1.2.11.bb:do_populate_lic)
+NOTE: Running task 5211 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-core/packagegroups/packagegroup-avyx-desktop.bb:do_package_write_ipk)
+NOTE: recipe alsa-ucm-conf-1.2.11-r0: task do_populate_lic: Started
+NOTE: Running noexec task 5224 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-core/images/avyx-image.bb:do_fetch)
+NOTE: Running task 5292 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-multimedia/alsa/alsa-topology-conf_1.2.5.1.bb:do_populate_lic)
+NOTE: recipe packagegroup-avyx-desktop-1.0-r0: task do_package_write_ipk: Started
+NOTE: recipe alsa-topology-conf-1.2.5.1-r0: task do_populate_lic: Started
+NOTE: recipe alsa-ucm-conf-1.2.11-r0: task do_populate_lic: Succeeded
+NOTE: recipe alsa-topology-conf-1.2.5.1-r0: task do_populate_lic: Succeeded
+NOTE: recipe linux-firmware-1_20240909-r0: task do_unpack: Succeeded
+NOTE: Running task 5293 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-kernel/linux-firmware/linux-firmware_20240909.bb:do_patch)
+NOTE: Running task 5331 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-graphics/ttf-fonts/liberation-fonts_2.1.5.bb:do_populate_lic)
+NOTE: Running task 5352 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/netbase/netbase_6.4.bb:do_populate_lic)
+NOTE: recipe liberation-fonts-1_2.1.5-r0: task do_populate_lic: Started
+NOTE: recipe netbase-1_6.4-r0: task do_populate_lic: Started
+NOTE: recipe linux-firmware-1_20240909-r0: task do_patch: Started
+NOTE: recipe linux-firmware-1_20240909-r0: task do_patch: Succeeded
+NOTE: Running task 5359 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-kernel/linux-firmware/linux-firmware_20240909.bb:do_populate_lic)
+NOTE: recipe linux-firmware-1_20240909-r0: task do_populate_lic: Started
+NOTE: recipe liberation-fonts-1_2.1.5-r0: task do_populate_lic: Succeeded
+NOTE: recipe netbase-1_6.4-r0: task do_populate_lic: Succeeded
+NOTE: recipe linux-firmware-1_20240909-r0: task do_populate_lic: Succeeded
+NOTE: Running task 5481 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-avyx/avyx-desktop/avyx-desktop_1.0.bb:do_package_write_ipk)
+NOTE: Running task 5482 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-avyx/avyx-desktop/avyx-desktop_1.0.bb:do_package_qa)
+NOTE: Running task 5509 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-avyx/avyx-session/avyx-session_1.0.bb:do_package_write_ipk)
+NOTE: recipe avyx-desktop-1.0-r0: task do_package_write_ipk: Started
+NOTE: recipe avyx-desktop-1.0-r0: task do_package_qa: Started
+NOTE: recipe avyx-session-1.0-r0: task do_package_write_ipk: Started
+WARNING: avyx-desktop-1.0-r0 do_package_qa: QA Issue: avyx-desktop: recipe doesn't inherit features_check [unhandled-features-check]
+NOTE: recipe avyx-desktop-1.0-r0: task do_package_qa: Succeeded
+NOTE: Running task 5510 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-avyx/avyx-session/avyx-session_1.0.bb:do_package_qa)
+NOTE: recipe avyx-session-1.0-r0: task do_package_qa: Started
+WARNING: avyx-session-1.0-r0 do_package_qa: QA Issue: avyx-session: recipe doesn't inherit features_check [unhandled-features-check]
+NOTE: recipe avyx-session-1.0-r0: task do_package_qa: Succeeded
+NOTE: Running task 5612 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-core/packagegroups/packagegroup-avyx-desktop.bb:do_package_qa)
+NOTE: recipe packagegroup-avyx-desktop-1.0-r0: task do_package_qa: Started
+WARNING: packagegroup-avyx-desktop-1.0-r0 do_package_qa: QA Issue: packagegroup-avyx-desktop: recipe doesn't inherit features_check [unhandled-features-check]
+NOTE: recipe packagegroup-avyx-desktop-1.0-r0: task do_package_qa: Succeeded
+NOTE: Running task 5616 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-core/images/avyx-image.bb:do_prepare_recipe_sysroot)
+NOTE: recipe avyx-image-1.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe avyx-image-1.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 5618 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/initrdscripts/initramfs-module-setup-live_1.0.bb:do_populate_lic)
+NOTE: recipe initramfs-module-setup-live-1.0-r0: task do_populate_lic: Started
+NOTE: recipe initramfs-module-setup-live-1.0-r0: task do_populate_lic: Succeeded
+NOTE: Running task 5619 of 5736 (/home/runner/work/avyx-os/avyx-os/yocto/sources/poky/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb:do_populate_lic)
+NOTE: recipe initramfs-framework-1.0-r0: task do_populate_lic: Started
+NOTE: recipe initramfs-framework-1.0-r0: task do_populate_lic: Succeeded
+NOTE: Running noexec task 5621 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-core/images/avyx-initramfs.bb:do_fetch)
+NOTE: Running task 5628 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-core/images/avyx-initramfs.bb:do_prepare_recipe_sysroot)
+NOTE: recipe avyx-initramfs-1.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe avyx-initramfs-1.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 5629 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-core/images/avyx-initramfs.bb:do_rootfs)
+NOTE: recipe avyx-initramfs-1.0-r0: task do_rootfs: Started
+NOTE: recipe packagegroup-avyx-desktop-1.0-r0: task do_package_write_ipk: Succeeded
+NOTE: recipe avyx-desktop-1.0-r0: task do_package_write_ipk: Succeeded
+NOTE: recipe avyx-session-1.0-r0: task do_package_write_ipk: Succeeded
+NOTE: Running task 5634 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-core/images/avyx-image.bb:do_rootfs)
+NOTE: recipe avyx-image-1.0-r0: task do_rootfs: Started
+NOTE: recipe avyx-initramfs-1.0-r0: task do_rootfs: Succeeded
+NOTE: Running task 5724 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-core/images/avyx-initramfs.bb:do_flush_pseudodb)
+NOTE: recipe avyx-initramfs-1.0-r0: task do_flush_pseudodb: Started
+NOTE: recipe avyx-initramfs-1.0-r0: task do_flush_pseudodb: Succeeded
+NOTE: Running task 5725 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-core/images/avyx-initramfs.bb:do_image_qa)
+NOTE: recipe avyx-initramfs-1.0-r0: task do_image_qa: Started
+NOTE: recipe avyx-initramfs-1.0-r0: task do_image_qa: Succeeded
+NOTE: Running task 5726 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-core/images/avyx-initramfs.bb:do_image)
+NOTE: recipe avyx-initramfs-1.0-r0: task do_image: Started
+NOTE: recipe avyx-initramfs-1.0-r0: task do_image: Succeeded
+NOTE: Running task 5727 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-core/images/avyx-initramfs.bb:do_image_cpio)
+NOTE: recipe avyx-initramfs-1.0-r0: task do_image_cpio: Started
+NOTE: recipe avyx-initramfs-1.0-r0: task do_image_cpio: Succeeded
+NOTE: Running task 5728 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-core/images/avyx-initramfs.bb:do_image_complete)
+NOTE: recipe avyx-initramfs-1.0-r0: task do_image_complete: Started
+NOTE: recipe avyx-initramfs-1.0-r0: task do_image_complete: Succeeded
+NOTE: recipe avyx-image-1.0-r0: task do_rootfs: Succeeded
+NOTE: Running task 5729 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-core/images/avyx-image.bb:do_flush_pseudodb)
+NOTE: recipe avyx-image-1.0-r0: task do_flush_pseudodb: Started
+NOTE: recipe avyx-image-1.0-r0: task do_flush_pseudodb: Succeeded
+NOTE: Running task 5730 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-core/images/avyx-image.bb:do_image_qa)
+NOTE: recipe avyx-image-1.0-r0: task do_image_qa: Started
+NOTE: recipe avyx-image-1.0-r0: task do_image_qa: Succeeded
+NOTE: Running task 5731 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-core/images/avyx-image.bb:do_image)
+NOTE: recipe avyx-image-1.0-r0: task do_image: Started
+NOTE: recipe avyx-image-1.0-r0: task do_image: Succeeded
+NOTE: Running task 5732 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-core/images/avyx-image.bb:do_image_squashfs_zst)
+NOTE: recipe avyx-image-1.0-r0: task do_image_squashfs_zst: Started
+NOTE: recipe avyx-image-1.0-r0: task do_image_squashfs_zst: Succeeded
+NOTE: Running task 5733 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-core/images/avyx-image.bb:do_bootimg)
+NOTE: recipe avyx-image-1.0-r0: task do_bootimg: Started
+NOTE: recipe avyx-image-1.0-r0: task do_bootimg: Succeeded
+NOTE: Running task 5734 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-core/images/avyx-image.bb:do_image_complete)
+NOTE: recipe avyx-image-1.0-r0: task do_image_complete: Started
+NOTE: recipe avyx-image-1.0-r0: task do_image_complete: Succeeded
+NOTE: Running task 5735 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-core/images/avyx-image.bb:do_populate_lic_deploy)
+NOTE: recipe avyx-image-1.0-r0: task do_populate_lic_deploy: Started
+NOTE: recipe avyx-image-1.0-r0: task do_populate_lic_deploy: Succeeded
+NOTE: Running noexec task 5736 of 5736 (/home/runner/work/avyx-os/avyx-os/meta-avyx/recipes-core/images/avyx-image.bb:do_build)
+NOTE: Tasks Summary: Attempted 5736 tasks of which 5625 didn't need to be rerun and all succeeded.
+
+Summary: There were 3 WARNING messages.

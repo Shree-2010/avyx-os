@@ -1,0 +1,3 @@
+      1 WARNING: packagegroup-avyx-desktop-1.0-r0 do_package_qa: QA Issue: packagegroup-avyx-desktop: recipe doesn't inherit features_check [unhandled-features-check]
+      1 WARNING: avyx-session-1.0-r0 do_package_qa: QA Issue: avyx-session: recipe doesn't inherit features_check [unhandled-features-check]
+      1 WARNING: avyx-desktop-1.0-r0 do_package_qa: QA Issue: avyx-desktop: recipe doesn't inherit features_check [unhandled-features-check]

@@ -1,0 +1,139 @@
+{
+  "mode": "bios",
+  "accel": "kvm",
+  "cpu_model": "SandyBridge",
+  "vcpus": 2,
+  "ram_mb": 4096,
+  "graphics": "QEMU std VGA, no 3D (software rendering in the guest)",
+  "gfx_profile": "AVYX_MARK gfx_profile basic",
+  "reason_stopped": "marker done",
+  "reached_userspace": true,
+  "reached_desktop": true,
+  "marks": {
+    "userspace": {
+      "wall_s": 10.7,
+      "line": "AVYX_MARK userspace uptime=7.08"
+    },
+    "rootfs": {
+      "wall_s": 10.7,
+      "line": "AVYX_MARK rootfs type=overlay src=overlay"
+    },
+    "cmdline": {
+      "wall_s": 11.2,
+      "line": "AVYX_MARK cmdline BOOT_IMAGE=/bzImage initrd=/initrd LABEL=boot root=/dev/ram0 ro quiet splash loglevel=3 vt.global_cursor_default=0 console=tty0 console=ttyS0,115200"
+    },
+    "kernel": {
+      "wall_s": 11.2,
+      "line": "AVYX_MARK kernel 6.6.151-yocto-standard"
+    },
+    "getty_active": {
+      "wall_s": 11.2,
+      "line": "AVYX_MARK getty_active uptime=7.11"
+    },
+    "session_starting": {
+      "wall_s": 11.2,
+      "line": "AVYX_MARK session_starting gfx=basic"
+    },
+    "labwc_started": {
+      "wall_s": 11.2,
+      "line": "AVYX_MARK labwc_started wayland=wayland-0"
+    },
+    "shell_mapped": {
+      "wall_s": 13.4,
+      "line": "AVYX_MARK shell_mapped"
+    },
+    "shell_ready": {
+      "wall_s": 14.2,
+      "line": "AVYX_MARK shell_ready uptime=10.12 shell"
+    },
+    "gfx_profile": {
+      "wall_s": 14.2,
+      "line": "AVYX_MARK gfx_profile basic"
+    },
+    "desktop_idle": {
+      "wall_s": 39.2,
+      "line": "AVYX_MARK desktop_idle mem_used_mb=204 mem_total_mb=3931 uptime=35.13"
+    },
+    "diag_begin": {
+      "wall_s": 39.2,
+      "line": "AVYX_MARK diag_begin processes"
+    },
+    "diag_end": {
+      "wall_s": 39.2,
+      "line": "AVYX_MARK diag_end processes"
+    },
+    "brave_version": {
+      "wall_s": 40.4,
+      "line": "AVYX_MARK brave_version Brave Browser 158.1.100.59 unknown"
+    },
+    "brave_headless": {
+      "wall_s": 130.7,
+      "line": "AVYX_MARK brave_headless FAIL"
+    },
+    "brave_headless_nosandbox": {
+      "wall_s": 221.0,
+      "line": "AVYX_MARK brave_headless_nosandbox FAIL"
+    },
+    "mpv_version": {
+      "wall_s": 221.0,
+      "line": "AVYX_MARK mpv_version mpv 0.35.1 Copyright \u00a9 2000-2023 mpv/MPlayer/mplayer2 projects"
+    },
+    "lock_auth": {
+      "wall_s": 221.0,
+      "line": "AVYX_MARK lock_auth helper=/sbin/unix_chkpwd user=avyx account_rc=0 probe_right_rc=0 probe_wrong_rc=7"
+    },
+    "lock_shown": {
+      "wall_s": 221.5,
+      "line": "AVYX_MARK lock_shown"
+    },
+    "done": {
+      "wall_s": 235.1,
+      "line": "AVYX_MARK done"
+    }
+  },
+  "idle_ram_used_mb": 204,
+  "screenshots": [
+    "bios-0001s.png",
+    "bios-0002s.png",
+    "bios-0003s.png",
+    "bios-0004s.png",
+    "bios-0005s.png",
+    "bios-0006s.png",
+    "bios-0007s.png",
+    "bios-0008s.png",
+    "bios-0009s.png",
+    "bios-0010s.png",
+    "bios-0011s.png",
+    "bios-0012s.png",
+    "bios-0016s.png",
+    "bios-0026s.png",
+    "bios-0029s.png",
+    "bios-0035s.png",
+    "bios-0039s.png",
+    "bios-0042s.png",
+    "bios-0045s.png",
+    "bios-0048s.png",
+    "bios-0052s.png",
+    "bios-0055s.png",
+    "bios-0058s.png",
+    "bios-0061s.png",
+    "bios-0064s.png",
+    "bios-0071s.png",
+    "bios-0074s.png",
+    "bios-0077s.png",
+    "bios-0081s.png",
+    "bios-0084s.png",
+    "bios-0087s.png",
+    "bios-0102s.png",
+    "bios-0117s.png",
+    "bios-0133s.png",
+    "bios-0148s.png",
+    "bios-0163s.png",
+    "bios-0178s.png",
+    "bios-0194s.png",
+    "bios-0209s.png",
+    "bios-0224s.png",
+    "bios-0239s.png"
+  ],
+  "wall_seconds_total": 243.4
+}
