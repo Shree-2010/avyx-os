@@ -100,6 +100,17 @@ fn boot_marker() {
     let svgs = sh("find /usr/share/icons/AVYX-Aura -name '*.svg' | wc -l");
     let idx = Path::new("/usr/share/icons/AVYX-Aura/index.theme").exists();
     m(&format!("icon_theme svg_files={} index_theme={} gtk_default={}", svgs.trim(), idx, sh("grep -h icon-theme-name /etc/gtk-4.0/settings.ini").trim()));
+    // the AVYX applications, started through the shell like from the dock and left open so the screenshots show them
+    {
+        let uid = sh(&format!("id -u {user}")).trim().to_string();
+        for (id, bin) in [("settings", "avyx-settings"), ("store", "avyx-store"), ("files", "avyx-files")] {
+            let _ = sh(&format!("su -s /bin/sh {user} -c \"XDG_RUNTIME_DIR=/run/user/{uid} DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{uid}/bus avyx-ctl open:{id}\" 2>&1"));
+            let up = wait_for(|| sh(&format!("pgrep -x {bin} | head -1")).trim().parse::<u32>().is_ok(), 25);
+            sleep(Duration::from_secs(8));
+            let still = sh(&format!("pgrep -cx {bin}")).trim().to_string();
+            m(&format!("app_{id} running={up} processes={still}"));
+        }
+    }
     // browser
     if Path::new("/opt/brave.com/brave/brave").exists() || Path::new("/usr/bin/brave-browser").exists() {
         let ver = sh("timeout 40 brave-browser --version 2>&1 | head -2");
