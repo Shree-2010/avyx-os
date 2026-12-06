@@ -36,6 +36,8 @@ const ITEMS: &[Item] = &[
     Item { name: "Geany", cat: "Development", desc: "A small, fast code editor", pkgs: &["geany"] },
     Item { name: "Git", cat: "Development", desc: "Version control", pkgs: &["git"] },
     Item { name: "Build tools", cat: "Development", desc: "C and C++ compilers and make", pkgs: &["build-essential"] },
+    Item { name: "Papirus icons", cat: "Appearance", desc: "A colourful open-licence icon pack (GPL-3.0). Choose it in Settings, Wallpaper & Appearance", pkgs: &["papirus-icon-theme"] },
+    Item { name: "Breeze icons", cat: "Appearance", desc: "The KDE icon pack (LGPL). Choose it in Settings, Wallpaper & Appearance", pkgs: &["breeze-icon-theme"] },
     Item { name: "htop", cat: "Utilities", desc: "Process viewer for the terminal", pkgs: &["htop"] },
     Item { name: "GParted", cat: "Utilities", desc: "Partition editor", pkgs: &["gparted"] },
     Item { name: "Bleachbit", cat: "Utilities", desc: "Free up disk space", pkgs: &["bleachbit"] },
