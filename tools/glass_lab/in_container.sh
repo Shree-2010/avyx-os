@@ -14,7 +14,7 @@ apt-get install -y -qq --no-install-recommends \
     libwayland-dev libwayland-bin wayland-protocols libxkbcommon-dev libinput-dev libdrm-dev libgbm-dev \
     libpixman-1-dev libegl-dev libgles-dev libseat-dev libudev-dev libdisplay-info-dev libliftoff-dev hwdata \
     libxml2-dev liblzma-dev libglib2.0-dev libcairo2-dev libpango1.0-dev libpng-dev librsvg2-dev \
-    libgl1-mesa-dri libegl1 libegl-mesa0 libgles2 libgbm1 libglx-mesa0 mesa-libgallium \
+    bison flex xkb-data libgl1-mesa-dri libegl1 libegl-mesa0 libgles2 libgbm1 libglx-mesa0 mesa-libgallium \
     grim wtype python3 python3-pil python3-numpy
 
 echo "render nodes visible in the container:"; ls -l /dev/dri 2>&1 || true
@@ -22,8 +22,10 @@ echo "render nodes visible in the container:"; ls -l /dev/dri 2>&1 || true
 git clone -q "$LABWC_FORK" /tmp/lw
 git -C /tmp/lw checkout -q "$LABWC_REV"
 meson setup /tmp/lw/build /tmp/lw -Dxwayland=disabled -Dman-pages=disabled -Dnls=disabled -Dlabnag=disabled \
-    -Dsystemd-session=disabled --prefix=/usr/local --wrap-mode=default 2>&1 | tail -25
-ninja -C /tmp/lw/build 2>&1 | tail -5
+    -Dsystemd-session=disabled --prefix=/usr/local --wrap-mode=default >"$OUT/meson-setup.log" 2>&1 || { tail -40 "$OUT/meson-setup.log"; exit 1; }
+tail -25 "$OUT/meson-setup.log"
+ninja -C /tmp/lw/build >"$OUT/ninja.log" 2>&1 || { tail -60 "$OUT/ninja.log"; exit 1; }
+tail -3 "$OUT/ninja.log"
 ninja -C /tmp/lw/build install >/dev/null
 labwc --version
 
