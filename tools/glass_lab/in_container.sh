@@ -32,7 +32,7 @@ depth = 1
 dependency_names = pixman-1
 WRAP
 meson setup /tmp/lw/build /tmp/lw -Dxwayland=disabled -Dman-pages=disabled -Dnls=disabled -Dlabnag=disabled \
-    -Dsystemd-session=disabled --force-fallback-for=pixman-1 -Dpixman:default_library=static --prefix=/usr/local --wrap-mode=default >"$OUT/meson-setup.log" 2>&1 || { tail -40 "$OUT/meson-setup.log"; exit 1; }
+    -Dsystemd-session=disabled --force-fallback-for=pixman-1 -Ddefault_library=static --prefix=/usr/local --wrap-mode=default >"$OUT/meson-setup.log" 2>&1 || { tail -40 "$OUT/meson-setup.log"; exit 1; }
 tail -25 "$OUT/meson-setup.log"
 ninja -C /tmp/lw/build >"$OUT/ninja.log" 2>&1 || { tail -60 "$OUT/ninja.log"; exit 1; }
 tail -3 "$OUT/ninja.log"
