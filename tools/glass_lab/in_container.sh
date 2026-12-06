@@ -23,7 +23,13 @@ git clone -q "$LABWC_FORK" /tmp/lw
 git -C /tmp/lw checkout -q "$LABWC_REV"
 # LAB ONLY: the CI machine's virtual DRM device (vgem) has no hardware driver, so the software rasteriser must allocate its buffers
 # through the primary node; the compositor insists on a render node. Fetch the bundled SceneFX and let it accept the primary node.
-(cd /tmp/lw && meson subprojects download scenefx >/dev/null 2>&1 || true)
+(cd /tmp/lw && meson subprojects download scenefx wlroots >/dev/null 2>&1 || true)
+E=/tmp/lw/subprojects/wlroots/render/egl.c
+if [ -f "$E" ]; then
+    grep -n "RENDER_NODE\|DRM_DEVICE_FILE\|drmGetNodeType" "$E" > "$OUT/wlroots-egl-before.txt" 2>&1 || true
+    sed -i 's/EGL_DRM_RENDER_NODE_FILE_EXT/EGL_DRM_DEVICE_FILE_EXT/g' "$E"
+    grep -n "RENDER_NODE\|DRM_DEVICE_FILE\|drmGetNodeType" "$E" > "$OUT/wlroots-egl-after.txt" 2>&1 || true
+fi
 U=/tmp/lw/subprojects/scenefx/render/fx_renderer/util.c
 if [ -f "$U" ]; then
     sed -n 55,110p "$U" > "$OUT/scenefx-util-before.txt"
