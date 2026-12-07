@@ -110,6 +110,7 @@ impl Widgets {
         col.append(&clock);
         col.append(&system);
         win.set_child(Some(&col));
+        avyx_ui::glass::attach(&win, &[clock.clone().upcast::<gtk::Widget>(), system.clone().upcast::<gtk::Widget>()], px(22));
 
         // timers stop by themselves when the window is gone; hidden widgets are not refreshed
         let (weak, uc, c2) = (win.downgrade(), update_clock, clock.clone());

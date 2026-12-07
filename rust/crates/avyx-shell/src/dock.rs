@@ -74,6 +74,7 @@ impl Dock {
         overlay.add_overlay(&plate);
         overlay.set_clip_overlay(&plate, false);
         win.set_child(Some(&overlay));
+        avyx_ui::glass::attach(&win, &[plate.clone().upcast::<gtk::Widget>()], px(24));
         // the dock keeps its place when maximised windows are laid out
         win.set_exclusive_zone(px(BASE) + px(22) + px(8));
 

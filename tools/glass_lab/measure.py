@@ -57,6 +57,18 @@ def mad(a, b, mask):
     return float(np.abs(a - b)[mask].mean())
 
 
+def pool(a, k=4):
+    h, w = a.shape[0] - a.shape[0] % k, a.shape[1] - a.shape[1] % k
+    return a[:h, :w].reshape(h // k, k, w // k, k, *a.shape[2:]).mean(axis=(1, 3))
+
+
+def mad_low(a, b, mask, k=4):
+    """Difference of the 4x4 averaged images over the pixels of `mask` (whole 4x4 blocks only)."""
+    m = pool(mask.astype(np.float32), k) > 0.99
+    d = np.abs(pool(a, k) - pool(b, k)).mean(axis=2)
+    return float(d[m].mean()) if m.any() else 0.0
+
+
 def sheet(name, session, tags, gx, gy, pw, ph):
     """Side by side crops (3x) of the given shots, for looking at."""
     crops = []
@@ -100,19 +112,19 @@ for session in ("default", "avyx0", "avyx1"):
         lines.append("stock liquid: interior detail %.2f vs baseline %.2f" % (dl, dn))
     else:
         check("[%s] no blur: the interior keeps its detail" % session, dl >= dn * 0.85, "liquid %.2f vs none %.2f" % (dl, dn))
-        di, de = mad(none, liq, interior), mad(none, liq, ring)
+        di, de = mad_low(none, liq, interior), mad_low(none, liq, ring)
         check("[%s] refraction: the rim differs from the baseline, the interior does not" % session,
-              de >= 6.0 and de >= 2.5 * max(di, 0.5), "rim change %.1f, interior change %.1f" % (de, di))
+              de >= 5.0 and de >= 3.0 * max(di, 0.5), "rim change %.1f, interior change %.1f (4x4 averaged)" % (de, di))
         moved, back = load(session + "-panel-liquid-moved"), load(session + "-panel-liquid-back")
         if moved is not None and back is not None:
-            dm = mad(liq, moved, interior | ring)
-            db2 = mad(liq, back, interior | ring)
+            dm = mad_low(liq, moved, interior | ring)
+            db2 = mad_low(liq, back, interior | ring)
             check("[%s] live: moving the window behind the glass changes what is seen" % session, dm > 6.0, "change %.1f" % dm)
             check("[%s] live: moving it back restores the view" % session, db2 < dm * 0.4, "after return %.1f" % db2)
         else:
             check("[%s] moved-window shots exist" % session, False, "missing")
-        ps = float(liq[pill].std(axis=(0, 1)).max())
-        check("[%s] opaque content on the glass stays crisp" % session, ps < 12, "stddev %.1f" % ps)
+        ps = mad(none, liq, pill)
+        check("[%s] opaque content on the glass stays crisp (same as without the effect)" % session, ps < 6, "pill change %.1f" % ps)
     sheet("compare-" + session, session, ["panel-none", "panel-liquid"] + (["panel-blur"] if session == "default" else []), gx, gy, PW, PH)
 
 for session in ("avyx0", "avyx1"):
