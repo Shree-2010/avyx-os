@@ -38,6 +38,14 @@ depth = 1
 dependency_names = pixman-1
 WRAP
 
+# The one AVYX patch (MIT, like SceneFX): the glass material copies the backdrop as it is instead of taking the blurred
+# one. SceneFX applies it after the patches of the labwc fork when it fetches itself (wrap diff_files).
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cp "$HERE/compositor-patches/scenefx-avyx-clear-glass.patch" "$WORK/src/subprojects/packagefiles/"
+grep -q '^diff_files = ' "$WORK/src/subprojects/scenefx.wrap" || { echo "scenefx.wrap has no diff_files line"; exit 1; }
+sed -i 's/^diff_files = \(.*\)$/diff_files = \1, scenefx-avyx-clear-glass.patch/' "$WORK/src/subprojects/scenefx.wrap"
+grep '^diff_files' "$WORK/src/subprojects/scenefx.wrap"
+
 if [ -n "${AVYX_COMPOSITOR_PRE_SETUP:-}" ]; then
     echo "pre-setup hook: $AVYX_COMPOSITOR_PRE_SETUP"
     bash "$AVYX_COMPOSITOR_PRE_SETUP" "$WORK/src"
@@ -79,7 +87,8 @@ done
         echo "${d#"$WORK/src/"} $(git -C "$d" rev-parse HEAD 2>/dev/null || echo unknown)"
     done
     echo
-    echo "Patches applied by the build: none (the AVYX refraction shader is loaded at run time from /usr/share/avyx/labwc/avyx-liquid.frag)."
+    echo "Patches applied by the build: the patches that the labwc fork itself carries in subprojects/packagefiles, plus one AVYX patch to SceneFX (tools/compositor-patches/scenefx-avyx-clear-glass.patch in https://github.com/Shree-2010/avyx-os): the glass material samples the backdrop without blur."
+    echo "The AVYX refraction shader is loaded at run time from /usr/share/avyx/labwc/avyx-liquid.frag."
     echo "Licences: labwc GPL-2.0-only; wlroots, SceneFX, pixman, libxkbcommon, wayland MIT; libsfdo BSD-2-Clause."
 } > "$D/SOURCE.txt"
 # the dynamic libraries this binary needs from the system (for the image's package list)
