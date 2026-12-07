@@ -7,10 +7,15 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
 export DEBIAN_FRONTEND=noninteractive
 export WLR_HEADLESS_OUTPUTS=1 WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER_ALLOW_SOFTWARE=1
-if ls /dev/dri/renderD* >/dev/null 2>&1; then
-    rn="$(ls /dev/dri/renderD* | head -1)"; minor=$(( ${rn##*renderD} - 128 ))
-    if [ -e "/dev/dri/card$minor" ]; then export WLR_RENDER_DRM_DEVICE="/dev/dri/card$minor"; else export WLR_RENDER_DRM_DEVICE="$rn"; fi
+# the device phase 1 found usable (see dri.sh); else the first candidate
+. "$HERE/dri.sh"
+if [ -s "$OUT/working-device.txt" ]; then
+    export WLR_RENDER_DRM_DEVICE="$(cat "$OUT/working-device.txt")"
+else
+    dev="$(dri_candidates | head -1)"; [ -n "$dev" ] && export WLR_RENDER_DRM_DEVICE="$dev"
 fi
+if [ -s "$OUT/working-variant.txt" ]; then export $(cat "$OUT/working-variant.txt"); fi
+echo "phase 2 render device: ${WLR_RENDER_DRM_DEVICE:-none} ${MESA_LOADER_DRIVER_OVERRIDE:-}"
 
 apt-get install -y -qq --no-install-recommends cargo rustc pkg-config build-essential \
     libgtk-4-dev libgtk4-layer-shell-dev libglib2.0-dev libcairo2-dev libpango1.0-dev libgdk-pixbuf-2.0-dev libgraphene-1.0-dev \
