@@ -47,7 +47,8 @@ void main() {
 	float nl = length(n);
 	n = nl > 0.0 ? n / nl : vec2(0.0);                    // outward edge normal
 
-	float width = max(min(bezel, min(half_size.x, half_size.y)), 1.0);
+	// the compositor passes a bezel of 18 px; a thin rim keeps the middle of small panels (the dock) undistorted
+	float width = max(min(bezel * 0.55, min(half_size.x, half_size.y)), 1.0);
 	float x = clamp(-d / width, 0.0, 1.0);                // 0 on the rim, 1 where the lens is flat
 	float lens = (1.0 - x) * (1.0 - x);                   // strongest on the rim, none in the middle
 	float shift = (refraction - 1.0) * width * lens;      // pixels the backdrop is pulled by

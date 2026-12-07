@@ -89,6 +89,12 @@ def sheet(name, session, tags, gx, gy, pw, ph):
 
 PW, PH, PR = 560, 240, 44
 for session in ("default", "avyx0", "avyx1"):
+    if session == "avyx0":
+        # informational: with 0 blur passes the compositor skips the material altogether, so the image uses 1 pass
+        a0, b0 = load("avyx0-panel-none"), load("avyx0-panel-liquid")
+        if a0 is not None and b0 is not None:
+            lines.append("== session avyx0 (info only): blur passes 0 -> rim change %.1f (expected ~0: the material is skipped; not used)" % mad_low(a0, b0, np.ones(a0.shape[:2], bool)))
+        continue
     none, liq = load(session + "-panel-none"), load(session + "-panel-liquid")
     lines.append("== session %s" % session)
     if none is None or liq is None:

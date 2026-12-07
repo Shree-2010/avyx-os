@@ -55,6 +55,7 @@ session() {   # session TAG GLASS(1|0)
     cp "$XDG_RUNTIME_DIR"/labwc*.log "$OUT/" 2>/dev/null
     for f in "$XDG_RUNTIME_DIR"/labwc-glass.log "$XDG_RUNTIME_DIR"/labwc.log; do [ -f "$f" ] && cp "$f" "$OUT/$tag-$(basename "$f")"; done
     cp "$XDG_RUNTIME_DIR/avyx-shell.log" "$OUT/$tag-shell.log" 2>/dev/null
+    cat /run/avyx/compositor > "$OUT/$tag-compositor.txt" 2>/dev/null
     ls /run/avyx > "$OUT/$tag-run-avyx.txt" 2>/dev/null; ls "$XDG_RUNTIME_DIR" >> "$OUT/$tag-run-avyx.txt"
     pkill -x glass_client 2>/dev/null; pkill -x labwc 2>/dev/null; pkill -x avyx-shell 2>/dev/null; pkill -x avyx-session 2>/dev/null; sleep 1
 }
@@ -86,8 +87,10 @@ if g is not None and s is not None:
     check("the top bar differs with the glass material", float(topbar_left.mean()) > 0.5, "top bar change %.2f" % topbar_left.mean())
     check("the rest of the screen is unchanged", float(wall.mean()) < 0.5, "wallpaper region change %.2f" % wall.mean())
     Image.fromarray(np.clip(d * 6, 0, 255).astype(np.uint8)).save(os.path.join(out, "shell-diff.png"))
-glog = os.path.join(out, "glass-labwc-glass.log")
-txt = open(glog, errors="ignore").read() if os.path.exists(glog) else ""
-check("the session ran the AVYX compositor (not the fallback)", os.path.exists(glog) and "liquid shader: loaded" in txt, "liquid shader loaded: %s" % ("liquid shader: loaded" in txt))
+def read(n):
+    p = os.path.join(out, n)
+    return open(p, errors="ignore").read().strip() if os.path.exists(p) else ""
+check("the session started the AVYX compositor and kept it (no fallback)", read("glass-compositor.txt") == "glass", "marker: '%s'" % read("glass-compositor.txt"))
+check("the reference session used no glass", read("stock-compositor.txt") == "stock", "marker: '%s'" % read("stock-compositor.txt"))
 print("OVERALL: " + ("PASS" if ok else "FAIL"))
 PY
