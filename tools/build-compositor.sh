@@ -67,9 +67,16 @@ done
     echo "Revision: $LABWC_REV"
     echo
     echo "Bundled (linked statically), fetched by the build from the revisions below:"
-    for w in "$WORK/src/subprojects/"*.wrap; do
-        echo "--- $(basename "$w")"
+    # every wrap of the tree, nested ones included (wlroots and SceneFX carry their own), and the commit that was fetched
+    find "$WORK/src/subprojects" -name '*.wrap' | sort | while read -r w; do
+        echo "--- ${w#"$WORK/src/"}"
         grep -E "^(url|revision|source_url|directory)" "$w" || true
+    done
+    echo
+    echo "Commits actually fetched:"
+    find "$WORK/src/subprojects" -maxdepth 2 -name .git | sort | while read -r g; do
+        d="$(dirname "$g")"
+        echo "${d#"$WORK/src/"} $(git -C "$d" rev-parse HEAD 2>/dev/null || echo unknown)"
     done
     echo
     echo "Patches applied by the build: none (the AVYX refraction shader is loaded at run time from /usr/share/avyx/labwc/avyx-liquid.frag)."

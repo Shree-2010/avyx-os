@@ -76,6 +76,19 @@ fn boot_marker() {
         m(&format!("shell_ready_TIMEOUT uptime={}", uptime()));
     }
     m(&format!("gfx_profile {}", fs::read_to_string("/run/avyx/gfx-profile").unwrap_or_default().trim()));
+    // the glass compositor: present, starts, has all its libraries; which compositor this session really runs
+    {
+        let bin = "/opt/avyx/compositor/bin/labwc";
+        if Path::new(bin).exists() {
+            let ver = sh(&format!("timeout 20 {bin} --version 2>&1 | head -1"));
+            let missing = sh(&format!("ldd {bin} 2>&1 | grep -c 'not found'")).trim().to_string();
+            m(&format!("glass_compositor present=true version=[{}] missing_libs={}", ver.trim(), missing));
+            diag("glass_compositor", &sh(&format!("ldd {bin} 2>&1 | head -40; ls -la /usr/share/avyx/labwc /usr/share/doc/avyx-compositor 2>&1")));
+        } else {
+            m("glass_compositor present=false");
+        }
+        m(&format!("compositor_in_use {}", fs::read_to_string("/run/avyx/compositor").unwrap_or_default().trim()));
+    }
     sleep(Duration::from_secs(25));
     let mem = sh("free -m");
     let col = |i: usize| mem.lines().find(|l| l.starts_with("Mem:")).and_then(|l| l.split_whitespace().nth(i)).unwrap_or("0").to_string();
