@@ -121,9 +121,13 @@ for session in ("default", "avyx0", "avyx1"):
         # edge energy cannot tell a 2-pixel softening from the original (the total variation stays), so compare the pixels
         ex = mad(none, liq, interior)
         check("[%s] no blur: the backdrop seen through the interior is pixel-identical to the baseline" % session, ex < 1.5, "mean pixel change %.2f (a blur of 2 px gives about 9)" % ex)
-        di, de = mad_low(none, liq, interior), mad_low(none, liq, ring)
-        check("[%s] refraction: the rim differs from the baseline, the interior does not" % session,
-              de >= 4.0 and de >= 3.0 * max(di, 0.5), "rim change %.1f, interior change %.1f (4x4 averaged)" % (de, di))
+        di = mad_low(none, liq, interior)
+        rim = (d < -1) & (d > -6)            # where the lens bends the backdrop the most
+        rim[pill] = False
+        beyond = (d < -14) & (d > -30)       # just inside the rim: must be untouched
+        er, eb = mad(none, liq, rim), mad(none, liq, beyond)
+        check("[%s] refraction: the rim bends the backdrop, the area just inside it is untouched" % session,
+              er >= 5.0 and eb < 1.0 and di < 1.0, "rim change %.1f (pixels), just inside the rim %.2f, interior %.2f" % (er, eb, di))
         moved, back = load(session + "-panel-liquid-moved"), load(session + "-panel-liquid-back")
         if moved is not None and back is not None:
             dm = mad_low(liq, moved, interior | ring)
