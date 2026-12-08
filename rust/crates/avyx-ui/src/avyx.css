@@ -23,7 +23,7 @@ button.status:hover { background: rgba(255,255,255,0.12); }
 
 /* ---------------------------------------------------------------- popovers & menus */
 /* AVYX Glass: a tinted clear pane (no blur); the compositor bends the backdrop along its rim when it can */
-popover > contents { background-color: rgba(24,18,40,0.62); background-image: linear-gradient(rgba(255,255,255,0.20), rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.00) 70%, rgba(255,255,255,0.08)); border: 1px solid rgba(255,255,255,0.34); color: #f6f1ff;
+popover > contents { background-color: rgba(24,18,40,0.78); background-image: linear-gradient(rgba(255,255,255,0.20), rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.00) 70%, rgba(255,255,255,0.08)); border: 1px solid rgba(255,255,255,0.34); color: #f6f1ff;
     border-radius: @12@px; padding: @6@px; box-shadow: inset 0 1px 1px rgba(255,255,255,0.65), inset @1@px @1@px @3@px -@1@px rgba(255,255,255,0.40), inset -@1@px -@1@px @3@px -@1@px rgba(150,200,255,0.35), 0 @14@px @40@px rgba(0,0,0,0.40); }
 popover arrow { background: transparent; }
 button.mi { all: unset; padding: @7@px @12@px; border-radius: @7@px; min-width: @170@px; color: #f6f1ff; }
@@ -135,7 +135,7 @@ scale.cc trough { background: rgba(255,255,255,0.16); border-radius: 99px; min-h
 scale.cc highlight { background: #ff8a1f; border-radius: 99px; }
 scale.cc slider { background: #fff; border-radius: 99px; min-width: @18@px; min-height: @18@px; box-shadow: 0 1px 4px rgba(0,0,0,0.5); }
 
-.toast { background-color: rgba(24,18,40,0.60); background-image: linear-gradient(rgba(255,255,255,0.20), rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.00) 70%, rgba(255,255,255,0.08)); border: 1px solid rgba(255,255,255,0.34); color: #f6f1ff; border-radius: 99px;
+.toast { background-color: rgba(24,18,40,0.74); background-image: linear-gradient(rgba(255,255,255,0.20), rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.00) 70%, rgba(255,255,255,0.08)); border: 1px solid rgba(255,255,255,0.34); color: #f6f1ff; border-radius: 99px;
     padding: @10@px @22@px; font-size: @14@px; font-weight: 500; box-shadow: inset 0 1px 1px rgba(255,255,255,0.65), inset @1@px @1@px @3@px -@1@px rgba(255,255,255,0.40), inset -@1@px -@1@px @3@px -@1@px rgba(150,200,255,0.35), 0 @8@px @28@px rgba(0,0,0,0.35); }
 
 /* ---------------------------------------------------------------- lock screen */
@@ -157,9 +157,9 @@ button.lock-power { all: unset; padding: @7@px @18@px; border-radius: 99px; back
 button.lock-power:hover { background: rgba(255,255,255,0.28); }
 
 /* ---------------------------------------------------------------- generic app chrome */
-window.avyx-app { background: rgba(24,19,38,0.80); color: #f6f1ff; border-radius: @14@px;
+window.avyx-app { background: rgba(24,19,38,0.86); color: #f6f1ff; border-radius: @14@px;
     box-shadow: 0 @18@px @52@px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.10); }
-window.avyx-app.dialog { background: rgba(30,24,46,0.86); }
+window.avyx-app.dialog { background: rgba(30,24,46,0.90); }
 window.avyx-app label { color: #f6f1ff; }
 .app-header { padding: 0 @14@px; min-height: @50@px; background-color: rgba(255,255,255,0.05); background-image: linear-gradient(rgba(255,255,255,0.16), rgba(255,255,255,0.00) 70%); border-bottom: 1px solid rgba(255,255,255,0.14);
     border-radius: @14@px @14@px 0 0; }
@@ -262,17 +262,17 @@ button.dock-item:hover .dock-icon { filter: saturate(1.4) brightness(1.14) drop-
 button.dock-item:active .dock-icon { filter: saturate(1.2) brightness(0.86); }
 .dock-dot { background: #ffb15c; border-radius: 99px; min-width: @6@px; min-height: @6@px; box-shadow: 0 0 @7@px rgba(255,138,31,0.95); }
 .dock-sep { background: rgba(255,255,255,0.32); min-width: 1px; margin: @8@px @6@px; }
-tooltip { background: rgba(24,18,40,0.72); color: #f6f1ff; border-radius: @8@px; border: 1px solid rgba(255,255,255,0.22); }
+tooltip { background: rgba(24,18,40,0.80); color: #f6f1ff; border-radius: @8@px; border: 1px solid rgba(255,255,255,0.22); }
 
 /* ---------------------------------------------------------------- launcher (Rust shell) */
 window.launcher-bg { background: rgba(10,8,20,0.30); }
-.launcher-panel { background-color: rgba(24,18,40,0.46); background-image: linear-gradient(rgba(255,255,255,0.20), rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.00) 70%, rgba(255,255,255,0.08)); border: 1px solid rgba(255,255,255,0.34); border-radius: @28@px; padding: @26@px @30@px @22@px;
+.launcher-panel { background-color: rgba(24,18,40,0.56); background-image: linear-gradient(rgba(255,255,255,0.20), rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.00) 70%, rgba(255,255,255,0.08)); border: 1px solid rgba(255,255,255,0.34); border-radius: @28@px; padding: @26@px @30@px @22@px;
     box-shadow: inset 0 1px 1px rgba(255,255,255,0.65), inset @1@px @1@px @3@px -@1@px rgba(255,255,255,0.40), inset -@1@px -@1@px @3@px -@1@px rgba(150,200,255,0.35), 0 @20@px @60@px rgba(0,0,0,0.35); }
 .app-tile { padding: @12@px @10@px; border-radius: @16@px; }
 flowboxchild:hover .app-tile { background: rgba(255,255,255,0.08); }
 flowboxchild:selected { background: rgba(255,138,31,0.22); border-radius: @16@px; outline: none; }
 .tile-name { font-size: @13@px; font-weight: 500; }
-.run-card { background-color: rgba(24,18,40,0.62); background-image: linear-gradient(rgba(255,255,255,0.20), rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.00) 70%, rgba(255,255,255,0.08)); border: 1px solid rgba(255,255,255,0.34); border-radius: @16@px; padding: @18@px; box-shadow: inset 0 1px 1px rgba(255,255,255,0.65), inset @1@px @1@px @3@px -@1@px rgba(255,255,255,0.40), inset -@1@px -@1@px @3@px -@1@px rgba(150,200,255,0.35), 0 @16@px @48@px rgba(0,0,0,0.40); }
+.run-card { background-color: rgba(24,18,40,0.78); background-image: linear-gradient(rgba(255,255,255,0.20), rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.00) 70%, rgba(255,255,255,0.08)); border: 1px solid rgba(255,255,255,0.34); border-radius: @16@px; padding: @18@px; box-shadow: inset 0 1px 1px rgba(255,255,255,0.65), inset @1@px @1@px @3@px -@1@px rgba(255,255,255,0.40), inset -@1@px -@1@px @3@px -@1@px rgba(150,200,255,0.35), 0 @16@px @48@px rgba(0,0,0,0.40); }
 
 /* ---------------------------------------------------------------- lock screen (Rust shell) */
 window.avyx-lock { background: #000; }
@@ -287,7 +287,7 @@ window.avyx-lock { background: #000; }
 passwordentry.lock-entry, .lock-entry { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); border-radius: 99px;
     padding: @8@px @16@px; color: #fff; }
 .lock-msg { font-size: @13@px; color: #ff9a8f; min-height: @18@px; }
-.note-pop { background-color: rgba(24,18,40,0.60); background-image: linear-gradient(rgba(255,255,255,0.20), rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.00) 70%, rgba(255,255,255,0.08)); border: 1px solid rgba(255,255,255,0.34); border-radius: @14@px; box-shadow: inset 0 1px 1px rgba(255,255,255,0.65), inset @1@px @1@px @3@px -@1@px rgba(255,255,255,0.40), inset -@1@px -@1@px @3@px -@1@px rgba(150,200,255,0.35), 0 @10@px @30@px rgba(0,0,0,0.35); }
+.note-pop { background-color: rgba(24,18,40,0.76); background-image: linear-gradient(rgba(255,255,255,0.20), rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.00) 70%, rgba(255,255,255,0.08)); border: 1px solid rgba(255,255,255,0.34); border-radius: @14@px; box-shadow: inset 0 1px 1px rgba(255,255,255,0.65), inset @1@px @1@px @3@px -@1@px rgba(255,255,255,0.40), inset -@1@px -@1@px @3@px -@1@px rgba(150,200,255,0.35), 0 @10@px @30@px rgba(0,0,0,0.35); }
 
 /* ---------------------------------------------------------------- settings */
 .set-page { padding: @10@px @30@px @26@px; }

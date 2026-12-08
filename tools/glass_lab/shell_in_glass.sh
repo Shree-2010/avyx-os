@@ -44,7 +44,8 @@ mkdir -p /run/avyx
 
 session() {   # session TAG GLASS(1|0)
     local tag="$1" glass="$2"
-    pkill -x labwc 2>/dev/null; pkill -x avyx-shell 2>/dev/null; pkill -x avyx-session 2>/dev/null; sleep 1
+    pkill -x labwc 2>/dev/null; pkill -x avyx-shell 2>/dev/null; pkill -x avyx-session 2>/dev/null; pkill -x dbus-daemon 2>/dev/null; pkill -x avyx-files 2>/dev/null; sleep 1
+    unset DBUS_SESSION_BUS_ADDRESS   # the previous session's bus must not leak into this one
     rm -f /run/avyx/*
     export XDG_RUNTIME_DIR; XDG_RUNTIME_DIR="$(mktemp -d)"; chmod 700 "$XDG_RUNTIME_DIR"
     export HOME; HOME="$(mktemp -d)"
@@ -65,7 +66,10 @@ session() {   # session TAG GLASS(1|0)
     ctl launcher; sleep 3; grim "$OUT/$tag-launcher.png" 2>>"$OUT/grim.log"; ctl launcher; sleep 1.5
     ctl panel:wifi; sleep 2.5; grim "$OUT/$tag-panel.png" 2>>"$OUT/grim.log"; ctl launcher; sleep 1; ctl launcher; sleep 1.5
     ctl "notify:Glass test|The notification card is glass too"; sleep 2.5; grim "$OUT/$tag-notify.png" 2>>"$OUT/grim.log"
-    ctl open:files; sleep 8; grim "$OUT/$tag-files.png" 2>>"$OUT/grim.log"
+    ctl open:files; sleep 6
+    pgrep -x avyx-files >/dev/null || { echo "[$tag] open:files started nothing; starting avyx-files directly" ; avyx-files >"$OUT/$tag-files-app.log" 2>&1 & sleep 6; }
+    grim "$OUT/$tag-files.png" 2>>"$OUT/grim.log"
+    pgrep -x avyx-files >/dev/null && echo "[$tag] avyx-files running" || echo "[$tag] avyx-files NOT running"
     cp "$XDG_RUNTIME_DIR"/*.log "$OUT/" 2>/dev/null
     cp "$XDG_RUNTIME_DIR"/labwc*.log "$OUT/" 2>/dev/null
     for f in "$XDG_RUNTIME_DIR"/labwc-glass.log "$XDG_RUNTIME_DIR"/labwc.log; do [ -f "$f" ] && cp "$f" "$OUT/$tag-$(basename "$f")"; done
