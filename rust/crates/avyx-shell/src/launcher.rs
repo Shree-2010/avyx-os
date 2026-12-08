@@ -63,7 +63,10 @@ impl Launcher {
         scroll.set_size_request(px(900), -1);
         scroll.set_policy(gtk::PolicyType::Never, gtk::PolicyType::Automatic);
         root.append(&scroll);
+        root.add_css_class("launcher-panel");
         win.set_child(Some(&root));
+        // the launcher is one glass pane over the desktop
+        avyx_ui::glass::attach(&win, &[root.clone().upcast::<gtk::Widget>()], px(28));
 
         let l = Launcher(Rc::new(Inner { win, search, flow, apps: RefCell::new(Vec::new()), query: RefCell::new(String::new()), scroll }));
         l.reload();

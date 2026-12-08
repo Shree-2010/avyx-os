@@ -62,6 +62,7 @@ fn base(btn: &gtk::Button, width: i32) -> (gtk::Popover, gtk::Box) {
     let col = gtk::Box::new(gtk::Orientation::Vertical, px(8));
     col.set_size_request(px(width), -1);
     pop.set_child(Some(&col));
+    avyx_ui::glass::attach_popover(&pop, px(12), px(7));
     (pop, col)
 }
 

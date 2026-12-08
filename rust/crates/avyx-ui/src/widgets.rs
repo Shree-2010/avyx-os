@@ -103,5 +103,7 @@ pub fn menu_popover(parent: &impl IsA<gtk::Widget>, items: Vec<Option<MenuItem>>
         }
     }
     pop.set_child(Some(&col));
+    // glass behind the menu: the popover's content plus its 6 px padding and 1 px border
+    crate::glass::attach_popover(&pop, avyx_core::config::px(12), avyx_core::config::px(7));
     pop
 }

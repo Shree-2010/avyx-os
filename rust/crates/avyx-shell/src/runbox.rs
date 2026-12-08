@@ -34,6 +34,7 @@ impl RunBox {
         row.append(&ok);
         card.append(&row);
         win.set_child(Some(&card));
+        avyx_ui::glass::attach(&win, &[card.clone().upcast::<gtk::Widget>()], px(16));
 
         let rb = RunBox { win: win.clone(), entry: entry.clone(), msg: msg.clone() };
         let (w1, e1, m1) = (win.clone(), entry.clone(), msg.clone());

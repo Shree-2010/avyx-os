@@ -21,9 +21,9 @@ apt-get install -y -qq --no-install-recommends cargo rustc pkg-config build-esse
     libgtk-4-dev libgtk4-layer-shell-dev libglib2.0-dev libcairo2-dev libpango1.0-dev libgdk-pixbuf-2.0-dev libgraphene-1.0-dev \
     dbus dbus-bin dbus-user-session fonts-inter adwaita-icon-theme librsvg2-common procps >/dev/null 2>&1 || echo "apt install failed"
 
-( cd "$REPO/rust" && cargo build --release -p avyx-shell -p avyx-session -p avyx-ctl -p avyx-wm 2>&1 | tail -40 ) | tee "$OUT/shell-cargo.log" | tail -25
+( cd "$REPO/rust" && cargo build --release -p avyx-shell -p avyx-session -p avyx-ctl -p avyx-wm -p avyx-apps --bin avyx-shell --bin avyx-session --bin avyx-ctl --bin avyx-wm --bin avyx-files 2>&1 | tail -40 ) | tee "$OUT/shell-cargo.log" | tail -25
 B="$REPO/rust/target/release"
-for b in avyx-shell avyx-session avyx-ctl avyx-wm avyx-mark; do
+for b in avyx-shell avyx-session avyx-ctl avyx-wm avyx-mark avyx-files; do
     [ -x "$B/$b" ] && install -m 0755 "$B/$b" /usr/local/bin/$b || echo "missing binary: $b" | tee -a "$OUT/shell-cargo.log"
 done
 [ -x /usr/local/bin/avyx-shell ] || { echo "SHELL FAIL  the shell did not build" | tee "$OUT/SHELL-RESULT.txt"; exit 0; }
@@ -57,6 +57,16 @@ session() {   # session TAG GLASS(1|0)
     glass_client back >"$OUT/$tag-back.log" 2>&1 &
     sleep 3
     grim "$OUT/$tag-desktop.png" 2>>"$OUT/grim.log" && echo "[$tag] screenshot taken"
+    # the other glass surfaces: launcher, a top bar panel, a notification, an application window
+    export DBUS_SESSION_BUS_ADDRESS
+    DBUS_SESSION_BUS_ADDRESS="$(tr '\0' '\n' < /proc/$(pgrep -x avyx-shell | head -1)/environ 2>/dev/null | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p')"
+    echo "[$tag] bus: ${DBUS_SESSION_BUS_ADDRESS:-none}"
+    ctl() { timeout 10 avyx-ctl "$@" >>"$OUT/$tag-ctl.log" 2>&1 || echo "ctl $* failed" >>"$OUT/$tag-ctl.log"; }
+    ctl launcher; sleep 3; grim "$OUT/$tag-launcher.png" 2>>"$OUT/grim.log"; ctl launcher; sleep 1.5
+    ctl panel:wifi; sleep 2.5; grim "$OUT/$tag-panel.png" 2>>"$OUT/grim.log"; ctl launcher; sleep 1; ctl launcher; sleep 1.5
+    ctl "notify:Glass test|The notification card is glass too"; sleep 2.5; grim "$OUT/$tag-notify.png" 2>>"$OUT/grim.log"
+    ctl open:files; sleep 8; grim "$OUT/$tag-files.png" 2>>"$OUT/grim.log"
+    cp "$XDG_RUNTIME_DIR"/*.log "$OUT/" 2>/dev/null
     cp "$XDG_RUNTIME_DIR"/labwc*.log "$OUT/" 2>/dev/null
     for f in "$XDG_RUNTIME_DIR"/labwc-glass.log "$XDG_RUNTIME_DIR"/labwc.log; do [ -f "$f" ] && cp "$f" "$OUT/$tag-$(basename "$f")"; done
     cp "$XDG_RUNTIME_DIR/avyx-shell.log" "$OUT/$tag-shell.log" 2>/dev/null
@@ -92,6 +102,21 @@ if g is not None and s is not None:
     check("the top bar differs with the glass material", float(topbar_left.mean()) > 0.5, "top bar change %.2f" % topbar_left.mean())
     check("the rest of the screen is unchanged", float(wall.mean()) < 0.5, "wallpaper region change %.2f" % wall.mean())
     Image.fromarray(np.clip(d * 6, 0, 255).astype(np.uint8)).save(os.path.join(out, "shell-diff.png"))
+# the other surfaces: how much of each frame changes with the glass material (everything else in the frame is identical)
+def shot(tag, n):
+    p = os.path.join(out, "%s-%s.png" % (tag, n))
+    return np.asarray(Image.open(p).convert("RGB")).astype(np.float32) if os.path.exists(p) else None
+for n in ("launcher", "panel", "notify", "files"):
+    a, b = shot("glass", n), shot("stock", n)
+    if a is None or b is None:
+        check("[%s] screenshots exist for both sessions" % n, False, "missing")
+        continue
+    dd = np.abs(a - b).mean(axis=2)
+    changed = int((dd > 6).sum())
+    print("INFO  %s: pixels changed by the glass material %d (mean change %.2f)" % (n, changed, dd.mean()))
+    Image.fromarray(np.clip(dd * 6, 0, 255).astype(np.uint8)).save(os.path.join(out, "diff-%s.png" % n))
+    Image.fromarray(np.concatenate([b, a], axis=1).astype(np.uint8)).save(os.path.join(out, "side-%s.png" % n))
+    check("[%s] the glass material changes the picture (rim of the surface)" % n, changed >= 150, "%d pixels differ by more than 6" % changed)
 def read(n):
     p = os.path.join(out, n)
     return open(p, errors="ignore").read().strip() if os.path.exists(p) else ""
