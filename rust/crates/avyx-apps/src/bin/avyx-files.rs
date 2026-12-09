@@ -176,7 +176,9 @@ impl Fm {
         }
         // rows only: the context menu is a popover parented to this list, so it is also a child widget. Removing "every
         // child" one by one never ends (GTK refuses to remove the popover as a row, and it stays the first child).
-        self.list.remove_all();
+        while let Some(row) = self.list.row_at_index(0) {
+            self.list.remove(&row);
+        }
         let q = self.search.text().to_lowercase();
         match read_dir(&cwd, self.hidden.get()) {
             Ok(mut v) => {
