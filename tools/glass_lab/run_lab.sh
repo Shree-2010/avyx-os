@@ -7,13 +7,12 @@ OUT="$(realpath "$1")"; mkdir -p "$OUT"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 export XDG_RUNTIME_DIR="$(mktemp -d)"; chmod 700 "$XDG_RUNTIME_DIR"
 export WLR_HEADLESS_OUTPUTS=1 WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=gles2 WLR_RENDERER_ALLOW_SOFTWARE=1
-# The virtual device (vgem) has no hardware driver: Mesa's software rasteriser has to allocate its buffers as "dumb" buffers,
-# which a render node refuses, so the lab points the renderer at the primary node of the same device (minor = render minor - 128).
-if ls /dev/dri/renderD* >/dev/null 2>&1; then
-    rn="$(ls /dev/dri/renderD* | head -1)"; minor=$(( ${rn##*renderD} - 128 ))
-    if [ -e "/dev/dri/card$minor" ]; then export WLR_RENDER_DRM_DEVICE="/dev/dri/card$minor"; else export WLR_RENDER_DRM_DEVICE="$rn"; fi
-fi
-echo "render device: ${WLR_RENDER_DRM_DEVICE:-none}"
+# Which DRM node the software renderer can use differs between CI machines (see dri.sh): every candidate is tried in turn.
+. "$HERE/dri.sh"
+mapfile -t DEVICES < <(dri_candidates)
+echo "DRM nodes:"; dri_describe
+echo "candidates: ${DEVICES[*]:-none}"
+[ ${#DEVICES[@]} -gt 0 ] || DEVICES=("")
 
 session() {   # session NAME RC
     local name="$1" rc="$2"
@@ -21,17 +20,24 @@ session() {   # session NAME RC
     cp "$HERE/$rc" "$cfg/rc.xml"; cp "$HERE/avyx-liquid.frag" "$cfg/"
     rm -f "$XDG_RUNTIME_DIR"/wayland-*
     # the software device has no hardware driver: try the Mesa software drivers in turn until the compositor survives
-    local variant
-    for variant in "" "MESA_LOADER_DRIVER_OVERRIDE=kms_swrast" "MESA_LOADER_DRIVER_OVERRIDE=swrast" "GALLIUM_DRIVER=llvmpipe MESA_LOADER_DRIVER_OVERRIDE=kms_swrast"; do
+    local variant dev ok=0
+    for dev in "${DEVICES[@]}"; do
+      for variant in "" "MESA_LOADER_DRIVER_OVERRIDE=kms_swrast" "MESA_LOADER_DRIVER_OVERRIDE=swrast" "GALLIUM_DRIVER=llvmpipe MESA_LOADER_DRIVER_OVERRIDE=kms_swrast"; do
         rm -f "$XDG_RUNTIME_DIR"/wayland-*
+        if [ -n "$dev" ]; then export WLR_RENDER_DRM_DEVICE="$dev"; else unset WLR_RENDER_DRM_DEVICE; fi
         env $variant labwc -d -C "$cfg" >"$OUT/$name-labwc.log" 2>&1 &
         LPID=$!
         for i in $(seq 1 40); do ls "$XDG_RUNTIME_DIR"/wayland-[0-9] >/dev/null 2>&1 && break; sleep 0.2; done
         sleep 1.5
-        if kill -0 $LPID 2>/dev/null && ls "$XDG_RUNTIME_DIR"/wayland-[0-9] >/dev/null 2>&1; then echo "[$name] compositor up with env: '${variant:-default}'"; break; fi
-        echo "[$name] compositor did not survive with env '${variant:-default}': $(grep -E 'ERROR|libEGL|MESA' "$OUT/$name-labwc.log" | head -3 | tr '\n' '|')"
+        if kill -0 $LPID 2>/dev/null && ls "$XDG_RUNTIME_DIR"/wayland-[0-9] >/dev/null 2>&1 && ! grep -q "Failed to allocate buffer\|failed test" "$OUT/$name-labwc.log"; then
+            echo "[$name] compositor up on '${dev:-default}' with env: '${variant:-default}'"
+            echo "$dev" > "$OUT/working-device.txt"; echo "$variant" > "$OUT/working-variant.txt"
+            ok=1; break 2
+        fi
+        echo "[$name] compositor not usable on '${dev:-default}' with env '${variant:-default}': $(grep -E 'ERROR|libEGL|MESA' "$OUT/$name-labwc.log" | head -3 | tr '\n' '|')"
         kill $LPID 2>/dev/null; wait $LPID 2>/dev/null
-        cp "$OUT/$name-labwc.log" "$OUT/$name-labwc-failed-${variant//[^A-Za-z0-9]/_}.log" 2>/dev/null
+        cp "$OUT/$name-labwc.log" "$OUT/$name-labwc-failed-$(basename "${dev:-none}")-${variant//[^A-Za-z0-9]/_}.log" 2>/dev/null
+      done
     done
     export WAYLAND_DISPLAY="$(basename "$(ls "$XDG_RUNTIME_DIR"/wayland-[0-9] 2>/dev/null | head -1)")"
     echo "[$name] display: ${WAYLAND_DISPLAY:-none}"
