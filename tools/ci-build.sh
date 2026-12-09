@@ -92,7 +92,7 @@ ls -l out
 cp -f build-logs/dropped-packages.txt out/ || true
 ls ./*.packages >/dev/null 2>&1 && cp -f ./*.packages out/packages.txt || true
 # what Python (if any) the image carries: AVYX's own programs are Rust
-chroot_py="$(ls chroot/usr/bin/python3* 2>/dev/null | head -3 | tr '\n' ' ')"
+chroot_py="$(ls chroot/usr/bin/python3* 2>/dev/null | head -3 | tr '\n' ' ' || true)" || chroot_py=""
 echo "python in image: ${chroot_py:-none}" > build-logs/python-in-image.txt
 grep -E '^(Package: python3|Package: libpython3)' chroot/var/lib/dpkg/status | sort -u >> build-logs/python-in-image.txt || true
 gzip -9 -k build-logs/lb-build.log && mv build-logs/lb-build.log.gz out/ || true
