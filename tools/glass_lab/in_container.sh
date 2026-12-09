@@ -32,12 +32,13 @@ depth = 1
 dependency_names = pixman-1
 WRAP
 meson setup /tmp/lw/build /tmp/lw -Dxwayland=disabled -Dman-pages=disabled -Dnls=disabled -Dlabnag=disabled \
-    -Dsystemd-session=disabled -Dpixman:default_library=static --prefix=/usr/local --wrap-mode=default >"$OUT/meson-setup.log" 2>&1 || { tail -40 "$OUT/meson-setup.log"; exit 1; }
+    -Dsystemd-session=disabled --force-fallback-for=pixman-1 -Dpixman:default_library=static --prefix=/usr/local --wrap-mode=default >"$OUT/meson-setup.log" 2>&1 || { tail -40 "$OUT/meson-setup.log"; exit 1; }
 tail -25 "$OUT/meson-setup.log"
 ninja -C /tmp/lw/build >"$OUT/ninja.log" 2>&1 || { tail -60 "$OUT/ninja.log"; exit 1; }
 tail -3 "$OUT/ninja.log"
 ninja -C /tmp/lw/build install >/dev/null
 labwc --version
+{ echo '--- ldd labwc'; ldd /usr/local/bin/labwc; echo '--- installed files'; (cd /usr/local && find . -type f -newer /tmp/lw/meson.build | grep -vE '/share/(man|doc|locale)' | head -80); } > "$OUT/compositor-files.txt" 2>&1
 
 mkdir -p /tmp/cb && cd /tmp/cb
 P=/tmp/lw/protocols
