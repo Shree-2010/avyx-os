@@ -15,6 +15,7 @@ use crate::lock::LockScreen;
 use crate::notify::Notifications;
 use crate::panels::{self, Panels};
 use crate::runbox::RunBox;
+use crate::pill::Pill;
 use crate::toast::Toast;
 use crate::topbar::TopBar;
 use crate::toplevels::Toplevels;
@@ -34,6 +35,7 @@ pub struct Shell {
     notes: Notifications,
     lock: LockScreen,
     toast: Toast,
+    pill: Pill,
     runbox: RunBox,
     wins: Toplevels,
 }
@@ -117,9 +119,10 @@ pub fn start(app: &gtk::Application) {
     notes.set_dnd(config::settings().lock().unwrap().get_bool("dnd", false));
     let lock = LockScreen::new(app);
     let toast = Toast::new(app);
+    let pill = Pill::new(app);
     let runbox = RunBox::new(app);
 
-    let shell = Rc::new(Shell { app: app.clone(), desktop, widgets, topbar, dock, launcher, panels, notes: notes.clone(), lock, toast, runbox, wins: wins.clone() });
+    let shell = Rc::new(Shell { app: app.clone(), desktop, widgets, topbar, dock, launcher, panels, notes: notes.clone(), lock, toast, pill, runbox, wins: wins.clone() });
     SHELL.with(|s| *s.borrow_mut() = Some(shell.clone()));
 
     // keep the top bar's application name and the bell in step with the windows and notifications
@@ -276,19 +279,31 @@ impl Shell {
             "screenshot-area" => {
                 config::spawn(&["avyx-screenshot", "--area"]);
             }
-            "volume-up" => {
-                config::spawn(&["wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", "5%+"]);
-            }
-            "volume-down" => {
-                config::spawn(&["wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", "5%-"]);
-            }
-            "volume-mute" => {
-                config::spawn(&["wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle"]);
+            "volume-up" | "volume-down" | "volume-mute" => {
+                match name {
+                    "volume-up" => config::spawn(&["wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", "5%+"]),
+                    "volume-down" => config::spawn(&["wpctl", "set-volume", "-l", "1.0", "@DEFAULT_AUDIO_SINK@", "5%-"]),
+                    _ => config::spawn(&["wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle"]),
+                };
+                // wpctl needs a moment to apply the change; the Pill then shows what the system reports
+                let pill = self.pill.clone();
+                glib::timeout_add_local_once(std::time::Duration::from_millis(150), move || {
+                    avyx_ui::widgets::bg(crate::pill::read_volume, move |v| match v {
+                        Some((vol, true)) => pill.show("audio-volume-muted-symbolic", "Muted", Some(vol.min(1.0))),
+                        Some((vol, false)) => pill.show(if vol < 0.34 { "audio-volume-low-symbolic" } else if vol < 0.67 { "audio-volume-medium-symbolic" } else { "audio-volume-high-symbolic" }, &format!("Volume {:.0}%", vol * 100.0), Some(vol.min(1.0))),
+                        None => pill.show("dialog-warning-symbolic", "No sound output found", None),
+                    });
+                });
             }
             "brightness-up" | "brightness-down" => {
-                let cur = avyx_core::power::brightness().unwrap_or(50);
-                let n = if name == "brightness-up" { (cur + 5).min(100) } else { cur.saturating_sub(5).max(3) };
-                avyx_core::power::set_brightness(n);
+                match avyx_core::power::brightness() {
+                    None => self.pill.show("dialog-warning-symbolic", "This screen has no brightness control", None),
+                    Some(cur) => {
+                        let n = if name == "brightness-up" { (cur + 5).min(100) } else { cur.saturating_sub(5).max(3) };
+                        avyx_core::power::set_brightness(n);
+                        self.pill.show("display-brightness-symbolic", &format!("Brightness {n}%"), Some(n as f64 / 100.0));
+                    }
+                }
             }
             "toast" => self.toast.show(arg),
             "notify" => {
