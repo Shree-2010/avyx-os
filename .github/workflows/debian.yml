@@ -48,23 +48,23 @@ jobs:
           ls -l /dev/kvm || echo "no /dev/kvm: tests run under slow software emulation"
 
       - name: Build the test harness (Rust)
-        run: cargo build --release --locked --manifest-path rust/Cargo.toml -p avyx-qemu
+        run: cargo build --release --locked --manifest-path rust/Cargo.toml --target-dir /tmp/avyx-qemu-target -p avyx-qemu
 
       - name: Boot test (UEFI)
         continue-on-error: true
-        run: rust/target/release/avyx-qemu boot --iso out/AVYX-OS-*.iso --out out/test --mode uefi --timeout 900
+        run: /tmp/avyx-qemu-target/release/avyx-qemu boot --iso out/AVYX-OS-*.iso --out out/test --mode uefi --timeout 900
 
       - name: Boot test (legacy BIOS)
         continue-on-error: true
-        run: rust/target/release/avyx-qemu boot --iso out/AVYX-OS-*.iso --out out/test --mode bios --timeout 900
+        run: /tmp/avyx-qemu-target/release/avyx-qemu boot --iso out/AVYX-OS-*.iso --out out/test --mode bios --timeout 900
 
       - name: Install test (UEFI)
         continue-on-error: true
-        run: rust/target/release/avyx-qemu install --iso out/AVYX-OS-*.iso --out out/install --mode uefi --user student
+        run: /tmp/avyx-qemu-target/release/avyx-qemu install --iso out/AVYX-OS-*.iso --out out/install --mode uefi --user student
 
       - name: Install test (legacy BIOS)
         continue-on-error: true
-        run: rust/target/release/avyx-qemu install --iso out/AVYX-OS-*.iso --out out/install --mode bios --user avyx2
+        run: /tmp/avyx-qemu-target/release/avyx-qemu install --iso out/AVYX-OS-*.iso --out out/install --mode bios --user avyx2
 
       - name: Publish evidence to the ci-debian branch
         if: always()
