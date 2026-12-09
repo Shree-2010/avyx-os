@@ -53,8 +53,8 @@ impl Launcher {
         flow.set_homogeneous(true);
         flow.set_min_children_per_line(3);
         flow.set_max_children_per_line(8);
-        flow.set_column_spacing(px(6));
-        flow.set_row_spacing(px(6));
+        flow.set_column_spacing(px(6) as u32);
+        flow.set_row_spacing(px(6) as u32);
         flow.set_activate_on_single_click(true);
         flow.set_valign(gtk::Align::Start);
         let scroll = gtk::ScrolledWindow::new();
