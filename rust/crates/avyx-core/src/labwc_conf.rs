@@ -16,11 +16,12 @@ pub fn glass_active() -> bool {
     fs::read_to_string(COMPOSITOR_FILE).map(|t| t.trim() == "glass").unwrap_or(false)
 }
 
-/// Extra sections for the AVYX compositor: the glass is clear (the blur is at its minimum and the colours of the
-/// backdrop are left alone) and the AVYX refraction shader replaces the stock material.
+/// Extra sections for the AVYX compositor: the glass is clear (no blur: the AVYX build copies the backdrop as it is;
+/// one blur pass stays configured only because the compositor draws no material without it) and the colours of the
+/// backdrop are left alone. The AVYX refraction shader replaces the stock material.
 fn glass_block() -> &'static str {
     "<blur><passes>1</passes><radius>1</radius><noise>0</noise><brightness>1.0</brightness><contrast>1.0</contrast><saturation>1.0</saturation></blur>\n  \
-     <liquid><refraction>1.7</refraction><saturation>1.0</saturation><highlight>0.6</highlight></liquid>\n  \
+     <liquid><refraction>2.2</refraction><saturation>1.0</saturation><highlight>0.6</highlight></liquid>\n  \
      <shaders><liquid>avyx-liquid.frag</liquid></shaders>\n"
 }
 
