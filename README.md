@@ -5,6 +5,7 @@ A lightweight desktop operating system for old laptops: Debian 13 base, Wayland 
 - `rust/` — all AVYX programs: `avyx-shell` (top bar, dock, launcher, lock screen, panels), `avyx-session`, `avyx-wm`, `avyx-settings`, `avyx-installer` / `avyx-install`, Files, Photos, Media, Editor, Calculator, System Monitor, Screenshot, `avyx-ctl`, `avyx-audit`, `avyx-update`
 - `tools/build-compositor.sh` and `tools/glass_lab/` — the AVYX Glass compositor (pinned labwc fork) and the headless lab that tests its refraction material in CI
 - `config/` — live-build configuration (package lists, hooks, files copied into the image)
+- Programs from other systems: Wine (Windows), Flatpak/Flathub and AppImage (Linux), Waydroid (Android, from trixie-backports), set up by `config/hooks/live/0055-avyx-compat.hook.chroot` and used from the **Store** (`rust/crates/avyx-apps/src/compat.rs`). macOS programs cannot run on Linux and are not supported.
 - `data/` — icon theme (AVYX Aura), wallpaper, branding
 - `tools/` — build script (`ci-build.sh`) and asset generators (developer tools only, never shipped)
 - `.github/workflows/` — CI: builds the ISO in a Debian 13 container, boots it in QEMU (UEFI and BIOS), installs it to a blank disk, boots the installed disk, and writes release notes from the measured results

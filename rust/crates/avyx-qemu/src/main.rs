@@ -595,7 +595,9 @@ fn notes(a: &HashMap<String, String>) -> Res<bool> {
                             apps.push_str("- glass_compositor: **not included in this image** (its build failed); the desktop runs on the stock Debian labwc without the refraction material.\n");
                         } else if k == "compositor_in_use" {
                             apps.push_str(&format!("- compositor_in_use: `{line}` (the glass compositor is only started on real GPU drivers; this VM has none, so the stock compositor ran here)\n"));
-                        } else if k.starts_with("brave") || matches!(k.as_str(), "python_packages" | "icon_theme" | "mpv_version" | "kernel" | "glass_compositor") {
+                        } else if k == "compat_wine_run" && line.contains("FAIL") {
+                            apps.push_str(&format!("- {k}: **{line}** — Wine did not run a Windows console program in the test VM (details in the evidence branch).\n"));
+                        } else if k.starts_with("compat_") || k.starts_with("brave") || matches!(k.as_str(), "python_packages" | "icon_theme" | "mpv_version" | "kernel" | "glass_compositor") {
                             apps.push_str(&format!("- {k}: `{line}`\n"));
                         }
                     }
@@ -639,7 +641,7 @@ fn notes(a: &HashMap<String, String>) -> Res<bool> {
     if !sec.is_empty() {
         o.push_str(&format!("\n## Security, measured on the running live system\n\n{sec}\nThese are measurements of settings, not a guarantee. No operating system is unhackable.\n"));
     }
-    o.push_str("\n## Not verified\n\n- Booting on real hardware (any real laptop, including old Intel i3 models)\n- Secure Boot (the live boot loader is not signed for it)\n- Wi-Fi, Bluetooth, sound, camera, touchpad gestures, brightness keys, suspend and battery on real devices\n- GPU acceleration, and AVYX Glass (the glass refraction on the dock, top bar and widgets) on real GPUs: the glass compositor starts only on real GPU drivers, the test machine has none and runs the stock compositor. The glass was verified separately in a headless software-GL lab (evidence: branch `ci-glass`), not in this ISO test\n- Anything not listed in the table above\n");
+    o.push_str("\n## Not verified\n\n- Booting on real hardware (any real laptop, including old Intel i3 models)\n- Secure Boot (the live boot loader is not signed for it)\n- Wi-Fi, Bluetooth, sound, camera, touchpad gestures, brightness keys, suspend and battery on real devices\n- GPU acceleration, and AVYX Glass (the glass refraction on the dock, top bar and widgets) on real GPUs: the glass compositor starts only on real GPU drivers, the test machine has none and runs the stock compositor. The glass was verified separately in a headless software-GL lab (evidence: branch `ci-glass`), not in this ISO test\n- Programs from other systems: only the tools' presence and a Windows console program under Wine were tested here. Real Windows installers and games, Flathub downloads (they need a network) and Android apps (Waydroid needs a real GPU, kernel support and an Android image downloaded at set-up) were not run. macOS programs cannot run on Linux and are not supported\n- Anything not listed in the table above\n");
     o.push_str("\n## Licences\n\nThe AVYX programs are written in Rust; their source is in this repository. The system is built from Debian 13 packages, each with its licence in `/usr/share/doc/<package>/copyright`. The source of every Debian package is available from Debian; for any GPL component you can also ask for it in an issue of this repository.\n");
     fs::write(g("out")?, o).map_err(|e| e.to_string())?;
     println!("verdict={}", if verified { "verified" } else { "failed" });

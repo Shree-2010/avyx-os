@@ -115,7 +115,10 @@ mv "$iso" "$final"
 ls -l out
 cp -f build-logs/dropped-packages.txt out/ || true
 ls ./*.packages >/dev/null 2>&1 && cp -f ./*.packages out/packages.txt || true
-# what Python (if any) the image carries: AVYX's own programs are Rust
+# what the compatibility hook (Wine 32-bit, Waydroid, Flathub remote) managed to install
+cp chroot/usr/share/doc/avyx/COMPAT-BUILD.txt build-logs/compat-build.txt 2>/dev/null || echo "the compatibility hook did not run" > build-logs/compat-build.txt
+# what Python (if any) the image carries: AVYX's own programs are Rust; Python can only arrive as a dependency of the
+# third-party Waydroid package (it is written in Python), never from AVYX code
 chroot_py="$(ls chroot/usr/bin/python3* 2>/dev/null | head -3 | tr '\n' ' ' || true)" || chroot_py=""
 echo "python in image: ${chroot_py:-none}" > build-logs/python-in-image.txt
 grep -E '^(Package: python3|Package: libpython3)' chroot/var/lib/dpkg/status | sort -u >> build-logs/python-in-image.txt || true

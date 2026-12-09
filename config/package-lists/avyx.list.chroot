@@ -129,3 +129,13 @@ apparmor-profiles
 libpam-modules
 wlr-randr
 systemd-timesyncd
+
+# --- apps from other systems (Windows, Linux outside the Debian archive, Android) ---
+# Windows programs: Wine from the Debian archive (the 32-bit part and Waydroid are added by hook 0070 because they need
+# a second architecture / trixie-backports). macOS programs cannot run on Linux; nothing here pretends otherwise.
+wine wine64 libwine fonts-wine winetricks cabextract unzip
+# Linux applications packaged outside Debian: Flatpak (Flathub remote is shipped, nothing is downloaded until used),
+# AppImage (libfuse2 for the old runtime; the Store starts them in extract-and-run mode, which needs no FUSE)
+flatpak libfuse2t64
+# Android: tools Waydroid needs at run time (Waydroid itself comes from trixie-backports in hook 0070); adb installs APKs
+adb dnsmasq-base

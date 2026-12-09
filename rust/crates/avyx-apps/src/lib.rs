@@ -3,6 +3,7 @@ use avyx_core::config::px;
 use gtk::glib;
 use gtk::prelude::*;
 
+pub mod compat;
 pub mod settings;
 pub mod store;
 
