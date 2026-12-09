@@ -4,6 +4,7 @@ use gtk::glib;
 use gtk::prelude::*;
 
 pub mod settings;
+pub mod store;
 
 
 /// Starts a GTK application with the AVYX theme and a window with the AVYX header bar (close / minimise / maximise

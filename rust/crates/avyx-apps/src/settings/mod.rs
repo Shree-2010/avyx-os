@@ -22,6 +22,17 @@ pub struct Ctx {
 }
 
 impl Ctx {
+    /// A context for another application window that needs the administrator prompt (used by the Store).
+    pub fn new(win: &gtk::ApplicationWindow) -> Rc<Ctx> {
+        let ctx = Rc::new(Ctx { win: win.clone(), admin: RefCell::new(None) });
+        let c = ctx.clone();
+        win.connect_close_request(move |_| {
+            c.forget_admin();
+            glib::Propagation::Proceed
+        });
+        ctx
+    }
+
     /// Runs `done` with an administrator password: from the short-lived cache, or after asking for it.
     pub fn with_admin(self: &Rc<Self>, why: &str, done: impl FnOnce(String) + 'static) {
         let cached = self.admin.borrow().as_ref().filter(|(_, t)| t.elapsed() < Duration::from_secs(300)).map(|(p, _)| p.clone());

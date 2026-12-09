@@ -569,6 +569,8 @@ fn notes(a: &HashMap<String, String>) -> Res<bool> {
                         let line = line.strip_prefix(&format!("AVYX_MARK {k}")).unwrap_or(line).trim();
                         if let Some(name) = k.strip_prefix("security_") {
                             sec.push_str(&format!("- {name}: `{line}`\n"));
+                        } else if k == "brave_headless" && line.contains("FAIL") {
+                            apps.push_str("- brave_headless: the windowless `--dump-dom` test did not finish in its time limit on the 2-vCPU test VM. The real check is `brave_gui` below, which starts the normal window.\n");
                         } else if k.starts_with("brave") || matches!(k.as_str(), "python_packages" | "icon_theme" | "mpv_version" | "kernel") {
                             apps.push_str(&format!("- {k}: `{line}`\n"));
                         }

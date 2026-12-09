@@ -52,3 +52,7 @@ avyx-ui.workspace = true
 gtk.workspace = true
 serde_json.workspace = true
 async-channel.workspace = true
+
+[[bin]]
+name = "avyx-store"
+path = "src/bin/avyx-store.rs"
