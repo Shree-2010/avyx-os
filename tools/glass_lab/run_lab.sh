@@ -7,7 +7,12 @@ OUT="$(realpath "$1")"; mkdir -p "$OUT"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 export XDG_RUNTIME_DIR="$(mktemp -d)"; chmod 700 "$XDG_RUNTIME_DIR"
 export WLR_HEADLESS_OUTPUTS=1 WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=gles2 WLR_RENDERER_ALLOW_SOFTWARE=1
-if ls /dev/dri/renderD* >/dev/null 2>&1; then export WLR_RENDER_DRM_DEVICE="$(ls /dev/dri/renderD* | head -1)"; fi
+# The virtual device (vgem) has no hardware driver: Mesa's software rasteriser has to allocate its buffers as "dumb" buffers,
+# which a render node refuses, so the lab points the renderer at the primary node of the same device (minor = render minor - 128).
+if ls /dev/dri/renderD* >/dev/null 2>&1; then
+    rn="$(ls /dev/dri/renderD* | head -1)"; minor=$(( ${rn##*renderD} - 128 ))
+    if [ -e "/dev/dri/card$minor" ]; then export WLR_RENDER_DRM_DEVICE="/dev/dri/card$minor"; else export WLR_RENDER_DRM_DEVICE="$rn"; fi
+fi
 echo "render device: ${WLR_RENDER_DRM_DEVICE:-none}"
 
 session() {   # session NAME RC
