@@ -2,6 +2,7 @@
 //!
 //!   avyx-qemu boot    --iso X.iso | --disk D.raw --out DIR --mode uefi|bios [--timeout S] [--mem MB] [--smp N] [--cpu M]
 //!   avyx-qemu install --iso X.iso --out DIR --mode uefi|bios [--user NAME] [--disk-gb N] ...
+//!   avyx-qemu notes   --results DIR --version V --sha COMMIT --run-url URL --iso X.iso --sha256 HEX --out notes.md
 //!
 //! `boot` starts QEMU (OVMF for UEFI, SeaBIOS for BIOS), takes screenshots over QMP and records the
 //! `AVYX_MARK` lines the guest prints on its second serial port. Exit code 0 only if the desktop came up.
@@ -517,10 +518,112 @@ fn install(a: &HashMap<String, String>) -> Res<bool> {
     Ok(ok && boot_ok)
 }
 
+// ------------------------------------------------------------------------------------------------ release notes
+
+fn jload(p: &Path) -> Option<Value> {
+    serde_json::from_str(&fs::read_to_string(p).ok()?).ok()
+}
+
+/// The text a guest mark printed, without the `AVYX_MARK name` prefix.
+fn mark_val(v: &Value, name: &str) -> Option<String> {
+    let l = v.get("marks")?.get(name)?.get("line")?.as_str()?;
+    Some(l.strip_prefix(&format!("AVYX_MARK {name}")).unwrap_or(l).trim().to_string())
+}
+
+fn kv(s: &str, key: &str) -> Option<String> {
+    s.split_whitespace().find_map(|t| t.strip_prefix(&format!("{key}=")).map(|x| x.to_string()))
+}
+
+/// `avyx-qemu notes --results DIR --version V --sha COMMIT --run-url URL --iso FILE --sha256 HEX --out FILE`
+/// Writes release notes from the MEASURED test results only and prints `verdict=verified` or `verdict=failed`.
+fn notes(a: &HashMap<String, String>) -> Res<bool> {
+    let g = |k: &str| a.get(k).cloned().ok_or(format!("need --{k}"));
+    let res = PathBuf::from(g("results")?);
+    let (version, sha, run_url, sha256) = (g("version")?, g("sha")?, g("run-url")?, g("sha256")?);
+    let repo = a.get("repo").cloned().unwrap_or_else(|| "Shree-2010/avyx-os".into());
+    let size = fs::metadata(g("iso")?).map(|m| m.len()).unwrap_or(0);
+
+    let mut checks: Vec<(String, bool, String)> = Vec::new();
+    let mut mode_rows = String::new();
+    let mut sec = String::new();
+    let mut apps = String::new();
+    for mode in ["uefi", "bios"] {
+        let up = if mode == "uefi" { "UEFI" } else { "BIOS" };
+        match jload(&res.join(format!("test/result-{mode}.json"))) {
+            None => checks.push((format!("Live boot, {up}"), false, "no result was produced".into())),
+            Some(v) => {
+                let ok = v["reached_desktop"].as_bool().unwrap_or(false);
+                let idle = v["idle_ram_used_mb"].as_u64();
+                let t = mark_val(&v, "desktop_idle").and_then(|l| kv(&l, "uptime"));
+                checks.push((format!("Live boot, {up}"), ok, if ok { "desktop reached".into() } else { format!("stopped: {}", v["reason_stopped"].as_str().unwrap_or("unknown")) }));
+                mode_rows.push_str(&format!(
+                    "| {up} | {} | {} | {} MB | {} |\n",
+                    if ok { "yes" } else { "**NO**" },
+                    t.map(|t| format!("{t} s")).unwrap_or_else(|| "n/a".into()),
+                    idle.map(|x| x.to_string()).unwrap_or_else(|| "n/a".into()),
+                    v["cpu_model"].as_str().unwrap_or("?"),
+                ));
+                if mode == "uefi" {
+                    for (k, val) in v["marks"].as_object().into_iter().flatten() {
+                        let line = val["line"].as_str().unwrap_or("");
+                        let line = line.strip_prefix(&format!("AVYX_MARK {k}")).unwrap_or(line).trim();
+                        if let Some(name) = k.strip_prefix("security_") {
+                            sec.push_str(&format!("- {name}: `{line}`\n"));
+                        } else if k.starts_with("brave") || matches!(k.as_str(), "python_packages" | "icon_theme" | "mpv_version" | "kernel") {
+                            apps.push_str(&format!("- {k}: `{line}`\n"));
+                        }
+                    }
+                }
+            }
+        }
+        match jload(&res.join(format!("install/{mode}/install-result-{mode}.json"))) {
+            None => checks.push((format!("Install to a blank disk, {up}"), false, "no result was produced".into())),
+            Some(v) => {
+                let ok = v["install_ok"].as_bool().unwrap_or(false);
+                let boot = v["installed_system_reached_desktop"].as_bool().unwrap_or(false);
+                checks.push((
+                    format!("Install to a blank disk, {up}, then boot the installed disk"),
+                    ok && boot,
+                    format!("install {} ({:.0} s), installed system {}", if ok { "finished" } else { "FAILED" }, v["wall_seconds"].as_f64().unwrap_or(0.0), if boot { "reached the desktop" } else { "did NOT reach the desktop" }),
+                ));
+            }
+        }
+    }
+    checks.push(("ISO size at most 2 GiB".into(), size > 0 && size <= 2 * 1024 * 1024 * 1024, format!("{:.0} MiB", size as f64 / 1048576.0)));
+    let verified = checks.iter().all(|c| c.1);
+
+    let mut o = String::new();
+    o.push_str(&format!("# AVYX OS {version}\n\n"));
+    if verified {
+        o.push_str("**Automated tests: all passed** (in QEMU, see \"Not verified\" below).\n\n");
+    } else {
+        o.push_str("**UNVERIFIED BUILD: at least one automated test FAILED. Do not treat this ISO as working.**\n\n");
+    }
+    o.push_str(&format!("- Commit: `{sha}`\n- Build and tests: {run_url}\n- Evidence (screenshots, logs): https://github.com/{repo}/tree/ci-debian\n- SHA-256 of the ISO: `{sha256}`\n- ISO size: {:.0} MiB\n\n", size as f64 / 1048576.0));
+    o.push_str("## Test results (this build)\n\n| Test | Result | Detail |\n|---|---|---|\n");
+    for (n, ok, d) in &checks {
+        o.push_str(&format!("| {n} | {} | {d} |\n", if *ok { "PASS" } else { "**FAIL**" }));
+    }
+    o.push_str("\n## Measured in the test virtual machine (2 vCPU, 4 GB, no GPU)\n\n| Firmware | Desktop reached | Kernel start to desktop | RAM used at idle | Virtual CPU |\n|---|---|---|---|---|\n");
+    o.push_str(&mode_rows);
+    o.push_str("\nBoot time counts from the start of the kernel; firmware and boot-menu time are not included. The test machine is not an old Intel i3 laptop.\n");
+    if !apps.is_empty() {
+        o.push_str(&format!("\n## Applications and image contents\n\n{apps}"));
+    }
+    if !sec.is_empty() {
+        o.push_str(&format!("\n## Security, measured on the running live system\n\n{sec}\nThese are measurements of settings, not a guarantee. No operating system is unhackable.\n"));
+    }
+    o.push_str("\n## Not verified\n\n- Booting on real hardware (any real laptop, including old Intel i3 models)\n- Secure Boot (the live boot loader is not signed for it)\n- Wi-Fi, Bluetooth, sound, camera, touchpad gestures, brightness keys, suspend and battery on real devices\n- GPU acceleration and real window blur (the test machine uses software rendering)\n- Anything not listed in the table above\n");
+    o.push_str("\n## Licences\n\nThe AVYX programs are written in Rust; their source is in this repository. The system is built from Debian 13 packages, each with its licence in `/usr/share/doc/<package>/copyright`. The source of every Debian package is available from Debian; for any GPL component you can also ask for it in an issue of this repository.\n");
+    fs::write(g("out")?, o).map_err(|e| e.to_string())?;
+    println!("verdict={}", if verified { "verified" } else { "failed" });
+    Ok(true)
+}
+
 fn main() -> ExitCode {
     let argv: Vec<String> = std::env::args().skip(1).collect();
     let Some(sub) = argv.first().cloned() else {
-        eprintln!("usage: avyx-qemu boot|install ...");
+        eprintln!("usage: avyx-qemu boot|install|notes ...");
         return ExitCode::from(2);
     };
     let a = parse_args(&argv[1..]);
@@ -539,6 +642,7 @@ fn main() -> ExitCode {
             })
         })(),
         "install" => install(&a),
+        "notes" => notes(&a),
         _ => Err(format!("unknown subcommand {sub}")),
     };
     match res {
