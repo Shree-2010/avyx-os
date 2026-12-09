@@ -306,6 +306,7 @@ impl Shell {
                 self.notes.set_dnd(config::settings().lock().unwrap().get_bool("dnd", false));
                 self.desktop.reload_wallpaper();
                 self.widgets.apply();
+                avyx_ui::theme::apply_icon_theme();
                 self.dock.rebuild();
             }
             "restart" => self.app.quit(),

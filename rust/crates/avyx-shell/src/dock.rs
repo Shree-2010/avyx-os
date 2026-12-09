@@ -37,12 +37,16 @@ pub struct Dock {
     inner: Rc<Inner>,
 }
 
+/// The pinned applications, the launcher first and exactly once (a saved list from an older version may repeat it).
 fn pinned_ids() -> Vec<String> {
-    config::settings().lock().unwrap().get_list("dock_pinned").unwrap_or_else(|| {
-        let mut v = vec!["launcher".to_string()];
-        v.extend(DEFAULT_DOCK.iter().skip(0).map(|s| s.to_string()));
-        v
-    })
+    let saved = config::settings().lock().unwrap().get_list("dock_pinned").unwrap_or_else(|| DEFAULT_DOCK.iter().map(|s| s.to_string()).collect());
+    let mut v = vec!["launcher".to_string()];
+    for id in saved {
+        if !v.contains(&id) {
+            v.push(id);
+        }
+    }
+    v
 }
 
 fn save_pinned(v: &[String]) {

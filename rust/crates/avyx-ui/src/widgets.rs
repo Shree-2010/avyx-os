@@ -1,8 +1,27 @@
 //! Small widget helpers shared by the shell and the apps.
 use gtk::prelude::*;
 
+/// Icon file of the AVYX Aura pack by icon name (the AVYX-specific names such as `avyx-launcher` exist only there).
+fn aura_file(name: &str) -> Option<std::path::PathBuf> {
+    for sub in ["apps", "places", "status", "devices", "actions"] {
+        let p = std::path::Path::new("/usr/share/icons/AVYX-Aura/scalable").join(sub).join(format!("{name}.svg"));
+        if p.exists() {
+            return Some(p);
+        }
+    }
+    None
+}
+
+/// An icon from the current icon pack. If another pack was chosen in Settings and it has no icon of this name, the
+/// AVYX Aura icon is used instead of a "missing image" symbol.
 pub fn icon(name: &str, size: i32) -> gtk::Image {
     let i = gtk::Image::from_icon_name(name);
+    let known = gtk::gdk::Display::default().map(|d| gtk::IconTheme::for_display(&d).has_icon(name)).unwrap_or(true);
+    if !known {
+        if let Some(p) = aura_file(name) {
+            i.set_from_file(Some(p));
+        }
+    }
     i.set_pixel_size(size);
     i
 }

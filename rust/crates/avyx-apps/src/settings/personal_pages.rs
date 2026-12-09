@@ -102,6 +102,24 @@ pub fn wallpaper(ctx: &Rc<Ctx>) -> gtk::Widget {
     c.append(&ui::value_row("Style", "AVYX Dark (the only style in this version)"));
     p.append(&c);
 
+    p.append(&ui::head("Icons"));
+    let c = ui::card();
+    let themes = avyx_ui::theme::installed_icon_themes();
+    let names: Vec<&str> = themes.iter().map(|s| s.as_str()).collect();
+    let cur = avyx_ui::theme::current_icon_theme();
+    let idx = themes.iter().position(|t| *t == cur).unwrap_or(0) as u32;
+    let th = themes.clone();
+    let d = ui::dropdown(&names, idx, move |i| {
+        if let Some(t) = th.get(i as usize) {
+            settings().lock().unwrap().set("icon_theme", serde_json::json!(t));
+            // programs that start later (and every GTK program of this user) use the chosen pack; the desktop switches now
+            super::write_gtk_icon_theme(t);
+            reload_shell();
+        }
+    });
+    c.append(&ui::row("Icon pack", "AVYX Aura is the default. Open-licence packs (for example Papirus) can be installed from the Store; a pack you own can be copied into the folder .local/share/icons in your home folder and appears here.", Some(d.upcast_ref())));
+    p.append(&c);
+
     p.append(&ui::head("Desktop widgets"));
     let c = ui::card();
     let (wc, ws) = {
@@ -212,11 +230,7 @@ pub fn dock(_ctx: &Rc<Ctx>) -> gtk::Widget {
             while let Some(c) = holder.first_child() {
                 holder.remove(&c);
             }
-            let pinned: Vec<String> = settings().lock().unwrap().get_list("dock_pinned").unwrap_or_else(|| {
-                let mut v = vec!["launcher".to_string()];
-                v.extend(apps::DEFAULT_DOCK.iter().map(|s| s.to_string()));
-                v
-            });
+            let pinned: Vec<String> = settings().lock().unwrap().get_list("dock_pinned").unwrap_or_else(|| apps::DEFAULT_DOCK.iter().map(|s| s.to_string()).collect());
             for id in pinned.iter().filter(|i| i.as_str() != "launcher" && i.as_str() != "|") {
                 let name = avyx_ui::catalog::find(id).map(|e| e.name.clone()).unwrap_or_else(|| id.clone());
                 let b = crate::button("Unpin", "");

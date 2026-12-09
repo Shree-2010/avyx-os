@@ -21,6 +21,25 @@ pub struct Ctx {
     admin: RefCell<Option<(String, Instant)>>,
 }
 
+/// Sets `gtk-icon-theme-name` in the user's GTK 3 and GTK 4 settings, keeping every other line of those files.
+pub(crate) fn write_gtk_icon_theme(name: &str) {
+    for v in ["gtk-3.0", "gtk-4.0"] {
+        let dir = avyx_core::config::home().join(".config").join(v);
+        let file = dir.join("settings.ini");
+        let old = std::fs::read_to_string(&file).unwrap_or_default();
+        let mut lines: Vec<String> = old.lines().filter(|l| !l.trim_start().starts_with("gtk-icon-theme-name")).map(|l| l.to_string()).collect();
+        match lines.iter().position(|l| l.trim() == "[Settings]") {
+            Some(i) => lines.insert(i + 1, format!("gtk-icon-theme-name={name}")),
+            None => {
+                lines.insert(0, "[Settings]".to_string());
+                lines.insert(1, format!("gtk-icon-theme-name={name}"));
+            }
+        }
+        let _ = std::fs::create_dir_all(&dir);
+        let _ = std::fs::write(&file, lines.join("\n") + "\n");
+    }
+}
+
 impl Ctx {
     /// A context for another application window that needs the administrator prompt (used by the Store).
     pub fn new(win: &gtk::ApplicationWindow) -> Rc<Ctx> {
