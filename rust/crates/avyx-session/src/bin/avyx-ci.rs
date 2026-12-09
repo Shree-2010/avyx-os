@@ -103,25 +103,20 @@ fn boot_marker() {
     if Path::new("/opt/brave.com/brave/brave").exists() || Path::new("/usr/bin/brave-browser").exists() {
         let ver = sh("timeout 40 brave-browser --version 2>&1 | head -2");
         m(&format!("brave_version {}", ver.trim().replace('\n', " ")));
-        // a real page load in the real browser; several launch variants so a failure says which part is broken
+        // 1) headless page load; 2) the same without the sandbox (diagnosis only: tells whether the sandbox is what hangs);
+        // 3) the real thing: launched through the AVYX shell on the Wayland desktop, so the final screenshot shows its window
         let _ = fs::write("/tmp/avyx-brave.html", "<!doctype html><title>t</title><p id=a>brave-ok</p>");
         let _ = sh("chmod 644 /tmp/avyx-brave.html");
-        let base = "--headless=new --no-first-run --disable-gpu --disable-dev-shm-usage --disable-background-networking --disable-component-update --disable-sync --no-pings --disable-extensions";
+        let base = "--headless=new --no-first-run --disable-gpu --disable-dev-shm-usage --disable-background-networking --disable-component-update --disable-sync --no-pings --disable-extensions --enable-logging=stderr --v=0";
         let mut winner = String::new();
         let mut all = String::new();
-        for (name, tail, check) in [
-            ("dump_dom", "--dump-dom file:///tmp/avyx-brave.html", None),
-            ("screenshot", "--screenshot=/tmp/brave-shot.png file:///tmp/avyx-brave.html", Some("/tmp/brave-shot.png")),
-        ] {
+        for (name, extra) in [("sandboxed", ""), ("no_sandbox_diagnostic", "--no-sandbox")] {
             let t0 = std::time::Instant::now();
             let run = format!(
-                "rm -rf /tmp/brave-ci-{name} /tmp/brave-shot.png; su -s /bin/sh {user} -c \"HOME={home} timeout 40 brave-browser {base} --user-data-dir=/tmp/brave-ci-{name} {tail}\" 2>&1 | tail -15"
+                "rm -rf /tmp/brave-ci-{name}; su -s /bin/sh {user} -c \"HOME={home} timeout 30 brave-browser {base} {extra} --user-data-dir=/tmp/brave-ci-{name} --dump-dom file:///tmp/avyx-brave.html\" 2>&1 | tail -12"
             );
             let out = sh(&run);
-            let ok = match check {
-                None => out.contains("brave-ok"),
-                Some(p) => fs::metadata(p).map(|md| md.len() > 500).unwrap_or(false),
-            };
+            let ok = out.contains("brave-ok");
             all.push_str(&format!("--- variant {name}: {} in {:.1}s\n{out}\n", if ok { "ok" } else { "fail" }, t0.elapsed().as_secs_f32()));
             if ok && winner.is_empty() {
                 winner = name.to_string();
@@ -129,6 +124,18 @@ fn boot_marker() {
         }
         diag("brave_headless", &all);
         m(&if winner.is_empty() { "brave_headless FAIL".to_string() } else { format!("brave_headless ok variant={winner}") });
+        // real desktop launch through the shell (what a user does from the dock)
+        let uid = sh(&format!("id -u {user}")).trim().to_string();
+        let t0 = std::time::Instant::now();
+        let _ = sh(&format!("su -s /bin/sh {user} -c \"XDG_RUNTIME_DIR=/run/user/{uid} DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{uid}/bus avyx-ctl open:browser\" 2>&1"));
+        let up = wait_for(|| sh("pgrep -f /opt/brave.com/brave/brave | head -1").trim().parse::<u32>().is_ok(), 45);
+        if up {
+            sleep(Duration::from_secs(25)); // let the first window paint (software rendering is slow)
+        }
+        let procs = sh("pgrep -fc /opt/brave.com/brave/brave").trim().to_string();
+        let toplevels = sh(&format!("tail -30 /run/user/{uid}/avyx-shell.log 2>&1"));
+        diag("brave_gui", &format!("processes={procs}\n{toplevels}"));
+        m(&format!("brave_gui running={up} processes={procs} after={:.0}s", t0.elapsed().as_secs_f32()));
     }
     if Path::new("/usr/bin/mpv").exists() {
         m(&format!("mpv_version {}", sh("timeout 20 mpv --version 2>&1 | head -1").trim()));

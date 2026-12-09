@@ -24,7 +24,7 @@ const CTL_XML: &str = r#"<node><interface name="org.avyx.Shell">
 
 pub struct Shell {
     app: gtk::Application,
-    _desktop: Desktop,
+    desktop: Desktop,
     topbar: TopBar,
     dock: Dock,
     launcher: Launcher,
@@ -87,6 +87,8 @@ pub fn start(app: &gtk::Application) {
     let (w, _h) = theme::init_screen();
     theme::apply();
     let wins = Toplevels::new();
+    // resolution / scale chosen in Settings (sign-in time)
+    std::thread::spawn(avyx_core::display::apply_saved);
     let desktop = Desktop::new(app);
     let topbar = TopBar::new(app, w);
     let dock = Dock::new(app, wins.clone());
@@ -109,11 +111,12 @@ pub fn start(app: &gtk::Application) {
     if let Some(b) = topbar.button("notifications") {
         panels.register("notifications", panels::notifications(&b, notes.clone()));
     }
+    notes.set_dnd(config::settings().lock().unwrap().get_bool("dnd", false));
     let lock = LockScreen::new(app);
     let toast = Toast::new(app);
     let runbox = RunBox::new(app);
 
-    let shell = Rc::new(Shell { app: app.clone(), _desktop: desktop, topbar, dock, launcher, panels, notes: notes.clone(), lock, toast, runbox, wins: wins.clone() });
+    let shell = Rc::new(Shell { app: app.clone(), desktop, topbar, dock, launcher, panels, notes: notes.clone(), lock, toast, runbox, wins: wins.clone() });
     SHELL.with(|s| *s.borrow_mut() = Some(shell.clone()));
 
     // keep the top bar's application name and the bell in step with the windows and notifications
@@ -297,6 +300,8 @@ impl Shell {
             "reload" => {
                 config::settings().lock().unwrap().reload();
                 self.dock.magnify_enabled(config::settings().lock().unwrap().get_bool("magnify", true));
+                self.notes.set_dnd(config::settings().lock().unwrap().get_bool("dnd", false));
+                self.desktop.reload_wallpaper();
                 self.dock.rebuild();
             }
             "restart" => self.app.quit(),

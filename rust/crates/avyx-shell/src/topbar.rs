@@ -24,6 +24,39 @@ pub struct TopBar {
     pub w: Rc<Widgets>,
 }
 
+/// Distance from the screen edge to the first/last visible thing in the bar (left logo, right power icon).
+const SIDE_INSET: i32 = 16;
+/// Horizontal padding inside a status button (see `button.status` in avyx.css); the right margin subtracts it so both ends line up.
+const STATUS_PAD: i32 = 9;
+/// The wordmark is as tall as the capital letters of the menu text, like a compact menu-bar logo.
+const LOGO_H: i32 = 9;
+
+/// The AVYX wordmark at exactly its final size. A Picture keeps the natural size of its image, so the picture is
+/// scaled when it is loaded and never left to the layout.
+fn brand_widget() -> gtk::Widget {
+    let wm = config::data_dir().join("branding/avyx-wordmark.png");
+    let (h, w) = (px(LOGO_H), px(LOGO_H) * 420 / 63);
+    match gtk::gdk_pixbuf::Pixbuf::from_file_at_scale(&wm, w, h, true) {
+        Ok(pb) => {
+            let pic = gtk::Picture::for_paintable(&gtk::gdk::Texture::for_pixbuf(&pb));
+            pic.set_can_shrink(false);
+            pic.set_content_fit(gtk::ContentFit::Fill);
+            pic.set_size_request(pb.width(), pb.height());
+            pic.set_hexpand(false);
+            pic.set_vexpand(false);
+            pic.set_halign(gtk::Align::Start);
+            pic.set_valign(gtk::Align::Center);
+            pic.add_css_class("brand-img");
+            pic.upcast()
+        }
+        Err(_) => {
+            let l = gtk::Label::new(Some("AVYX"));
+            l.add_css_class("brand-text");
+            l.upcast()
+        }
+    }
+}
+
 fn menu_button(text: &str, app: bool) -> gtk::Button {
     let b = gtk::Button::new();
     b.add_css_class("avx");
@@ -64,24 +97,10 @@ impl TopBar {
         let left = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         left.set_valign(gtk::Align::Center);
         left.set_halign(gtk::Align::Start);
-        left.set_margin_start(px(20));
-        let wm = config::data_dir().join("branding/avyx-wordmark.png");
-        let brand: gtk::Widget = if wm.exists() {
-            let pic = gtk::Picture::for_filename(&wm);
-            pic.set_can_shrink(true);
-            pic.set_content_fit(gtk::ContentFit::Contain);
-            pic.set_size_request(px(56), px(8));
-            pic.set_hexpand(false);
-            pic.set_vexpand(false);
-            pic.set_halign(gtk::Align::Start);
-            pic.upcast()
-        } else {
-            let l = gtk::Label::new(Some("AVYX"));
-            l.add_css_class("brand-text");
-            l.upcast()
-        };
+        left.set_margin_start(px(SIDE_INSET));
+        let brand = brand_widget();
         brand.set_valign(gtk::Align::Center);
-        brand.set_margin_end(px(12));
+        brand.set_margin_end(px(8));
         left.append(&brand);
         let app_btn = menu_button("Desktop", true);
         app_btn.connect_clicked(|_| crate::shell::invoke("launcher"));
@@ -125,7 +144,7 @@ impl TopBar {
         let right = gtk::Box::new(gtk::Orientation::Horizontal, px(2));
         right.set_valign(gtk::Align::Center);
         right.set_halign(gtk::Align::End);
-        right.set_margin_end(px(16));
+        right.set_margin_end(px(SIDE_INSET - STATUS_PAD));
         let mut buttons: HashMap<&'static str, gtk::Button> = HashMap::new();
         let mut status_btn = |name: &'static str, child: &gtk::Widget| -> gtk::Button {
             let b = gtk::Button::new();

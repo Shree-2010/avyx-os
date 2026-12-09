@@ -46,3 +46,60 @@ pub fn check_password(user: &str, password: &str) -> bool {
     }
     false
 }
+
+/// Runs a command as root through sudo with the user's password (read from stdin, never put on a command line).
+pub fn sudo_run(password: &str, argv: &[&str]) -> Result<String, String> {
+    sudo_run_input(password, argv, "")
+}
+
+/// Like [`sudo_run`], and the command reads `input` on its standard input (sudo itself reads only the first line, the
+/// password, so the rest reaches the command). Used for `chpasswd` and for writing root-owned files without putting
+/// secrets or contents on a command line, where `ps` would show them.
+pub fn sudo_run_input(password: &str, argv: &[&str], input: &str) -> Result<String, String> {
+    use std::io::Write;
+    use std::process::{Command, Stdio};
+    let mut child = Command::new("sudo")
+        .args(["-S", "-p", "", "--"])
+        .args(argv)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .map_err(|e| format!("cannot run sudo: {e}"))?;
+    if let Some(mut si) = child.stdin.take() {
+        let _ = si.write_all(password.as_bytes());
+        let _ = si.write_all(b"\n");
+        let _ = si.write_all(input.as_bytes());
+    }
+    let out = child.wait_with_output().map_err(|e| e.to_string())?;
+    let stderr = String::from_utf8_lossy(&out.stderr).to_string();
+    if out.status.success() {
+        Ok(String::from_utf8_lossy(&out.stdout).to_string())
+    } else if stderr.contains("incorrect password") || stderr.contains("Sorry, try again") {
+        Err("Wrong password".into())
+    } else {
+        Err(stderr.trim().to_string())
+    }
+}
+
+/// True when `password` is accepted by sudo for this user (the user must be an administrator).
+pub fn sudo_check(password: &str) -> Result<(), String> {
+    use std::io::Write;
+    use std::process::{Command, Stdio};
+    let mut child = Command::new("sudo").args(["-k", "-S", "-p", "", "-v"]).stdin(Stdio::piped()).stdout(Stdio::null()).stderr(Stdio::piped()).spawn().map_err(|e| e.to_string())?;
+    if let Some(mut si) = child.stdin.take() {
+        let _ = si.write_all(password.as_bytes());
+        let _ = si.write_all(b"\n");
+    }
+    let out = child.wait_with_output().map_err(|e| e.to_string())?;
+    if out.status.success() {
+        Ok(())
+    } else {
+        let e = String::from_utf8_lossy(&out.stderr);
+        if e.contains("not in the sudoers") || e.contains("may not run sudo") {
+            Err("This account is not an administrator".into())
+        } else {
+            Err("Wrong password".into())
+        }
+    }
+}

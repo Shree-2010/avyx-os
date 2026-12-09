@@ -1,0 +1,204 @@
+//! AVYX Settings: one window, a sidebar and 17 pages. Every control on every page changes something real (a service,
+//! a setting the shell reads, or a system file through sudo); nothing here is decoration.
+use crate::{args, run};
+use avyx_core::auth;
+use avyx_core::config::px;
+use avyx_ui::widgets::{bg, label};
+use gtk::glib;
+use gtk::prelude::*;
+use std::cell::RefCell;
+use std::rc::Rc;
+use std::time::{Duration, Instant};
+
+pub mod admin_pages;
+pub mod net_pages;
+pub mod personal_pages;
+pub mod system_pages;
+pub mod ui;
+
+pub struct Ctx {
+    pub win: gtk::ApplicationWindow,
+    admin: RefCell<Option<(String, Instant)>>,
+}
+
+impl Ctx {
+    /// Runs `done` with an administrator password: from the short-lived cache, or after asking for it.
+    pub fn with_admin(self: &Rc<Self>, why: &str, done: impl FnOnce(String) + 'static) {
+        let cached = self.admin.borrow().as_ref().filter(|(_, t)| t.elapsed() < Duration::from_secs(300)).map(|(p, _)| p.clone());
+        if let Some(p) = cached {
+            done(p);
+            return;
+        }
+        let dlg = gtk::Window::builder().transient_for(&self.win).modal(true).title("Administrator password").default_width(px(400)).resizable(false).build();
+        dlg.add_css_class("avyx-app");
+        dlg.add_css_class("dialog");
+        let b = gtk::Box::new(gtk::Orientation::Vertical, px(12));
+        b.set_margin_top(px(18));
+        b.set_margin_bottom(px(18));
+        b.set_margin_start(px(20));
+        b.set_margin_end(px(20));
+        b.append(&label("Enter your password", "dlg-title"));
+        let w = label(why, "set-hint");
+        w.set_wrap(true);
+        b.append(&w);
+        let pw = gtk::PasswordEntry::builder().show_peek_icon(true).build();
+        pw.add_css_class("field");
+        b.append(&pw);
+        let err = label("", "set-bad");
+        err.set_xalign(0.0);
+        b.append(&err);
+        let row = gtk::Box::new(gtk::Orientation::Horizontal, px(10));
+        row.set_halign(gtk::Align::End);
+        let cancel = crate::button("Cancel", "");
+        let ok = crate::button("Allow", "primary");
+        row.append(&cancel);
+        row.append(&ok);
+        b.append(&row);
+        dlg.set_child(Some(&b));
+        let d = dlg.clone();
+        cancel.connect_clicked(move |_| d.close());
+
+        let done: Rc<RefCell<Option<Box<dyn FnOnce(String)>>>> = Rc::new(RefCell::new(Some(Box::new(done))));
+        let ctx = self.clone();
+        let (d, pw2, err2, done2) = (dlg.clone(), pw.clone(), err.clone(), done.clone());
+        let submit = Rc::new(move || {
+            let p = pw2.text().to_string();
+            err2.set_text("Checking…");
+            let (ctx, d, err3, done3, p2) = (ctx.clone(), d.clone(), err2.clone(), done2.clone(), p.clone());
+            bg(
+                move || auth::sudo_check(&p),
+                move |r| match r {
+                    Ok(()) => {
+                        *ctx.admin.borrow_mut() = Some((p2.clone(), Instant::now()));
+                        d.close();
+                        if let Some(f) = done3.borrow_mut().take() {
+                            f(p2);
+                        }
+                    }
+                    Err(e) => err3.set_text(&e),
+                },
+            );
+        });
+        let s1 = submit.clone();
+        ok.connect_clicked(move |_| (*s1)());
+        let s2 = submit;
+        pw.connect_activate(move |_| (*s2)());
+        dlg.present();
+        pw.grab_focus();
+    }
+
+    /// Runs a command as root (after asking for the password if needed) and reports the result on the UI thread.
+    pub fn admin_run(self: &Rc<Self>, why: &str, argv: Vec<String>, done: impl Fn(Result<String, String>) + 'static) {
+        self.admin_run_input(why, argv, String::new(), done);
+    }
+
+    /// Like `admin_run`; the command reads `input` on its standard input.
+    pub fn admin_run_input(self: &Rc<Self>, why: &str, argv: Vec<String>, input: String, done: impl Fn(Result<String, String>) + 'static) {
+        let done = Rc::new(done);
+        self.with_admin(why, move |pw| {
+            bg(
+                move || {
+                    let v: Vec<&str> = argv.iter().map(|s| s.as_str()).collect();
+                    auth::sudo_run_input(&pw, &v, &input)
+                },
+                move |r| (*done)(r),
+            );
+        });
+    }
+
+    /// Forgets the cached administrator password (after it was changed).
+    pub fn forget_admin(&self) {
+        if let Some((mut p, _)) = self.admin.borrow_mut().take() {
+            p.clear();
+        }
+    }
+}
+
+type Builder = fn(&Rc<Ctx>) -> gtk::Widget;
+
+const PAGES: &[(&str, &str, Builder)] = &[
+    ("wifi", "Wi-Fi & Network", net_pages::wifi as Builder),
+    ("bluetooth", "Bluetooth", net_pages::bluetooth as Builder),
+    ("display", "Display", system_pages::display as Builder),
+    ("wallpaper", "Wallpaper & Appearance", personal_pages::wallpaper as Builder),
+    ("personalization", "Personalization", personal_pages::personalization as Builder),
+    ("sound", "Sound", system_pages::sound as Builder),
+    ("keyboard", "Keyboard", system_pages::keyboard as Builder),
+    ("mouse", "Mouse & Touchpad", system_pages::mouse as Builder),
+    ("notifications", "Notifications", personal_pages::notifications as Builder),
+    ("power", "Power & Battery", system_pages::power as Builder),
+    ("apps", "Applications", personal_pages::applications as Builder),
+    ("dock", "Dock & Taskbar", personal_pages::dock as Builder),
+    ("datetime", "Date & Time", admin_pages::datetime as Builder),
+    ("language", "Language & Region", admin_pages::language as Builder),
+    ("users", "Users & Accounts", admin_pages::users as Builder),
+    ("privacy", "Privacy & Security", admin_pages::privacy as Builder),
+    ("about", "System Information", admin_pages::about as Builder),
+];
+
+pub fn main() -> glib::ExitCode {
+    run("org.avyx.settings", "Settings", 1000, 680, |win| {
+        let ctx = Rc::new(Ctx { win: win.clone(), admin: RefCell::new(None) });
+        // forget the cached password when the window closes
+        let c = ctx.clone();
+        win.connect_close_request(move |_| {
+            if let Some((mut p, _)) = c.admin.borrow_mut().take() {
+                p.clear();
+            }
+            glib::Propagation::Proceed
+        });
+
+        let content = gtk::ScrolledWindow::new();
+        content.set_hexpand(true);
+        content.set_vexpand(true);
+        let side = gtk::Box::new(gtk::Orientation::Vertical, px(2));
+        side.add_css_class("files-side");
+        side.set_width_request(px(230));
+        let buttons: Rc<RefCell<Vec<(String, gtk::Button)>>> = Rc::new(RefCell::new(Vec::new()));
+
+        let show: Rc<dyn Fn(&str)> = {
+            let (ctx, content, buttons) = (ctx.clone(), content.clone(), buttons.clone());
+            Rc::new(move |id: &str| {
+                for (bid, b) in buttons.borrow().iter() {
+                    if bid == id {
+                        b.add_css_class("sel");
+                    } else {
+                        b.remove_css_class("sel");
+                    }
+                }
+                if let Some((_, _, build)) = PAGES.iter().find(|p| p.0 == id) {
+                    content.set_child(Some(&build(&ctx)));
+                    content.vadjustment().set_value(0.0);
+                }
+            })
+        };
+
+        for (i, (id, name, _)) in PAGES.iter().enumerate() {
+            if i == 0 {
+                side.append(&label("NETWORK", "side-head"));
+            } else if i == 2 {
+                side.append(&label("DEVICES & LOOK", "side-head"));
+            } else if i == 10 {
+                side.append(&label("SYSTEM", "side-head"));
+            }
+            let b = gtk::Button::with_label(name);
+            b.add_css_class("side");
+            let (show, id2) = (show.clone(), id.to_string());
+            b.connect_clicked(move |_| (*show)(&id2));
+            side.append(&b);
+            buttons.borrow_mut().push((id.to_string(), b));
+        }
+        let side_scroll = gtk::ScrolledWindow::new();
+        side_scroll.set_child(Some(&side));
+        side_scroll.set_hscrollbar_policy(gtk::PolicyType::Never);
+        side_scroll.add_css_class("files-side");
+
+        let root = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        root.append(&side_scroll);
+        root.append(&content);
+
+        let start = args().first().cloned().filter(|a| PAGES.iter().any(|p| p.0 == a.as_str())).unwrap_or_else(|| "wifi".to_string());
+        (*show)(&start);
+        root.upcast()
+    })
+}
