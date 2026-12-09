@@ -66,8 +66,10 @@ session() {   # session TAG GLASS(1|0)
     ctl launcher; sleep 3; grim "$OUT/$tag-launcher.png" 2>>"$OUT/grim.log"; ctl launcher; sleep 1.5
     ctl panel:wifi; sleep 2.5; grim "$OUT/$tag-panel.png" 2>>"$OUT/grim.log"; ctl launcher; sleep 1; ctl launcher; sleep 1.5
     ctl "notify:Glass test|The notification card is glass too"; sleep 2.5; grim "$OUT/$tag-notify.png" 2>>"$OUT/grim.log"
-    ctl open:files; sleep 6
-    pgrep -x avyx-files >/dev/null || { echo "[$tag] open:files started nothing; starting avyx-files directly" ; avyx-files >"$OUT/$tag-files-app.log" 2>&1 & sleep 6; }
+    pkill -x avyx-files 2>/dev/null; sleep 1
+    # started directly (its output is kept); a software-GL start of a GTK window takes a while
+    GSK_RENDERER=cairo GTK_A11Y=none avyx-files >"$OUT/$tag-files-app.log" 2>&1 &
+    sleep 18
     grim "$OUT/$tag-files.png" 2>>"$OUT/grim.log"
     pgrep -x avyx-files >/dev/null && echo "[$tag] avyx-files running" || echo "[$tag] avyx-files NOT running"
     cp "$XDG_RUNTIME_DIR"/*.log "$OUT/" 2>/dev/null
