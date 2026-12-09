@@ -92,6 +92,16 @@ fn main() {
             cmd.env(k, v);
         }
     }
+    // applications installed with Flatpak (for the system and for this user) appear in the launcher and the dock; the
+    // per-user folder is created now so the desktop watches it from the start and a new app shows up without a restart
+    {
+        let home = std::env::var("HOME").unwrap_or_default();
+        let user_exports = format!("{home}/.local/share/flatpak/exports/share");
+        let _ = fs::create_dir_all(format!("{user_exports}/applications"));
+        if std::env::var_os("XDG_DATA_DIRS").is_none() {
+            cmd.env("XDG_DATA_DIRS", format!("{user_exports}:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share"));
+        }
+    }
     // keyboard layout chosen at install time
     if let Ok(t) = fs::read_to_string("/etc/default/keyboard") {
         for l in t.lines() {

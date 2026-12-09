@@ -148,7 +148,12 @@ fn build(win: &gtk::ApplicationWindow) -> gtk::Widget {
     }
     let sc = gtk::ScrolledWindow::new();
     sc.set_vexpand(true);
-    sc.set_child(Some(&card));
+    // inside the scrolled area: programs from other systems first, then the Debian applications
+    let inner = gtk::Box::new(gtk::Orientation::Vertical, px(14));
+    inner.append(&crate::compat::section(&ctx));
+    inner.append(&ui::head("Applications from the Debian archive"));
+    inner.append(&card);
+    sc.set_child(Some(&inner));
     root.append(&sc);
 
     {

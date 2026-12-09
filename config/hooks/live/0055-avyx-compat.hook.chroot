@@ -1,0 +1,68 @@
+#!/bin/sh
+# Apps from other systems: the parts that cannot come from the plain package list.
+#   - Wine for 32-bit Windows programs (needs the i386 architecture on this Wine version)
+#   - Waydroid (Android) from trixie-backports; Debian 13 itself does not have it
+#   - the Flathub remote as a static file (Flatpak reads it; nothing is fetched until someone installs an app)
+# Every step may fail without failing the build. What happened is written to COMPAT-BUILD.txt, which the CI copies into
+# the release notes, so a missing piece is reported instead of silently absent. Nothing here starts a service.
+export DEBIAN_FRONTEND=noninteractive
+LOG=/usr/share/doc/avyx/COMPAT-BUILD.txt
+mkdir -p /usr/share/doc/avyx
+: > "$LOG"
+say() { echo "$*" >> "$LOG"; echo "[compat] $*"; }
+ver() { dpkg-query -W -f='${Version}' "$1" 2>/dev/null; }
+
+# ---- Flathub (Flatpak applications)
+if [ -x /usr/bin/flatpak ]; then
+    install -d -m 0755 /etc/flatpak/remotes.d
+    if curl -fsSL --retry 5 https://dl.flathub.org/repo/flathub.flatpakrepo -o /etc/flatpak/remotes.d/flathub.flatpakrepo \
+        && grep -q '^GPGKey=' /etc/flatpak/remotes.d/flathub.flatpakrepo && grep -q '^Url=https://dl.flathub.org/' /etc/flatpak/remotes.d/flathub.flatpakrepo; then
+        chmod 0644 /etc/flatpak/remotes.d/flathub.flatpakrepo
+        say "flathub_remote: present (signed repository file from dl.flathub.org, GPG key inside)"
+    else
+        rm -f /etc/flatpak/remotes.d/flathub.flatpakrepo
+        say "flathub_remote: FAILED (could not fetch a valid repository file)"
+    fi
+    say "flatpak: $(ver flatpak)"
+else
+    say "flatpak: NOT INSTALLED"
+fi
+
+# ---- Wine
+if [ -n "$(ver wine64)" ]; then
+    say "wine64: $(ver wine64)"
+    # Debian's Wine 10.0 builds before repack-12 run 32-bit Windows programs through the i386 package
+    dpkg --add-architecture i386
+    if apt-get update -qq && apt-get install -y --no-install-recommends wine32:i386 libwine:i386; then
+        say "wine32: $(ver wine32:i386)"
+    else
+        say "wine32: FAILED (32-bit Windows programs may not run)"
+        apt-get -f install -y >/dev/null 2>&1 || true
+    fi
+else
+    say "wine64: NOT INSTALLED"
+fi
+
+# ---- Waydroid (Android)
+cat > /etc/apt/sources.list.d/avyx-backports.list <<'LIST'
+# trixie-backports: only packages asked for with -t are taken from it (Waydroid); installed ones are updated from it.
+deb http://deb.debian.org/debian trixie-backports main
+LIST
+if apt-get update -qq && apt-get install -y --no-install-recommends -t trixie-backports waydroid; then
+    say "waydroid: $(ver waydroid) (from trixie-backports; the Android image is NOT included, it is downloaded by Waydroid on first set-up)"
+    # not started at boot: it runs only after the user chooses to start Android (saves memory, and a missing kernel
+    # feature must not leave a failed service on every boot)
+    systemctl disable waydroid-container.service >/dev/null 2>&1 || true
+else
+    say "waydroid: FAILED (Android apps are not available in this image)"
+    rm -f /etc/apt/sources.list.d/avyx-backports.list
+    apt-get -f install -y >/dev/null 2>&1 || true
+fi
+
+# ---- what the extras cost
+for p in wine64 libwine wine32:i386 libwine:i386 flatpak waydroid lxc python3; do
+    s=$(dpkg-query -W -f='${Installed-Size}' "$p" 2>/dev/null)
+    [ -n "$s" ] && echo "size_kib $p $s" >> "$LOG"
+done
+apt-get clean
+exit 0

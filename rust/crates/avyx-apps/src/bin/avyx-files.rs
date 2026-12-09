@@ -174,9 +174,9 @@ impl Fm {
         if let Some(l) = header(&self.win).and_then(|h| h.title_widget()).and_then(|w| w.downcast::<gtk::Label>().ok()) {
             l.set_text(&cwd.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "Files".into()));
         }
-        while let Some(c) = self.list.first_child() {
-            self.list.remove(&c);
-        }
+        // rows only: the context menu is a popover parented to this list, so it is also a child widget. Removing "every
+        // child" one by one never ends (GTK refuses to remove the popover as a row, and it stays the first child).
+        self.list.remove_all();
         let q = self.search.text().to_lowercase();
         match read_dir(&cwd, self.hidden.get()) {
             Ok(mut v) => {

@@ -113,6 +113,67 @@ fn boot_marker() {
     let svgs = sh("find /usr/share/icons/AVYX-Aura -name '*.svg' | wc -l");
     let idx = Path::new("/usr/share/icons/AVYX-Aura/index.theme").exists();
     m(&format!("icon_theme svg_files={} index_theme={} gtk_default={}", svgs.trim(), idx, sh("grep -h icon-theme-name /etc/gtk-4.0/settings.ini").trim()));
+    // programs from other systems: what is installed is read from the system, and Wine is also run for real
+    // (headless, in a throwaway prefix, as the normal user). Nothing here decides whether the boot test passes; the
+    // release notes list exactly what was measured.
+    {
+        let build = fs::read_to_string("/usr/share/doc/avyx/COMPAT-BUILD.txt").unwrap_or_default();
+        m(&format!("compat_build {}", build.lines().filter(|l| !l.starts_with("size_kib")).collect::<Vec<_>>().join(" | ")));
+        m(&format!("compat_sizes_kib {}", build.lines().filter_map(|l| l.strip_prefix("size_kib ")).map(|l| l.replace(' ', "=")).collect::<Vec<_>>().join(" ")));
+        let wine_v = sh("timeout 20 wine --version 2>&1 | head -1");
+        m(&format!("compat_wine version=[{}] wine32=[{}]", wine_v.trim(), sh("dpkg-query -W -f='${db:Status-Abbrev} ${Version}' wine32:i386 2>/dev/null").trim()));
+        m(&format!(
+            "compat_flatpak version=[{}] flathub_file={} system_remotes=[{}]",
+            sh("flatpak --version 2>&1 | head -1").trim(),
+            Path::new("/etc/flatpak/remotes.d/flathub.flatpakrepo").is_file(),
+            sh("flatpak remotes --system --columns=name 2>&1 | tr '\\n' ' '").trim()
+        ));
+        m(&format!("compat_appimage libfuse2={}", Path::new("/usr/lib/x86_64-linux-gnu/libfuse.so.2").exists()));
+        m(&format!(
+            "compat_waydroid installed={} version=[{}] unit_enabled=[{}] kernel_config=[{}] binder_module=[{}] binder_after_modprobe=[{}]",
+            Path::new("/usr/bin/waydroid").exists(),
+            sh("timeout 20 waydroid --version 2>&1 | head -1").trim(),
+            sh("systemctl is-enabled waydroid-container.service 2>&1 | head -1").trim(),
+            sh("grep -hE '^CONFIG_ANDROID_BINDER(FS|_IPC)=' /boot/config-$(uname -r) 2>&1 | tr '\\n' ' '").trim(),
+            sh("modinfo -n binder_linux 2>&1 | head -1").trim(),
+            sh("modprobe binder_linux 2>&1 | head -1; grep -c binder /proc/filesystems").trim().replace('\n', " ")
+        ));
+        diag("compat_build", &build);
+        if !wine_v.trim().is_empty() {
+            let script = r#"#!/bin/sh
+export HOME="$1" WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml="
+case "$2" in
+  64)    export WINEPREFIX=/tmp/avyx-wine64; exec timeout 90 wine cmd /c ver ;;
+  32wow) export WINEPREFIX=/tmp/avyx-wine64; exec timeout 30 wine 'C:\windows\syswow64\cmd.exe' /c ver ;;
+  32pfx) export WINEPREFIX=/tmp/avyx-wine32 WINEARCH=win32; exec timeout 60 wine cmd /c ver ;;
+esac
+"#;
+            let _ = fs::write("/tmp/avyx-wine-test.sh", script);
+            let run = |mode: &str| {
+                let t = std::time::Instant::now();
+                let out = sh(&format!("su -s /bin/sh {user} -c \"sh /tmp/avyx-wine-test.sh {home} {mode}\" 2>&1 | tail -5"));
+                (out.contains("Windows"), t.elapsed().as_secs_f32(), out)
+            };
+            let (ok64, t64, o64) = run("64");
+            let mut o32 = String::new();
+            let how32 = if !ok64 {
+                "not_tested"
+            } else {
+                let (ok, _, o) = run("32wow");
+                o32.push_str(&o);
+                if ok {
+                    "wow64_in_one_prefix"
+                } else {
+                    let (ok2, _, o2) = run("32pfx");
+                    o32.push_str(&o2);
+                    if ok2 { "separate_32bit_prefix" } else { "FAIL" }
+                }
+            };
+            m(&format!("compat_wine_run 64bit={} seconds={:.0} 32bit={}", if ok64 { "ok" } else { "FAIL" }, t64, how32));
+            diag("compat_wine_run", &format!("64-bit:\n{o64}\n32-bit:\n{o32}"));
+            let _ = sh(&format!("su -s /bin/sh {user} -c \"WINEPREFIX=/tmp/avyx-wine64 wineserver -k; WINEPREFIX=/tmp/avyx-wine32 wineserver -k\" 2>&1"));
+        }
+    }
     // the AVYX applications, started through the shell like from the dock and left open so the screenshots show them
     {
         let uid = sh(&format!("id -u {user}")).trim().to_string();
