@@ -1,0 +1,24 @@
+[package]
+name = "avyx-session"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "avyx-session"
+path = "src/main.rs"
+
+[[bin]]
+name = "avyx-mark"
+path = "src/bin/avyx-mark.rs"
+
+[[bin]]
+name = "avyx-ci"
+path = "src/bin/avyx-ci.rs"
+
+[[bin]]
+name = "avyx-audit"
+path = "src/bin/avyx-audit.rs"
+
+[dependencies]
+avyx-core.workspace = true

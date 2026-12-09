@@ -24,6 +24,7 @@ jobs:
           key: rust-${{ hashFiles('rust/Cargo.toml', 'rust/crates/*/Cargo.toml') }}
       - name: cargo check (all errors, not only the first crate)
         working-directory: rust
+        shell: bash
         run: |
           cargo --version
           cargo check --workspace --release --keep-going 2>&1 | tee /tmp/check.log
@@ -32,3 +33,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with: { name: check-log, path: /tmp/check.log }
+      - name: Lock file
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: cargo-lock, path: rust/Cargo.lock }
