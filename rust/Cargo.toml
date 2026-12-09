@@ -1,10 +1,11 @@
 [workspace]
-resolver = "2"
+resolver = "3"
 members = ["crates/avyx-wm", "crates/avyx-session", "crates/avyx-core", "crates/avyx-ui", "crates/avyx-shell", "crates/avyx-install", "crates/avyx-ctl"]
 
 [workspace.package]
 version = "27.1.0"
 edition = "2021"
+rust-version = "1.85"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/Shree-2010/avyx-os"
 
