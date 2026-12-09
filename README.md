@@ -3,6 +3,7 @@
 A lightweight desktop operating system for old laptops: Debian 13 base, Wayland (labwc), and a desktop written entirely in Rust (GTK4).
 
 - `rust/` — all AVYX programs: `avyx-shell` (top bar, dock, launcher, lock screen, panels), `avyx-session`, `avyx-wm`, `avyx-settings`, `avyx-installer` / `avyx-install`, Files, Photos, Media, Editor, Calculator, System Monitor, Screenshot, `avyx-ctl`, `avyx-audit`, `avyx-update`
+- `tools/build-compositor.sh` and `tools/glass_lab/` — the AVYX Glass compositor (pinned labwc fork) and the headless lab that tests its refraction material in CI
 - `config/` — live-build configuration (package lists, hooks, files copied into the image)
 - `data/` — icon theme (AVYX Aura), wallpaper, branding
 - `tools/` — build script (`ci-build.sh`) and asset generators (developer tools only, never shipped)
