@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Files
+Comment=Browse files and folders
+Exec=avyx-files %U
+Icon=avyx-files
+Terminal=false
+Categories=System;FileManager;
+MimeType=inode/directory;

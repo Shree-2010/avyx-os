@@ -26,6 +26,22 @@ path = "src/bin/avyx-monitor.rs"
 name = "avyx-editor"
 path = "src/bin/avyx-editor.rs"
 
+[[bin]]
+name = "avyx-files"
+path = "src/bin/avyx-files.rs"
+
+[[bin]]
+name = "avyx-photos"
+path = "src/bin/avyx-photos.rs"
+
+[[bin]]
+name = "avyx-screenshot"
+path = "src/bin/avyx-screenshot.rs"
+
+[[bin]]
+name = "avyx-media"
+path = "src/bin/avyx-media.rs"
+
 [dependencies]
 avyx-core.workspace = true
 avyx-ui.workspace = true
