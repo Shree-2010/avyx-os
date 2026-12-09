@@ -1,0 +1,552 @@
+//! avyx-qemu - CI test harness (build tooling, NOT shipped in the ISO).
+//!
+//!   avyx-qemu boot    --iso X.iso | --disk D.raw --out DIR --mode uefi|bios [--timeout S] [--mem MB] [--smp N] [--cpu M]
+//!   avyx-qemu install --iso X.iso --out DIR --mode uefi|bios [--user NAME] [--disk-gb N] ...
+//!
+//! `boot` starts QEMU (OVMF for UEFI, SeaBIOS for BIOS), takes screenshots over QMP and records the
+//! `AVYX_MARK` lines the guest prints on its second serial port. Exit code 0 only if the desktop came up.
+//! `install` boots the live ISO with a blank disk, lets the guest install unattended (triggered by the DMI
+//! serial "AVYX-CI-INSTALL-<user>"), waits for power-off and then boots ONLY the installed disk.
+
+use serde_json::{json, Map, Value};
+use std::collections::hash_map::DefaultHasher;
+use std::collections::HashMap;
+use std::fs::{self, File, OpenOptions};
+use std::hash::{Hash, Hasher};
+use std::io::{BufRead, BufReader, Read, Seek, SeekFrom, Write};
+use std::os::unix::net::UnixStream;
+use std::path::{Path, PathBuf};
+use std::process::{Child, Command, ExitCode, Stdio};
+use std::thread::sleep;
+use std::time::{Duration, Instant};
+
+type Res<T> = Result<T, String>;
+
+fn parse_args(argv: &[String]) -> HashMap<String, String> {
+    let mut m = HashMap::new();
+    let mut i = 0;
+    while i < argv.len() {
+        if let Some(k) = argv[i].strip_prefix("--") {
+            if i + 1 < argv.len() {
+                m.insert(k.to_string(), argv[i + 1].clone());
+                i += 2;
+                continue;
+            }
+        }
+        i += 1;
+    }
+    m
+}
+
+fn find_ovmf() -> Res<(String, String)> {
+    let pairs = [
+        ("/usr/share/OVMF/OVMF_CODE_4M.fd", "/usr/share/OVMF/OVMF_VARS_4M.fd"),
+        ("/usr/share/OVMF/OVMF_CODE.fd", "/usr/share/OVMF/OVMF_VARS.fd"),
+        ("/usr/share/edk2/ovmf/OVMF_CODE.fd", "/usr/share/edk2/ovmf/OVMF_VARS.fd"),
+        ("/usr/share/qemu/OVMF_CODE.fd", "/usr/share/qemu/OVMF_VARS.fd"),
+    ];
+    for (c, v) in pairs {
+        if Path::new(c).exists() && Path::new(v).exists() {
+            return Ok((c.to_string(), v.to_string()));
+        }
+    }
+    Err("OVMF firmware not found".into())
+}
+
+fn kvm_usable() -> bool {
+    OpenOptions::new().read(true).write(true).open("/dev/kvm").is_ok()
+}
+
+// ---------------------------------------------------------------- QMP
+
+struct Qmp {
+    w: UnixStream,
+    r: BufReader<UnixStream>,
+}
+
+impl Qmp {
+    fn connect(path: &Path, wait: Duration) -> Res<Qmp> {
+        let end = Instant::now() + wait;
+        let mut last = String::new();
+        loop {
+            match UnixStream::connect(path) {
+                Ok(s) => {
+                    let _ = s.set_read_timeout(Some(Duration::from_secs(30)));
+                    let _ = s.set_write_timeout(Some(Duration::from_secs(30)));
+                    let r = BufReader::new(s.try_clone().map_err(|e| e.to_string())?);
+                    let mut q = Qmp { w: s, r };
+                    let mut greeting = String::new();
+                    q.r.read_line(&mut greeting).map_err(|e| e.to_string())?;
+                    q.cmd("qmp_capabilities", json!({}))?;
+                    return Ok(q);
+                }
+                Err(e) => {
+                    last = e.to_string();
+                    if Instant::now() > end {
+                        return Err(format!("QMP socket never appeared: {last}"));
+                    }
+                    sleep(Duration::from_millis(500));
+                }
+            }
+        }
+    }
+
+    /// Sends one command. Err when the socket is gone (e.g. the guest already powered off) - callers decide what that means.
+    fn cmd(&mut self, name: &str, args: Value) -> Res<Value> {
+        let req = json!({"execute": name, "arguments": args});
+        writeln!(self.w, "{req}").map_err(|e| format!("QMP write: {e}"))?;
+        self.w.flush().map_err(|e| format!("QMP flush: {e}"))?;
+        loop {
+            let mut line = String::new();
+            let n = self.r.read_line(&mut line).map_err(|e| format!("QMP read: {e}"))?;
+            if n == 0 {
+                return Err("QMP closed".into());
+            }
+            let v: Value = serde_json::from_str(&line).map_err(|e| format!("QMP json: {e}"))?;
+            if v.get("return").is_some() || v.get("error").is_some() {
+                return Ok(v);
+            }
+            // asynchronous events are skipped
+        }
+    }
+}
+
+// ---------------------------------------------------------------- guest marks
+
+/// Returns (name, whole mark text starting at AVYX_MARK) for a serial line.
+fn parse_mark(line: &str) -> Option<(String, String)> {
+    let i = line.find("AVYX_MARK")?;
+    let text = line[i..].trim();
+    let rest = text["AVYX_MARK".len()..].trim_start();
+    if rest.is_empty() {
+        return None;
+    }
+    let end = rest.find(char::is_whitespace).unwrap_or(rest.len());
+    let name = rest[..end].trim_end_matches(':').to_string();
+    if name.is_empty() {
+        return None;
+    }
+    Some((name, text.to_string()))
+}
+
+/// Reads whole new lines appended to `path` since byte offset `*seen`.
+fn read_new_lines(path: &Path, seen: &mut u64) -> Vec<String> {
+    let Ok(mut f) = File::open(path) else { return vec![] };
+    if f.seek(SeekFrom::Start(*seen)).is_err() {
+        return vec![];
+    }
+    let mut buf = Vec::new();
+    if f.read_to_end(&mut buf).is_err() {
+        return vec![];
+    }
+    let Some(last_nl) = buf.iter().rposition(|b| *b == b'\n') else { return vec![] };
+    *seen += (last_nl + 1) as u64;
+    String::from_utf8_lossy(&buf[..=last_nl]).lines().map(|s| s.to_string()).collect()
+}
+
+fn round1(x: f64) -> f64 {
+    (x * 10.0).round() / 10.0
+}
+
+fn num_after(s: &str, key: &str) -> Option<u64> {
+    let i = s.find(key)? + key.len();
+    let digits: String = s[i..].chars().take_while(|c| c.is_ascii_digit()).collect();
+    digits.parse().ok()
+}
+
+// ---------------------------------------------------------------- QEMU
+
+struct VmSpec<'a> {
+    mode: &'a str,
+    mem: u32,
+    smp: u32,
+    cpu: &'a str,
+    serial: &'a Path,
+    marks: &'a Path,
+    sock: &'a Path,
+    smbios_serial: String,
+    kvm: bool,
+}
+
+fn base_cmd(v: &VmSpec) -> Vec<String> {
+    let s = |x: &str| x.to_string();
+    vec![
+        s("qemu-system-x86_64"), s("-machine"), s("q35"),
+        s("-accel"), s(if v.kvm { "kvm" } else { "tcg,thread=multi" }),
+        s("-cpu"), s(v.cpu), s("-smp"), v.smp.to_string(), s("-m"), v.mem.to_string(),
+        s("-display"), s("none"), s("-vga"), s("std"),
+        s("-serial"), format!("file:{}", v.serial.display()),
+        s("-serial"), format!("file:{}", v.marks.display()),
+        s("-smbios"), format!("type=1,serial={},family=AVYX-CI", v.smbios_serial),
+        s("-qmp"), format!("unix:{},server=on,wait=off", v.sock.display()),
+        s("-no-reboot"), s("-nic"), s("user,model=e1000"), s("-device"), s("virtio-rng-pci"),
+    ]
+}
+
+fn add_uefi(cmd: &mut Vec<String>, out: &Path, tag: &str) -> Res<()> {
+    let (code, vars) = find_ovmf()?;
+    let copy = out.join(format!("OVMF_VARS-{tag}.fd"));
+    fs::copy(&vars, &copy).map_err(|e| format!("copy OVMF vars: {e}"))?;
+    cmd.push("-drive".into());
+    cmd.push(format!("if=pflash,format=raw,unit=0,readonly=on,file={code}"));
+    cmd.push("-drive".into());
+    cmd.push(format!("if=pflash,format=raw,unit=1,file={}", copy.display()));
+    Ok(())
+}
+
+fn spawn_qemu(cmd: &[String], log: &Path) -> Res<Child> {
+    println!("QEMU: {}", cmd.join(" "));
+    let l = File::create(log).map_err(|e| e.to_string())?;
+    let l2 = l.try_clone().map_err(|e| e.to_string())?;
+    Command::new(&cmd[0]).args(&cmd[1..]).stdin(Stdio::null()).stdout(l).stderr(l2).spawn().map_err(|e| format!("cannot start qemu: {e}"))
+}
+
+fn stop_qemu(qmp: &mut Option<Qmp>, child: &mut Child) {
+    if let Some(q) = qmp.as_mut() {
+        let _ = q.cmd("quit", json!({}));
+    }
+    for _ in 0..30 {
+        if let Ok(Some(_)) = child.try_wait() {
+            return;
+        }
+        sleep(Duration::from_millis(500));
+    }
+    let _ = child.kill();
+    let _ = child.wait();
+}
+
+fn hash_bytes(b: &[u8]) -> u64 {
+    let mut h = DefaultHasher::new();
+    b.hash(&mut h);
+    h.finish()
+}
+
+/// Takes a PNG screenshot over QMP; a screenshot identical to the previous one is dropped. Never fails the test:
+/// when QEMU is already gone (guest powered off) there is simply nothing to capture.
+fn screenshot(qmp: &mut Qmp, dir: &Path, prefix: &str, elapsed: f64, last_hash: &mut Option<u64>, shots: &mut Vec<String>) {
+    let png = dir.join(format!("{prefix}-{:04}s.png", elapsed as u64));
+    let Ok(r) = qmp.cmd("screendump", json!({"filename": png.to_string_lossy(), "format": "png"})) else { return };
+    if r.get("error").is_some() {
+        return;
+    }
+    if let Ok(bytes) = fs::read(&png) {
+        let h = hash_bytes(&bytes);
+        if Some(h) == *last_hash {
+            let _ = fs::remove_file(&png);
+        } else {
+            *last_hash = Some(h);
+            if let Some(n) = png.file_name() {
+                shots.push(n.to_string_lossy().to_string());
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- boot
+
+struct BootOpts {
+    iso: Option<String>,
+    disk: Option<String>,
+    out: PathBuf,
+    mode: String,
+    timeout: u64,
+    mem: u32,
+    smp: u32,
+    cpu: String,
+}
+
+fn boot(o: &BootOpts) -> Res<bool> {
+    if o.iso.is_none() && o.disk.is_none() {
+        return Err("need --iso or --disk".into());
+    }
+    let mode = o.mode.as_str();
+    let out = &o.out;
+    fs::create_dir_all(out).map_err(|e| e.to_string())?;
+    let shots_dir = out.join(format!("shots-{mode}"));
+    fs::create_dir_all(&shots_dir).map_err(|e| e.to_string())?;
+    let serial = out.join(format!("serial-{mode}.log"));
+    let marks_log = out.join(format!("marks-{mode}.log"));
+    let sock = out.join(format!("qmp-{mode}.sock"));
+    for p in [&serial, &marks_log, &sock] {
+        let _ = fs::remove_file(p);
+    }
+    let kvm = kvm_usable();
+    let mut cmd = base_cmd(&VmSpec { mode, mem: o.mem, smp: o.smp, cpu: &o.cpu, serial: &serial, marks: &marks_log, sock: &sock, smbios_serial: "AVYX-CI".into(), kvm });
+    if let Some(d) = &o.disk {
+        for a in [
+            "-drive".to_string(), format!("file={d},if=none,id=hd0,format=raw"),
+            "-device".to_string(), "ahci,id=ahci".to_string(),
+            "-device".to_string(), "ide-hd,drive=hd0,bus=ahci.0".to_string(),
+            "-boot".to_string(), "order=c".to_string(),
+        ] {
+            cmd.push(a);
+        }
+    } else if let Some(i) = &o.iso {
+        for a in ["-cdrom", i.as_str(), "-boot", "order=d"] {
+            cmd.push(a.to_string());
+        }
+    }
+    if mode == "uefi" {
+        add_uefi(&mut cmd, out, mode)?;
+    }
+
+    let t0 = Instant::now();
+    let mut child = spawn_qemu(&cmd, &out.join(format!("qemu-{mode}.log")))?;
+    let mut qmp = match Qmp::connect(&sock, Duration::from_secs(60)) {
+        Ok(q) => Some(q),
+        Err(e) => {
+            let _ = child.kill();
+            return Err(e);
+        }
+    };
+
+    let mut marks: Vec<(String, f64, String)> = Vec::new();
+    let has = |marks: &Vec<(String, f64, String)>, n: &str| marks.iter().any(|m| m.0 == n);
+    let mut seen = 0u64;
+    let mut last_shot = -999.0f64;
+    let mut last_hash = None;
+    let mut shots: Vec<String> = Vec::new();
+    let mut done_at: Option<f64> = None;
+    let mut reason = String::from("timeout");
+
+    loop {
+        sleep(Duration::from_millis(500));
+        let el = t0.elapsed().as_secs_f64();
+        if let Ok(Some(st)) = child.try_wait() {
+            reason = format!("qemu exited ({})", st.code().unwrap_or(-1));
+            break;
+        }
+        if el > o.timeout as f64 {
+            break;
+        }
+        for line in read_new_lines(&marks_log, &mut seen) {
+            if let Some((name, text)) = parse_mark(&line) {
+                if !has(&marks, &name) {
+                    marks.push((name, round1(el), text.clone()));
+                }
+                println!("[{el:7.1}s] {text}");
+            }
+        }
+        let interval = if el < 14.0 { 1.0 } else if el < 90.0 { 3.0 } else { 15.0 }; // 1 s early on, to catch the boot splash
+        if el - last_shot >= interval {
+            if let Some(q) = qmp.as_mut() {
+                screenshot(q, &shots_dir, mode, el, &mut last_hash, &mut shots);
+            }
+            last_shot = el;
+        }
+        if has(&marks, "done") && done_at.is_none() {
+            done_at = Some(el);
+        }
+        if has(&marks, "shell_ready_TIMEOUT") && done_at.is_none() {
+            done_at = Some(el + 40.0); // let the diagnostics arrive
+        }
+        if let Some(d) = done_at {
+            if el - d > 8.0 {
+                reason = "marker done".into();
+                break;
+            }
+        }
+    }
+    if let Some(q) = qmp.as_mut() {
+        screenshot(q, &shots_dir, mode, t0.elapsed().as_secs_f64(), &mut last_hash, &mut shots);
+    }
+    stop_qemu(&mut qmp, &mut child);
+
+    let desktop = has(&marks, "shell_ready");
+    let line_of = |n: &str| marks.iter().find(|m| m.0 == n).map(|m| m.2.clone()).unwrap_or_default();
+    let idle = line_of("desktop_idle");
+    let mut mm = Map::new();
+    for (n, w, l) in &marks {
+        mm.insert(n.clone(), json!({"wall_s": w, "line": l}));
+    }
+    let result = json!({
+        "mode": mode,
+        "accel": if kvm { "kvm" } else { "tcg (software emulation, timings are NOT representative)" },
+        "cpu_model": o.cpu,
+        "vcpus": o.smp,
+        "ram_mb": o.mem,
+        "graphics": "QEMU std VGA, no 3D (software rendering in the guest)",
+        "gfx_profile": line_of("gfx_profile"),
+        "reason_stopped": reason,
+        "reached_userspace": has(&marks, "userspace"),
+        "reached_desktop": desktop,
+        "marks": Value::Object(mm),
+        "idle_ram_used_mb": num_after(&idle, "mem_used_mb="),
+        "screenshots": shots,
+        "wall_seconds_total": round1(t0.elapsed().as_secs_f64()),
+    });
+    let pretty = serde_json::to_string_pretty(&result).unwrap_or_default();
+    fs::write(out.join(format!("result-{mode}.json")), &pretty).map_err(|e| e.to_string())?;
+    let mut summary = result.clone();
+    if let Some(m) = summary.as_object_mut() {
+        m.remove("marks");
+    }
+    println!("{}", serde_json::to_string_pretty(&summary).unwrap_or_default());
+    Ok(desktop)
+}
+
+// ---------------------------------------------------------------- install
+
+fn install(a: &HashMap<String, String>) -> Res<bool> {
+    let get = |k: &str, d: &str| a.get(k).cloned().unwrap_or_else(|| d.to_string());
+    let iso = a.get("iso").cloned().ok_or("need --iso")?;
+    let mode = get("mode", "bios");
+    let user = get("user", "student");
+    let mem: u32 = get("mem", "4096").parse().map_err(|_| "bad --mem")?;
+    let smp: u32 = get("smp", "2").parse().map_err(|_| "bad --smp")?;
+    let cpu = get("cpu", "SandyBridge");
+    let disk_gb: u64 = get("disk-gb", "10").parse().map_err(|_| "bad --disk-gb")?;
+    let inst_timeout: f64 = get("install-timeout", "1500").parse().map_err(|_| "bad --install-timeout")?;
+    let boot_timeout: u64 = get("boot-timeout", "600").parse().map_err(|_| "bad --boot-timeout")?;
+    let out = PathBuf::from(get("out", "out")).join(&mode);
+    fs::create_dir_all(&out).map_err(|e| e.to_string())?;
+
+    let disk = out.join("disk.raw");
+    File::create(&disk).and_then(|f| f.set_len(disk_gb * 1024 * 1024 * 1024)).map_err(|e| format!("create disk: {e}"))?;
+    let serial = out.join(format!("install-serial-{mode}.log"));
+    let marks_log = out.join(format!("install-marks-{mode}.log"));
+    let sock = out.join(format!("install-qmp-{mode}.sock"));
+    let shots_dir = out.join(format!("install-shots-{mode}"));
+    fs::create_dir_all(&shots_dir).map_err(|e| e.to_string())?;
+    let progress = out.join(format!("install-progress-{mode}.log"));
+    for p in [&serial, &marks_log, &sock, &progress] {
+        let _ = fs::remove_file(p);
+    }
+    let kvm = kvm_usable();
+    let mut cmd = base_cmd(&VmSpec { mode: &mode, mem, smp, cpu: &cpu, serial: &serial, marks: &marks_log, sock: &sock, smbios_serial: format!("AVYX-CI-INSTALL-{user}"), kvm });
+    for x in [
+        "-drive".to_string(), format!("file={},if=none,id=target,format=raw", disk.display()),
+        "-device".to_string(), "virtio-blk-pci,drive=target".to_string(),
+        "-cdrom".to_string(), iso, "-boot".to_string(), "order=d".to_string(),
+    ] {
+        cmd.push(x);
+    }
+    if mode == "uefi" {
+        add_uefi(&mut cmd, &out, &format!("install-{mode}"))?;
+    }
+    let t0 = Instant::now();
+    let mut child = spawn_qemu(&cmd, &out.join(format!("install-qemu-{mode}.log")))?;
+    let mut qmp = match Qmp::connect(&sock, Duration::from_secs(60)) {
+        Ok(q) => Some(q),
+        Err(e) => {
+            let _ = child.kill();
+            return Err(e);
+        }
+    };
+
+    let mut marks: Vec<(String, f64, String)> = Vec::new();
+    let mut seen = 0u64;
+    let mut last_shot = -999.0f64;
+    let mut reason = String::from("timeout");
+    loop {
+        sleep(Duration::from_secs(1));
+        let el = t0.elapsed().as_secs_f64();
+        if let Ok(Some(_)) = child.try_wait() {
+            reason = "guest powered off".into();
+            break;
+        }
+        if el > inst_timeout {
+            break;
+        }
+        for line in read_new_lines(&marks_log, &mut seen) {
+            if let Some((name, text)) = parse_mark(&line) {
+                if !name.starts_with("install") {
+                    continue;
+                }
+                if !marks.iter().any(|m| m.0 == name) {
+                    marks.push((name, round1(el), text.clone()));
+                }
+                println!("[{el:7.1}s] {text}");
+                if let Ok(mut pf) = OpenOptions::new().create(true).append(true).open(&progress) {
+                    let _ = writeln!(pf, "[{el:7.1}s] {text}");
+                }
+            }
+        }
+        if el - last_shot >= 20.0 {
+            if let Some(q) = qmp.as_mut() {
+                // the guest may power off between the check above and this call: a failed screenshot is not a failed install
+                let _ = q.cmd("screendump", json!({"filename": shots_dir.join(format!("install-{:04}s.png", el as u64)).to_string_lossy(), "format": "png"}));
+            }
+            last_shot = el;
+        }
+    }
+    stop_qemu(&mut qmp, &mut child);
+    let has = |n: &str| marks.iter().any(|m| m.0 == n);
+    let ok = has("install_done") && !has("install_failed");
+
+    let mut result = Map::new();
+    result.insert("mode".into(), json!(mode));
+    result.insert("user".into(), json!(user));
+    result.insert("install_ok".into(), json!(ok));
+    result.insert("reason".into(), json!(reason));
+    result.insert("wall_seconds".into(), json!(round1(t0.elapsed().as_secs_f64())));
+    result.insert("accel".into(), json!(if kvm { "kvm" } else { "tcg" }));
+    let mut im = Map::new();
+    for (n, _, l) in &marks {
+        if n != "install_log" && n != "install_logfile" {
+            im.insert(n.clone(), json!(l));
+        }
+    }
+    result.insert("install_marks".into(), Value::Object(im));
+
+    let mut boot_ok = false;
+    if ok {
+        let r = boot(&BootOpts {
+            iso: None,
+            disk: Some(disk.to_string_lossy().to_string()),
+            out: out.join("installed-boot"),
+            mode: mode.clone(),
+            timeout: boot_timeout,
+            mem,
+            smp,
+            cpu: cpu.clone(),
+        });
+        match r {
+            Ok(b) => boot_ok = b,
+            Err(e) => {
+                eprintln!("installed-system boot test error: {e}");
+                result.insert("installed_system_boot_error".into(), json!(e));
+            }
+        }
+    }
+    result.insert("installed_system_reached_desktop".into(), json!(boot_ok));
+    let _ = fs::remove_file(&disk);
+    let pretty = serde_json::to_string_pretty(&Value::Object(result)).unwrap_or_default();
+    fs::write(out.join(format!("install-result-{mode}.json")), &pretty).map_err(|e| e.to_string())?;
+    println!("{pretty}");
+    Ok(ok && boot_ok)
+}
+
+fn main() -> ExitCode {
+    let argv: Vec<String> = std::env::args().skip(1).collect();
+    let Some(sub) = argv.first().cloned() else {
+        eprintln!("usage: avyx-qemu boot|install ...");
+        return ExitCode::from(2);
+    };
+    let a = parse_args(&argv[1..]);
+    let get = |k: &str, d: &str| a.get(k).cloned().unwrap_or_else(|| d.to_string());
+    let res = match sub.as_str() {
+        "boot" => (|| -> Res<bool> {
+            boot(&BootOpts {
+                iso: a.get("iso").cloned(),
+                disk: a.get("disk").cloned(),
+                out: PathBuf::from(a.get("out").cloned().ok_or("need --out")?),
+                mode: get("mode", "uefi"),
+                timeout: get("timeout", "1500").parse().map_err(|_| "bad --timeout")?,
+                mem: get("mem", "4096").parse().map_err(|_| "bad --mem")?,
+                smp: get("smp", "2").parse().map_err(|_| "bad --smp")?,
+                cpu: get("cpu", "SandyBridge"),
+            })
+        })(),
+        "install" => install(&a),
+        _ => Err(format!("unknown subcommand {sub}")),
+    };
+    match res {
+        Ok(true) => ExitCode::SUCCESS,
+        Ok(false) => ExitCode::FAILURE,
+        Err(e) => {
+            eprintln!("avyx-qemu: {e}");
+            ExitCode::FAILURE
+        }
+    }
+}

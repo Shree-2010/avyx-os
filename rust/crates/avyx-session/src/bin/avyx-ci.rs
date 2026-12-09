@@ -103,18 +103,42 @@ fn boot_marker() {
     if Path::new("/opt/brave.com/brave/brave").exists() || Path::new("/usr/bin/brave-browser").exists() {
         let ver = sh("timeout 40 brave-browser --version 2>&1 | head -2");
         m(&format!("brave_version {}", ver.trim().replace('\n', " ")));
-        let run = format!(
-            "su -s /bin/sh {user} -c \"HOME={home} timeout 90 brave-browser --headless=new --disable-gpu --no-first-run --disable-extensions --user-data-dir=/tmp/brave-ci --dump-dom 'data:text/html,<p id=a>brave-ok</p>'\" 2>&1 | tail -30"
-        );
-        let out = sh(&run);
-        diag("brave_headless", &out);
-        m(if out.contains("brave-ok") { "brave_headless ok" } else { "brave_headless FAIL" });
+        // a real page load in the real browser; several launch variants so a failure says which part is broken
+        let _ = fs::write("/tmp/avyx-brave.html", "<!doctype html><title>t</title><p id=a>brave-ok</p>");
+        let _ = sh("chmod 644 /tmp/avyx-brave.html");
+        let base = "--headless=new --no-first-run --disable-gpu --disable-dev-shm-usage --disable-background-networking --disable-component-update --disable-sync --no-pings --disable-extensions";
+        let mut winner = String::new();
+        let mut all = String::new();
+        for (name, tail, check) in [
+            ("dump_dom", "--dump-dom file:///tmp/avyx-brave.html", None),
+            ("screenshot", "--screenshot=/tmp/brave-shot.png file:///tmp/avyx-brave.html", Some("/tmp/brave-shot.png")),
+        ] {
+            let t0 = std::time::Instant::now();
+            let run = format!(
+                "rm -rf /tmp/brave-ci-{name} /tmp/brave-shot.png; su -s /bin/sh {user} -c \"HOME={home} timeout 40 brave-browser {base} --user-data-dir=/tmp/brave-ci-{name} {tail}\" 2>&1 | tail -15"
+            );
+            let out = sh(&run);
+            let ok = match check {
+                None => out.contains("brave-ok"),
+                Some(p) => fs::metadata(p).map(|md| md.len() > 500).unwrap_or(false),
+            };
+            all.push_str(&format!("--- variant {name}: {} in {:.1}s\n{out}\n", if ok { "ok" } else { "fail" }, t0.elapsed().as_secs_f32()));
+            if ok && winner.is_empty() {
+                winner = name.to_string();
+            }
+        }
+        diag("brave_headless", &all);
+        m(&if winner.is_empty() { "brave_headless FAIL".to_string() } else { format!("brave_headless ok variant={winner}") });
     }
     if Path::new("/usr/bin/mpv").exists() {
         m(&format!("mpv_version {}", sh("timeout 20 mpv --version 2>&1 | head -1").trim()));
     }
-    let py = sh("dpkg-query -W -f='${Package}\\n' 'python3*' 2>/dev/null | head -20").lines().filter(|l| !l.is_empty()).count();
-    m(&format!("python_packages count={py}"));
+    // installed packages only (a plain `dpkg-query -W` glob also lists names that are merely known, not installed)
+    let py: Vec<String> = sh("dpkg-query -W -f='${db:Status-Abbrev} ${Package}\\n' 'python3*' 'libpython3*' 2>/dev/null")
+        .lines()
+        .filter_map(|l| l.strip_prefix("ii ").map(|s| s.trim().to_string()))
+        .collect();
+    m(&format!("python_packages count={} [{}]", py.len(), py.join(" ")));
     m("done");
 }
 

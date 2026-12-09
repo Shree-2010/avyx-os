@@ -527,7 +527,9 @@ fn install_bootloader(cfg: &Cfg, esp: &Option<String>, m: &mut Mounts) -> R<()> 
     chroot_soft(&["apt-get", "-y", "purge", "live-boot", "live-boot-initramfs-tools"]);
     let mut grub = String::new();
     grub.push_str("GRUB_DEFAULT=0\nGRUB_TIMEOUT_STYLE=hidden\nGRUB_TIMEOUT=2\nGRUB_DISTRIBUTOR=\"AVYX\"\n");
-    grub.push_str(&format!("GRUB_CMDLINE_LINUX_DEFAULT=\"quiet splash loglevel=3 {}\"\n", cfg.extra_cmdline));
+    // same kernel hardening as the live image (measured on the installed system by avyx-audit)
+    const HARDEN: &str = "slab_nomerge init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off lockdown=integrity";
+    grub.push_str(&format!("GRUB_CMDLINE_LINUX_DEFAULT=\"quiet splash loglevel=3 {HARDEN} {}\"\n", cfg.extra_cmdline));
     grub.push_str("GRUB_CMDLINE_LINUX=\"\"\nGRUB_DISABLE_OS_PROBER=true\nGRUB_GFXPAYLOAD_LINUX=keep\n");
     write("/etc/default/grub", &grub, 0o644)?;
     say(90.0, "Building the initial RAM disk");
