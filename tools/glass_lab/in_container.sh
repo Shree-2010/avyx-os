@@ -21,8 +21,18 @@ echo "render nodes visible in the container:"; ls -l /dev/dri 2>&1 || true
 
 git clone -q "$LABWC_FORK" /tmp/lw
 git -C /tmp/lw checkout -q "$LABWC_REV"
+# Debian 13 has pixman 0.44, wlroots 0.20 needs 0.46: build it as a bundled static subproject.
+cat > /tmp/lw/subprojects/pixman.wrap <<'WRAP'
+[wrap-git]
+url = https://gitlab.freedesktop.org/pixman/pixman.git
+revision = pixman-0.46.4
+depth = 1
+
+[provide]
+dependency_names = pixman-1
+WRAP
 meson setup /tmp/lw/build /tmp/lw -Dxwayland=disabled -Dman-pages=disabled -Dnls=disabled -Dlabnag=disabled \
-    -Dsystemd-session=disabled --prefix=/usr/local --wrap-mode=default >"$OUT/meson-setup.log" 2>&1 || { tail -40 "$OUT/meson-setup.log"; exit 1; }
+    -Dsystemd-session=disabled -Dpixman:default_library=static --prefix=/usr/local --wrap-mode=default >"$OUT/meson-setup.log" 2>&1 || { tail -40 "$OUT/meson-setup.log"; exit 1; }
 tail -25 "$OUT/meson-setup.log"
 ninja -C /tmp/lw/build >"$OUT/ninja.log" 2>&1 || { tail -60 "$OUT/ninja.log"; exit 1; }
 tail -3 "$OUT/ninja.log"
