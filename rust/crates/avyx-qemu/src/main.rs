@@ -568,7 +568,7 @@ fn notes(a: &HashMap<String, String>) -> Res<bool> {
                         let line = val["line"].as_str().unwrap_or("");
                         let line = line.strip_prefix(&format!("AVYX_MARK {k}")).unwrap_or(line).trim();
                         if let Some(name) = k.strip_prefix("security_") {
-                            sec.push_str(&format!("- {name}: `{line}`\n"));
+                            sec.push_str(&format!("- {name}: `{line}`{}\n", if name == "apparmor" && line.contains("profiles=0") { "  **WARNING: no profiles are loaded, so AppArmor protects nothing**" } else { "" }));
                         } else if k == "brave_headless" && line.contains("FAIL") {
                             apps.push_str("- brave_headless: the windowless `--dump-dom` test did not finish in its time limit on the 2-vCPU test VM. The real check is `brave_gui` below, which starts the normal window.\n");
                         } else if k.starts_with("brave") || matches!(k.as_str(), "python_packages" | "icon_theme" | "mpv_version" | "kernel") {
