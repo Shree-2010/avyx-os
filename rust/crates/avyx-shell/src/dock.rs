@@ -273,12 +273,35 @@ impl Dock {
             "trash" => crate::shell::invoke("path:trash:///"),
             _ => {
                 if let Some(e) = entry {
+                    if !self.is_running(e) {
+                        self.bounce(id);
+                    }
                     crate::shell::launch_app(e, &[]);
                 } else if let Some(w) = self.inner.tl.windows().into_iter().find(|w| format!("win:{}", w.app_id.to_lowercase()) == id) {
                     self.inner.tl.activate(w.id);
                 }
             }
         }
+    }
+
+    /// The icon hops three times, each hop lower than the last, while an application starts. The dock row has a fixed
+    /// height that is larger than the icons, so the hop never changes the size of the dock window.
+    fn bounce(&self, id: &str) {
+        let Some(col) = self.inner.items.borrow().iter().find(|i| i.id == id).and_then(|i| i.btn.child()) else { return };
+        let amp = px(18) as f64;
+        let start = std::time::Instant::now();
+        let weak = col.downgrade();
+        glib::timeout_add_local(std::time::Duration::from_millis(16), move || {
+            let Some(col) = weak.upgrade() else { return glib::ControlFlow::Break };
+            let t = start.elapsed().as_secs_f64() / 1.1;
+            if t >= 1.0 {
+                col.set_margin_bottom(0);
+                return glib::ControlFlow::Break;
+            }
+            let hop = (t * 3.0 * std::f64::consts::PI).sin().abs() * (1.0 - t);
+            col.set_margin_bottom((amp * hop).round() as i32);
+            glib::ControlFlow::Continue
+        });
     }
 
     fn context_menu(&self, btn: &gtk::Button, id: &str, entry: Option<&AppEntry>, pinned: bool) {
