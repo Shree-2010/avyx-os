@@ -72,6 +72,12 @@ session() {   # session TAG GLASS(1|0)
     sleep 18
     grim "$OUT/$tag-files.png" 2>>"$OUT/grim.log"
     pgrep -x avyx-files >/dev/null && echo "[$tag] avyx-files running" || echo "[$tag] avyx-files NOT running"
+    # the app's output can be huge (a warning in a loop); keep what shows the cause, never the whole file
+    pkill -x avyx-files 2>/dev/null; sleep 1
+    fl="$OUT/$tag-files-app.log"
+    echo "[$tag] files log: $(stat -c%s "$fl" 2>/dev/null) bytes, $(wc -l < "$fl" 2>/dev/null) lines"
+    { echo "== most repeated lines"; sort "$fl" | uniq -c | sort -rn | head -15 | cut -c1-300; echo "== first 60 lines"; head -60 "$fl" | cut -c1-300; echo "== last 20 lines"; tail -20 "$fl" | cut -c1-300; } > "$fl.summary" 2>&1
+    rm -f "$fl"
     cp "$XDG_RUNTIME_DIR"/*.log "$OUT/" 2>/dev/null
     cp "$XDG_RUNTIME_DIR"/labwc*.log "$OUT/" 2>/dev/null
     for f in "$XDG_RUNTIME_DIR"/labwc-glass.log "$XDG_RUNTIME_DIR"/labwc.log; do [ -f "$f" ] && cp "$f" "$OUT/$tag-$(basename "$f")"; done

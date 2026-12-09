@@ -51,6 +51,8 @@ jobs:
           set +e
           ev="$(mktemp -d)"
           cp -r out/* "$ev/" 2>/dev/null
+          # GitHub refuses files over 100 MB; keep only the end of any oversized log
+          find "$ev" -type f -size +20M | while read -r big; do tail -c 2000000 "$big" > "$big.tail" && rm -f "$big"; done
           echo "run ${{ github.run_number }} commit ${{ github.sha }} at $(date -u +%FT%TZ)" > "$ev/RUN.txt"
           cd "$ev" && git init -q -b ci-glass \
             && git config user.name "avyx-ci" && git config user.email "ci@avyx.invalid" \
