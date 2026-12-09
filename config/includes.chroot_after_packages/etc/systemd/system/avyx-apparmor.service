@@ -1,0 +1,16 @@
+[Unit]
+Description=Load the AppArmor profiles (AVYX)
+Documentation=man:apparmor_parser(8)
+ConditionSecurity=apparmor
+ConditionPathExists=/etc/apparmor.d
+After=local-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+Nice=10
+ExecStart=/usr/sbin/apparmor_parser --replace --write-cache /etc/apparmor.d
+ExecReload=/usr/sbin/apparmor_parser --replace --write-cache /etc/apparmor.d
+
+[Install]
+WantedBy=multi-user.target

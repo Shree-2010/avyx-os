@@ -1,0 +1,130 @@
+#!/bin/sh
+# Only runs inside the CI virtual machine (DMI product serial starts with AVYX-CI).
+case "$(cat /sys/class/dmi/id/product_serial 2>/dev/null)" in
+    AVYX-CI*) ;;
+    *) exit 0 ;;
+esac
+mkdir -p /run/avyx
+touch /run/avyx-ci
+chmod 666 /dev/ttyS1 2>/dev/null
+M() { echo "AVYX_MARK $*" > /dev/ttyS1 2>/dev/null; }
+D() { # diag NAME  (reads stdin)
+    echo "AVYX_MARK diag_begin $1" > /dev/ttyS1
+    head -c 6000 | sed 's/^/AVYX_DIAG /' > /dev/ttyS1
+    echo "AVYX_MARK diag_end $1" > /dev/ttyS1
+}
+
+M userspace "uptime=$(cut -d' ' -f1 /proc/uptime)"
+M rootfs "type=$(findmnt -no FSTYPE / 2>/dev/null) src=$(findmnt -no SOURCE / 2>/dev/null)"
+M cmdline "$(cat /proc/cmdline)"
+M kernel "$(uname -r)"
+
+i=0
+while [ $i -lt 150 ]; do
+    systemctl is-active --quiet getty@tty1.service && break
+    i=$((i+1)); sleep 1
+done
+M getty_active "uptime=$(cut -d' ' -f1 /proc/uptime)"
+
+i=0
+while [ $i -lt 120 ]; do
+    [ -e /run/avyx/shell-ready ] && break
+    i=$((i+1)); sleep 1
+done
+if [ -e /run/avyx/shell-ready ]; then
+    M shell_ready "uptime=$(cut -d' ' -f1 /proc/uptime) $(cat /run/avyx/shell-ready)"
+else
+    M shell_ready_TIMEOUT "uptime=$(cut -d' ' -f1 /proc/uptime)"
+fi
+M gfx_profile "$(cat /run/avyx/gfx-profile 2>/dev/null)"
+
+sleep 25
+M desktop_idle "mem_used_mb=$(free -m | awk '/^Mem:/{print $3}') mem_total_mb=$(free -m | awk '/^Mem:/{print $2}') uptime=$(cut -d' ' -f1 /proc/uptime)"
+
+( loginctl list-sessions --no-legend; echo; ps -eo pid,user,rss,comm --sort=-rss | head -15 ) 2>&1 | D processes
+( ls -la /run/user/1000 2>&1; echo; tail -40 /run/user/1000/labwc.log 2>&1 ) | D labwc_log
+( tail -60 /run/user/1000/avyx-shell.log 2>&1 ) | D shell_log
+( ls /sys/class/drm; for c in /sys/class/drm/card[0-9]; do readlink -f $c/device/driver; done; dmesg | grep -iE 'drm|simpledrm|bochs|fb0|efifb' | tail -15 ) 2>&1 | D drm
+( systemd-analyze 2>&1; systemd-analyze blame 2>&1 | head -15; systemctl --failed --no-legend 2>&1 ) | D systemd
+( journalctl -b -p warning --no-pager 2>&1 | tail -40 ) | D journal_warnings
+( plymouth --ping 2>&1; systemctl status plymouth-start.service --no-pager 2>&1 | head -12; free -m ) | D plymouth
+( echo "sudo -l for the live user:"; sudo -n -l -U avyx 2>&1 | head -8; echo; awk -F: '$3>=1000 && $3<60000 {print $1}' /etc/passwd | while read -r u; do passwd -S "$u" 2>&1; done; echo; cat /etc/fstab; echo; findmnt -n / ; ls /etc/avyx ) 2>&1 | D accounts
+( echo "--- passwd (uid>=1000)"; awk -F: '$3>=1000 && $3<60000' /etc/passwd; echo "--- getty drop-ins"; for f in /etc/systemd/system/getty@tty1.service.d/* /usr/lib/systemd/system/getty@tty1.service.d/*; do echo "# $f"; cat "$f"; done; echo "--- getty@tty1"; systemctl status getty@tty1.service --no-pager 2>&1 | head -14; echo "--- sessions"; loginctl list-sessions --no-pager 2>&1; echo "--- login processes"; ps -eo pid,user,tty,args 2>&1 | grep -E 'agetty|login|avyx|labwc' | grep -v grep; echo "--- journal tty1/logind"; journalctl -b --no-pager -u getty@tty1.service -u systemd-logind.service 2>&1 | tail -15; echo "--- home"; ls -la /home/*/ 2>&1 | head -12 ) 2>&1 | D login
+if [ -x /opt/brave.com/brave/brave ]; then
+    BV=$(timeout 40 /opt/brave.com/brave/brave --version 2>&1 | head -2 | tr '\n' ' ')
+    ( echo "version file: $(cat /usr/share/licenses/brave-browser/VERSION 2>/dev/null)"; ls -la /lib64/ 2>&1 | head -3; LDSO=$(ls /lib64/ld-linux-x86-64.so.2 /lib/ld-linux-x86-64.so.2 2>/dev/null | head -1); [ -n "$LDSO" ] && $LDSO --list /opt/brave.com/brave/brave 2>&1 | grep -i "not found"; echo "library check done"; echo "$BV" ) | D brave
+    M brave_version "$BV"
+    BU=$(awk -F: '$3>=1000 && $3<60000 {print $1; exit}' /etc/passwd)
+    BH=$(awk -F: -v u="$BU" '$1==u {print $6}' /etc/passwd)
+    ( echo "== namespaces"; cat /proc/sys/user/max_user_namespaces 2>&1; ls /proc/self/ns 2>&1 | tr '\n' ' '; echo
+      su -s /bin/sh "$BU" -c 'unshare -U -r true && echo userns-ok' 2>&1
+      echo "== seccomp"; grep -i seccomp /proc/self/status
+      echo "== shm"; ls -ld /dev/shm; df /dev/shm | tail -1
+      echo "== cpu"; grep -o -w -E 'sse3|ssse3|sse4_1|sse4_2|avx|avx2' /proc/cpuinfo | sort -u | tr '\n' ' '; echo
+      echo "== id / home"; id "$BU"; ls -ld "$BH" ) 2>&1 | D brave_env
+    brave_run() { # name extra-flags
+        su -s /bin/sh "$BU" -c "HOME=$BH timeout 90 /opt/brave.com/brave/brave --headless=new --disable-gpu --no-first-run --disable-extensions --enable-logging=stderr --user-data-dir=/tmp/brave-ci-$1 $2 --dump-dom 'data:text/html,<p id=a>brave-ok</p>'" 2>&1 | tail -30
+    }
+    BOUT=$(brave_run sandbox "")
+    echo "$BOUT" | D brave_headless
+    case "$BOUT" in *brave-ok*) M brave_headless ok ;; *) M brave_headless FAIL
+        BOUT2=$(brave_run nosandbox "--no-sandbox")
+        echo "$BOUT2" | D brave_headless_nosandbox
+        case "$BOUT2" in *brave-ok*) M brave_headless_nosandbox ok ;; *) M brave_headless_nosandbox FAIL ;; esac ;;
+    esac
+fi
+if command -v mpv >/dev/null 2>&1; then
+    M mpv_version "$(timeout 20 mpv --version 2>&1 | head -1)"
+fi
+
+# ---- icon theme: installed, selected by default, and loadable (the SVG loader is what librsvg-gtk provides)
+T=/usr/share/icons/AVYX-Aura
+svg_ok=0
+python3 - <<'PYEOF' >/dev/null 2>&1 && svg_ok=1
+import gi
+gi.require_version("GdkPixbuf", "2.0")
+from gi.repository import GdkPixbuf
+p = GdkPixbuf.Pixbuf.new_from_file_at_size("/usr/share/icons/AVYX-Aura/scalable/apps/avyx-files.svg", 64, 64)
+assert p.get_width() > 0
+PYEOF
+M icon_theme "installed=$([ -f $T/index.theme ] && echo 1 || echo 0) svg=$(ls $T/scalable/*/*.svg 2>/dev/null | wc -l) png=$(ls $T/*x*/*/*.png 2>/dev/null | wc -l) svg_loader=$svg_ok gtk4_default=$(grep -c 'gtk-icon-theme-name=AVYX-Aura' /etc/gtk-4.0/settings.ini 2>/dev/null)"
+
+# ---- security self-audit (measured on this running system; see avyx-security-audit)
+if command -v avyx-security-audit >/dev/null 2>&1; then
+    avyx-security-audit --marks 2>&1 | while IFS= read -r l; do
+        k=${l%% *}; M "$k ${l#* }"
+    done
+    avyx-security-audit 2>&1 | D security_audit
+fi
+( echo "--- loaded firewall rules"; nft list ruleset 2>&1 | head -60; echo "--- listening sockets"; ss -tulnp 2>&1 | head -20 ) | D firewall
+
+# ---- lock screen: the password helper must work for the account, then the screen is locked on purpose so the
+# last screenshots show it (the CI VM is thrown away afterwards)
+BU=$(awk -F: '$3>=1000 && $3<60000 {print $1; exit}' /etc/passwd)
+LH=""
+for p in /sbin/unix_chkpwd /usr/sbin/unix_chkpwd /usr/libexec/unix_chkpwd /usr/lib/unix_chkpwd; do
+    [ -x "$p" ] && { LH="$p"; break; }
+done
+if [ -n "$LH" ] && [ -n "$BU" ]; then
+    # the real account (the live user has no password, so anything unlocks it) ...
+    R0=$(su -s /bin/sh "$BU" -c "printf 'x\\0' | $LH $BU nullok >/dev/null 2>&1; echo \$?")
+    # ... and a throw-away account with a real password: right one accepted, wrong one rejected
+    R1=none; R2=none
+    if useradd -M -s /bin/sh lockprobe 2>/dev/null && echo 'lockprobe:Probe-Pass-1' | chpasswd 2>/dev/null; then
+        R1=$(su -s /bin/sh lockprobe -c "printf 'Probe-Pass-1\\0' | $LH lockprobe nullok >/dev/null 2>&1; echo \$?")
+        R2=$(su -s /bin/sh lockprobe -c "printf 'wrong-pass\\0' | $LH lockprobe nullok >/dev/null 2>&1; echo \$?")
+        userdel lockprobe 2>/dev/null
+    fi
+    M lock_auth "helper=$LH user=$BU account_rc=$R0 probe_right_rc=$R1 probe_wrong_rc=$R2"
+else
+    M lock_auth_FAIL "no password helper found (user=$BU)"
+fi
+LP=$(pgrep -u "$BU" -x labwc | head -1)
+if [ -n "$LP" ]; then
+    DB=$(tr '\0' '\n' < /proc/$LP/environ 2>/dev/null | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p')
+    LR=$(su -s /bin/sh "$BU" -c "DBUS_SESSION_BUS_ADDRESS='$DB' XDG_RUNTIME_DIR=/run/user/$(id -u "$BU") avyx-ctl lock" 2>&1 | tail -2 | tr '\n' ' ')
+    M lock_shown "$LR"
+    sleep 14
+fi
+M done
+sleep 600

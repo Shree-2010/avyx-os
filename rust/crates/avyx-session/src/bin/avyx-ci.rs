@@ -89,6 +89,7 @@ fn boot_marker() {
     diag("systemd", &sh("systemd-analyze 2>&1; systemd-analyze blame 2>&1 | head -15; systemctl --failed --no-legend 2>&1"));
     diag("journal_warnings", &sh("journalctl -b -p warning --no-pager 2>&1 | tail -40"));
     diag("accounts", &sh("sudo -n -l -U avyx 2>&1 | head -8; awk -F: '$3>=1000 && $3<60000 {print $1}' /etc/passwd | while read u; do passwd -S \"$u\" 2>&1; done; cat /etc/fstab; findmnt -n /; ls /etc/avyx"));
+    diag("apparmor", &sh("systemctl status apparmor.service avyx-apparmor.service --no-pager 2>&1 | head -30; (sudo -n aa-status 2>&1 || aa-status 2>&1) | head -12; ls /etc/apparmor.d | wc -l; ls /sys/kernel/security/apparmor 2>&1 | head -5"));
     diag("login", &sh("systemctl status getty@tty1.service --no-pager 2>&1 | head -14; loginctl list-sessions --no-pager 2>&1; ps -eo pid,user,tty,args | grep -E 'agetty|login|avyx|labwc' | grep -v grep"));
     // measured security posture
     for l in sh("sudo -n avyx-audit --marks 2>&1 || avyx-audit --marks 2>&1").lines() {
