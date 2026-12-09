@@ -64,6 +64,7 @@ libgtk4-layer-shell0
 librsvg2-common
 gdk-pixbuf2.0-bin
 adwaita-icon-theme
+papirus-icon-theme
 shared-mime-info
 xdg-user-dirs
 xdg-utils
