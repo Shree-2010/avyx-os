@@ -6,6 +6,23 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 pub const SYSTEM_DIR: &str = "/usr/share/avyx/labwc";
+/// The AVYX compositor build (labwc with the glass material), when the image has it.
+pub const GLASS_BINARY: &str = "/opt/avyx/compositor/bin/labwc";
+/// The session writes "glass" or "stock" here to say which compositor it started.
+pub const COMPOSITOR_FILE: &str = "/run/avyx/compositor";
+
+/// True when the running compositor is the AVYX build with the glass material.
+pub fn glass_active() -> bool {
+    fs::read_to_string(COMPOSITOR_FILE).map(|t| t.trim() == "glass").unwrap_or(false)
+}
+
+/// Extra sections for the AVYX compositor: the glass is clear (the blur is at its minimum and the colours of the
+/// backdrop are left alone) and the AVYX refraction shader replaces the stock material.
+fn glass_block() -> &'static str {
+    "<blur><passes>1</passes><radius>1</radius><noise>0</noise><brightness>1.0</brightness><contrast>1.0</contrast><saturation>1.0</saturation></blur>\n  \
+     <liquid><refraction>1.7</refraction><saturation>1.0</saturation><highlight>0.6</highlight></liquid>\n  \
+     <shaders><liquid>avyx-liquid.frag</liquid></shaders>\n"
+}
 
 fn yn(b: bool) -> &'static str {
     if b { "yes" } else { "no" }
@@ -41,20 +58,29 @@ fn copy_dir(src: &Path, dst: &Path) -> std::io::Result<()> {
     Ok(())
 }
 
-/// Builds the runtime configuration and returns the directory for `labwc -C`. Falls back to the system directory if
-/// anything goes wrong, so the desktop always starts.
+/// Builds the runtime configuration for the running compositor and returns the directory for `labwc -C`.
 pub fn generate() -> PathBuf {
+    generate_for(glass_active())
+}
+
+/// Builds the runtime configuration (with the glass sections when `glass` is set). Falls back to the system directory
+/// if anything goes wrong, so the desktop always starts.
+pub fn generate_for(glass: bool) -> PathBuf {
     let sys = PathBuf::from(SYSTEM_DIR);
     let dst = runtime_dir().join("avyx-labwc");
     let build = || -> std::io::Result<()> {
         copy_dir(&sys, &dst)?;
         let rc = dst.join("rc.xml");
-        let text = fs::read_to_string(&rc)?;
-        let (Some(a), Some(b)) = (text.find("<libinput>"), text.find("</libinput>")) else {
-            return Ok(()); // no block to replace: keep the system file
-        };
-        let new = format!("{}{}{}", &text[..a], libinput_block(), &text[b + "</libinput>".len()..]);
-        fs::write(&rc, new)
+        let mut text = fs::read_to_string(&rc)?;
+        if let (Some(a), Some(b)) = (text.find("<libinput>"), text.find("</libinput>")) {
+            text = format!("{}{}{}", &text[..a], libinput_block(), &text[b + "</libinput>".len()..]);
+        }
+        if glass {
+            if let Some(end) = text.rfind("</labwc_config>") {
+                text.insert_str(end, glass_block());
+            }
+        }
+        fs::write(&rc, text)
     };
     match build() {
         Ok(()) => dst,

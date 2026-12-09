@@ -10,3 +10,6 @@ avyx-core.workspace = true
 gtk.workspace = true
 async-channel.workspace = true
 layer-shell.workspace = true
+wayland-client = "0.31"
+wayland-backend = { version = "0.3", features = ["client_system"] }
+wayland-scanner = "0.31"

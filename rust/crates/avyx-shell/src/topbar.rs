@@ -92,6 +92,7 @@ impl TopBar {
         bar.add_css_class("topbar");
         bar.set_size_request(screen_w, px(30));
         win.set_child(Some(&bar));
+        avyx_ui::glass::attach(&win, &[], 0);
 
         // ---- left: wordmark, application name, menus
         let left = gtk::Box::new(gtk::Orientation::Horizontal, 0);
