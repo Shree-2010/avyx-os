@@ -1,6 +1,5 @@
-yocto/sources/
-yocto/build/
-yocto/cache/
+rust/target/
 __pycache__/
 *.pyc
 out/
+build-logs/

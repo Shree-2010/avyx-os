@@ -1,0 +1,34 @@
+name: rust-check
+# Compiles the Rust workspace on Debian 13 (the same base as the ISO) so errors show up in minutes.
+on:
+  push:
+    branches: [debian]
+    paths: ["rust/**", ".github/workflows/rust-check.yml"]
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    container: debian:trixie
+    steps:
+      - name: Packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends cargo rustc git ca-certificates pkg-config build-essential \
+            libgtk-4-dev libgtk4-layer-shell-dev libwayland-dev libglib2.0-dev libcairo2-dev libpango1.0-dev libgdk-pixbuf-2.0-dev libgraphene-1.0-dev
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            rust/target
+          key: rust-${{ hashFiles('rust/Cargo.toml', 'rust/crates/*/Cargo.toml') }}
+      - name: cargo check (all errors, not only the first crate)
+        working-directory: rust
+        run: |
+          cargo --version
+          cargo check --workspace --release --keep-going 2>&1 | tee /tmp/check.log
+          test ${PIPESTATUS[0]} -eq 0
+      - name: Save the log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: check-log, path: /tmp/check.log }

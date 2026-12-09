@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = ["crates/avyx-core", "crates/avyx-ui", "crates/avyx-shell", "crates/avyx-install", "crates/avyx-ctl"]
+
+[workspace.package]
+version = "27.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/Shree-2010/avyx-os"
+
+[workspace.dependencies]
+serde_json = "1"
+gtk = { package = "gtk4", version = "0.9", features = ["v4_12"] }
+layer-shell = { package = "gtk4-layer-shell", version = "0.4" }
+async-channel = "2"
+avyx-core = { path = "crates/avyx-core" }
+avyx-ui = { path = "crates/avyx-ui" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

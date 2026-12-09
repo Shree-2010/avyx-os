@@ -1,0 +1,8 @@
+[package]
+name = "avyx-ctl"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+gtk.workspace = true

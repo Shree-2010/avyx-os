@@ -1,3 +1,0 @@
-# AVYX live session only: the "avyx" live user may run the installer (and other admin tasks) without a password.
-# The installer deletes this file on the installed system.
-avyx ALL=(ALL:ALL) NOPASSWD: ALL

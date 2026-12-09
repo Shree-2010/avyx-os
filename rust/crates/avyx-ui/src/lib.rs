@@ -1,0 +1,7 @@
+//! Shared GTK4 pieces of the AVYX shell and apps: theme, layer-shell windows, icons, application catalogue.
+pub mod catalog;
+pub mod layer;
+pub mod theme;
+pub mod widgets;
+
+pub use gtk;

@@ -1,1 +1,0 @@
-"""AVYX OS desktop."""

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 100 100">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb13b"/><stop offset="1" stop-color="#df3d9b"/></linearGradient>
+ <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".52"/><stop offset=".48" stop-color="#ffffff" stop-opacity=".08"/><stop offset="1" stop-color="#000000" stop-opacity=".13"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".32"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="clip"><rect x="5" y="5" width="90" height="90" rx="23"/></clipPath>
+</defs>
+<g filter="url(#shadow)">
+ <rect x="5" y="5" width="90" height="90" rx="23" fill="url(#bg)"/>
+ <g clip-path="url(#clip)"><path d="M5 5h90v40Q52 58 5 37z" fill="url(#shine)"/></g>
+ <rect x="6.5" y="6.5" width="87" height="87" rx="21.5" fill="none" stroke="#ffffff" stroke-opacity=".48" stroke-width="2"/>
+ <g><ellipse cx="50" cy="31" rx="12" ry="23" fill="#ffbd36" transform="rotate(0 50 50)"/><ellipse cx="50" cy="31" rx="12" ry="23" fill="#ff8247" transform="rotate(45 50 50)"/><ellipse cx="50" cy="31" rx="12" ry="23" fill="#ec4a9a" transform="rotate(90 50 50)"/><ellipse cx="50" cy="31" rx="12" ry="23" fill="#a15be9" transform="rotate(135 50 50)"/><ellipse cx="50" cy="31" rx="12" ry="23" fill="#417bff" transform="rotate(180 50 50)"/><ellipse cx="50" cy="31" rx="12" ry="23" fill="#27c6d8" transform="rotate(225 50 50)"/><ellipse cx="50" cy="31" rx="12" ry="23" fill="#3bd58c" transform="rotate(270 50 50)"/><ellipse cx="50" cy="31" rx="12" ry="23" fill="#ffd34f" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="10" fill="#ffe27a"/></g>
+</g>
+</svg>

@@ -1,0 +1,40 @@
+[Icon Theme]
+Name=AVYX Aura
+Comment=Glossy AVYX OS icon theme
+Inherits=Adwaita,hicolor
+Directories=scalable/apps,scalable/places,scalable/status,scalable/devices,scalable/actions
+
+[scalable/apps]
+Size=128
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=Applications
+
+[scalable/places]
+Size=128
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=Places
+
+[scalable/status]
+Size=128
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=Status
+
+[scalable/devices]
+Size=128
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=Devices
+
+[scalable/actions]
+Size=128
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=Actions
