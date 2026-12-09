@@ -1,0 +1,128 @@
+# AVYX OS package set (Debian 13 "trixie"). The desktop itself (shell, apps, installer, session tools) is Rust and is
+# added from the build, not from a package. Names that do not exist are dropped at build time and reported.
+
+# --- live system ---
+live-boot
+systemd-sysv
+systemd-resolved
+dbus-user-session
+dbus-bin
+sudo
+locales
+tzdata
+console-setup
+keyboard-configuration
+initramfs-tools
+zstd
+xz-utils
+ca-certificates
+curl
+nano
+less
+pciutils
+usbutils
+rsync
+procps
+kmod
+util-linux
+mount
+iproute2
+
+# --- firmware and microcode ---
+firmware-linux
+firmware-linux-nonfree
+firmware-misc-nonfree
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-mediatek
+firmware-amd-graphics
+firmware-intel-graphics
+firmware-intel-misc
+firmware-sof-signed
+amd64-microcode
+intel-microcode
+
+# --- boot splash ---
+plymouth
+
+# --- graphics ---
+mesa-vulkan-drivers
+libgl1-mesa-dri
+libglx-mesa0
+libegl-mesa0
+libgles2
+mesa-va-drivers
+intel-media-va-driver
+xwayland
+
+# --- compositor and the libraries the Rust shell links to ---
+labwc
+libgtk-4-1
+libgtk4-layer-shell0
+librsvg2-common
+gdk-pixbuf2.0-bin
+adwaita-icon-theme
+shared-mime-info
+xdg-user-dirs
+xdg-utils
+foot
+grim
+slurp
+wl-clipboard
+fonts-inter
+fonts-noto-core
+fonts-noto-color-emoji
+polkitd
+xdg-desktop-portal
+xdg-desktop-portal-gtk
+
+# --- audio ---
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+libspa-0.2-bluetooth
+alsa-utils
+
+# --- connectivity ---
+network-manager
+wpasupplicant
+wireless-regdb
+iw
+rfkill
+bluez
+upower
+
+# --- media ---
+mpv
+
+# --- memory, storage ---
+zram-tools
+earlyoom
+e2fsprogs
+exfatprogs
+dosfstools
+ntfs-3g
+btrfs-progs
+parted
+gdisk
+cryptsetup
+cryptsetup-initramfs
+
+# --- installer (the installer itself is Rust: avyx-install / avyx-installer) ---
+grub-efi-amd64-bin
+grub-efi-amd64-signed
+shim-signed
+grub-pc-bin
+grub-common
+grub2-common
+efibootmgr
+squashfs-tools
+
+# --- security ---
+nftables
+apparmor
+apparmor-profiles
+libpam-modules

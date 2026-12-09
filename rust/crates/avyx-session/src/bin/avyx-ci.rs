@@ -1,0 +1,199 @@
+//! avyx-ci: runs only inside the CI virtual machine (DMI product serial starts with "AVYX-CI").
+//!   avyx-ci boot-marker   prints measured boot milestones and diagnostics on the second serial port
+//!   avyx-ci autoinstall   installs unattended when the serial is "AVYX-CI-INSTALL-<user>" and powers off
+//! On real hardware the serial never matches, so both do nothing.
+use std::fs::{self, OpenOptions};
+use std::io::Write;
+use std::path::Path;
+use std::process::{Command, Stdio};
+use std::thread::sleep;
+use std::time::Duration;
+
+fn serial() -> String {
+    fs::read_to_string("/sys/class/dmi/id/product_serial").map(|s| s.trim().to_string()).unwrap_or_default()
+}
+
+fn port() -> Option<std::fs::File> {
+    OpenOptions::new().write(true).open("/dev/ttyS1").ok()
+}
+
+fn m(msg: &str) {
+    if let Some(mut f) = port() {
+        let _ = writeln!(f, "AVYX_MARK {msg}");
+    }
+}
+
+fn diag(name: &str, text: &str) {
+    if let Some(mut f) = port() {
+        let _ = writeln!(f, "AVYX_MARK diag_begin {name}");
+        for l in text.chars().take(6000).collect::<String>().lines() {
+            let _ = writeln!(f, "AVYX_DIAG {l}");
+        }
+        let _ = writeln!(f, "AVYX_MARK diag_end {name}");
+    }
+}
+
+fn sh(cmd: &str) -> String {
+    Command::new("sh").arg("-c").arg(cmd).stdin(Stdio::null()).output().map(|o| format!("{}{}", String::from_utf8_lossy(&o.stdout), String::from_utf8_lossy(&o.stderr))).unwrap_or_default()
+}
+
+fn uptime() -> String {
+    fs::read_to_string("/proc/uptime").ok().and_then(|s| s.split_whitespace().next().map(|x| x.to_string())).unwrap_or_default()
+}
+
+fn wait_for(pred: impl Fn() -> bool, secs: u32) -> bool {
+    for _ in 0..secs {
+        if pred() {
+            return true;
+        }
+        sleep(Duration::from_secs(1));
+    }
+    pred()
+}
+
+fn first_user() -> (String, String) {
+    for l in fs::read_to_string("/etc/passwd").unwrap_or_default().lines() {
+        let f: Vec<&str> = l.split(':').collect();
+        if f.len() > 5 && f[2].parse::<u32>().map(|u| (1000..60000).contains(&u)).unwrap_or(false) {
+            return (f[0].to_string(), f[5].to_string());
+        }
+    }
+    ("avyx".into(), "/home/avyx".into())
+}
+
+fn boot_marker() {
+    let _ = fs::create_dir_all("/run/avyx");
+    let _ = fs::write("/run/avyx-ci", "");
+    m(&format!("userspace uptime={}", uptime()));
+    m(&format!("rootfs {}", sh("findmnt -no FSTYPE,SOURCE / 2>/dev/null").trim().replace('\n', " ")));
+    m(&format!("cmdline {}", fs::read_to_string("/proc/cmdline").unwrap_or_default().trim()));
+    m(&format!("kernel {}", fs::read_to_string("/proc/sys/kernel/osrelease").unwrap_or_default().trim()));
+    wait_for(|| sh("systemctl is-active getty@tty1.service").trim() == "active", 150);
+    m(&format!("getty_active uptime={}", uptime()));
+    if wait_for(|| Path::new("/run/avyx/shell-ready").exists(), 120) {
+        m(&format!("shell_ready uptime={} {}", uptime(), fs::read_to_string("/run/avyx/shell-ready").unwrap_or_default().trim()));
+    } else {
+        m(&format!("shell_ready_TIMEOUT uptime={}", uptime()));
+    }
+    m(&format!("gfx_profile {}", fs::read_to_string("/run/avyx/gfx-profile").unwrap_or_default().trim()));
+    sleep(Duration::from_secs(25));
+    let mem = sh("free -m");
+    let col = |i: usize| mem.lines().find(|l| l.starts_with("Mem:")).and_then(|l| l.split_whitespace().nth(i)).unwrap_or("0").to_string();
+    m(&format!("desktop_idle mem_used_mb={} mem_total_mb={} uptime={}", col(2), col(1), uptime()));
+
+    let (user, home) = first_user();
+    diag("processes", &sh("loginctl list-sessions --no-legend; echo; ps -eo pid,user,rss,comm --sort=-rss | head -15"));
+    diag("labwc_log", &sh("ls -la /run/user/1000 2>&1; echo; tail -40 /run/user/1000/labwc.log 2>&1"));
+    diag("shell_log", &sh("tail -60 /run/user/1000/avyx-shell.log 2>&1"));
+    diag("drm", &sh("ls /sys/class/drm; for c in /sys/class/drm/card[0-9]; do readlink -f $c/device/driver; done; dmesg | grep -iE 'drm|simpledrm|bochs|fb0|efifb' | tail -15"));
+    diag("systemd", &sh("systemd-analyze 2>&1; systemd-analyze blame 2>&1 | head -15; systemctl --failed --no-legend 2>&1"));
+    diag("journal_warnings", &sh("journalctl -b -p warning --no-pager 2>&1 | tail -40"));
+    diag("accounts", &sh("sudo -n -l -U avyx 2>&1 | head -8; awk -F: '$3>=1000 && $3<60000 {print $1}' /etc/passwd | while read u; do passwd -S \"$u\" 2>&1; done; cat /etc/fstab; findmnt -n /; ls /etc/avyx"));
+    diag("login", &sh("systemctl status getty@tty1.service --no-pager 2>&1 | head -14; loginctl list-sessions --no-pager 2>&1; ps -eo pid,user,tty,args | grep -E 'agetty|login|avyx|labwc' | grep -v grep"));
+    // measured security posture
+    for l in sh("avyx-audit --marks 2>&1").lines() {
+        m(l);
+    }
+    diag("security_audit", &sh("avyx-audit 2>&1"));
+    // the Aura icon theme: installed, complete, selected
+    let svgs = sh("find /usr/share/icons/AVYX-Aura -name '*.svg' | wc -l");
+    let idx = Path::new("/usr/share/icons/AVYX-Aura/index.theme").exists();
+    m(&format!("icon_theme svg_files={} index_theme={} gtk_default={}", svgs.trim(), idx, sh("grep -h icon-theme-name /etc/gtk-4.0/settings.ini").trim()));
+    // browser
+    if Path::new("/opt/brave.com/brave/brave").exists() || Path::new("/usr/bin/brave-browser").exists() {
+        let ver = sh("timeout 40 brave-browser --version 2>&1 | head -2");
+        m(&format!("brave_version {}", ver.trim().replace('\n', " ")));
+        let run = format!(
+            "su -s /bin/sh {user} -c \"HOME={home} timeout 90 brave-browser --headless=new --disable-gpu --no-first-run --disable-extensions --user-data-dir=/tmp/brave-ci --dump-dom 'data:text/html,<p id=a>brave-ok</p>'\" 2>&1 | tail -30"
+        );
+        let out = sh(&run);
+        diag("brave_headless", &out);
+        m(if out.contains("brave-ok") { "brave_headless ok" } else { "brave_headless FAIL" });
+    }
+    if Path::new("/usr/bin/mpv").exists() {
+        m(&format!("mpv_version {}", sh("timeout 20 mpv --version 2>&1 | head -1").trim()));
+    }
+    let py = sh("dpkg-query -W -f='${Package}\\n' 'python3*' 2>/dev/null | head -20").lines().filter(|l| !l.is_empty()).count();
+    m(&format!("python_packages count={py}"));
+    m("done");
+}
+
+fn autoinstall() {
+    let s = serial();
+    let Some(user) = s.strip_prefix("AVYX-CI-INSTALL-") else { return };
+    let _ = fs::create_dir_all("/run/avyx");
+    let _ = fs::write("/run/avyx-ci", "");
+    m(&format!("install_start user={user} firmware={}", if Path::new("/sys/firmware/efi").exists() { "uefi" } else { "bios" }));
+    let mut disk = String::new();
+    for _ in 0..40 {
+        disk = sh("avyx-install --pick-disk 2>/dev/null").trim().to_string();
+        if !disk.is_empty() {
+            break;
+        }
+        sleep(Duration::from_secs(1));
+    }
+    if disk.is_empty() {
+        m("install_failed no eligible disk found");
+        for l in sh("lsblk").lines() {
+            m(&format!("install_log {l}"));
+        }
+        sleep(Duration::from_secs(2));
+        sh("systemctl poweroff");
+        return;
+    }
+    m(&format!("install_disk {disk}"));
+    let encrypt = fs::read_to_string("/proc/cmdline").unwrap_or_default().contains("avyx.ci.encrypt=1");
+    let cfg = format!(
+        "{{\"disk\":\"{disk}\",\"username\":\"{user}\",\"fullname\":\"CI User\",\"password\":\"avyx-ci-pass\",\"hostname\":\"avyx-ci\",\"timezone\":\"Asia/Kolkata\",\"keyboard\":\"us\",\"autologin\":true,\"encrypt\":{encrypt},\"extra_cmdline\":\"console=ttyS0,115200\"}}"
+    );
+    let mut child = Command::new("avyx-install").arg("--run").stdin(Stdio::piped()).stdout(OpenOptions::new().create(true).write(true).truncate(true).open("/run/avyx/install.out").map(Stdio::from).unwrap_or(Stdio::null())).stderr(Stdio::null()).spawn();
+    let rc = match child.as_mut() {
+        Ok(c) => {
+            if let Some(mut si) = c.stdin.take() {
+                let _ = si.write_all(cfg.as_bytes());
+            }
+            let mut sent = 0usize;
+            loop {
+                let text = fs::read_to_string("/run/avyx/install.out").unwrap_or_default();
+                let lines: Vec<&str> = text.lines().collect();
+                for l in lines.iter().skip(sent) {
+                    m(&format!("install_log {l}"));
+                }
+                sent = lines.len();
+                if let Ok(Some(st)) = c.try_wait() {
+                    sleep(Duration::from_secs(1));
+                    let text = fs::read_to_string("/run/avyx/install.out").unwrap_or_default();
+                    for l in text.lines().skip(sent) {
+                        m(&format!("install_log {l}"));
+                    }
+                    break st.code().unwrap_or(-1);
+                }
+                sleep(Duration::from_secs(2));
+            }
+        }
+        Err(_) => -1,
+    };
+    sleep(Duration::from_secs(3));
+    if rc == 0 {
+        m("install_done");
+    } else {
+        m(&format!("install_failed rc={rc}"));
+        for l in sh("tail -n 80 /tmp/avyx-install.log 2>/dev/null").lines() {
+            m(&format!("install_logfile {l}"));
+        }
+    }
+    sh("sync");
+    sleep(Duration::from_secs(2));
+    sh("systemctl poweroff");
+}
+
+fn main() {
+    if !serial().starts_with("AVYX-CI") {
+        return;
+    }
+    match std::env::args().nth(1).as_deref() {
+        Some("boot-marker") => boot_marker(),
+        Some("autoinstall") => autoinstall(),
+        _ => eprintln!("usage: avyx-ci boot-marker | autoinstall"),
+    }
+}

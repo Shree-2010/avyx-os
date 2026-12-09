@@ -1,0 +1,17 @@
+#!/bin/sh
+# Permissions that git cannot carry, and a last cleanup.
+set -e
+chmod 0600 /etc/nftables.conf
+chmod 0440 /etc/sudoers.d/05-avyx-defaults /etc/sudoers.d/90-avyx-live
+chmod 0755 /usr/bin/avyx-* 2>/dev/null || true
+chmod 0755 /usr/share/avyx/labwc/autostart
+chown -R root:root /usr/share/avyx /usr/share/icons/AVYX-Aura /etc/avyx 2>/dev/null || true
+gtk-update-icon-cache -f /usr/share/icons/AVYX-Aura 2>/dev/null || true
+update-mime-database /usr/share/mime 2>/dev/null || true
+# brightness keys: the "video" group may write the backlight
+cat > /etc/udev/rules.d/90-avyx-backlight.rules <<'EOT'
+ACTION=="add", SUBSYSTEM=="backlight", RUN+="/bin/chgrp video /sys/class/backlight/%k/brightness", RUN+="/bin/chmod g+w /sys/class/backlight/%k/brightness"
+EOT
+# keep the image small
+apt-get clean
+rm -rf /var/lib/apt/lists/* /usr/share/doc/*/changelog* /usr/share/man/* 2>/dev/null || true

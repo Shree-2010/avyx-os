@@ -1,0 +1,29 @@
+#!/bin/sh
+# Live user, locale, services and the settings the AVYX session needs.
+set -e
+
+# live user: no password, in the groups the desktop needs; the installer removes it again
+if ! id avyx >/dev/null 2>&1; then
+  useradd -m -u 1000 -s /bin/bash -c "AVYX Live" avyx
+fi
+passwd -d avyx
+for g in sudo video audio input render plugdev netdev users bluetooth cdrom; do
+  getent group "$g" >/dev/null 2>&1 && usermod -aG "$g" avyx || true
+done
+
+# locale
+sed -i 's/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
+locale-gen
+echo 'LANG=en_US.UTF-8' > /etc/default/locale
+ln -sf /usr/share/zoneinfo/Asia/Kolkata /etc/localtime
+echo Asia/Kolkata > /etc/timezone
+
+systemctl set-default multi-user.target
+for u in NetworkManager.service bluetooth.service zramswap.service earlyoom.service avyx-firewall.service \
+         avyx-boot-marker.service avyx-autoinstall.service avyx-update.timer apparmor.service; do
+  systemctl enable "$u" 2>&1 || echo "WARN: could not enable $u"
+done
+# no package timers that wake the disk on a live system; the AVYX update timer replaces them
+for t in apt-daily.timer apt-daily-upgrade.timer man-db.timer; do systemctl disable "$t" 2>/dev/null || true; done
+# the display manager is not used: the session starts from the auto-login on tty1
+systemctl mask getty@tty2.service getty@tty3.service getty@tty4.service getty@tty5.service getty@tty6.service 2>/dev/null || true

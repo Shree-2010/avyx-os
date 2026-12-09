@@ -1,0 +1,13 @@
+[Unit]
+Description=AVYX security updates
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=!/etc/avyx/live.conf
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/avyx-update
+Nice=10
+IOSchedulingClass=idle
+ProtectHome=yes
+PrivateTmp=yes
