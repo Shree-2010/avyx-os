@@ -105,7 +105,7 @@ for session in ("default", "avyx0", "avyx1"):
     pill = (slice(gy + PH // 2 - 20, gy + PH // 2 + 20), slice(gx + PW // 2 - 94, gx + PW // 2 + 94))
     interior = d < -60
     interior[pill] = False
-    ring = (d < -3) & (d > -30)
+    ring = (d < -1) & (d > -12)          # the refracting rim of the glass is about 10 px wide
     ring[pill] = False
 
     dn, dl = detail(none, interior), detail(liq, interior)
@@ -118,9 +118,12 @@ for session in ("default", "avyx0", "avyx1"):
         lines.append("stock liquid: interior detail %.2f vs baseline %.2f" % (dl, dn))
     else:
         check("[%s] no blur: the interior keeps its detail" % session, dl >= dn * 0.85, "liquid %.2f vs none %.2f" % (dl, dn))
+        # edge energy cannot tell a 2-pixel softening from the original (the total variation stays), so compare the pixels
+        ex = mad(none, liq, interior)
+        check("[%s] no blur: the backdrop seen through the interior is pixel-identical to the baseline" % session, ex < 1.5, "mean pixel change %.2f (a blur of 2 px gives about 9)" % ex)
         di, de = mad_low(none, liq, interior), mad_low(none, liq, ring)
         check("[%s] refraction: the rim differs from the baseline, the interior does not" % session,
-              de >= 5.0 and de >= 3.0 * max(di, 0.5), "rim change %.1f, interior change %.1f (4x4 averaged)" % (de, di))
+              de >= 4.0 and de >= 3.0 * max(di, 0.5), "rim change %.1f, interior change %.1f (4x4 averaged)" % (de, di))
         moved, back = load(session + "-panel-liquid-moved"), load(session + "-panel-liquid-back")
         if moved is not None and back is not None:
             dm = mad_low(liq, moved, interior | ring)

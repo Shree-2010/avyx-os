@@ -1,0 +1,43 @@
+--- a/render/fx_renderer/fx_pass.c	2026-12-07 12:38:32.990156118 +0000
++++ b/render/fx_renderer/fx_pass.c	2026-12-07 12:38:32.991513169 +0000
+@@ -1190,6 +1190,28 @@
+ 	pop_fx_debug(renderer);
+ }
+ 
++// AVYX clear glass: the backdrop exactly as it is, without any blur. The part of the scene that is already drawn below
++// the clip is copied into an offscreen buffer that the liquid shader samples from. (The blur passes of the configuration
++// only have to stay enabled so that the material is drawn at all; they are not run for liquid.)
++static struct fx_framebuffer *get_main_buffer_clear(struct fx_gles_render_pass *pass,
++		struct fx_render_blur_pass_options *fx_options) {
++	if (pass->fx_offscreen_buffers == NULL || pass->fx_offscreen_buffers->effects_buffer == NULL) {
++		return NULL;
++	}
++	struct fx_framebuffer *src = pass->buffer;
++	pixman_region32_t region;
++	pixman_region32_init(&region);
++	pixman_region32_copy(&region, fx_options->tex_options.base.clip);
++	wlr_region_transform(&region, &region, fx_options->tex_options.base.transform,
++			src->buffer->width, src->buffer->height);
++	// the shader samples a few pixels around the shape (bent rim, bilinear filtering)
++	wlr_region_expand(&region, &region, 16);
++	pixman_region32_intersect_rect(&region, &region, 0, 0, src->buffer->width, src->buffer->height);
++	fx_render_pass_read_to_buffer(pass, &region, pass->fx_offscreen_buffers->effects_buffer, src);
++	pixman_region32_fini(&region);
++	return pass->fx_offscreen_buffers->effects_buffer;
++}
++
+ void fx_render_pass_add_blur(struct fx_gles_render_pass *pass,
+ 		struct fx_render_blur_pass_options *fx_options) {
+ 	if (pass->fx_offscreen_buffers == NULL) {
+@@ -1208,7 +1230,10 @@
+ 	TRACY_ZONE_TEXT_f("Use Optimized Blur: %d", fx_options->use_optimized_blur);
+ 	TRACY_ZONE_TEXT_f("Optimized Blur Successfully Used: %d",
+ 			buffer && fx_options->use_optimized_blur);
+-	if (!fx_options->use_optimized_blur || has_strength) {
++	if (fx_options->liquid > 0.0f && fx_options->blur_strength > 0.0f) {
++		// AVYX: clear glass takes the backdrop as it is
++		buffer = get_main_buffer_clear(pass, fx_options);
++	} else if (!fx_options->use_optimized_blur || has_strength) {
+ 		// Render the blur into its own buffer
+ 		struct fx_render_blur_pass_options blur_options = *fx_options;
+ 		if (fx_options->use_optimized_blur && has_strength) {
