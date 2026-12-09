@@ -26,8 +26,10 @@ pub fn run(app_id: &str, title: &str, width: i32, height: i32, build: impl Fn(&g
         win.add_css_class("avyx-app");
         let header = gtk::HeaderBar::new();
         header.add_css_class("app-header");
-        header.set_show_title_buttons(true);
-        header.set_decoration_layout(Some("close,minimize,maximize:"));
+        // The window buttons are our own small round dots, not GTK's title buttons: GTK sizes those from its theme and
+        // let them grow to large pills (about 30 x 35 px) that no stylesheet rule could shrink reliably.
+        header.set_show_title_buttons(false);
+        header.pack_start(&window_dots(&win));
         let t = gtk::Label::new(Some(title.as_str()));
         t.add_css_class("app-title");
         header.set_title_widget(Some(&t));
@@ -40,6 +42,37 @@ pub fn run(app_id: &str, title: &str, width: i32, height: i32, build: impl Fn(&g
     });
     // our own arguments (file names) are read by the programs themselves; GTK must not parse them
     app.run_with_args::<&str>(&[])
+}
+
+/// Close, minimise and maximise as three 13 px round dots (red, yellow, green) on the left of the header bar.
+fn window_dots(win: &gtk::ApplicationWindow) -> gtk::Box {
+    let dots = gtk::Box::new(gtk::Orientation::Horizontal, px(8));
+    dots.add_css_class("win-dots");
+    dots.set_valign(gtk::Align::Center);
+    for (class, tip) in [("close", "Close"), ("minimize", "Minimise"), ("maximize", "Maximise")] {
+        let b = gtk::Button::new();
+        b.add_css_class("win-dot");
+        b.add_css_class(class);
+        b.set_tooltip_text(Some(tip));
+        b.set_valign(gtk::Align::Center);
+        b.set_halign(gtk::Align::Center);
+        b.set_focusable(false);
+        b.set_size_request(px(13), px(13));
+        let w = win.clone();
+        b.connect_clicked(move |_| match class {
+            "close" => w.close(),
+            "minimize" => w.minimize(),
+            _ => {
+                if w.is_maximized() {
+                    w.unmaximize()
+                } else {
+                    w.maximize()
+                }
+            }
+        });
+        dots.append(&b);
+    }
+    dots
 }
 
 /// A flat, themed button.

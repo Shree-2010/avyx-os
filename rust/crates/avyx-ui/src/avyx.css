@@ -164,13 +164,13 @@ window.avyx-app label { color: #f6f1ff; }
 .app-header { padding: 0 @14@px; min-height: @50@px; background-color: rgba(255,255,255,0.05); background-image: linear-gradient(rgba(255,255,255,0.16), rgba(255,255,255,0.00) 70%); border-bottom: 1px solid rgba(255,255,255,0.14);
     border-radius: @14@px @14@px 0 0; }
 .app-title { font-size: @15@px; font-weight: 700; }
-windowcontrols { margin-right: @8@px; }
-windowcontrols button { all: unset; min-width: @13@px; min-height: @13@px; border-radius: 99px; margin: 0 @4@px; }
-windowcontrols button.close { background: #ff5f57; }
-windowcontrols button.minimize { background: #febc2e; }
-windowcontrols button.maximize { background: #28c840; }
-windowcontrols button image { opacity: 0; -gtk-icon-size: @8@px; color: rgba(0,0,0,0.65); }
-windowcontrols:hover button image { opacity: 1; }
+.win-dots { margin-right: @10@px; }
+button.win-dot { all: unset; min-width: @13@px; min-height: @13@px; border-radius: 99px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.35); }
+button.win-dot.close { background: #ff5f57; }
+button.win-dot.minimize { background: #febc2e; }
+button.win-dot.maximize { background: #28c840; }
+button.win-dot:hover { filter: brightness(1.15) saturate(1.1); }
+button.win-dot:active { filter: brightness(0.82); }
 button.tool { all: unset; padding: @6@px @8@px; border-radius: @8@px; color: rgba(246,241,255,0.85); }
 button.tool:hover { background: rgba(255,255,255,0.10); }
 button.tool.on { background: rgba(255,138,31,0.30); color: #ffb067; }
