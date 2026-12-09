@@ -283,6 +283,9 @@ pub fn section(ctx: &Rc<Ctx>) -> gtk::Box {
                         if setup {
                             auth::sudo_run(&pw, &["waydroid", "init"])
                         } else {
+                            // Android's binder driver is a module on Debian kernels; load it (its options are in
+                            // /etc/modprobe.d/avyx-waydroid.conf), then start the container service
+                            let _ = auth::sudo_run(&pw, &["modprobe", "binder_linux"]);
                             auth::sudo_run(&pw, &["systemctl", "start", "waydroid-container"])
                         }
                     },
