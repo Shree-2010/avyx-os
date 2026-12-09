@@ -57,3 +57,13 @@ jobs:
             && git add -A && git commit -q -m "glass lab run ${{ github.run_number }}" \
             && git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-glass
           exit 0
+
+      - name: Fail when a lab check failed
+        run: |
+          rc=0
+          for f in out/RESULT.txt out/SHELL-RESULT.txt; do
+            if [ ! -s "$f" ]; then echo "missing: $f"; rc=1; continue; fi
+            echo "== $f"; cat "$f"
+            grep -q '^OVERALL: PASS' "$f" || rc=1
+          done
+          exit $rc
