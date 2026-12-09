@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVYX OS — Download</title>
+<meta name="description" content="AVYX OS: a light desktop for old laptops. Debian 13 base, desktop written in Rust.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0e0b18; --panel:rgba(255,255,255,0.06); --line:rgba(255,255,255,0.12); --text:#f6f1ff; --mute:rgba(246,241,255,0.66); --accent:#ff8a1f; --ok:#7be0a0; --bad:#ff8a7a; }
+* { box-sizing:border-box; }
+body { margin:0; background:radial-gradient(1200px 600px at 70% -10%, #3a1f3f 0%, var(--bg) 60%) fixed, var(--bg); color:var(--text); font:16px/1.55 Inter, system-ui, sans-serif; }
+main { max-width:880px; margin:0 auto; padding:56px 16px 72px; }
+.logo { height:22px; width:auto; display:block; margin-bottom:28px; }
+h1 { font-size:clamp(32px,6vw,52px); line-height:1.08; margin:0 0 10px; letter-spacing:-0.02em; }
+.slogan { color:var(--accent); font-weight:700; letter-spacing:0.18em; font-size:13px; margin:0 0 22px; }
+p.lead { color:var(--mute); font-size:18px; max-width:620px; margin:0 0 30px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:22px; margin:0 0 18px; backdrop-filter:blur(14px); }
+.btn { display:inline-block; background:var(--accent); color:#1b1020; font-weight:700; padding:13px 22px; border-radius:12px; text-decoration:none; }
+.btn:focus-visible, a:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+code, .mono { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:13px; word-break:break-all; }
+h2 { font-size:15px; letter-spacing:0.08em; text-transform:uppercase; color:var(--mute); margin:0 0 12px; font-weight:600; }
+ul { margin:0; padding-left:20px; } li { margin:4px 0; }
+.status { display:inline-block; padding:3px 10px; border-radius:99px; font-size:13px; font-weight:600; border:1px solid var(--line); }
+.status.ok { color:var(--ok); } .status.bad { color:var(--bad); }
+a { color:var(--accent); }
+.mute { color:var(--mute); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="avyx-wordmark.png" alt="AVYX">
+  <h1>AVYX OS</h1>
+  <p class="slogan">BUILD BEYOND LIMITS</p>
+  <p class="lead">A light desktop for old laptops. Debian 13 underneath, a glass-style desktop written in Rust on top. Runs live from a USB stick, and installs to disk.</p>
+
+  <section class="card" aria-live="polite">
+    <h2>Latest build</h2>
+    <p><a id="dl" class="btn" href="https://github.com/Shree-2010/avyx-os/releases/tag/debian-latest">Download the ISO</a></p>
+    <p class="mute" id="meta">Reading the latest build information…</p>
+    <p><strong>SHA-256</strong><br><span class="mono" id="sha">—</span></p>
+    <p><span id="verdict" class="status">test status unknown</span> <span class="mute">Results come from automated tests in a virtual machine, not from real laptops.</span></p>
+    <p class="mute"><a id="notes" href="https://github.com/Shree-2010/avyx-os/releases/tag/debian-latest">Release notes with every measured result</a> · <a href="https://github.com/Shree-2010/avyx-os/tree/ci-debian">test screenshots and logs</a></p>
+  </section>
+
+  <section class="card">
+    <h2>Needs</h2>
+    <ul><li>64-bit Intel or AMD computer, UEFI or legacy BIOS</li><li>2 CPU cores, 4 GB RAM, 25 GB disk to install</li><li>A USB stick of 4 GB or more</li></ul>
+  </section>
+
+  <section class="card">
+    <h2>Put it on a USB stick</h2>
+    <ol>
+      <li>Download the ISO and check it: <code>sha256sum AVYX-OS-27A1-amd64.iso</code> must print the SHA-256 above.</li>
+      <li>Write it with <a href="https://etcher.balena.io/">balenaEtcher</a>, or on Linux: <code>sudo dd if=AVYX-OS-27A1-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code> (replace <code>/dev/sdX</code> with the stick, not a disk you need).</li>
+      <li>Start the computer from the stick. The live session needs no password. Use the Install AVYX OS app to put it on the disk.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Known limits</h2>
+    <ul>
+      <li>Not tested on real hardware yet; see the release notes for what was and was not verified.</li>
+      <li>Secure Boot is not supported by the live boot loader.</li>
+      <li>The live session has no password; the installed system uses the password you choose.</li>
+      <li>No disk encryption option in the installer yet.</li>
+      <li>The glass look uses translucency; true background blur needs a compositor build that is not done yet.</li>
+    </ul>
+  </section>
+  <p class="mute">Source code and licences: <a href="https://github.com/Shree-2010/avyx-os">github.com/Shree-2010/avyx-os</a>. AVYX code is MIT; every other part keeps its own licence.</p>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  fetch("https://api.github.com/repos/Shree-2010/avyx-os/releases/tags/debian-latest", { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (rel) {
+      var iso = (rel.assets || []).filter(function (a) { return /\.iso$/.test(a.name); })[0];
+      var parts = (rel.assets || []).filter(function (a) { return /\.iso\.part\d+$/.test(a.name); });
+      if (iso) { $("dl").href = iso.browser_download_url; $("dl").textContent = "Download " + iso.name + " (" + Math.round(iso.size / 1048576) + " MiB)"; }
+      else if (parts.length) { $("dl").textContent = "Download the ISO parts (join them, see release notes)"; }
+      var body = rel.body || "";
+      var m = body.match(/SHA-256 of the ISO: `([0-9a-f]{64})`/);
+      var digest = iso && iso.digest ? String(iso.digest).replace(/^sha256:/, "") : "";
+      $("sha").textContent = (m && m[1]) || digest || "see the release notes";
+      var when = rel.published_at ? new Date(rel.published_at).toISOString().slice(0, 10) : "";
+      $("meta").textContent = (rel.name || "AVYX OS") + (when ? " — built " + when : "");
+      var passed = /Automated tests: all passed/.test(body), failed = /UNVERIFIED BUILD/.test(body);
+      var v = $("verdict");
+      if (passed) { v.textContent = "automated tests passed"; v.className = "status ok"; }
+      else if (failed) { v.textContent = "automated tests FAILED"; v.className = "status bad"; }
+    })
+    .catch(function () { $("meta").textContent = "Could not read the build information; use the release page."; });
+})();
+</script>
+</body>
+</html>
