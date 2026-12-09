@@ -555,6 +555,15 @@ fn notes(a: &HashMap<String, String>) -> Res<bool> {
                 let ok = v["reached_desktop"].as_bool().unwrap_or(false);
                 let idle = v["idle_ram_used_mb"].as_u64();
                 let t = mark_val(&v, "desktop_idle").and_then(|l| kv(&l, "uptime"));
+                let started: Vec<(String, bool)> = v["marks"].as_object().into_iter().flatten().filter(|(k, _)| k.starts_with("app_")).map(|(k, val)| (k.trim_start_matches("app_").to_string(), val["line"].as_str().unwrap_or("").contains("running=true"))).collect();
+                if !started.is_empty() {
+                    let all = started.iter().all(|a| a.1);
+                    checks.push((
+                        format!("Applications start from the shell, {up}"),
+                        all,
+                        started.iter().map(|(n, ok)| format!("{n}: {}", if *ok { "running" } else { "NOT running" })).collect::<Vec<_>>().join(", "),
+                    ));
+                }
                 checks.push((format!("Live boot, {up}"), ok, if ok { "desktop reached".into() } else { format!("stopped: {}", v["reason_stopped"].as_str().unwrap_or("unknown")) }));
                 mode_rows.push_str(&format!(
                     "| {up} | {} | {} | {} MB | {} |\n",
