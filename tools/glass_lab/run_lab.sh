@@ -6,7 +6,7 @@ set -u
 OUT="$(realpath "$1")"; mkdir -p "$OUT"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 export XDG_RUNTIME_DIR="$(mktemp -d)"; chmod 700 "$XDG_RUNTIME_DIR"
-export WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=gles2 WLR_RENDERER_ALLOW_SOFTWARE=1
+export WLR_HEADLESS_OUTPUTS=1 WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=gles2 WLR_RENDERER_ALLOW_SOFTWARE=1
 if ls /dev/dri/renderD* >/dev/null 2>&1; then export WLR_RENDER_DRM_DEVICE="$(ls /dev/dri/renderD* | head -1)"; fi
 echo "render device: ${WLR_RENDER_DRM_DEVICE:-none}"
 
