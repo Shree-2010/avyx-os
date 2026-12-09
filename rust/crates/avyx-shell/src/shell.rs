@@ -8,6 +8,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use crate::desktop::Desktop;
+use crate::widgets::Widgets;
 use crate::dock::Dock;
 use crate::launcher::Launcher;
 use crate::lock::LockScreen;
@@ -25,6 +26,7 @@ const CTL_XML: &str = r#"<node><interface name="org.avyx.Shell">
 pub struct Shell {
     app: gtk::Application,
     desktop: Desktop,
+    widgets: Widgets,
     topbar: TopBar,
     dock: Dock,
     launcher: Launcher,
@@ -90,6 +92,7 @@ pub fn start(app: &gtk::Application) {
     // resolution / scale chosen in Settings (sign-in time)
     std::thread::spawn(avyx_core::display::apply_saved);
     let desktop = Desktop::new(app);
+    let widgets = Widgets::new(app);
     let topbar = TopBar::new(app, w);
     let dock = Dock::new(app, wins.clone());
     let launcher = Launcher::new(app);
@@ -116,7 +119,7 @@ pub fn start(app: &gtk::Application) {
     let toast = Toast::new(app);
     let runbox = RunBox::new(app);
 
-    let shell = Rc::new(Shell { app: app.clone(), desktop, topbar, dock, launcher, panels, notes: notes.clone(), lock, toast, runbox, wins: wins.clone() });
+    let shell = Rc::new(Shell { app: app.clone(), desktop, widgets, topbar, dock, launcher, panels, notes: notes.clone(), lock, toast, runbox, wins: wins.clone() });
     SHELL.with(|s| *s.borrow_mut() = Some(shell.clone()));
 
     // keep the top bar's application name and the bell in step with the windows and notifications
@@ -302,6 +305,7 @@ impl Shell {
                 self.dock.magnify_enabled(config::settings().lock().unwrap().get_bool("magnify", true));
                 self.notes.set_dnd(config::settings().lock().unwrap().get_bool("dnd", false));
                 self.desktop.reload_wallpaper();
+                self.widgets.apply();
                 self.dock.rebuild();
             }
             "restart" => self.app.quit(),
