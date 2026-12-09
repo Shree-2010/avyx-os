@@ -21,9 +21,9 @@ apt-get install -y -qq --no-install-recommends cargo rustc pkg-config build-esse
     libgtk-4-dev libgtk4-layer-shell-dev libglib2.0-dev libcairo2-dev libpango1.0-dev libgdk-pixbuf-2.0-dev libgraphene-1.0-dev \
     dbus dbus-bin dbus-user-session fonts-inter adwaita-icon-theme librsvg2-common procps >/dev/null 2>&1 || echo "apt install failed"
 
-( cd "$REPO/rust" && cargo build --release -p avyx-shell -p avyx-session -p avyx-ctl -p avyx-wm -p avyx-apps --bin avyx-shell --bin avyx-session --bin avyx-ctl --bin avyx-wm --bin avyx-files 2>&1 | tail -40 ) | tee "$OUT/shell-cargo.log" | tail -25
+( cd "$REPO/rust" && cargo build --release -p avyx-shell -p avyx-session -p avyx-ctl -p avyx-wm -p avyx-apps --bin avyx-shell --bin avyx-session --bin avyx-ctl --bin avyx-wm --bin avyx-files --bin avyx-store 2>&1 | tail -40 ) | tee "$OUT/shell-cargo.log" | tail -25
 B="$REPO/rust/target/release"
-for b in avyx-shell avyx-session avyx-ctl avyx-wm avyx-mark avyx-files; do
+for b in avyx-shell avyx-session avyx-ctl avyx-wm avyx-mark avyx-files avyx-store; do
     [ -x "$B/$b" ] && install -m 0755 "$B/$b" /usr/local/bin/$b || echo "missing binary: $b" | tee -a "$OUT/shell-cargo.log"
 done
 [ -x /usr/local/bin/avyx-shell ] || { echo "SHELL FAIL  the shell did not build" | tee "$OUT/SHELL-RESULT.txt"; exit 0; }
@@ -78,6 +78,16 @@ session() {   # session TAG GLASS(1|0)
     echo "[$tag] files log: $(stat -c%s "$fl" 2>/dev/null) bytes, $(wc -l < "$fl" 2>/dev/null) lines"
     { echo "== most repeated lines"; sort "$fl" | uniq -c | sort -rn | head -15 | cut -c1-300; echo "== first 60 lines"; head -60 "$fl" | cut -c1-300; echo "== last 20 lines"; tail -20 "$fl" | cut -c1-300; } > "$fl.summary" 2>&1
     rm -f "$fl"
+    # the Store, alone on the desktop, to see its "programs from other systems" section (statuses read "Not installed"
+    # here because the lab container has no Wine/Flatpak/Waydroid; the layout and the honest Mac row are what is checked)
+    pkill -x avyx-store 2>/dev/null; sleep 1
+    GSK_RENDERER=cairo GTK_A11Y=none avyx-store >"$OUT/$tag-store-app.log" 2>&1 &
+    sleep 18
+    grim "$OUT/$tag-store.png" 2>>"$OUT/grim.log"
+    pgrep -x avyx-store >/dev/null && echo "[$tag] avyx-store running" || echo "[$tag] avyx-store NOT running"
+    pkill -x avyx-store 2>/dev/null; sleep 1
+    echo "[$tag] store log: $(stat -c%s "$OUT/$tag-store-app.log" 2>/dev/null) bytes"
+    head -c 4000 "$OUT/$tag-store-app.log" > "$OUT/$tag-store-app.log.head" 2>/dev/null; rm -f "$OUT/$tag-store-app.log"
     cp "$XDG_RUNTIME_DIR"/*.log "$OUT/" 2>/dev/null
     cp "$XDG_RUNTIME_DIR"/labwc*.log "$OUT/" 2>/dev/null
     for f in "$XDG_RUNTIME_DIR"/labwc-glass.log "$XDG_RUNTIME_DIR"/labwc.log; do [ -f "$f" ] && cp "$f" "$OUT/$tag-$(basename "$f")"; done

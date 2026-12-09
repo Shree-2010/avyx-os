@@ -53,6 +53,10 @@ if apt-get update -qq && apt-get install -y --no-install-recommends -t trixie-ba
     # not started at boot: it runs only after the user chooses to start Android (saves memory, and a missing kernel
     # feature must not leave a failed service on every boot)
     systemctl disable waydroid-container.service >/dev/null 2>&1 || true
+    # the lxc package also enables its own services at boot (lxc-net starts a DHCP/DNS server on a bridge nobody uses:
+    # Waydroid makes its own bridge). They are not needed; off means no extra listener and no extra memory at idle.
+    for u in lxc.service lxc-net.service lxc-monitord.service; do systemctl disable "$u" >/dev/null 2>&1 || true; done
+    [ -f /etc/default/lxc-net ] && sed -i 's/^USE_LXC_BRIDGE=.*/USE_LXC_BRIDGE="false"/' /etc/default/lxc-net
 else
     say "waydroid: FAILED (Android apps are not available in this image)"
     rm -f /etc/apt/sources.list.d/avyx-backports.list
@@ -60,9 +64,6 @@ else
 fi
 
 # ---- what the extras cost
-for p in wine64 libwine wine32:i386 libwine:i386 flatpak waydroid lxc python3; do
-    s=$(dpkg-query -W -f='${Installed-Size}' "$p" 2>/dev/null)
-    [ -n "$s" ] && echo "size_kib $p $s" >> "$LOG"
-done
+dpkg-query -W -f='size_kib ${binary:Package} ${Installed-Size}\n' wine64:amd64 libwine:amd64 wine32:i386 libwine:i386 flatpak waydroid lxc python3 2>/dev/null >> "$LOG"
 apt-get clean
 exit 0

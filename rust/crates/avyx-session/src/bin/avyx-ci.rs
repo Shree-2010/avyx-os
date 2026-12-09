@@ -130,22 +130,23 @@ fn boot_marker() {
         ));
         m(&format!("compat_appimage libfuse2={}", Path::new("/usr/lib/x86_64-linux-gnu/libfuse.so.2").exists()));
         m(&format!(
-            "compat_waydroid installed={} version=[{}] unit_enabled=[{}] kernel_config=[{}] binder_module=[{}] binder_after_modprobe=[{}]",
+            "compat_waydroid installed={} version=[{}] unit_enabled=[{}] lxc_units=[{}] kernel_config=[{}] binder_module=[{}] binder_nodes_after_modprobe=[{}]",
             Path::new("/usr/bin/waydroid").exists(),
             sh("timeout 20 waydroid --version 2>&1 | head -1").trim(),
             sh("systemctl is-enabled waydroid-container.service 2>&1 | head -1").trim(),
+            sh("systemctl is-enabled lxc.service lxc-net.service 2>&1 | tr '\\n' ' '").trim(),
             sh("grep -hE '^CONFIG_ANDROID_BINDER(FS|_IPC)=' /boot/config-$(uname -r) 2>&1 | tr '\\n' ' '").trim(),
             sh("modinfo -n binder_linux 2>&1 | head -1").trim(),
-            sh("modprobe binder_linux 2>&1 | head -1; grep -c binder /proc/filesystems").trim().replace('\n', " ")
+            sh("modprobe binder_linux 2>&1 | head -1; ls /dev/binder /dev/hwbinder /dev/vndbinder 2>&1 | tr '\\n' ' '").trim()
         ));
         diag("compat_build", &build);
         if !wine_v.trim().is_empty() {
             let script = r#"#!/bin/sh
 export HOME="$1" WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml="
 case "$2" in
-  64)    export WINEPREFIX=/tmp/avyx-wine64; exec timeout 90 wine cmd /c ver ;;
-  32wow) export WINEPREFIX=/tmp/avyx-wine64; exec timeout 30 wine 'C:\windows\syswow64\cmd.exe' /c ver ;;
-  32pfx) export WINEPREFIX=/tmp/avyx-wine32 WINEARCH=win32; exec timeout 60 wine cmd /c ver ;;
+  64)    export WINEPREFIX="$HOME/.avyx-ci-wine64"; exec timeout 90 wine cmd /c ver ;;
+  32wow) export WINEPREFIX="$HOME/.avyx-ci-wine64"; exec timeout 30 wine 'C:\windows\syswow64\cmd.exe' /c ver ;;
+  32pfx) export WINEPREFIX="$HOME/.avyx-ci-wine32" WINEARCH=win32; exec timeout 60 wine cmd /c ver ;;
 esac
 "#;
             let _ = fs::write("/tmp/avyx-wine-test.sh", script);
@@ -171,7 +172,7 @@ esac
             };
             m(&format!("compat_wine_run 64bit={} seconds={:.0} 32bit={}", if ok64 { "ok" } else { "FAIL" }, t64, how32));
             diag("compat_wine_run", &format!("64-bit:\n{o64}\n32-bit:\n{o32}"));
-            let _ = sh(&format!("su -s /bin/sh {user} -c \"WINEPREFIX=/tmp/avyx-wine64 wineserver -k; WINEPREFIX=/tmp/avyx-wine32 wineserver -k\" 2>&1"));
+            let _ = sh(&format!("su -s /bin/sh {user} -c \"WINEPREFIX={home}/.avyx-ci-wine64 wineserver -k; WINEPREFIX={home}/.avyx-ci-wine32 wineserver -k\" 2>&1; rm -rf {home}/.avyx-ci-wine64 {home}/.avyx-ci-wine32"));
         }
     }
     // the AVYX applications, started through the shell like from the dock and left open so the screenshots show them
