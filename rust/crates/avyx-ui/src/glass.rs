@@ -124,6 +124,17 @@ pub fn available() -> bool {
 /// an empty list means the whole window) and `radius` is their corner radius in pixels. Safe to call whatever the
 /// compositor is: without the protocol nothing happens.
 pub fn attach(win: &gtk::Window, targets: &[gtk::Widget], radius: i32) {
+    attach_native(win.upcast_ref(), targets, radius, 0);
+}
+
+/// The same for a popover (menus and the top bar panels): the glass covers the popover's content plus its padding.
+pub fn attach_popover(pop: &gtk::Popover, radius: i32, pad: i32) {
+    if let Some(child) = pop.child() {
+        attach_native(pop.upcast_ref(), &[child], radius, pad);
+    }
+}
+
+fn attach_native(win: &gtk::Widget, targets: &[gtk::Widget], radius: i32, pad: i32) {
     if glass().is_none() {
         return;
     }
@@ -131,7 +142,7 @@ pub fn attach(win: &gtk::Window, targets: &[gtk::Widget], radius: i32) {
     let targets: Rc<Vec<gtk::Widget>> = Rc::new(targets.to_vec());
     {
         let (blur, targets) = (blur.clone(), targets.clone());
-        win.connect_map(move |w| start(w, &targets, radius, &blur));
+        win.connect_map(move |w| start(w, &targets, radius, pad, &blur));
     }
     {
         let blur = blur.clone();
@@ -143,13 +154,17 @@ pub fn attach(win: &gtk::Window, targets: &[gtk::Widget], radius: i32) {
         });
     }
     if win.is_mapped() {
-        start(win, &targets, radius, &blur);
+        start(win, &targets, radius, pad, &blur);
     }
 }
 
-fn start(win: &gtk::Window, targets: &Rc<Vec<gtk::Widget>>, radius: i32, cell: &Rc<RefCell<Option<ZsingularityBlurV1>>>) {
+fn native_surface(win: &gtk::Widget) -> Option<gtk::gdk::Surface> {
+    win.downcast_ref::<gtk::Native>().and_then(|n| n.surface())
+}
+
+fn start(win: &gtk::Widget, targets: &Rc<Vec<gtk::Widget>>, radius: i32, pad: i32, cell: &Rc<RefCell<Option<ZsingularityBlurV1>>>) {
     let Some(g) = glass() else { return };
-    let Some(surface) = win.surface() else { return };
+    let Some(surface) = native_surface(win) else { return };
     if !surface.type_().name().starts_with("GdkWayland") {
         return;
     }
@@ -167,20 +182,22 @@ fn start(win: &gtk::Window, targets: &Rc<Vec<gtk::Widget>>, radius: i32, cell: &
     blur.set_strength(STRENGTH);
     blur.set_corner_radius(radius.max(0) as u32);
     *cell.borrow_mut() = Some(blur);
-    update(win, targets, cell);
+    update(win, targets, pad, cell);
     // the shape follows the panels when the window changes size (dock items, magnification, widgets)
     let (w, t, c) = (win.clone(), targets.clone(), cell.clone());
     surface.connect_layout(move |_, _, _| {
         let (w, t, c) = (w.clone(), t.clone(), c.clone());
-        gtk::glib::idle_add_local_once(move || update(&w, &t, &c));
+        gtk::glib::idle_add_local_once(move || update(&w, &t, pad, &c));
     });
     win.queue_draw();
 }
 
-fn update(win: &gtk::Window, targets: &Rc<Vec<gtk::Widget>>, cell: &Rc<RefCell<Option<ZsingularityBlurV1>>>) {
+fn update(win: &gtk::Widget, targets: &Rc<Vec<gtk::Widget>>, pad: i32, cell: &Rc<RefCell<Option<ZsingularityBlurV1>>>) {
     let Some(g) = glass() else { return };
     let guard = cell.borrow();
     let Some(blur) = guard.as_ref() else { return };
+    // widget coordinates -> surface coordinates (a window or popover with a shadow has its content inset)
+    let (tx, ty) = win.downcast_ref::<gtk::Native>().map(|n| n.surface_transform()).unwrap_or((0.0, 0.0));
     if targets.is_empty() {
         blur.set_region(None);
     } else {
@@ -189,7 +206,9 @@ fn update(win: &gtk::Window, targets: &Rc<Vec<gtk::Widget>>, cell: &Rc<RefCell<O
         for t in targets.iter() {
             if let Some(r) = t.compute_bounds(win) {
                 if r.width() >= 1.0 && r.height() >= 1.0 {
-                    region.add(r.x().floor() as i32, r.y().floor() as i32, r.width().ceil() as i32, r.height().ceil() as i32);
+                    let x = (r.x() as f64 + tx).floor() as i32 - pad;
+                    let y = (r.y() as f64 + ty).floor() as i32 - pad;
+                    region.add(x.max(0), y.max(0), r.width().ceil() as i32 + 2 * pad, r.height().ceil() as i32 + 2 * pad);
                     any = true;
                 }
             }

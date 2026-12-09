@@ -86,22 +86,42 @@ sky = sky * (1 - cm[..., None] * 0.92) + cc * cm[..., None] * 0.92
 img = sky.copy()
 
 # ---------------------------------------------------------------- water
+def bilerp(a, y, x):
+    """Bilinear sample of a (H, W[, C]) array at float positions (no stair-steps, no repeated rows)."""
+    y = np.clip(y, 0, a.shape[0] - 1.001)
+    x = np.clip(x, 0, a.shape[1] - 1.001)
+    y0, x0 = np.floor(y).astype(np.int32), np.floor(x).astype(np.int32)
+    ty, tx = y - y0, x - x0
+    if a.ndim == 3:
+        ty, tx = ty[..., None], tx[..., None]
+    top = a[y0, x0] * (1 - tx) + a[y0, x0 + 1] * tx
+    bot = a[y0 + 1, x0] * (1 - tx) + a[y0 + 1, x0 + 1] * tx
+    return top * (1 - ty) + bot * ty
+
+
 wm = (yy >= hy).astype(np.float32)
 depth = np.clip((yy - hy) / (H - hy), 0, 1)
-rip = fbm(W, H, 0.5 * W, 0.012 * H, 4, 21) - 0.5
-src_y = np.clip(hy - (yy - hy) * 0.55 + rip * H * 0.03 * (0.3 + depth), 0, H - 1).astype(np.int32)
-src_x = np.clip(xx + rip * W * 0.02 * (0.3 + depth), 0, W - 1).astype(np.int32)
-sky_sm = np.asarray(Image.fromarray(np.clip(sky, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5 * W / 1536)), np.float32)
-refl = sky_sm[src_y, src_x]
+# gentle, smooth ripples: mostly sideways, a few pixels up and down; they grow towards the viewer
+rip_x = fbm(W, H, 0.30 * W, 0.020 * H, 4, 21) - 0.5
+rip_y = fbm(W, H, 0.25 * W, 0.030 * H, 3, 23) - 0.5
+ry_off = rip_y * H * 0.010 * (0.15 + depth)
+rx_off = rip_x * W * 0.014 * (0.20 + depth)
+src_y = hy - (yy - hy) * 0.55 + ry_off
+src_x = xx + rx_off
+sky_sm = np.asarray(Image.fromarray(np.clip(sky, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(6 * W / 1536)), np.float32)
+refl = bilerp(sky_sm, src_y, src_x)
 deep = np.array([18, 14, 46], np.float32)
 water_tint = np.array([0.80, 0.40, 0.58], np.float32)   # keeps the water warm-magenta, never olive
 wcol = refl * water_tint * (0.80 - 0.45 * depth[..., None]) + deep * (0.34 + 0.45 * depth[..., None])
-# glitter column under the sun
+# glitter column under the sun: soft horizontal glints, wider and fainter towards the viewer
 gw = 0.020 * W + 0.16 * (yy - hy)
-gl = np.exp(-((xx - sx_) / gw) ** 2) * smooth(yy - hy, -2, 6) * (1 - 0.55 * depth)
-streak = fbm(W, H, 0.20 * W, 0.006 * H, 3, 22)
-gl = gl * (0.35 + 1.1 * np.clip(streak - 0.25, 0, 1))
-wcol = wcol + gl[..., None] * np.array([255, 190, 100], np.float32) * 0.9
+gl = np.exp(-(((xx + rx_off * 1.5) - sx_) / gw) ** 2) * smooth(yy - hy, -2, 8) * (1 - 0.55 * depth)
+streak = fbm(W, H, 0.16 * W, 0.016 * H, 3, 22)
+gl = gl * (0.40 + 0.90 * smooth(streak, 0.25, 0.75))
+wcol = wcol + gl[..., None] * np.array([255, 190, 100], np.float32) * 0.85
+# a whisper of fine horizontal ripple light, denser towards the viewer (looks like water, not noise)
+wave = np.sin((depth ** 0.55) * 210.0 + rip_y * 9.0) * 0.5 + 0.5
+wcol = wcol * (1 + ((wave - 0.5) * 0.10 * (0.25 + depth))[..., None])
 img = img * (1 - wm[..., None]) + wcol * wm[..., None]
 
 
@@ -279,10 +299,8 @@ gl_b = np.asarray(Image.fromarray((bridge_a * 255).astype(np.uint8)).filter(Imag
 img += gl_b[..., None] * np.array([255, 120, 40], np.float32) * 0.22
 
 # bridge reflection (broken, dim) on the water
-refl_m = np.zeros((H, W), np.float32)
-ry = np.clip(hy - (yy - hy) * 0.8, 0, H - 1).astype(np.int32)
-rx = np.clip(xx + rip * W * 0.03, 0, W - 1).astype(np.int32)
-refl_m = bridge_a[ry, rx] * wm * (1 - depth) ** 1.5 * (0.25 + 0.5 * np.clip(streak * 1.8 - 0.4, 0, 1))
+refl_m = bilerp(bridge_a, hy - (yy - hy) * 0.8 + ry_off, xx + rx_off * 1.6) * wm * (1 - depth) ** 1.5 * (0.25 + 0.5 * np.clip(streak * 1.8 - 0.4, 0, 1))
+refl_m = np.asarray(Image.fromarray((np.clip(refl_m, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2 * W / 1536)), np.float32) / 255.0
 img = img * (1 - refl_m[..., None] * 0.6) + np.array([200, 80, 40], np.float32) * refl_m[..., None] * 0.6
 
 # ---------------------------------------------------------------- foreground terrain

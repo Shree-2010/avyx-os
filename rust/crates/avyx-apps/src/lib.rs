@@ -33,6 +33,8 @@ pub fn run(app_id: &str, title: &str, width: i32, height: i32, build: impl Fn(&g
         win.set_titlebar(Some(&header));
         let content = build(&win);
         win.set_child(Some(&content));
+        // AVYX Glass: the header bar and the content are one glass pane (the compositor bends the backdrop along its rim)
+        avyx_ui::glass::attach(win.upcast_ref::<gtk::Window>(), &[header.clone().upcast::<gtk::Widget>(), content.clone()], px(14));
         win.present();
     });
     // our own arguments (file names) are read by the programs themselves; GTK must not parse them

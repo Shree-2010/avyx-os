@@ -22,8 +22,9 @@ button.status:hover { background: rgba(255,255,255,0.12); }
 .pill label { font-size: @12@px; font-weight: 600; }
 
 /* ---------------------------------------------------------------- popovers & menus */
-popover > contents { background: rgba(26,20,40,0.94); color: #f6f1ff; border: 1px solid rgba(255,255,255,0.12);
-    border-radius: @12@px; padding: @6@px; box-shadow: 0 @14@px @40@px rgba(0,0,0,0.55); }
+/* AVYX Glass: a tinted clear pane (no blur); the compositor bends the backdrop along its rim when it can */
+popover > contents { background-color: rgba(24,18,40,0.62); background-image: linear-gradient(rgba(255,255,255,0.20), rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.00) 70%, rgba(255,255,255,0.08)); border: 1px solid rgba(255,255,255,0.34); color: #f6f1ff;
+    border-radius: @12@px; padding: @6@px; box-shadow: inset 0 1px 1px rgba(255,255,255,0.65), inset @1@px @1@px @3@px -@1@px rgba(255,255,255,0.40), inset -@1@px -@1@px @3@px -@1@px rgba(150,200,255,0.35), 0 @14@px @40@px rgba(0,0,0,0.40); }
 popover arrow { background: transparent; }
 button.mi { all: unset; padding: @7@px @12@px; border-radius: @7@px; min-width: @170@px; color: #f6f1ff; }
 button.mi:hover { background: rgba(255,138,31,0.85); color: #1b1020; }
@@ -134,8 +135,8 @@ scale.cc trough { background: rgba(255,255,255,0.16); border-radius: 99px; min-h
 scale.cc highlight { background: #ff8a1f; border-radius: 99px; }
 scale.cc slider { background: #fff; border-radius: 99px; min-width: @18@px; min-height: @18@px; box-shadow: 0 1px 4px rgba(0,0,0,0.5); }
 
-.toast { background: rgba(20,16,30,0.94); color: #f6f1ff; border: 1px solid rgba(255,255,255,0.16); border-radius: 99px;
-    padding: @10@px @22@px; font-size: @14@px; font-weight: 500; box-shadow: 0 @8@px @28@px rgba(0,0,0,0.5); }
+.toast { background-color: rgba(24,18,40,0.60); background-image: linear-gradient(rgba(255,255,255,0.20), rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.00) 70%, rgba(255,255,255,0.08)); border: 1px solid rgba(255,255,255,0.34); color: #f6f1ff; border-radius: 99px;
+    padding: @10@px @22@px; font-size: @14@px; font-weight: 500; box-shadow: inset 0 1px 1px rgba(255,255,255,0.65), inset @1@px @1@px @3@px -@1@px rgba(255,255,255,0.40), inset -@1@px -@1@px @3@px -@1@px rgba(150,200,255,0.35), 0 @8@px @28@px rgba(0,0,0,0.35); }
 
 /* ---------------------------------------------------------------- lock screen */
 window.avyx-lock { background: #000; }
@@ -156,11 +157,11 @@ button.lock-power { all: unset; padding: @7@px @18@px; border-radius: 99px; back
 button.lock-power:hover { background: rgba(255,255,255,0.28); }
 
 /* ---------------------------------------------------------------- generic app chrome */
-window.avyx-app { background: rgb(24,19,38); color: #f6f1ff; border-radius: @14@px;
+window.avyx-app { background: rgba(24,19,38,0.80); color: #f6f1ff; border-radius: @14@px;
     box-shadow: 0 @18@px @52@px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.10); }
-window.avyx-app.dialog { background: rgb(30,24,46); }
+window.avyx-app.dialog { background: rgba(30,24,46,0.86); }
 window.avyx-app label { color: #f6f1ff; }
-.app-header { padding: 0 @14@px; min-height: @50@px; background: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.07);
+.app-header { padding: 0 @14@px; min-height: @50@px; background-color: rgba(255,255,255,0.05); background-image: linear-gradient(rgba(255,255,255,0.16), rgba(255,255,255,0.00) 70%); border-bottom: 1px solid rgba(255,255,255,0.14);
     border-radius: @14@px @14@px 0 0; }
 .app-title { font-size: @15@px; font-weight: 700; }
 windowcontrols { margin-right: @8@px; }
@@ -194,7 +195,7 @@ switch:checked { background: linear-gradient(#ff9a2e, #ff6a10); }
 switch slider { background: #fff; border-radius: 99px; min-width: @20@px; min-height: @20@px; margin: @2@px; box-shadow: 0 1px 3px rgba(0,0,0,0.5); border: none; }
 
 /* ---------------------------------------------------------------- files */
-.files-side { background: rgba(255,255,255,0.035); border-right: 1px solid rgba(255,255,255,0.06); padding: @12@px @10@px; }
+.files-side { background: rgba(255,255,255,0.06); border-right: 1px solid rgba(255,255,255,0.10); padding: @12@px @10@px; }
 .side-head { font-size: @11@px; font-weight: 700; letter-spacing: @1@px; color: rgba(246,241,255,0.62); margin: @10@px @10@px @4@px; }
 button.side { all: unset; padding: @8@px @12@px; border-radius: @9@px; color: #f6f1ff; }
 button.side label { font-size: @14@px; font-weight: 500; }
@@ -213,7 +214,7 @@ list.items row:selected { background: rgba(255,138,31,0.30); }
 .sel-frame { }
 
 /* ---------------------------------------------------------------- settings */
-.set-side { background: rgba(255,255,255,0.035); border-right: 1px solid rgba(255,255,255,0.06); padding: @12@px @10@px; }
+.set-side { background: rgba(255,255,255,0.06); border-right: 1px solid rgba(255,255,255,0.10); padding: @12@px @10@px; }
 .set-title { font-size: @24@px; font-weight: 700; margin-bottom: @8@px; }
 .set-group { background: rgba(255,255,255,0.06); border-radius: @12@px; }
 .set-row { padding: @12@px @16@px; min-height: @26@px; }
@@ -261,19 +262,23 @@ button.dock-item:hover .dock-icon { filter: saturate(1.4) brightness(1.14) drop-
 button.dock-item:active .dock-icon { filter: saturate(1.2) brightness(0.86); }
 .dock-dot { background: #ffb15c; border-radius: 99px; min-width: @6@px; min-height: @6@px; box-shadow: 0 0 @7@px rgba(255,138,31,0.95); }
 .dock-sep { background: rgba(255,255,255,0.32); min-width: 1px; margin: @8@px @6@px; }
-tooltip { background: rgba(20,16,30,0.94); color: #f6f1ff; border-radius: @8@px; }
+tooltip { background: rgba(24,18,40,0.72); color: #f6f1ff; border-radius: @8@px; border: 1px solid rgba(255,255,255,0.22); }
 
 /* ---------------------------------------------------------------- launcher (Rust shell) */
-window.launcher-bg { background: rgba(10,8,20,0.80); }
+window.launcher-bg { background: rgba(10,8,20,0.30); }
+.launcher-panel { background-color: rgba(24,18,40,0.46); background-image: linear-gradient(rgba(255,255,255,0.20), rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.00) 70%, rgba(255,255,255,0.08)); border: 1px solid rgba(255,255,255,0.34); border-radius: @28@px; padding: @26@px @30@px @22@px;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.65), inset @1@px @1@px @3@px -@1@px rgba(255,255,255,0.40), inset -@1@px -@1@px @3@px -@1@px rgba(150,200,255,0.35), 0 @20@px @60@px rgba(0,0,0,0.35); }
 .app-tile { padding: @12@px @10@px; border-radius: @16@px; }
 flowboxchild:hover .app-tile { background: rgba(255,255,255,0.08); }
 flowboxchild:selected { background: rgba(255,138,31,0.22); border-radius: @16@px; outline: none; }
 .tile-name { font-size: @13@px; font-weight: 500; }
-.run-card { background: rgba(26,20,40,0.96); border: 1px solid rgba(255,255,255,0.14); border-radius: @16@px; padding: @18@px; }
+.run-card { background-color: rgba(24,18,40,0.62); background-image: linear-gradient(rgba(255,255,255,0.20), rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.00) 70%, rgba(255,255,255,0.08)); border: 1px solid rgba(255,255,255,0.34); border-radius: @16@px; padding: @18@px; box-shadow: inset 0 1px 1px rgba(255,255,255,0.65), inset @1@px @1@px @3@px -@1@px rgba(255,255,255,0.40), inset -@1@px -@1@px @3@px -@1@px rgba(150,200,255,0.35), 0 @16@px @48@px rgba(0,0,0,0.40); }
 
 /* ---------------------------------------------------------------- lock screen (Rust shell) */
 window.avyx-lock { background: #000; }
-.lock-shade { background: linear-gradient(rgba(8,6,16,0.35), rgba(8,6,16,0.62)); }
+.lock-shade { background: linear-gradient(rgba(8,6,16,0.20), rgba(8,6,16,0.42)); }
+.lock-panel { background-color: rgba(24,18,40,0.40); background-image: linear-gradient(rgba(255,255,255,0.20), rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.00) 70%, rgba(255,255,255,0.08)); border: 1px solid rgba(255,255,255,0.34); border-radius: @28@px; padding: @22@px @38@px @24@px;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.65), inset @1@px @1@px @3@px -@1@px rgba(255,255,255,0.40), inset -@1@px -@1@px @3@px -@1@px rgba(150,200,255,0.35), 0 @16@px @48@px rgba(0,0,0,0.30); }
 .lock-date { font-size: @24@px; font-weight: 500; color: rgba(246,241,255,0.92); }
 .lock-time { font-size: @112@px; font-weight: 200; color: #fff; }
 .lock-notes { font-size: @14@px; color: rgba(246,241,255,0.8); }
@@ -282,7 +287,7 @@ window.avyx-lock { background: #000; }
 passwordentry.lock-entry, .lock-entry { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); border-radius: 99px;
     padding: @8@px @16@px; color: #fff; }
 .lock-msg { font-size: @13@px; color: #ff9a8f; min-height: @18@px; }
-.note-pop { background: rgba(26,20,40,0.94); border: 1px solid rgba(255,255,255,0.12); border-radius: @14@px; }
+.note-pop { background-color: rgba(24,18,40,0.60); background-image: linear-gradient(rgba(255,255,255,0.20), rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.00) 70%, rgba(255,255,255,0.08)); border: 1px solid rgba(255,255,255,0.34); border-radius: @14@px; box-shadow: inset 0 1px 1px rgba(255,255,255,0.65), inset @1@px @1@px @3@px -@1@px rgba(255,255,255,0.40), inset -@1@px -@1@px @3@px -@1@px rgba(150,200,255,0.35), 0 @10@px @30@px rgba(0,0,0,0.35); }
 
 /* ---------------------------------------------------------------- settings */
 .set-page { padding: @10@px @30@px @26@px; }

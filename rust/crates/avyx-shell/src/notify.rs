@@ -65,6 +65,7 @@ impl Notifications {
         let col = gtk::Box::new(gtk::Orientation::Vertical, px(8));
         col.set_size_request(px(340), -1);
         win.set_child(Some(&col));
+        avyx_ui::glass::attach(&win, &[col.clone().upcast::<gtk::Widget>()], px(14));
         let n = Notifications(Rc::new(Inner {
             win,
             col,

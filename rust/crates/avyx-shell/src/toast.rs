@@ -18,6 +18,7 @@ impl Toast {
         let label = gtk::Label::new(None);
         label.add_css_class("toast");
         win.set_child(Some(&label));
+        avyx_ui::glass::attach(&win, &[label.clone().upcast::<gtk::Widget>()], px(99));
         Toast { win, label, gen: Rc::new(Cell::new(0)) }
     }
 

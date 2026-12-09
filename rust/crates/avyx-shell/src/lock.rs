@@ -59,6 +59,7 @@ impl LockScreen {
         overlay.add_overlay(&top);
 
         let bottom = gtk::Box::new(gtk::Orientation::Vertical, px(10));
+        bottom.add_css_class("lock-panel");
         bottom.set_halign(gtk::Align::Center);
         bottom.set_valign(gtk::Align::End);
         bottom.set_margin_bottom(px(110));

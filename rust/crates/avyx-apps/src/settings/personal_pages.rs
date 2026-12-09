@@ -100,6 +100,8 @@ pub fn wallpaper(ctx: &Rc<Ctx>) -> gtk::Widget {
     p.append(&ui::head("Appearance"));
     let c = ui::card();
     c.append(&ui::value_row("Style", "AVYX Dark (the only style in this version)"));
+    let glass_on = settings().lock().unwrap().get_bool("glass", true);
+    c.append(&ui::switch_row("AVYX Glass", "Clear glass panels (dock, menus, launcher, windows) that bend what is behind them along their edge. It needs the graphics driver of a real graphics chip, and a slow computer may run smoother with it off. Takes effect at the next sign-in.", glass_on, |v| set_bool("glass", v)));
     p.append(&c);
 
     p.append(&ui::head("Icons"));
