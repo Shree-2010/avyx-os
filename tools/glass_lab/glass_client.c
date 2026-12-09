@@ -2,7 +2,7 @@
  * glass_client - test client for the AVYX glass lab (CI only, not shipped).
  *
  *   glass_client back                    an ordinary window with a busy pattern (what sits BEHIND the glass)
- *   glass_client glass none|blur|liquid  a translucent layer-shell panel that asks the compositor for a background material
+ *   glass_client glass none|blur|liquid [strength [W H [radius]]]  a translucent layer-shell panel that asks the compositor for a background material
  *
  * The material is requested with the compositor's zsingularity_blur protocol (blur / liquid) so the effect is rendered by the
  * compositor from what is really behind the panel. MIT licence.
@@ -26,9 +26,9 @@ static struct xdg_wm_base *wm;
 static struct zwlr_layer_shell_v1 *lshell;
 static struct zsingularity_blur_manager_v1 *blurmgr;
 static struct wl_surface *surf;
-static int mode_back, blur_mode;           /* 0 none, 2 blur, 3 liquid */
+static int mode_back, blur_mode, blur_strength = 100;  /* mode: 0 none, 2 blur, 3 liquid; strength 1..100 */
 static int W = 640, H = 420, configured;
-#define RADIUS 44
+static int RADIUS = 44;
 
 static struct wl_buffer *make_buffer(int w, int h, void (*paint)(uint32_t *, int, int))
 {
@@ -90,7 +90,7 @@ static void commit_buffer(void)
         struct zsingularity_blur_v1 *fx = zsingularity_blur_manager_v1_get_blur(blurmgr, surf);
         zsingularity_blur_v1_set_mode(fx, blur_mode);
         zsingularity_blur_v1_set_corner_radius(fx, RADIUS);
-        zsingularity_blur_v1_set_strength(fx, 100);
+        zsingularity_blur_v1_set_strength(fx, blur_strength);
         zsingularity_blur_v1_commit(fx);
     }
     wl_surface_damage_buffer(surf, 0, 0, W, H);
@@ -140,6 +140,14 @@ int main(int argc, char **argv)
     if (!mode_back) {
         W = 560; H = 240;
         blur_mode = argc > 2 ? (!strcmp(argv[2], "liquid") ? 3 : !strcmp(argv[2], "blur") ? 2 : 0) : 3;
+        if (argc > 3)
+            blur_strength = atoi(argv[3]);
+        if (argc > 5) {
+            W = atoi(argv[4]);
+            H = atoi(argv[5]);
+        }
+        if (argc > 6)
+            RADIUS = atoi(argv[6]);
     }
     struct wl_display *dpy = wl_display_connect(NULL);
     if (!dpy) { fprintf(stderr, "no wayland display\n"); return 2; }

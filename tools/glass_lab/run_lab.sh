@@ -1,44 +1,53 @@
 #!/usr/bin/env bash
-# Usage: run_lab.sh OUTDIR   (inside the glass-lab CI job; labwc fork + glass_client are already built)
-# Proves, with screenshots and numbers, whether the compositor renders a LIVE material behind a panel:
-#   1. the same panel with no effect / blur / liquid over the same window  -> detail behind it must drop with blur
-#   2. the window behind is moved (compositor MoveTo)                      -> what is seen through the glass must change
+# Usage: run_lab.sh OUTDIR   (inside the glass-lab container; compositor and glass_client are already built)
+# One compositor session per config. In each: the same translucent panel over the same busy window, with no effect
+# and with the effect, so the screenshots can be compared pixel by pixel.
 set -u
 OUT="$(realpath "$1")"; mkdir -p "$OUT"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 export XDG_RUNTIME_DIR="$(mktemp -d)"; chmod 700 "$XDG_RUNTIME_DIR"
-export WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=gles2
-CFG="$(mktemp -d)"; cp "$HERE/rc.xml" "$CFG/rc.xml"
+export WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=gles2 WLR_RENDERER_ALLOW_SOFTWARE=1
+export LIBGL_ALWAYS_SOFTWARE=1
+if ls /dev/dri/renderD* >/dev/null 2>&1; then export WLR_RENDER_DRM_DEVICE="$(ls /dev/dri/renderD* | head -1)"; fi
+echo "render device: ${WLR_RENDER_DRM_DEVICE:-none}"
 
-labwc -C "$CFG" >"$OUT/labwc.log" 2>&1 &
-LPID=$!
-for i in $(seq 1 50); do ls "$XDG_RUNTIME_DIR"/wayland-* >/dev/null 2>&1 && break; sleep 0.2; done
-export WAYLAND_DISPLAY="$(basename "$(ls "$XDG_RUNTIME_DIR"/wayland-* | grep -v lock | head -1)")"
-echo "display: $WAYLAND_DISPLAY"; sleep 1
-shot() { grim "$OUT/$1.png" 2>>"$OUT/grim.log"; echo "shot $1"; }
-key() { wtype "$@" 2>>"$OUT/wtype.log"; }
-
-glass_client back >"$OUT/back.log" 2>&1 &
-BPID=$!
-sleep 2
-shot 00-backdrop-only
-
-for mode in none blur liquid; do
-    glass_client glass $mode >"$OUT/glass-$mode.log" 2>&1 &
-    GPID=$!
-    sleep 2.5
-    shot "10-$mode"
-    if [ "$mode" = liquid ]; then
-        key -M logo -k 2 -m logo          # compositor MoveTo: the window behind the glass jumps away
-        sleep 2
-        shot "11-liquid-after-window-moved"
-        key -M logo -k 1 -m logo          # and back
-        sleep 2
-        shot "12-liquid-window-back"
+session() {   # session NAME RC
+    local name="$1" rc="$2"
+    local cfg; cfg="$(mktemp -d)"
+    cp "$HERE/$rc" "$cfg/rc.xml"; cp "$HERE/avyx-liquid.frag" "$cfg/"
+    rm -f "$XDG_RUNTIME_DIR"/wayland-*
+    labwc -d -C "$cfg" >"$OUT/$name-labwc.log" 2>&1 &
+    LPID=$!
+    for i in $(seq 1 60); do ls "$XDG_RUNTIME_DIR"/wayland-[0-9] >/dev/null 2>&1 && break; sleep 0.2; done
+    export WAYLAND_DISPLAY="$(basename "$(ls "$XDG_RUNTIME_DIR"/wayland-[0-9] 2>/dev/null | head -1)")"
+    echo "[$name] display: ${WAYLAND_DISPLAY:-none}"
+    sleep 1
+    shot() { grim "$OUT/$name-$1.png" 2>>"$OUT/grim.log"; echo "[$name] shot $1"; }
+    glass_client back >"$OUT/$name-back.log" 2>&1 & BPID=$!
+    sleep 2; shot 00-backdrop
+    one() {   # one TAG MODE STRENGTH W H R
+        glass_client glass "$2" "$3" "$4" "$5" "$6" >"$OUT/$name-glass-$1.log" 2>&1 & GPID=$!
+        sleep 2.5; shot "$1"
+        if [ "${7:-}" = move ]; then
+            wtype -M logo -k 2 -m logo 2>>"$OUT/wtype.log"; sleep 2; shot "$1-moved"
+            wtype -M logo -k 1 -m logo 2>>"$OUT/wtype.log"; sleep 2; shot "$1-back"
+        fi
+        kill $GPID 2>/dev/null; sleep 0.6
+    }
+    one panel-none  none   100 560 240 44
+    one dock-none   none   100 640 84 28
+    if [ "$name" = default ]; then
+        one panel-blur   blur   100 560 240 44
+        one panel-liquid liquid 100 560 240 44 move
+    else
+        one panel-liquid liquid 100 560 240 44 move
+        one dock-liquid  liquid 100 640 84 28
     fi
-    kill $GPID 2>/dev/null; sleep 0.5
-done
+    kill $BPID 2>/dev/null; kill $LPID 2>/dev/null; wait 2>/dev/null
+    echo "--- [$name] labwc log (tail)"; grep -E "GL |renderer|liquid|shader|ERROR|blur|effect" "$OUT/$name-labwc.log" | head -20
+}
 
-kill $BPID 2>/dev/null; kill $LPID 2>/dev/null
-echo "--- labwc log (tail)"; tail -15 "$OUT/labwc.log"
+session default rc-default.xml
+session avyx0   rc-avyx0.xml
+session avyx1   rc-avyx1.xml
 python3 "$HERE/measure.py" "$OUT" | tee "$OUT/RESULT.txt"

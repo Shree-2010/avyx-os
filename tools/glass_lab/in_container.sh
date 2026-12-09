@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Runs inside a debian:trixie container (privileged, /dev shared with the host so that a DRM render node is visible).
+# Builds the pinned compositor fork and the test client, then runs the lab. Usage: in_container.sh OUTDIR
+set -eu
+export DEBIAN_FRONTEND=noninteractive
+OUT="$1"; mkdir -p "$OUT"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+LABWC_FORK="${LABWC_FORK:-https://github.com/singularityos-lab/labwc.git}"
+LABWC_REV="${LABWC_REV:-56dbcff215f2af31afb9331e9523e2e2959dbcaa}"
+
+apt-get update -qq
+apt-get install -y -qq --no-install-recommends \
+    git ca-certificates gcc g++ meson ninja-build pkgconf cmake scdoc gettext \
+    libwayland-dev libwayland-bin wayland-protocols libxkbcommon-dev libinput-dev libdrm-dev libgbm-dev \
+    libpixman-1-dev libegl-dev libgles-dev libseat-dev libudev-dev libdisplay-info-dev libliftoff-dev hwdata \
+    libxml2-dev liblzma-dev libglib2.0-dev libcairo2-dev libpango1.0-dev libpng-dev librsvg2-dev \
+    libgl1-mesa-dri libegl1 libegl-mesa0 libgles2 libgbm1 libglx-mesa0 mesa-libgallium \
+    grim wtype python3 python3-pil python3-numpy
+
+echo "render nodes visible in the container:"; ls -l /dev/dri 2>&1 || true
+
+git clone -q "$LABWC_FORK" /tmp/lw
+git -C /tmp/lw checkout -q "$LABWC_REV"
+meson setup /tmp/lw/build /tmp/lw -Dxwayland=disabled -Dman-pages=disabled -Dnls=disabled -Dlabnag=disabled \
+    -Dsystemd-session=disabled --prefix=/usr/local --wrap-mode=default 2>&1 | tail -25
+ninja -C /tmp/lw/build 2>&1 | tail -5
+ninja -C /tmp/lw/build install >/dev/null
+labwc --version
+
+mkdir -p /tmp/cb && cd /tmp/cb
+P=/tmp/lw/protocols
+for x in singularity-blur-unstable-v1 wlr-layer-shell-unstable-v1; do
+    wayland-scanner client-header "$P/$x.xml" "$x-client-protocol.h"
+    wayland-scanner private-code "$P/$x.xml" "$x-protocol.c"
+done
+X=/usr/share/wayland-protocols/stable/xdg-shell/xdg-shell.xml
+wayland-scanner client-header $X xdg-shell-client-protocol.h
+wayland-scanner private-code $X xdg-shell-protocol.c
+gcc -O2 -o /usr/local/bin/glass_client "$HERE/glass_client.c" ./*-protocol.c -I. $(pkg-config --cflags --libs wayland-client) -lm
+
+cd /
+bash "$HERE/run_lab.sh" "$OUT"
