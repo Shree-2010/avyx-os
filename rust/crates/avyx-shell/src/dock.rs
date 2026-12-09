@@ -10,8 +10,8 @@ use std::rc::Rc;
 
 use crate::toplevels::Toplevels;
 
-const BASE: i32 = 52;
-const MAXI: i32 = 74;
+const BASE: i32 = 58;
+const MAXI: i32 = 86;
 
 struct Item {
     id: String,
@@ -206,6 +206,7 @@ impl Dock {
         let col = gtk::Box::new(gtk::Orientation::Vertical, px(2));
         col.set_valign(gtk::Align::End);
         img.set_valign(gtk::Align::End);
+        img.add_css_class("dock-icon");
         col.append(img);
         let dot = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         dot.add_css_class("dock-dot");
