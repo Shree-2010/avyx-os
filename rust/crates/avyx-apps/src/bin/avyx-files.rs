@@ -446,6 +446,40 @@ fn main() -> glib::ExitCode {
         fm.status.add_css_class("status-bar");
         fm.status.set_xalign(0.0);
         let up = button("↑", "tool");
+        let tg = gtk::ToggleButton::with_label("Hidden files");
+        tg.add_css_class("btn");
+        // actions of the menu bar at the top of the screen (the shell calls them over D-Bus)
+        {
+            type Act = fn(&Rc<Fm>);
+            let acts: [(&str, Act); 14] = [
+                ("new-folder", |f| f.new_folder()),
+                ("open", |f| f.open_selected()),
+                ("rename", |f| f.rename()),
+                ("copy", |f| f.copy_sel(false)),
+                ("cut", |f| f.copy_sel(true)),
+                ("paste", |f| f.paste()),
+                ("trash", |f| f.trash()),
+                ("refresh", |f| f.refresh()),
+                ("back", |f| f.history(-1)),
+                ("forward", |f| f.history(1)),
+                ("go-up", |f| f.up()),
+                ("go-home", |f| f.go(home())),
+                ("go-root", |f| f.go(PathBuf::from("/"))),
+                ("find", |f| {
+                    f.search.grab_focus();
+                }),
+            ];
+            for (name, act) in acts {
+                let f = fm.clone();
+                avyx_apps::add_action(win, name, move || act(&f));
+            }
+            for d in ["Desktop", "Documents", "Downloads", "Pictures", "Music", "Videos"] {
+                let f = fm.clone();
+                avyx_apps::add_action(win, &format!("go-{}", d.to_lowercase()), move || f.go(home().join(d)));
+            }
+            let t = tg.clone();
+            avyx_apps::add_action(win, "toggle-hidden", move || t.set_active(!t.is_active()));
+        }
 
         if let Some(h) = header(win) {
             h.pack_start(&fm.back);
@@ -453,8 +487,6 @@ fn main() -> glib::ExitCode {
             h.pack_start(&up);
             let nf = button("New folder", "");
             h.pack_end(&nf);
-            let tg = gtk::ToggleButton::with_label("Hidden files");
-            tg.add_css_class("btn");
             h.pack_end(&tg);
             let f = fm.clone();
             nf.connect_clicked(move |_| f.new_folder());

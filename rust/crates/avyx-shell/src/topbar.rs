@@ -2,13 +2,27 @@
 use avyx_core::config::{self, px};
 use avyx_core::{audio, bluetooth, net, power};
 use avyx_ui::gtk::{self, glib, prelude::*};
+use crate::autohide::{self, AutoHide};
 use avyx_ui::layer::{layer_window, Edge, KeyboardMode, Layer, LayerShell};
-use avyx_ui::widgets::{bg, icon, menu_popover, mi};
+use avyx_ui::widgets::{bg, icon, menu_popover};
+use crate::menus::{self, Items};
+use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
+use std::time::Duration;
 
 pub struct Widgets {
     app_name: gtk::Label,
+    app_btn: gtk::Button,
+    logo_btn: gtk::Button,
+    /// the popover of the application menu; replaced when the application in front changes
+    app_pop: RefCell<Option<gtk::Popover>>,
+    /// the menus after the application menu (they belong to the application in front)
+    dyn_box: gtk::Box,
+    dyn_items: RefCell<Vec<(gtk::Button, gtk::Popover)>>,
+    /// application id the menus were built for
+    app_id: RefCell<String>,
+    gen: Cell<u32>,
     clock: gtk::Label,
     net: gtk::Image,
     vol: gtk::Image,
@@ -22,12 +36,15 @@ pub struct Widgets {
 pub struct TopBar {
     pub win: gtk::Window,
     pub w: Rc<Widgets>,
+    pub hide: AutoHide,
 }
 
 /// Distance from the screen edge to the first/last visible thing in the bar (left logo, right power icon).
 const SIDE_INSET: i32 = 16;
 /// Horizontal padding inside a status button (see `button.status` in avyx.css); the right margin subtracts it so both ends line up.
 const STATUS_PAD: i32 = 9;
+/// Horizontal padding inside a menu button (see `button.menu` in avyx.css).
+const MENU_PAD: i32 = 11;
 /// The wordmark is as tall as the capital letters of the menu text, like a compact menu-bar logo.
 const LOGO_H: i32 = 9;
 
@@ -68,9 +85,9 @@ fn menu_button(text: &str, app: bool) -> gtk::Button {
     b
 }
 
-fn with_menu(text: &str, items: Vec<Option<avyx_ui::widgets::MenuItem>>) -> gtk::Button {
-    let b = menu_button(text, false);
-    let m = menu_popover(&b, items, |c| crate::shell::invoke(c));
+/// A glass menu on a bar button. The button shows the "open" state while the menu is up.
+fn attach_menu(b: &gtk::Button, items: Items) -> gtk::Popover {
+    let m = menu_popover(b, items, |c| crate::shell::invoke(c));
     let b2 = b.clone();
     m.connect_visible_notify(move |p| {
         if p.is_visible() {
@@ -79,14 +96,13 @@ fn with_menu(text: &str, items: Vec<Option<avyx_ui::widgets::MenuItem>>) -> gtk:
             b2.remove_css_class("open");
         }
     });
-    b.connect_clicked(move |_| m.popup());
-    b
+    m
 }
 
 impl TopBar {
     pub fn new(app: &gtk::Application, screen_w: i32) -> Self {
         let win = layer_window(app, "avyx-topbar", Layer::Top, &[Edge::Top, Edge::Left, Edge::Right], 0, KeyboardMode::None);
-        win.auto_exclusive_zone_enable();
+        win.set_exclusive_zone(px(30));
         win.set_default_size(screen_w, px(30));
         let bar = gtk::CenterBox::new();
         bar.add_css_class("topbar");
@@ -94,51 +110,27 @@ impl TopBar {
         win.set_child(Some(&bar));
         avyx_ui::glass::attach(&win, &[], 0);
 
-        // ---- left: wordmark, application name, menus
+        // ---- left: AVYX menu (the logo), application menu, the menus of the application in front
         let left = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         left.set_valign(gtk::Align::Center);
         left.set_halign(gtk::Align::Start);
-        left.set_margin_start(px(SIDE_INSET));
+        left.set_margin_start(px(SIDE_INSET - MENU_PAD));
+        let logo_btn = gtk::Button::new();
+        logo_btn.add_css_class("avx");
+        logo_btn.add_css_class("menu");
+        logo_btn.add_css_class("logo");
         let brand = brand_widget();
         brand.set_valign(gtk::Align::Center);
-        brand.set_margin_end(px(8));
-        left.append(&brand);
+        logo_btn.set_child(Some(&brand));
+        let logo_pop = attach_menu(&logo_btn, menus::avyx_menu());
+        logo_btn.connect_clicked(move |_| logo_pop.popup());
+        left.append(&logo_btn);
         let app_btn = menu_button("Desktop", true);
-        app_btn.connect_clicked(|_| crate::shell::invoke("launcher"));
         let app_name = app_btn.child().and_downcast::<gtk::Label>().unwrap();
+        let app_pop: RefCell<Option<gtk::Popover>> = RefCell::new(None);
         left.append(&app_btn);
-        left.append(&with_menu(
-            "File",
-            vec![
-                mi("Open Home Folder", "path:~", ""),
-                mi("Open Terminal", "open:terminal", ""),
-                mi("Run…", "run", "Super+R"),
-                None,
-                mi("Close Window", "window:close", "Alt+F4"),
-            ],
-        ));
-        left.append(&with_menu(
-            "Go",
-            vec![
-                mi("Home", "path:~", ""),
-                mi("Desktop", "path:~/Desktop", ""),
-                mi("Documents", "path:~/Documents", ""),
-                mi("Downloads", "path:~/Downloads", ""),
-                mi("Pictures", "path:~/Pictures", ""),
-                mi("Music", "path:~/Music", ""),
-                mi("Videos", "path:~/Videos", ""),
-                None,
-                mi("Trash", "path:trash:///", ""),
-            ],
-        ));
-        left.append(&with_menu(
-            "Window",
-            vec![mi("Minimize", "window:minimize", ""), mi("Maximize", "window:maximize", ""), mi("Close", "window:close", "Alt+F4")],
-        ));
-        left.append(&with_menu(
-            "Help",
-            vec![mi("Search Applications", "launcher", "Super"), mi("Keyboard Shortcuts", "shortcuts", ""), None, mi("About AVYX OS", "about", "")],
-        ));
+        let dyn_box = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        left.append(&dyn_box);
         bar.set_start_widget(Some(&left));
 
         // ---- right: status icons, each opens its own panel
@@ -152,7 +144,7 @@ impl TopBar {
             b.add_css_class("avx");
             b.add_css_class("status");
             b.set_child(Some(child));
-            b.connect_clicked(move |_| crate::shell::invoke(&format!("panel:{name}")));
+            b.connect_clicked(move |_| crate::shell::invoke(&if name == "search" { "launcher".to_string() } else { format!("panel:{name}") }));
             buttons.insert(name, b.clone());
             right.append(&b);
             b
@@ -180,6 +172,8 @@ impl TopBar {
         status_btn("volume", vol_i.upcast_ref());
         status_btn("brightness", br_i.upcast_ref());
         status_btn("battery", bat_box.upcast_ref());
+        let search_i = icon("system-search", px(16));
+        status_btn("search", search_i.upcast_ref());
         status_btn("clock", clock.upcast_ref());
         status_btn("notifications", bell_box.upcast_ref());
         let pw = icon("system-shutdown-symbolic", px(16));
@@ -189,7 +183,7 @@ impl TopBar {
         buttons["battery"].set_visible(config::is_test());
         bar.set_end_widget(Some(&right));
 
-        let w = Rc::new(Widgets { app_name, clock, net: net_i, vol: vol_i, bat_icon: bat_i, bat_label, bell, bell_count, buttons });
+        let w = Rc::new(Widgets { app_name, app_btn: app_btn.clone(), logo_btn, app_pop, dyn_box, dyn_items: RefCell::new(Vec::new()), app_id: RefCell::new("\u{0}".into()), gen: Cell::new(0), clock, net: net_i, vol: vol_i, bat_icon: bat_i, bat_label, bell, bell_count, buttons });
         w.tick();
         let w2 = w.clone();
         glib::timeout_add_seconds_local(1, move || {
@@ -202,8 +196,19 @@ impl TopBar {
             glib::ControlFlow::Continue
         });
         w.refresh();
+        w.set_active("", "Desktop");
+        {
+            let w2 = w.clone();
+            app_btn.connect_clicked(move |_| {
+                if let Some(p) = w2.app_pop.borrow().as_ref() {
+                    p.popup();
+                }
+            });
+        }
         win.present();
-        TopBar { win, w }
+        let hide = AutoHide::new(app, &win, Edge::Top, 0, |w| w.height().max(px(30)));
+        hide.set_enabled(autohide::wanted("topbar_autohide"));
+        TopBar { win, w, hide }
     }
 
     pub fn button(&self, name: &str) -> Option<gtk::Button> {
@@ -212,8 +217,66 @@ impl TopBar {
 }
 
 impl Widgets {
-    pub fn set_app_name(&self, name: &str) {
+    /// The application in front changed: show its name and its menus. `app_id` is "" for the bare desktop.
+    pub fn set_active(self: &Rc<Self>, app_id: &str, name: &str) {
+        if *self.app_id.borrow() == app_id && self.app_name.label().as_str() == name {
+            return;
+        }
+        let gen = self.gen.get() + 1;
+        self.gen.set(gen);
+        // a menu that is open now must not vanish under the pointer: wait until it is closed
+        if avyx_ui::glass::popovers_open() {
+            let (me, a, n) = (self.clone(), app_id.to_string(), name.to_string());
+            glib::timeout_add_local_once(Duration::from_millis(400), move || {
+                if me.gen.get() == gen {
+                    me.set_active(&a, &n);
+                }
+            });
+            return;
+        }
+        *self.app_id.borrow_mut() = app_id.to_string();
         self.app_name.set_label(name);
+        if let Some(old) = self.app_pop.borrow_mut().take() {
+            old.unparent();
+        }
+        *self.app_pop.borrow_mut() = Some(attach_menu(&self.app_btn, menus::app_menu(app_id, name)));
+        for (b, p) in self.dyn_items.borrow_mut().drain(..) {
+            p.unparent();
+            self.dyn_box.remove(&b);
+        }
+        for (title, items) in menus::menus_for(app_id) {
+            let b = menu_button(title, false);
+            let p = attach_menu(&b, items);
+            let p2 = p.clone();
+            b.connect_clicked(move |_| p2.popup());
+            self.dyn_box.append(&b);
+            self.dyn_items.borrow_mut().push((b, p));
+        }
+    }
+
+    /// Application id the menus belong to ("" for the desktop).
+    pub fn current_app(&self) -> String {
+        let id = self.app_id.borrow().clone();
+        if id == "\u{0}" {
+            String::new()
+        } else {
+            id
+        }
+    }
+
+    /// Opens a menu of the bar by position (0 = AVYX menu, 1 = application menu, then the application's menus).
+    /// Used by the tests to look at the menus.
+    pub fn open_menu(&self, n: usize) {
+        match n {
+            0 => self.logo_btn.emit_clicked(),
+            1 => self.app_btn.emit_clicked(),
+            _ => {
+                let b = self.dyn_items.borrow().get(n - 2).map(|(b, _)| b.clone());
+                if let Some(b) = b {
+                    b.emit_clicked();
+                }
+            }
+        }
     }
 
     fn tick(&self) {

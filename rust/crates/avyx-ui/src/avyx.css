@@ -309,6 +309,13 @@ passwordentry.lock-entry, .lock-entry { background: rgba(255,255,255,0.14); bord
 window.widgets { background: transparent; }
 .widget-card { background-color: rgba(255,255,255,0.08); background-image: linear-gradient(rgba(255,255,255,0.26), rgba(255,255,255,0.02) 45%, rgba(255,255,255,0.10)); border: 1px solid rgba(255,255,255,0.40); border-radius: @22@px; padding: @16@px @22@px;
     min-width: @250@px; box-shadow: 0 @10@px @28@px rgba(0,0,0,0.28), inset 0 1px 1px rgba(255,255,255,0.85), inset @2@px @2@px @4@px -@2@px rgba(255,255,255,0.55), inset -@2@px -@2@px @4@px -@2@px rgba(150,200,255,0.50), inset 0 -1px 1px rgba(255,255,255,0.30); }
+.widget-tile { min-width: 0; padding: @12@px @14@px; }
+.widget-wide { min-width: 0; padding: @14@px @18@px; }
+.cal-month { font-size: @13@px; font-weight: 700; letter-spacing: 1px; color: #ff9a2e; margin-bottom: @4@px; }
+.cal-head { font-size: @11@px; font-weight: 600; color: rgba(255,255,255,0.55); }
+.cal-day { font-size: @13@px; font-weight: 600; color: #ffffff; min-width: @26@px; min-height: @26@px; }
+.cal-weekend { color: rgba(255,255,255,0.58); }
+.cal-today { background-color: #ff8a1f; background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0)); color: #ffffff; border-radius: 99px; box-shadow: 0 1px 3px rgba(0,0,0,0.35); }
 .widget-time { font-size: @56@px; font-weight: 700; color: #ffffff; text-shadow: 0 @2@px @8@px rgba(0,0,0,0.45); }
 .widget-date { font-size: @14@px; color: rgba(255,255,255,0.80); }
 .widget-caption { font-size: @12@px; font-weight: 600; letter-spacing: 1px; color: rgba(255,255,255,0.68); }
@@ -321,3 +328,46 @@ progressbar.mem progress { background: linear-gradient(90deg, #a78bfa, #7c5cf0);
 .avyx-pill label { font-size: @13@px; font-weight: 600; }
 progressbar.pill-bar trough { min-height: @6@px; background: rgba(255,255,255,0.18); border-radius: 99px; }
 progressbar.pill-bar progress { min-height: @6@px; background: #ffffff; border-radius: 99px; }
+
+/* ---------------------------------------------------------------- AVYX Glass, second pass
+   One recipe for every glass surface: a clear tinted pane, a diagonal sheen, a bright top edge and a rim that catches
+   the light (a thin light line on the lit corner, a cool one opposite). The compositor adds the real refraction
+   along the rim where it can; this layer is what is seen everywhere else. */
+window.avyx-layer > .topbar { background-color: rgba(20,14,36,0.26); background-image: linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.16) 12%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 72%, rgba(255,255,255,0.12) 88%, rgba(255,255,255,0) 100%), linear-gradient(rgba(255,255,255,0.26), rgba(255,255,255,0.03) 38%, rgba(255,255,255,0) 66%, rgba(255,255,255,0.14)); border-bottom: 1px solid rgba(255,255,255,0.42);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.85), inset @2@px @2@px @4@px -@2@px rgba(255,255,255,0.55), inset -@2@px -@2@px @4@px -@2@px rgba(150,200,255,0.50), inset 0 -1px 1px rgba(255,255,255,0.30), 0 @4@px @18@px rgba(0,0,0,0.24); }
+.dock-plate { background-color: rgba(255,255,255,0.08); background-image: linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.16) 12%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 72%, rgba(255,255,255,0.12) 88%, rgba(255,255,255,0) 100%), linear-gradient(rgba(255,255,255,0.26), rgba(255,255,255,0.03) 38%, rgba(255,255,255,0) 66%, rgba(255,255,255,0.14)); }
+popover > contents { background-color: rgba(24,18,40,0.70); background-image: linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.16) 12%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 72%, rgba(255,255,255,0.12) 88%, rgba(255,255,255,0) 100%), linear-gradient(rgba(255,255,255,0.26), rgba(255,255,255,0.03) 38%, rgba(255,255,255,0) 66%, rgba(255,255,255,0.14)); border: 1px solid rgba(255,255,255,0.40); box-shadow: inset 0 1px 1px rgba(255,255,255,0.85), inset @2@px @2@px @4@px -@2@px rgba(255,255,255,0.55), inset -@2@px -@2@px @4@px -@2@px rgba(150,200,255,0.50), inset 0 -1px 1px rgba(255,255,255,0.30), 0 @14@px @40@px rgba(0,0,0,0.40); }
+.widget-card { background-color: rgba(255,255,255,0.08); background-image: linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.16) 12%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 72%, rgba(255,255,255,0.12) 88%, rgba(255,255,255,0) 100%), linear-gradient(rgba(255,255,255,0.26), rgba(255,255,255,0.03) 38%, rgba(255,255,255,0) 66%, rgba(255,255,255,0.14)); }
+.toast, .launcher-panel, .run-card { background-image: linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.16) 12%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 72%, rgba(255,255,255,0.12) 88%, rgba(255,255,255,0) 100%), linear-gradient(rgba(255,255,255,0.26), rgba(255,255,255,0.03) 38%, rgba(255,255,255,0) 66%, rgba(255,255,255,0.14)); }
+.note-card { background-color: rgba(255,255,255,0.07); background-image: linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.16) 12%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 72%, rgba(255,255,255,0.12) 88%, rgba(255,255,255,0) 100%), linear-gradient(rgba(255,255,255,0.26), rgba(255,255,255,0.03) 38%, rgba(255,255,255,0) 66%, rgba(255,255,255,0.14)); border: 1px solid rgba(255,255,255,0.30); border-radius: @16@px; box-shadow: inset 0 1px 1px rgba(255,255,255,0.85), inset @2@px @2@px @4@px -@2@px rgba(255,255,255,0.55), inset -@2@px -@2@px @4@px -@2@px rgba(150,200,255,0.50), inset 0 -1px 1px rgba(255,255,255,0.30); }
+.note-card.note-pop { background-color: rgba(24,18,40,0.62); box-shadow: inset 0 1px 1px rgba(255,255,255,0.85), inset @2@px @2@px @4@px -@2@px rgba(255,255,255,0.55), inset -@2@px -@2@px @4@px -@2@px rgba(150,200,255,0.50), inset 0 -1px 1px rgba(255,255,255,0.30), 0 @10@px @28@px rgba(0,0,0,0.38); }
+
+button.pop-row { border: 1px solid transparent; }
+button.pop-row:hover { background-color: rgba(255,255,255,0.10); background-image: linear-gradient(rgba(255,255,255,0.18), rgba(255,255,255,0.02)); border-color: rgba(255,255,255,0.22); }
+button.pop-link, button.pop-mini { background-color: rgba(255,255,255,0.08); background-image: linear-gradient(rgba(255,255,255,0.30), rgba(255,255,255,0.02) 55%, rgba(255,255,255,0.14)); border: 1px solid rgba(255,255,255,0.30);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.70), 0 @2@px @6@px rgba(0,0,0,0.25); }
+button.pop-link:hover, button.pop-mini:hover { background-color: rgba(255,255,255,0.16); }
+button.pop-mini.primary { background-color: #ff8a1f; background-image: linear-gradient(rgba(255,255,255,0.45), rgba(255,255,255,0.04) 55%, rgba(255,255,255,0.18)); border-color: rgba(255,255,255,0.55); color: #20120a; }
+entry.pop-entry { background-color: rgba(0,0,0,0.20); border: 1px solid rgba(255,255,255,0.22); box-shadow: inset 0 @2@px @4@px rgba(0,0,0,0.40), 0 1px 0 rgba(255,255,255,0.14); }
+
+/* ---- liquid glass sliders: a glass channel, a lit coloured fill, a round glass bead that magnifies what is under it */
+scale { min-height: @30@px; }
+scale trough { min-height: @12@px; border-radius: 99px; background-color: rgba(255,255,255,0.10); background-image: linear-gradient(rgba(0,0,0,0.34), rgba(255,255,255,0.05));
+    border: 1px solid rgba(255,255,255,0.30); box-shadow: inset 0 @2@px @5@px rgba(0,0,0,0.50), inset 0 -1px 1px rgba(255,255,255,0.35), 0 1px 0 rgba(255,255,255,0.16); }
+scale highlight { border-radius: 99px; min-height: @12@px; border: none; background-color: #ff8a1f;
+    background-image: linear-gradient(rgba(255,255,255,0.60), rgba(255,255,255,0.04) 52%, rgba(255,255,255,0.22)), linear-gradient(90deg, #ffae52, #ff6a10);
+    box-shadow: 0 0 @10@px rgba(255,138,31,0.50), inset 0 1px 1px rgba(255,255,255,0.85); }
+scale slider { min-width: @28@px; min-height: @28@px; margin: -@8@px; border-radius: 99px; background-color: rgba(255,255,255,0.20); border: 1px solid rgba(255,255,255,0.80);
+    background-image: radial-gradient(circle at 32% 24%, rgba(255,255,255,0.95), rgba(255,255,255,0.35) 22%, rgba(255,255,255,0.06) 55%, rgba(255,255,255,0) 72%), linear-gradient(rgba(255,255,255,0.42), rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.28));
+    box-shadow: 0 @4@px @10@px rgba(0,0,0,0.42), inset 0 1px 1px rgba(255,255,255,0.95), inset 0 -@3@px @4@px rgba(150,200,255,0.55), inset @2@px 0 @3@px -1px rgba(255,255,255,0.50); }
+scale slider:hover { background-color: rgba(255,255,255,0.30); }
+scale slider:active { background-color: rgba(255,255,255,0.14); box-shadow: 0 @6@px @14@px rgba(0,0,0,0.45), inset 0 1px 1px rgba(255,255,255,0.95), inset 0 -@3@px @4@px rgba(150,200,255,0.65); }
+scale.cc trough { background-color: rgba(255,255,255,0.10); }
+scale.cc highlight { background-color: #ff8a1f; }
+scale.cc slider { background-color: rgba(255,255,255,0.20); box-shadow: 0 @4@px @10@px rgba(0,0,0,0.42), inset 0 1px 1px rgba(255,255,255,0.95), inset 0 -@3@px @4@px rgba(150,200,255,0.55), inset @2@px 0 @3@px -1px rgba(255,255,255,0.50); }
+
+/* ---- switches in the same material */
+switch { background-color: rgba(255,255,255,0.12); background-image: linear-gradient(rgba(0,0,0,0.30), rgba(255,255,255,0.05)); border: 1px solid rgba(255,255,255,0.26); box-shadow: inset 0 @2@px @4@px rgba(0,0,0,0.40); }
+switch:checked { background-color: #ff8a1f; background-image: linear-gradient(rgba(255,255,255,0.50), rgba(255,255,255,0.04) 55%, rgba(255,255,255,0.20)), linear-gradient(90deg, #ffae52, #ff6a10); border-color: rgba(255,255,255,0.45); }
+switch slider { background-color: rgba(255,255,255,0.88); background-image: radial-gradient(circle at 32% 24%, rgba(255,255,255,1), rgba(255,255,255,0.4) 40%, rgba(255,255,255,0) 75%), linear-gradient(rgba(255,255,255,0.5), rgba(210,225,255,0.2));
+    border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 @2@px @5@px rgba(0,0,0,0.45), inset 0 -@2@px @3@px rgba(150,200,255,0.55); }

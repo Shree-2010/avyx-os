@@ -129,9 +129,24 @@ pub fn attach(win: &gtk::Window, targets: &[gtk::Widget], radius: i32) {
 
 /// The same for a popover (menus and the top bar panels): the glass covers the popover's content plus its padding.
 pub fn attach_popover(pop: &gtk::Popover, radius: i32, pad: i32) {
+    track_popover(pop);
     if let Some(child) = pop.child() {
         attach_native(pop.upcast_ref(), &[child], radius, pad);
     }
+}
+
+thread_local! {
+    static OPEN_POPOVERS: std::cell::Cell<i32> = const { std::cell::Cell::new(0) };
+}
+
+/// True while any menu or panel made with `attach_popover` is open. The auto-hiding bars stay up while this is true.
+pub fn popovers_open() -> bool {
+    OPEN_POPOVERS.with(|c| c.get() > 0)
+}
+
+fn track_popover(pop: &gtk::Popover) {
+    pop.connect_map(|_| OPEN_POPOVERS.with(|c| c.set(c.get() + 1)));
+    pop.connect_unmap(|_| OPEN_POPOVERS.with(|c| c.set((c.get() - 1).max(0))));
 }
 
 fn attach_native(win: &gtk::Widget, targets: &[gtk::Widget], radius: i32, pad: i32) {

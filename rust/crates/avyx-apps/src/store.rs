@@ -166,18 +166,36 @@ fn build(win: &gtk::ApplicationWindow) -> gtk::Widget {
         });
     }
 
-    // what is installed, read from dpkg off the interface thread
+    // what is installed, read from dpkg off the interface thread (also the Refresh item of the menu bar)
+    let recheck: Rc<dyn Fn()> = {
+        let (state, status, buttons) = (state.clone(), status.clone(), Rc::new(buttons));
+        Rc::new(move || {
+            let (state, status, buttons) = (state.clone(), status.clone(), buttons.clone());
+            bg(installed_packages, move |have| {
+                for (i, it) in ITEMS.iter().enumerate() {
+                    let on = it.pkgs.iter().all(|p| have.iter().any(|h| h == p));
+                    state[i].set(on);
+                    buttons[i].set_label(if on { "Remove" } else { "Install" });
+                    buttons[i].set_sensitive(true);
+                }
+                let n = ITEMS.iter().enumerate().filter(|(i, _)| state[*i].get()).count();
+                status.set_text(&format!("{} of {} listed applications are installed. Installing needs a network connection.", n, ITEMS.len()));
+            });
+        })
+    };
+    recheck();
+    // actions of the menu bar at the top of the screen (the shell calls them over D-Bus)
     {
-        let (state, status) = (state.clone(), status.clone());
-        bg(installed_packages, move |have| {
-            for (i, it) in ITEMS.iter().enumerate() {
-                let on = it.pkgs.iter().all(|p| have.iter().any(|h| h == p));
-                state[i].set(on);
-                buttons[i].set_label(if on { "Remove" } else { "Install" });
-                buttons[i].set_sensitive(true);
-            }
-            let n = ITEMS.iter().enumerate().filter(|(i, _)| state[*i].get()).count();
-            status.set_text(&format!("{} of {} listed applications are installed. Installing needs a network connection.", n, ITEMS.len()));
+        let r = recheck.clone();
+        crate::add_action(win, "refresh", move || r());
+        let s = search.clone();
+        crate::add_action(win, "find", move || {
+            s.grab_focus();
+        });
+        let s = search.clone();
+        crate::add_action(win, "show-all", move || s.set_text(""));
+        crate::add_action(win, "flathub", || {
+            avyx_core::config::spawn(&["xdg-open", "https://flathub.org"]);
         });
     }
     root.upcast()

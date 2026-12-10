@@ -5,6 +5,7 @@ use avyx_ui::catalog::{self, AppEntry};
 use avyx_ui::gtk::{self, gio, glib, prelude::*};
 use avyx_ui::theme;
 use std::cell::RefCell;
+use std::collections::HashMap;
 use std::rc::Rc;
 
 use crate::desktop::Desktop;
@@ -125,11 +126,22 @@ pub fn start(app: &gtk::Application) {
     let shell = Rc::new(Shell { app: app.clone(), desktop, widgets, topbar, dock, launcher, panels, notes: notes.clone(), lock, toast, pill, runbox, wins: wins.clone() });
     SHELL.with(|s| *s.borrow_mut() = Some(shell.clone()));
 
-    // keep the top bar's application name and the bell in step with the windows and notifications
+    // keep the top bar's application name, its menus and the bell in step with the windows and notifications
     let sh = shell.clone();
-    wins.on_change(move || {
-        let name = sh.wins.active().map(|w| sh.wins.name_of(&w)).unwrap_or_else(|| "Desktop".into());
-        sh.topbar.w.set_app_name(&name);
+    wins.on_change(move || match sh.wins.active() {
+        Some(w) => {
+            let id = if w.app_id.is_empty() { "?" } else { w.app_id.as_str() };
+            sh.topbar.w.set_active(id, &sh.wins.name_of(&w));
+        }
+        None => {
+            // while a menu of the bar is open the window loses the focus: the bar keeps the application as long as it has
+            // a window on the screen
+            let cur = sh.topbar.w.current_app();
+            let alive = !cur.is_empty() && sh.wins.windows().iter().any(|w| w.app_id == cur && !w.min);
+            if !alive {
+                sh.topbar.w.set_active("", "Desktop");
+            }
+        }
     });
     let sh = shell.clone();
     notes.on_change(move || sh.topbar.w.set_notes(sh.notes.history().len(), sh.notes.dnd()));
@@ -236,6 +248,12 @@ impl Shell {
             }
             "settings" => {
                 if let Some(e) = apps::by_id("settings").map(AppEntry::builtin) {
+                    // a Settings window that is open already shows the page through its action (a second start would
+                    // only bring the window forward and ignore the page)
+                    if !arg.is_empty() && self.wins.focus_app(&e.wm_ids()) {
+                        self.call_action("org.avyx.settings", &format!("go-{arg}"));
+                        return;
+                    }
                     let extra: Vec<String> = if arg.is_empty() { vec![] } else { vec![arg.to_string()] };
                     launch_app(&e, &extra);
                 }
@@ -315,6 +333,35 @@ impl Shell {
                 self.panels.toggle(arg);
             }
             "window" => self.window_action(arg),
+            "act" => {
+                let app = self.topbar.w.current_app();
+                self.call_action(&app, arg);
+            }
+            "apphide" | "appquit" => {
+                let app = self.topbar.w.current_app();
+                let ids = vec![app.to_lowercase()];
+                let n = if name == "apphide" {
+                    let ws = self.wins.of_app(&ids);
+                    for w in &ws {
+                        self.wins.minimize(w.id);
+                    }
+                    ws.len()
+                } else if self.wins.close_app(&ids) {
+                    1
+                } else {
+                    0
+                };
+                if n == 0 {
+                    self.toast.show(if name == "apphide" { "There is no application to hide" } else { "There is no application to quit" });
+                }
+            }
+            "menu" => {
+                // menu:<n> opens a menu of the top bar (0 = AVYX menu, 1 = application menu, ...); used by the tests
+                if let Ok(n) = arg.parse::<usize>() {
+                    self.panels.close();
+                    self.topbar.w.open_menu(n);
+                }
+            }
             "reload" => {
                 config::settings().lock().unwrap().reload();
                 self.dock.magnify_enabled(config::settings().lock().unwrap().get_bool("magnify", true));
@@ -323,11 +370,52 @@ impl Shell {
                 self.widgets.apply();
                 avyx_ui::theme::apply_icon_theme();
                 self.dock.rebuild();
+                self.topbar.hide.set_enabled(crate::autohide::wanted("topbar_autohide"));
+                self.dock.hide.set_enabled(crate::autohide::wanted("dock_autohide"));
+            }
+            "reveal" => {
+                // reveal[:seconds] brings the top bar and the dock up and keeps them there (tests, screenshots)
+                let secs = arg.parse().unwrap_or(30);
+                self.topbar.hide.reveal(secs);
+                self.dock.hide.reveal(secs);
+            }
+            "conceal" => {
+                self.topbar.hide.conceal();
+                self.dock.hide.conceal();
             }
             "restart" => self.app.quit(),
             "lockpw" if config::is_test() => self.lock.try_password(arg),
             _ => eprintln!("shell: unknown command {cmd}"),
         }
+    }
+
+    /// Calls an action of an application over the session bus: the application exports its actions (`org.gtk.Actions`)
+    /// on a bus name and an object path made from its application id.
+    fn call_action(&self, app_id: &str, name: &str) {
+        let ok_name = !name.is_empty() && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_');
+        if !ok_name || !gio::dbus_is_name(app_id) {
+            return;
+        }
+        let Some(conn) = self.app.dbus_connection() else { return };
+        let path = format!("/{}", app_id.replace('.', "/").replace('-', "_"));
+        let params = (name.to_string(), Vec::<glib::Variant>::new(), HashMap::<String, glib::Variant>::new()).to_variant();
+        let what = format!("{app_id} {name}");
+        conn.call(
+            Some(app_id),
+            &path,
+            "org.gtk.Actions",
+            "Activate",
+            Some(&params),
+            None,
+            gio::DBusCallFlags::NONE,
+            3000,
+            gio::Cancellable::NONE,
+            move |r| {
+                if let Err(e) = r {
+                    eprintln!("shell: action {what} failed: {e}");
+                }
+            },
+        );
     }
 
     fn runbox_hide(&self) {
