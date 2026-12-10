@@ -44,6 +44,15 @@ pub fn run(app_id: &str, title: &str, width: i32, height: i32, build: impl Fn(&g
     app.run_with_args::<&str>(&[])
 }
 
+/// An action of this application that the menu bar of the shell can call (`avyx-ctl act:<name>`): the application
+/// exports its actions on the session bus under its application id, and the shell activates the one of the active window.
+pub fn add_action(win: &gtk::ApplicationWindow, name: &str, f: impl Fn() + 'static) {
+    let Some(app) = win.application() else { return };
+    let a = gtk::gio::SimpleAction::new(name, None);
+    a.connect_activate(move |_, _| f());
+    app.add_action(&a);
+}
+
 /// Close, minimise and maximise as three 13 px round dots (red, yellow, green) on the left of the header bar.
 fn window_dots(win: &gtk::ApplicationWindow) -> gtk::Box {
     let dots = gtk::Box::new(gtk::Orientation::Horizontal, px(8));

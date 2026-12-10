@@ -124,11 +124,13 @@ pub fn wallpaper(ctx: &Rc<Ctx>) -> gtk::Widget {
 
     p.append(&ui::head("Desktop widgets"));
     let c = ui::card();
-    let (wc, ws) = {
+    let (wc, wcal, wb, ws) = {
         let st = settings().lock().unwrap();
-        (st.get_bool("widget_clock", true), st.get_bool("widget_system", true))
+        (st.get_bool("widget_clock", true), st.get_bool("widget_calendar", true), st.get_bool("widget_battery", true), st.get_bool("widget_system", false))
     };
-    c.append(&ui::switch_row("Clock", "A large clock and the date on the desktop.", wc, |v| set_bool("widget_clock", v)));
+    c.append(&ui::switch_row("Clock", "An analogue clock with the city of your time zone.", wc, |v| set_bool("widget_clock", v)));
+    c.append(&ui::switch_row("Calendar", "The current month with today highlighted.", wcal, |v| set_bool("widget_calendar", v)));
+    c.append(&ui::switch_row("Battery", "Charge level of the battery. Only shown on computers that have one.", wb, |v| set_bool("widget_battery", v)));
     c.append(&ui::switch_row("System", "Processor load, memory in use and how long the computer has been running.", ws, |v| set_bool("widget_system", v)));
     p.append(&c);
     p.upcast()
@@ -148,7 +150,7 @@ pub fn personalization(_ctx: &Rc<Ctx>) -> gtk::Widget {
     b.connect_clicked(|_| {
         {
             let mut s = settings().lock().unwrap();
-            for k in ["wallpaper", "ui_scale", "magnify", "clock24", "lock_at_start", "dnd", "dock_pinned"] {
+            for k in ["wallpaper", "ui_scale", "magnify", "clock24", "lock_at_start", "dnd", "dock_pinned", "dock_autohide", "topbar_autohide", "widget_clock", "widget_calendar", "widget_battery", "widget_system"] {
                 s.remove(k);
             }
         }
@@ -216,11 +218,19 @@ pub fn applications(_ctx: &Rc<Ctx>) -> gtk::Widget {
 }
 
 pub fn dock(_ctx: &Rc<Ctx>) -> gtk::Widget {
-    let p = ui::page("Dock & Taskbar");
+    let p = ui::page("Dock & Menu Bar");
     p.append(&ui::head("Dock"));
     let c = ui::card();
     let on = settings().lock().unwrap().get_bool("magnify", true);
     c.append(&ui::switch_row("Magnify icons under the pointer", "", on, |v| set_bool("magnify", v)));
+    let hide_dock = settings().lock().unwrap().get_bool("dock_autohide", true);
+    c.append(&ui::switch_row("Hide the Dock automatically", "The Dock slides away at the bottom of the screen. Move the pointer to the bottom edge to bring it back.", hide_dock, |v| set_bool("dock_autohide", v)));
+    p.append(&c);
+
+    p.append(&ui::head("Menu bar"));
+    let c = ui::card();
+    let hide_bar = settings().lock().unwrap().get_bool("topbar_autohide", true);
+    c.append(&ui::switch_row("Hide the menu bar automatically", "The menu bar at the top slides away. Move the pointer to the top edge to bring it back. It stays while a menu is open.", hide_bar, |v| set_bool("topbar_autohide", v)));
     p.append(&c);
 
     p.append(&ui::head("Pinned applications"));

@@ -158,7 +158,7 @@ const PAGES: &[(&str, &str, Builder)] = &[
     ("notifications", "Notifications", personal_pages::notifications as Builder),
     ("power", "Power & Battery", system_pages::power as Builder),
     ("apps", "Applications", personal_pages::applications as Builder),
-    ("dock", "Dock & Taskbar", personal_pages::dock as Builder),
+    ("dock", "Dock & Menu Bar", personal_pages::dock as Builder),
     ("datetime", "Date & Time", admin_pages::datetime as Builder),
     ("language", "Language & Region", admin_pages::language as Builder),
     ("users", "Users & Accounts", admin_pages::users as Builder),
@@ -229,6 +229,11 @@ pub fn main() -> glib::ExitCode {
 
         let start = args().first().cloned().filter(|a| PAGES.iter().any(|p| p.0 == a.as_str())).unwrap_or_else(|| "wifi".to_string());
         (*show)(&start);
+        // the menu bar at the top of the screen lists the pages (Go menu) and calls these actions
+        for (id, _, _) in PAGES {
+            let (show, id) = (show.clone(), id.to_string());
+            crate::add_action(win, &format!("go-{id}"), move || (*show)(&id));
+        }
         root.upcast()
     })
 }
