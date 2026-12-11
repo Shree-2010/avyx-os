@@ -371,17 +371,14 @@ impl Shell {
                 self.widgets.apply();
                 avyx_ui::theme::apply_icon_theme();
                 self.dock.rebuild();
-                self.topbar.hide.set_enabled(crate::autohide::wanted("topbar_autohide"));
                 self.dock.hide.set_enabled(crate::autohide::wanted("dock_autohide"));
             }
             "reveal" => {
-                // reveal[:seconds] brings the top bar and the dock up and keeps them there (tests, screenshots)
+                // reveal[:seconds] brings the dock up and keeps it there (tests, screenshots)
                 let secs = arg.parse().unwrap_or(30);
-                self.topbar.hide.reveal(secs);
                 self.dock.hide.reveal(secs);
             }
             "conceal" => {
-                self.topbar.hide.conceal();
                 self.dock.hide.conceal();
             }
             "restart" => self.app.quit(),

@@ -150,7 +150,7 @@ pub fn personalization(_ctx: &Rc<Ctx>) -> gtk::Widget {
     b.connect_clicked(|_| {
         {
             let mut s = settings().lock().unwrap();
-            for k in ["wallpaper", "ui_scale", "magnify", "clock24", "lock_at_start", "dnd", "dock_pinned", "dock_autohide", "topbar_autohide", "widget_clock", "widget_calendar", "widget_battery", "widget_system"] {
+            for k in ["wallpaper", "ui_scale", "magnify", "clock24", "lock_at_start", "dnd", "dock_pinned", "dock_autohide", "widget_clock", "widget_calendar", "widget_battery", "widget_system"] {
                 s.remove(k);
             }
         }
@@ -224,13 +224,7 @@ pub fn dock(_ctx: &Rc<Ctx>) -> gtk::Widget {
     let on = settings().lock().unwrap().get_bool("magnify", true);
     c.append(&ui::switch_row("Magnify icons under the pointer", "", on, |v| set_bool("magnify", v)));
     let hide_dock = settings().lock().unwrap().get_bool("dock_autohide", true);
-    c.append(&ui::switch_row("Hide the Dock automatically", "The Dock slides away at the bottom of the screen. Move the pointer to the bottom edge to bring it back.", hide_dock, |v| set_bool("dock_autohide", v)));
-    p.append(&c);
-
-    p.append(&ui::head("Menu bar"));
-    let c = ui::card();
-    let hide_bar = settings().lock().unwrap().get_bool("topbar_autohide", true);
-    c.append(&ui::switch_row("Hide the menu bar automatically", "The menu bar at the top slides away. Move the pointer to the top edge to bring it back. It stays while a menu is open.", hide_bar, |v| set_bool("topbar_autohide", v)));
+    c.append(&ui::switch_row("Hide the Dock automatically", "The Dock fades away when you are not using it. Move the pointer to the bottom edge of the screen to bring it back. The menu bar at the top always stays.", hide_dock, |v| set_bool("dock_autohide", v)));
     p.append(&c);
 
     p.append(&ui::head("Pinned applications"));

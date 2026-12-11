@@ -60,7 +60,7 @@ session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0)
     export WAYLAND_DISPLAY; WAYLAND_DISPLAY="$(basename "$(ls "$XDG_RUNTIME_DIR"/wayland-[0-9] 2>/dev/null | head -1)")"
     echo "[$tag] display: ${WAYLAND_DISPLAY:-none}; compositor file: $(cat /run/avyx/compositor 2>/dev/null)"
     if [ "$autohide" = 1 ]; then
-        # the first seconds with auto-hide on: the bars are shown once, then they tuck away (evidence for the log)
+        # the first seconds with auto-hide on: the dock is shown once, then it tucks away (evidence for the log)
         for n in 1 2 3 4 5 6; do sleep 2; grim "$OUT/$tag-early-$n.png" 2>>"$OUT/grim.log"; done
         sleep 2
     else
@@ -75,7 +75,7 @@ session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0)
     echo "[$tag] bus: ${DBUS_SESSION_BUS_ADDRESS:-none}"
     ctl() { timeout 10 avyx-ctl "$@" >>"$OUT/$tag-ctl.log" 2>&1 || echo "ctl $* failed" >>"$OUT/$tag-ctl.log"; }
     if [ "$autohide" = 1 ]; then
-        # auto-hide scenario: the bars start out of sight, come back on command and with the pointer, and leave again
+        # auto-hide scenario: the dock starts out of sight, comes back on command and with the pointer, and leaves again; the top bar stays
         cp "$OUT/$tag-desktop.png" "$OUT/$tag-1-hidden.png"
         ctl reveal:6; sleep 2; grim "$OUT/$tag-2-revealed-by-command.png" 2>>"$OUT/grim.log"
         sleep 9; grim "$OUT/$tag-3-hidden-again.png" 2>>"$OUT/grim.log"
@@ -187,8 +187,8 @@ for n in ("launcher", "panel", "notify", "files"):
     Image.fromarray(np.clip(dd * 6, 0, 255).astype(np.uint8)).save(os.path.join(out, "diff-%s.png" % n))
     Image.fromarray(np.concatenate([b, a], axis=1).astype(np.uint8)).save(os.path.join(out, "side-%s.png" % n))
     check("[%s] the glass material changes the picture (rim of the surface)" % n, changed >= 150, "%d pixels differ by more than 6" % changed)
-# auto-hide: where the dock and the left half of the top bar are, the hidden and the shown states must differ clearly,
-# and the bars must be gone again after the pointer left
+# auto-hide (Dock only; the top bar never hides): where the dock is, the hidden and the shown states must differ clearly,
+# the top bar must stay put, and the dock must be gone again after the pointer left
 def part(a, name):
     h, w = a.shape[:2]
     return {"dock": a[int(h * 0.84):h, int(w * 0.2):int(w * 0.8)], "bar": a[0:int(h * 0.04), 0:int(w * 0.45)]}[name]
@@ -202,21 +202,24 @@ else:
     def diff(a, b, region):
         return float(np.abs(part(a, region) - part(b, region)).mean())
     rev = ah("2-revealed-by-command"); again = ah("3-hidden-again")
+    ref = shot("glass", "desktop")
+    if ref is not None:
+        check("auto-hide: the top bar stays visible while the dock is hidden", diff(hid, ref, "bar") < 2.5 and float(part(hid, "bar").std()) > 8.0, "top bar differs from the always-visible one by %.2f, contrast %.1f" % (diff(hid, ref, "bar"), float(part(hid, "bar").std())))
     if rev is not None:
         check("auto-hide: reveal shows the dock", diff(hid, rev, "dock") > 3.0, "dock change %.2f" % diff(hid, rev, "dock"))
-        check("auto-hide: reveal shows the top bar", diff(hid, rev, "bar") > 3.0, "top bar change %.2f" % diff(hid, rev, "bar"))
+        check("auto-hide: the top bar does not move on reveal", diff(hid, rev, "bar") < 2.5, "top bar change %.2f" % diff(hid, rev, "bar"))
     if again is not None:
-        check("auto-hide: both bars hide again by themselves", diff(hid, again, "dock") < 1.5 and diff(hid, again, "bar") < 1.5, "dock %.2f, top bar %.2f" % (diff(hid, again, "dock"), diff(hid, again, "bar")))
+        check("auto-hide: the dock hides again by itself", diff(hid, again, "dock") < 1.5, "dock change %.2f" % diff(hid, again, "dock"))
     d4, d5, d6 = ah("4-dock-by-pointer"), ah("5-bar-by-pointer"), ah("6-after-leaving")
     if d4 is None:
         print("INFO  auto-hide with the real pointer was not tested: %s" % open(os.path.join(out, "autohide-pointer.log"), errors="ignore").read().strip()[:200])
     else:
         check("auto-hide: pointer at the bottom edge brings the dock back", diff(hid, d4, "dock") > 3.0, "dock change %.2f" % diff(hid, d4, "dock"))
         if d5 is not None:
-            check("auto-hide: pointer at the top edge brings the top bar back", diff(hid, d5, "bar") > 3.0, "top bar change %.2f" % diff(hid, d5, "bar"))
-            check("auto-hide: the dock left again after the pointer moved away", diff(hid, d5, "dock") < 1.5, "dock change %.2f" % diff(hid, d5, "dock"))
+            check("auto-hide: the dock left again after the pointer moved to the top", diff(hid, d5, "dock") < 1.5, "dock change %.2f" % diff(hid, d5, "dock"))
+            check("auto-hide: pointer at the top edge changes nothing on the top bar", diff(hid, d5, "bar") < 2.5, "top bar change %.2f" % diff(hid, d5, "bar"))
         if d6 is not None:
-            check("auto-hide: both bars are gone after the pointer left", diff(hid, d6, "dock") < 1.5 and diff(hid, d6, "bar") < 1.5, "dock %.2f, top bar %.2f" % (diff(hid, d6, "dock"), diff(hid, d6, "bar")))
+            check("auto-hide: the dock is gone after the pointer left", diff(hid, d6, "dock") < 1.5, "dock change %.2f" % diff(hid, d6, "dock"))
 # Files: "Show Hidden Files" called over D-Bus must change the window
 fa, fb = shot("glass", "files"), shot("glass", "files-hidden")
 if fa is not None and fb is not None:
