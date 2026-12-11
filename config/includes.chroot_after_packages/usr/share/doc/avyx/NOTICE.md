@@ -8,7 +8,7 @@ AVYX OS is a Debian 13 system with a desktop written in Rust. This file says whe
 | AVYX Aura icon theme (76 icons) | Supplied by the project owner; see `NOTICE-AURA.txt` for the changes made on import | Supplied by the project owner; no separate licence text came with the pack |
 | Default wallpaper "Golden Hour" | Drawn by code (`tools/gen_wallpaper.py` in the repository); no photograph or third-party artwork | MIT |
 | Boot logo and wordmark | Supplied by the project owner | Supplied by the project owner |
-| Papirus icon pack (optional second pack in Settings, not the default) | Debian package `papirus-icon-theme` | GPL-3.0 |
+| Papirus icon pack (not in the image; installed from the AVYX Store on request) | Debian package `papirus-icon-theme` | GPL-3.0 |
 | Inter font | Debian package `fonts-inter` | SIL Open Font License 1.1 |
 | Brave browser | Brave's official apt repository, installed unmodified at build time | Mostly MPL-2.0 with other licences; "Brave" is a trademark of Brave Software, Inc. |
 | AVYX compositor (`/opt/avyx/compositor/bin/labwc`) | labwc fork https://github.com/singularityos-lab/labwc at revision `56dbcff215f2af31afb9331e9523e2e2959dbcaa` (wlroots 0.20, SceneFX, libsfdo and pixman built in statically), built in the image build with one AVYX patch to the bundled SceneFX (`tools/compositor-patches/scenefx-avyx-clear-glass.patch` in the AVYX repository; it makes the glass material skip blurring); exact revisions of everything bundled are in `/usr/share/doc/avyx-compositor/SOURCE.txt` | labwc GPL-2.0-only; wlroots, SceneFX, pixman, libxkbcommon, wayland MIT; libsfdo BSD-2-Clause (licence files in `/usr/share/doc/avyx-compositor/`) |

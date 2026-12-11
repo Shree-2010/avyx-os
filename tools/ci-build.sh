@@ -74,6 +74,16 @@ mkdir -p "$OUT/etc"; printf '%s\n' "$VER" > "$OUT/etc/avyx-version"
 mkdir -p "$OUT/usr/share/doc/avyx"
 ( cd data/icons/AVYX-Aura && find . -type f | sort | xargs sha256sum ) > "$OUT/usr/share/doc/avyx/aura-icons.sha256"
 
+# Bigger squashfs blocks compress better (the compression type and level come from lb config below). live-build calls
+# mksquashfs from PATH, so a small wrapper adds the block size; the calls are logged as evidence.
+cat > /usr/local/bin/mksquashfs <<'WRAP'
+#!/bin/sh
+echo "mksquashfs $* -b 1048576" >> /tmp/mksquashfs-calls.log
+exec /usr/bin/mksquashfs "$@" -b 1048576
+WRAP
+chmod 0755 /usr/local/bin/mksquashfs
+: > /tmp/mksquashfs-calls.log
+
 lb clean --purge || true
 lb config \
   --mode debian \
@@ -113,6 +123,11 @@ if [ "$rc" -ne 0 ]; then
   exit "$rc"
 fi
 
+# where the space went: the biggest packages and folders of the image, and the squashfs calls
+dpkg-query --admindir=chroot/var/lib/dpkg -Wf '${Installed-Size}\t${Package}\n' 2>/dev/null | sort -rn | head -70 > build-logs/package-sizes.txt || true
+( cd chroot && du -xm -d2 usr opt var lib 2>/dev/null | sort -rn | head -45 ) > build-logs/folder-sizes.txt || true
+cp -f /tmp/mksquashfs-calls.log build-logs/mksquashfs-calls.txt 2>/dev/null || true
+ls -l binary/live/filesystem.squashfs 2>/dev/null | tee build-logs/squashfs-size.txt || true
 iso="$(ls -1 ./*.iso | head -n1)"
 final="out/AVYX-OS-${VER}-amd64.iso"
 mv "$iso" "$final"

@@ -119,7 +119,7 @@ pub fn wallpaper(ctx: &Rc<Ctx>) -> gtk::Widget {
             reload_shell();
         }
     });
-    c.append(&ui::row("Icon pack", "AVYX Aura is the default. Papirus (open licence) is installed as a second pack; a pack you own can be copied into the folder .local/share/icons in your home folder and appears here.", Some(d.upcast_ref())));
+    c.append(&ui::row("Icon pack", "AVYX Aura is the default. More packs (Papirus, Breeze) can be installed from the AVYX Store; a pack you own can be copied into the folder .local/share/icons in your home folder and appears here.", Some(d.upcast_ref())));
     p.append(&c);
 
     p.append(&ui::head("Desktop widgets"));

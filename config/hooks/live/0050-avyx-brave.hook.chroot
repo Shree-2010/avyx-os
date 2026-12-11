@@ -10,3 +10,7 @@ apt-get install -y --no-install-recommends brave-browser
 dpkg -s brave-browser | grep -E '^(Package|Version)' > /usr/share/doc/avyx/BRAVE-VERSION.txt || true
 # no automatic repository changes later
 rm -f /etc/cron.daily/brave-browser 2>/dev/null || true
+# Brave ships its interface in about fifty languages (tens of MB); keep English (the image language)
+if [ -d /opt/brave.com/brave/locales ]; then
+  find /opt/brave.com/brave/locales -type f ! -name 'en-US.pak' ! -name 'en-GB.pak' -delete
+fi
