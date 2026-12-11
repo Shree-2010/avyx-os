@@ -59,7 +59,13 @@ session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0)
     for i in $(seq 1 60); do ls "$XDG_RUNTIME_DIR"/wayland-[0-9] >/dev/null 2>&1 && break; sleep 0.5; done
     export WAYLAND_DISPLAY; WAYLAND_DISPLAY="$(basename "$(ls "$XDG_RUNTIME_DIR"/wayland-[0-9] 2>/dev/null | head -1)")"
     echo "[$tag] display: ${WAYLAND_DISPLAY:-none}; compositor file: $(cat /run/avyx/compositor 2>/dev/null)"
-    sleep 14
+    if [ "$autohide" = 1 ]; then
+        # the first seconds with auto-hide on: the bars are shown once, then they tuck away (evidence for the log)
+        for n in 1 2 3 4 5 6; do sleep 2; grim "$OUT/$tag-early-$n.png" 2>>"$OUT/grim.log"; done
+        sleep 2
+    else
+        sleep 14
+    fi
     glass_client back >"$OUT/$tag-back.log" 2>&1 &
     sleep 3
     grim "$OUT/$tag-desktop.png" 2>>"$OUT/grim.log" && echo "[$tag] screenshot taken"
@@ -161,7 +167,9 @@ if g is not None and s is not None:
     topbar_left = d[0:int(h * 0.04), 0:int(w * 0.45)]
     wall = d[int(h * 0.15):int(h * 0.45), 0:int(w * 0.15)]
     check("the dock differs with the glass material", float(dock.mean()) > 1.0, "dock region change %.2f" % dock.mean())
-    check("the top bar differs with the glass material", float(topbar_left.mean()) > 0.5, "top bar change %.2f" % topbar_left.mean())
+    # the bar is a thin dark strip: the compositor only adds the rim at its lower edge, so count changed pixels there
+    topbar_all = d[0:int(h * 0.05), :]
+    check("the top bar differs with the glass material", int((topbar_all > 3).sum()) >= 100, "%d pixels differ by more than 3 (mean %.2f)" % (int((topbar_all > 3).sum()), topbar_left.mean()))
     check("the rest of the screen is unchanged", float(wall.mean()) < 0.5, "wallpaper region change %.2f" % wall.mean())
     Image.fromarray(np.clip(d * 6, 0, 255).astype(np.uint8)).save(os.path.join(out, "shell-diff.png"))
 # the other surfaces: how much of each frame changes with the glass material (everything else in the frame is identical)
