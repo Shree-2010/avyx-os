@@ -59,7 +59,6 @@ fn save_pinned(v: &[String]) {
 impl Dock {
     pub fn new(app: &gtk::Application, tl: Toplevels) -> Self {
         let win = layer_window(app, "avyx-dock", Layer::Top, &[Edge::Bottom], 0, KeyboardMode::None);
-        win.set_margin(Edge::Bottom, px(8));
         let slot = px(MAXI) + px(18);
         let row = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         row.set_height_request(slot);
@@ -75,6 +74,9 @@ impl Dock {
         overlay.set_child(Some(&row));
         overlay.add_overlay(&plate);
         overlay.set_clip_overlay(&plate, false);
+        // the gap under the plate is part of the window (not a layer-shell margin): a pointer resting on the very edge of
+        // the screen is then still "on the Dock" and keeps it up after it was brought back with the edge
+        overlay.set_margin_bottom(px(8));
         win.set_child(Some(&overlay));
         avyx_ui::glass::attach(&win, &[plate.clone().upcast::<gtk::Widget>()], px(24));
         // the dock keeps its place when maximised windows are laid out
