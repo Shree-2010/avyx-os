@@ -119,6 +119,7 @@ impl AutoHide {
     /// Bring the bar up now and keep it up for `secs` seconds (the `reveal` shell command; also used by the tests).
     pub fn reveal(&self, secs: u32) {
         self.0.hold.set(secs * 1000 / TICK_MS as u32);
+        eprintln!("autohide[{}]: reveal {secs} s (enabled {}, shown {})", self.name(), self.0.enabled.get(), self.0.shown.get());
         self.show();
     }
 
@@ -129,6 +130,10 @@ impl AutoHide {
             self.0.inside.set(false);
             self.slide(false);
         }
+    }
+
+    fn name(&self) -> &'static str {
+        if matches!(self.0.edge, Edge::Top) { "top" } else { "bottom" }
     }
 
     pub fn is_shown(&self) -> bool {
@@ -173,10 +178,12 @@ impl AutoHide {
         }
     }
 
-    /// Distance the bar has to move to be completely off the screen.
+    /// Distance the bar slides out. One pixel row stays on the screen on purpose: the compositor only sends frame
+    /// callbacks to surfaces that are visible on an output, and a bar that is entirely off the screen would stop
+    /// redrawing and never come back (the edge strip, which is 2 px high, covers that row).
     fn span(&self) -> i32 {
         let i = &self.0;
-        i.base + i.win.height().max(i.win.default_size().1).max(1) + 4
+        i.base + i.win.height().max(i.win.default_size().1).max(2) - 1
     }
 
     fn slide(&self, show: bool) {
@@ -185,6 +192,7 @@ impl AutoHide {
             return;
         }
         self.stop_anim();
+        eprintln!("autohide[{}]: {} (off {} of {})", self.name(), if show { "show" } else { "hide" }, i.off.get(), self.span());
         i.shown.set(show);
         if show {
             i.strip.set_visible(false);
