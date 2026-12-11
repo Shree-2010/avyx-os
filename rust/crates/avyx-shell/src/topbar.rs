@@ -15,6 +15,7 @@ pub struct Widgets {
     app_name: gtk::Label,
     app_btn: gtk::Button,
     logo_btn: gtk::Button,
+    logo_pop: gtk::Popover,
     /// the popover of the application menu; replaced when the application in front changes
     app_pop: RefCell<Option<gtk::Popover>>,
     /// the menus after the application menu (they belong to the application in front)
@@ -123,7 +124,8 @@ impl TopBar {
         brand.set_valign(gtk::Align::Center);
         logo_btn.set_child(Some(&brand));
         let logo_pop = attach_menu(&logo_btn, menus::avyx_menu());
-        logo_btn.connect_clicked(move |_| logo_pop.popup());
+        let lp = logo_pop.clone();
+        logo_btn.connect_clicked(move |_| lp.popup());
         left.append(&logo_btn);
         let app_btn = menu_button("Desktop", true);
         let app_name = app_btn.child().and_downcast::<gtk::Label>().unwrap();
@@ -183,7 +185,7 @@ impl TopBar {
         buttons["battery"].set_visible(config::is_test());
         bar.set_end_widget(Some(&right));
 
-        let w = Rc::new(Widgets { app_name, app_btn: app_btn.clone(), logo_btn, app_pop, dyn_box, dyn_items: RefCell::new(Vec::new()), app_id: RefCell::new("\u{0}".into()), gen: Cell::new(0), clock, net: net_i, vol: vol_i, bat_icon: bat_i, bat_label, bell, bell_count, buttons });
+        let w = Rc::new(Widgets { app_name, app_btn: app_btn.clone(), logo_btn, logo_pop, app_pop, dyn_box, dyn_items: RefCell::new(Vec::new()), app_id: RefCell::new("\u{0}".into()), gen: Cell::new(0), clock, net: net_i, vol: vol_i, bat_icon: bat_i, bat_label, bell, bell_count, buttons });
         w.tick();
         let w2 = w.clone();
         glib::timeout_add_seconds_local(1, move || {
@@ -261,6 +263,17 @@ impl Widgets {
             String::new()
         } else {
             id
+        }
+    }
+
+    /// Closes every menu of the bar.
+    pub fn close_menus(&self) {
+        self.logo_pop.popdown();
+        if let Some(p) = self.app_pop.borrow().as_ref() {
+            p.popdown();
+        }
+        for (_, p) in self.dyn_items.borrow().iter() {
+            p.popdown();
         }
     }
 
