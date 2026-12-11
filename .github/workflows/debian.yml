@@ -35,6 +35,7 @@ jobs:
       - name: Build ISO (Debian 13 container)
         run: |
           mkdir -p out build-logs
+          for n in 1 2 3 4 5 6; do docker pull debian:trixie && break; echo "docker pull failed ($n), retrying"; sleep 20; done
           docker run --rm --privileged \
             -e AVYX_VERSION="$AVYX_VERSION" -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
             -v "$PWD":/work -w /work debian:trixie bash /work/tools/ci-build.sh
