@@ -371,3 +371,5 @@ switch { background-color: rgba(255,255,255,0.12); background-image: linear-grad
 switch:checked { background-color: #ff8a1f; background-image: linear-gradient(rgba(255,255,255,0.50), rgba(255,255,255,0.04) 55%, rgba(255,255,255,0.20)), linear-gradient(90deg, #ffae52, #ff6a10); border-color: rgba(255,255,255,0.45); }
 switch slider { background-color: rgba(255,255,255,0.88); background-image: radial-gradient(circle at 32% 24%, rgba(255,255,255,1), rgba(255,255,255,0.4) 40%, rgba(255,255,255,0) 75%), linear-gradient(rgba(255,255,255,0.5), rgba(210,225,255,0.2));
     border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 @2@px @5@px rgba(0,0,0,0.45), inset 0 -@2@px @3@px rgba(150,200,255,0.55); }
+
+window.avyx-layer > box.edge-sensor-test { background: rgba(255, 40, 40, 0.9); }

@@ -48,6 +48,12 @@ impl AutoHide {
         let strip = layer_window(app, "avyx-edge", Layer::Top, &[Edge::Bottom, Edge::Left, Edge::Right], -1, KeyboardMode::None);
         let sensor = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         sensor.set_size_request(1, STRIP);
+        sensor.set_hexpand(true);
+        if config::is_test() {
+            // tests: the strip is drawn (a thin red line) so that the screenshots show where it is
+            sensor.add_css_class("edge-sensor-test");
+        }
+        strip.connect_map(|_| eprintln!("autohide: edge strip mapped"));
         strip.set_default_size(1, STRIP);
         strip.set_child(Some(&sensor));
         strip.add_css_class("edge-strip");
