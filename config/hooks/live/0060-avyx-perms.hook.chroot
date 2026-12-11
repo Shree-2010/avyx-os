@@ -14,4 +14,9 @@ ACTION=="add", SUBSYSTEM=="backlight", RUN+="/bin/chgrp video /sys/class/backlig
 EOT
 # keep the image small
 apt-get clean
-rm -rf /var/lib/apt/lists/* /usr/share/doc/*/changelog* /usr/share/man/* 2>/dev/null || true
+rm -rf /var/lib/apt/lists/* /var/cache/apt/*.bin /usr/share/doc/*/changelog* /usr/share/man/* /usr/share/info/* 2>/dev/null || true
+# translations other than English, left over from files that were not installed through dpkg
+find /usr/share/locale -mindepth 1 -maxdepth 1 ! -name 'en*' ! -name locale.alias -exec rm -rf {} + 2>/dev/null || true
+find /usr -name __pycache__ -type d -prune -exec rm -rf {} + 2>/dev/null || true
+# the slim-image rules are for the build only: packages installed later on the running system come complete
+rm -f /etc/dpkg/dpkg.cfg.d/01-avyx-slim

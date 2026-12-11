@@ -1,0 +1,17 @@
+# AVYX OS image build: leave out what a desktop does not need (the files are not installed, so the image is smaller).
+# Licence texts stay (every package keeps /usr/share/doc/<package>/copyright). The last build step removes this file
+# again, so packages that are installed later on the running system come complete.
+path-exclude=/usr/share/locale/*
+path-include=/usr/share/locale/en/*
+path-include=/usr/share/locale/en_GB/*
+path-include=/usr/share/locale/en_US/*
+path-include=/usr/share/locale/locale.alias
+path-exclude=/usr/share/man/*
+path-exclude=/usr/share/info/*
+path-exclude=/usr/share/doc/*
+path-include=/usr/share/doc/*/copyright
+path-exclude=/usr/share/groff/*
+path-exclude=/usr/share/lintian/*
+path-exclude=/usr/share/bug/*
+path-exclude=/usr/share/gtk-doc/*
+path-exclude=/usr/share/help/*
