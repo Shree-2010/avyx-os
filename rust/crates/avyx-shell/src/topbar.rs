@@ -146,7 +146,13 @@ impl TopBar {
             b.add_css_class("avx");
             b.add_css_class("status");
             b.set_child(Some(child));
-            b.connect_clicked(move |_| crate::shell::invoke(&if name == "search" { "launcher".to_string() } else { format!("panel:{name}") }));
+            b.connect_clicked(move |_| {
+                crate::shell::invoke(&match name {
+                    "search" => "launcher".to_string(),
+                    "settings" => "settings:".to_string(),
+                    _ => format!("panel:{name}"),
+                })
+            });
             buttons.insert(name, b.clone());
             right.append(&b);
             b
@@ -176,6 +182,8 @@ impl TopBar {
         status_btn("battery", bat_box.upcast_ref());
         let search_i = icon("system-search", px(16));
         status_btn("search", search_i.upcast_ref());
+        let settings_i = icon("avyx-settings", px(16));
+        status_btn("settings", settings_i.upcast_ref());
         status_btn("clock", clock.upcast_ref());
         status_btn("notifications", bell_box.upcast_ref());
         let pw = icon("system-shutdown-symbolic", px(16));
@@ -319,7 +327,7 @@ impl Widgets {
                     b.set_visible(bt_hw || config::is_test());
                 }
                 if let Some(b) = me.buttons.get("brightness") {
-                    b.set_visible(bright.is_some());
+                    b.set_visible(bright.is_some() || config::is_test());
                 }
                 if let Some(b) = me.buttons.get("battery") {
                     b.set_visible(bat.is_some() || config::is_test());

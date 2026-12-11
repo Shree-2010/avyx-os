@@ -37,7 +37,7 @@ mkdir -p /opt/avyx/compositor && cp -a /tmp/avyx-root/opt/avyx/compositor/. /opt
 python3 - <<'PY'
 p = "/usr/share/avyx/labwc/rc.xml"
 s = open(p).read()
-rule = '<windowRules><windowRule identifier="glasslab-back"><action name="MoveTo" x="250" y="380"/></windowRule></windowRules>\n'
+rule = '<windowRules><windowRule identifier="backdrop"><action name="MoveTo" x="250" y="380"/></windowRule></windowRules>\n'
 open(p, "w").write(s.replace("</labwc_config>", rule + "</labwc_config>"))
 PY
 mkdir -p /run/avyx
