@@ -40,6 +40,7 @@ jobs:
         id: lab
         continue-on-error: true
         run: |
+          for n in 1 2 3 4 5 6; do docker pull debian:trixie && break; echo "docker pull failed ($n), retrying"; sleep 20; done
           docker run --rm --privileged -v /dev:/dev -v "$PWD":/work -w /work debian:trixie \
             bash /work/tools/glass_lab/in_container.sh /work/out 2>&1 | tee out/lab-console.log
 
