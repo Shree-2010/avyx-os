@@ -13,6 +13,7 @@ use std::time::{Duration, Instant};
 pub mod admin_pages;
 pub mod net_pages;
 pub mod personal_pages;
+mod security_pages;
 pub mod system_pages;
 pub mod ui;
 
@@ -163,6 +164,8 @@ const PAGES: &[(&str, &str, Builder)] = &[
     ("language", "Language & Region", admin_pages::language as Builder),
     ("users", "Users & Accounts", admin_pages::users as Builder),
     ("privacy", "Privacy & Security", admin_pages::privacy as Builder),
+    ("firewall", "Firewall", security_pages::firewall as Builder),
+    ("encryption", "Encryption", security_pages::encryption as Builder),
     ("about", "System Information", admin_pages::about as Builder),
 ];
 
