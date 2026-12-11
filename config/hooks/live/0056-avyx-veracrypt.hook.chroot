@@ -1,0 +1,61 @@
+#!/bin/sh
+# VeraCrypt, from the project's own release (Debian has no package for it). The package is checked against the signature
+# the VeraCrypt team publishes next to it, with their key (the key is accepted only when its fingerprint is the one
+# published on veracrypt.io). If anything fails the image is made without VeraCrypt and the reason is written to
+# VERACRYPT-BUILD.txt, which the CI copies into the release notes. Nothing here starts a service.
+export DEBIAN_FRONTEND=noninteractive
+LOG=/usr/share/doc/avyx/VERACRYPT-BUILD.txt
+mkdir -p /usr/share/doc/avyx
+: > "$LOG"
+say() { echo "$*" >> "$LOG"; echo "[veracrypt] $*"; }
+
+VER=1.26.31
+BASE="https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_${VER}"
+DEB="veracrypt-${VER}-Debian-13-amd64.deb"
+FPR=5069A233D55A0EEB174A5FC3821ACD02680D16DE
+W=$(mktemp -d)
+trap 'rm -rf "$W"' EXIT
+
+fail() { say "veracrypt: NOT INSTALLED ($*)"; exit 0; }
+
+GPG_ADDED=0
+if ! command -v gpg >/dev/null 2>&1; then
+    apt-get update -qq >/dev/null 2>&1
+    apt-get install -y --no-install-recommends gnupg >/dev/null 2>&1 || fail "gnupg could not be installed to check the signature"
+    GPG_ADDED=1
+fi
+
+curl -fsSL --retry 4 -o "$W/$DEB" "$BASE/$DEB" || fail "download of $DEB failed"
+curl -fsSL --retry 4 -o "$W/$DEB.sig" "$BASE/$DEB.sig" || fail "download of the signature failed"
+
+GOT=0
+for url in https://amcrypto.jp/VeraCrypt/VeraCrypt_PGP_public_key.asc \
+           "https://keys.openpgp.org/vks/v1/by-fingerprint/$FPR" \
+           https://www.idrix.fr/VeraCrypt/VeraCrypt_PGP_public_key.asc; do
+    curl -fsSL --retry 2 -o "$W/key.asc" "$url" || continue
+    export GNUPGHOME="$W/gnupg"; mkdir -p "$GNUPGHOME"; chmod 700 "$GNUPGHOME"
+    gpg --batch --quiet --import "$W/key.asc" >/dev/null 2>&1 || continue
+    if gpg --batch --with-colons --fingerprint 2>/dev/null | grep -q "^fpr:::::::::$FPR:"; then GOT=1; break; fi
+    rm -rf "$GNUPGHOME"
+done
+[ "$GOT" = 1 ] || fail "no key with the published fingerprint $FPR could be fetched"
+
+OUT=$(gpg --batch --status-fd 1 --verify "$W/$DEB.sig" "$W/$DEB" 2>&1)
+echo "$OUT" | grep -q "^\[GNUPG:\] VALIDSIG $FPR\|^\[GNUPG:\] VALIDSIG .* $FPR$" || fail "the signature of $DEB is not valid for the VeraCrypt key"
+say "signature: valid, made with the key $FPR"
+
+apt-get update -qq >/dev/null 2>&1
+if apt-get install -y --no-install-recommends "$W/$DEB" >"$W/apt.log" 2>&1; then
+    say "veracrypt: $(dpkg-query -W -f='${Version}' veracrypt 2>/dev/null) from $BASE/$DEB"
+    # the fallocate/ext4 tools and dm-crypt are used by VeraCrypt too; make the binary usable only through its own sudo calls
+    say "size_kib: $(dpkg-query -W -f='${Installed-Size}' veracrypt 2>/dev/null)"
+else
+    tail -n 5 "$W/apt.log" | while read -r l; do say "apt: $l"; done
+    apt-get -f install -y >/dev/null 2>&1 || true
+    fail "the package could not be installed"
+fi
+if [ "$GPG_ADDED" = 1 ]; then
+    apt-get purge -y gnupg >/dev/null 2>&1 || true
+    apt-get autoremove -y --purge >/dev/null 2>&1 || true
+fi
+exit 0

@@ -175,6 +175,119 @@ esac
             let _ = sh(&format!("su -s /bin/sh {user} -c \"WINEPREFIX={home}/.avyx-ci-wine64 wineserver -k; WINEPREFIX={home}/.avyx-ci-wine32 wineserver -k\" 2>&1; rm -rf {home}/.avyx-ci-wine64 {home}/.avyx-ci-wine32"));
         }
     }
+    // firewall, encrypted vaults and VeraCrypt: measured by really using them (the release notes list every result).
+    {
+        let (user_name, user_home) = first_user();
+        // -- firewall: a second network namespace is connected to this computer by a virtual cable; what it can reach
+        // from outside is what the firewall lets through
+        let script = r#"#!/bin/sh
+PORT=9999
+LP=""
+cleanup() { [ -n "$LP" ] && kill "$LP" 2>/dev/null; ip netns del avxt 2>/dev/null; ip link del avxt0 2>/dev/null; }
+trap cleanup EXIT
+command -v python3 >/dev/null || { echo "setup=SKIPPED(no python3)"; exit 0; }
+ip netns add avxt 2>/dev/null || { echo "setup=FAIL(netns)"; exit 0; }
+ip link add avxt0 type veth peer name avxt1 || { echo "setup=FAIL(veth)"; exit 0; }
+ip link set avxt1 netns avxt
+ip addr add 10.77.0.1/24 dev avxt0; ip link set avxt0 up
+ip netns exec avxt ip addr add 10.77.0.2/24 dev avxt1
+ip netns exec avxt ip link set avxt1 up
+ip netns exec avxt ip link set lo up
+cat > /tmp/avyx-fw-listener.py <<'PY'
+import socket
+s = socket.socket()
+s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+s.bind(("0.0.0.0", 9999))
+s.listen(8)
+while True:
+    c, _ = s.accept()
+    c.sendall(b"hello\n")
+    c.close()
+PY
+python3 /tmp/avyx-fw-listener.py &
+LP=$!
+sleep 1
+conn() { ip netns exec avxt timeout 4 bash -c 'exec 3<>/dev/tcp/10.77.0.1/9999 && read -t2 -u3 x && [ "$x" = hello ]' >/dev/null 2>&1 && echo open || echo blocked; }
+if command -v ping >/dev/null; then png() { ip netns exec avxt ping -c1 -W2 10.77.0.1 >/dev/null 2>&1 && echo answered || echo ignored; }; else png() { echo no_ping_tool; }; fi
+settle() { sleep 1; }
+R_DEFAULT_TCP=$(conn); R_DEFAULT_PING=$(png)
+avyx-firewall allow tcp $PORT lan >/dev/null 2>&1; settle; R_ALLOW=$(conn)
+avyx-firewall remove tcp $PORT >/dev/null 2>&1; settle; R_REMOVED=$(conn)
+avyx-firewall set stealth off >/dev/null 2>&1; settle; R_STEALTH_OFF=$(png)
+avyx-firewall set stealth on >/dev/null 2>&1; settle; R_STEALTH_ON=$(png)
+avyx-firewall set enabled off >/dev/null 2>&1; settle; R_DISABLED=$(conn)
+avyx-firewall set enabled on >/dev/null 2>&1; settle; R_REENABLED=$(conn)
+rm -f /etc/avyx/firewall.conf; avyx-firewall apply >/dev/null 2>&1
+ok=PASS
+[ "$R_DEFAULT_TCP" = blocked ] && [ "$R_ALLOW" = open ] && [ "$R_REMOVED" = blocked ] && [ "$R_DISABLED" = open ] && [ "$R_REENABLED" = blocked ] || ok=FAIL
+if [ "$R_DEFAULT_PING" != no_ping_tool ]; then
+  [ "$R_DEFAULT_PING" = ignored ] && [ "$R_STEALTH_OFF" = answered ] && [ "$R_STEALTH_ON" = ignored ] || ok=FAIL
+fi
+echo "result=$ok default_tcp=$R_DEFAULT_TCP default_ping=$R_DEFAULT_PING allow_lan_tcp=$R_ALLOW removed_tcp=$R_REMOVED stealth_off_ping=$R_STEALTH_OFF stealth_on_ping=$R_STEALTH_ON firewall_off_tcp=$R_DISABLED firewall_on_again_tcp=$R_REENABLED"
+"#;
+        let _ = fs::write("/tmp/avyx-fw-test.sh", script);
+        m(&format!("fw_status {}", sh("avyx-firewall status 2>&1 | tr '\\n' ' '").trim()));
+        m(&format!(
+            "fw_loaded input_policy_drop={} forward_policy_drop={}",
+            sh("nft list chain inet avyx_filter input 2>&1").contains("policy drop"),
+            sh("nft list chain inet avyx_filter forward 2>&1").contains("policy drop")
+        ));
+        let out = sh("timeout 150 sh /tmp/avyx-fw-test.sh 2>&1 | tail -4");
+        let line = out.lines().rev().find(|l| l.starts_with("result=") || l.starts_with("setup=")).unwrap_or("result=NO_OUTPUT").to_string();
+        m(&format!("fw_netns {line}"));
+        diag("fw_netns", &out);
+        m(&format!("fw_after_test {}", sh("avyx-firewall status 2>&1 | tr '\\n' ' '").trim()));
+
+        // -- vaults: create, open, write as the normal user, close, check the file holds no plain text, wrong password,
+        // open again and read back
+        let script = r#"#!/bin/sh
+U="$1"; H="$2"
+F="$H/Vaults/citest.avyxvault"; PW='correct horse battery staple'
+install -d -o "$U" -m 700 "$H/Vaults"
+c=$(printf '%s\n' "$PW" | timeout 180 avyx-vault create "$F" 32 "$U" 2>&1); [ -f "$F" ] && CREATE=ok || CREATE="FAIL($c)"
+o=$(printf '%s\n' "$PW" | timeout 120 avyx-vault open "$F" "$U" 2>&1); [ "$o" = "$H/Vaults/citest" ] && OPEN=ok || OPEN="FAIL($o)"
+su -s /bin/sh "$U" -c "echo vault-secret-123 > '$H/Vaults/citest/hello.txt'" 2>&1 && WRITE=ok || WRITE=FAIL
+LIST=$(avyx-vault list "$U" | cut -f1 | tr '\n' ',')
+cl=$(avyx-vault close citest "$U" 2>&1); [ "$cl" = ok ] && CLOSE=ok || CLOSE="FAIL($cl)"
+grep -a -c vault-secret-123 "$F" | grep -q '^0$' && PLAIN=none || PLAIN=FOUND
+bad=$(printf '%s\n' 'wrong password' | timeout 120 avyx-vault open "$F" "$U" 2>&1); case "$bad" in *"Wrong password"*) WRONG=rejected;; *) WRONG="ACCEPTED_OR_ERROR($bad)";; esac
+o2=$(printf '%s\n' "$PW" | timeout 120 avyx-vault open "$F" "$U" 2>&1)
+[ "$(cat "$H/Vaults/citest/hello.txt" 2>/dev/null)" = vault-secret-123 ] && REREAD=ok || REREAD="FAIL($o2)"
+avyx-vault close citest "$U" >/dev/null 2>&1
+rm -f "$F"; rmdir "$H/Vaults/citest" 2>/dev/null
+ok=PASS; [ "$CREATE" = ok ] && [ "$OPEN" = ok ] && [ "$WRITE" = ok ] && [ "$CLOSE" = ok ] && [ "$PLAIN" = none ] && [ "$WRONG" = rejected ] && [ "$REREAD" = ok ] || ok=FAIL
+echo "result=$ok create=$CREATE open=$OPEN user_write=$WRITE listed_while_open=[$LIST] close=$CLOSE plaintext_in_file=$PLAIN wrong_password=$WRONG reopen_and_read=$REREAD"
+"#;
+        let _ = fs::write("/tmp/avyx-vault-test.sh", script);
+        let out = sh(&format!("sh /tmp/avyx-vault-test.sh '{user_name}' '{user_home}' 2>&1 | tail -6"));
+        let line = out.lines().rev().find(|l| l.starts_with("result=")).unwrap_or("result=NO_OUTPUT").to_string();
+        m(&format!("enc_vault {line}"));
+        diag("enc_vault", &out);
+        m(&format!("enc_bitlocker cryptsetup=[{}] bitlk_support=[{}]", sh("cryptsetup --version 2>&1").trim(), sh("cryptsetup --help 2>&1 | grep -ci bitlk").trim()));
+
+        // -- VeraCrypt: installed from the signed release; create, mount, write and dismount a small volume
+        let vbuild = fs::read_to_string("/usr/share/doc/avyx/VERACRYPT-BUILD.txt").unwrap_or_default();
+        m(&format!("enc_veracrypt_build {}", vbuild.lines().filter(|l| !l.starts_with("size_kib")).collect::<Vec<_>>().join(" | ")));
+        let vcv = sh("timeout 20 veracrypt --text --version 2>&1 | head -1");
+        m(&format!("enc_veracrypt version=[{}] gui_launcher={}", vcv.trim(), Path::new("/usr/share/applications/veracrypt.desktop").exists()));
+        if !vcv.trim().is_empty() && vcv.contains("VeraCrypt") {
+            let script = r#"#!/bin/sh
+VC=/tmp/avyx-vc-test.vc; MP=/tmp/avyx-vc-mount
+mkdir -p $MP
+c=$(timeout 150 veracrypt --text --create $VC --size 8M --password 'Vera-Test-Pass-1' --volume-type normal --encryption AES --hash sha-512 --filesystem ext4 --pim 0 --keyfiles "" --random-source /dev/urandom --non-interactive 2>&1 </dev/null | tail -3); [ -f $VC ] && CREATE=ok || CREATE="FAIL($c)"
+mo=$(timeout 90 veracrypt --text --mount $VC $MP --password 'Vera-Test-Pass-1' --pim 0 --keyfiles "" --protect-hidden no --non-interactive 2>&1 </dev/null | tail -3)
+echo vera-secret > $MP/t.txt 2>/dev/null && [ "$(cat $MP/t.txt 2>/dev/null)" = vera-secret ] && MOUNT=ok || MOUNT="FAIL($mo)"
+timeout 60 veracrypt --text --dismount $MP --non-interactive >/dev/null 2>&1
+grep -a -c vera-secret $VC | grep -q '^0$' && PLAIN=none || PLAIN=FOUND
+rm -f $VC; rmdir $MP 2>/dev/null
+echo "create=$CREATE mount_write_read=$MOUNT plaintext_in_file=$PLAIN"
+"#;
+            let _ = fs::write("/tmp/avyx-vc-test.sh", script);
+            let out = sh("sh /tmp/avyx-vc-test.sh 2>&1 | tail -4");
+            m(&format!("enc_veracrypt_run {}", out.lines().last().unwrap_or("NO_OUTPUT").trim()));
+            diag("enc_veracrypt_run", &out);
+        }
+    }
     // the AVYX applications, started through the shell like from the dock and left open so the screenshots show them
     {
         let uid = sh(&format!("id -u {user}")).trim().to_string();

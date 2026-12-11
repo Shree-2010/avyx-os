@@ -26,6 +26,14 @@ name = "avyx-browser"
 path = "src/bin/avyx-browser.rs"
 
 [[bin]]
+name = "avyx-vault"
+path = "src/bin/avyx-vault.rs"
+
+[[bin]]
+name = "avyx-firewall"
+path = "src/bin/avyx-firewall.rs"
+
+[[bin]]
 name = "avyx-update"
 path = "src/bin/avyx-update.rs"
 

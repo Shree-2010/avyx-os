@@ -24,10 +24,15 @@ apt-get install -y --no-install-recommends \
 BIN=rust/target/release
 OUT=config/includes.chroot_after_packages
 mkdir -p "$OUT/usr/bin"
-for b in avyx-shell avyx-ctl avyx-install avyx-session avyx-mark avyx-ci avyx-audit avyx-update avyx-browser avyx-wm \
+for b in avyx-shell avyx-ctl avyx-install avyx-session avyx-mark avyx-ci avyx-audit avyx-firewall avyx-vault avyx-update avyx-browser avyx-wm \
          avyx-settings avyx-files avyx-editor avyx-calculator avyx-photos avyx-media avyx-screenshot avyx-installer avyx-monitor avyx-store; do
   [ -x "$BIN/$b" ] && install -m 0755 "$BIN/$b" "$OUT/usr/bin/$b" || echo "note: $b not built yet"
 done
+# the shipped firewall rules are the ones the helper renders for its default settings (so Settings and boot agree)
+if [ -x "$OUT/usr/bin/avyx-firewall" ]; then
+  mkdir -p "$OUT/etc"
+  "$OUT/usr/bin/avyx-firewall" render > "$OUT/etc/nftables.conf" || echo "note: firewall render failed, keeping the static file"
+fi
 # ---------------------------------------------------------------- compositor with the glass material
 # A pinned labwc fork (wlroots + SceneFX) that the session starts on real GPU drivers. It is built here, in the same
 # Debian 13 container as the image; if the build fails the image is made without it and the session keeps using the
@@ -117,6 +122,7 @@ cp -f build-logs/dropped-packages.txt out/ || true
 ls ./*.packages >/dev/null 2>&1 && cp -f ./*.packages out/packages.txt || true
 # what the compatibility hook (Wine 32-bit, Waydroid, Flathub remote) managed to install
 cp chroot/usr/share/doc/avyx/COMPAT-BUILD.txt build-logs/compat-build.txt 2>/dev/null || echo "the compatibility hook did not run" > build-logs/compat-build.txt
+cp chroot/usr/share/doc/avyx/VERACRYPT-BUILD.txt build-logs/veracrypt-build.txt 2>/dev/null || echo "the VeraCrypt hook did not run" > build-logs/veracrypt-build.txt
 # what Python (if any) the image carries: AVYX's own programs are Rust; Python can only arrive as a dependency of the
 # third-party Waydroid package (it is written in Python), never from AVYX code
 chroot_py="$(ls chroot/usr/bin/python3* 2>/dev/null | head -3 | tr '\n' ' ' || true)" || chroot_py=""

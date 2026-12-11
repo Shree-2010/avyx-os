@@ -62,7 +62,7 @@ fn meter(parent: &gtk::Box, name: &str, class: &str) -> (gtk::Label, gtk::Progre
 
 /// The city part of the time zone name ("Asia/Kolkata" -> "Kolkata"), for the caption of the clock.
 fn city() -> String {
-    let id = glib::TimeZone::new_local().identifier().to_string();
+    let id = glib::TimeZone::local().identifier().to_string();
     let name = id.rsplit('/').next().unwrap_or("").replace('_', " ");
     if name.is_empty() || name == "Local" {
         "Local time".into()
