@@ -162,8 +162,8 @@ int main(int argc, char **argv)
         xdg_surface_add_listener(xs, &xs_l, NULL);
         struct xdg_toplevel *tl = xdg_surface_get_toplevel(xs);
         xdg_toplevel_add_listener(tl, &tl_l, NULL);
-        xdg_toplevel_set_app_id(tl, "glasslab-back");
-        xdg_toplevel_set_title(tl, "glasslab-back");
+        xdg_toplevel_set_app_id(tl, "backdrop");
+        xdg_toplevel_set_title(tl, "backdrop");
         wl_surface_commit(surf);
     } else {
         struct zwlr_layer_surface_v1 *ls = zwlr_layer_shell_v1_get_layer_surface(lshell, surf, NULL, ZWLR_LAYER_SHELL_V1_LAYER_OVERLAY, "glasslab");
