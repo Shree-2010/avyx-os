@@ -27,6 +27,7 @@ kmod
 util-linux
 mount
 iproute2
+iputils-ping
 
 # --- firmware and microcode ---
 firmware-linux

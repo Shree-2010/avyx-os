@@ -19,11 +19,11 @@ echo "phase 2 render device: ${WLR_RENDER_DRM_DEVICE:-none} ${MESA_LOADER_DRIVER
 
 apt-get install -y -qq --no-install-recommends cargo rustc pkg-config build-essential \
     libgtk-4-dev libgtk4-layer-shell-dev libglib2.0-dev libcairo2-dev libpango1.0-dev libgdk-pixbuf-2.0-dev libgraphene-1.0-dev \
-    dbus dbus-bin dbus-user-session fonts-inter adwaita-icon-theme librsvg2-common procps >/dev/null 2>&1 || echo "apt install failed"
+    dbus dbus-bin dbus-user-session fonts-inter adwaita-icon-theme librsvg2-common procps wlrctl >/dev/null 2>&1 || echo "apt install failed"
 
-( cd "$REPO/rust" && cargo build --release -p avyx-shell -p avyx-session -p avyx-ctl -p avyx-wm -p avyx-apps --bin avyx-shell --bin avyx-session --bin avyx-ctl --bin avyx-wm --bin avyx-files --bin avyx-store 2>&1 | tail -40 ) | tee "$OUT/shell-cargo.log" | tail -25
+( cd "$REPO/rust" && cargo build --release -p avyx-shell -p avyx-session -p avyx-ctl -p avyx-wm -p avyx-apps --bin avyx-shell --bin avyx-session --bin avyx-ctl --bin avyx-wm --bin avyx-files --bin avyx-store --bin avyx-settings --bin avyx-firewall --bin avyx-vault 2>&1 | tail -40 ) | tee "$OUT/shell-cargo.log" | tail -25
 B="$REPO/rust/target/release"
-for b in avyx-shell avyx-session avyx-ctl avyx-wm avyx-mark avyx-files avyx-store; do
+for b in avyx-shell avyx-session avyx-ctl avyx-wm avyx-mark avyx-files avyx-store avyx-settings avyx-firewall avyx-vault; do
     [ -x "$B/$b" ] && install -m 0755 "$B/$b" /usr/local/bin/$b || echo "missing binary: $b" | tee -a "$OUT/shell-cargo.log"
 done
 [ -x /usr/local/bin/avyx-shell ] || { echo "SHELL FAIL  the shell did not build" | tee "$OUT/SHELL-RESULT.txt"; exit 0; }
@@ -42,14 +42,19 @@ open(p, "w").write(s.replace("</labwc_config>", rule + "</labwc_config>"))
 PY
 mkdir -p /run/avyx
 
-session() {   # session TAG GLASS(1|0)
-    local tag="$1" glass="$2"
+session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0)
+    local tag="$1" glass="$2" autohide="${3:-0}"
     pkill -x labwc 2>/dev/null; pkill -x avyx-shell 2>/dev/null; pkill -x avyx-session 2>/dev/null; pkill -x dbus-daemon 2>/dev/null; pkill -x avyx-files 2>/dev/null; sleep 1
     unset DBUS_SESSION_BUS_ADDRESS   # the previous session's bus must not leak into this one
     rm -f /run/avyx/*
     export XDG_RUNTIME_DIR; XDG_RUNTIME_DIR="$(mktemp -d)"; chmod 700 "$XDG_RUNTIME_DIR"
     export HOME; HOME="$(mktemp -d)"
     export XDG_SESSION_TYPE=wayland GSK_RENDERER=cairo AVYX_GFX_OVERRIDE=full AVYX_GLASS="$glass"
+    # auto-hide is off for the sessions that compare the glass material (the bars must be on screen); the auto-hide
+    # session switches it on. AVYX_TEST shows the Bluetooth/battery buttons and allows the stand-in battery below.
+    if [ "$autohide" = 1 ]; then unset AVYX_NO_AUTOHIDE; else export AVYX_NO_AUTOHIDE=1; fi
+    export AVYX_TEST=1 AVYX_FAKE_BATTERY=73,charging
+    echo hello > "$HOME/visible.txt"; echo hidden > "$HOME/.hidden-test"
     env avyx-session >"$OUT/$tag-session.log" 2>&1 &
     for i in $(seq 1 60); do ls "$XDG_RUNTIME_DIR"/wayland-[0-9] >/dev/null 2>&1 && break; sleep 0.5; done
     export WAYLAND_DISPLAY; WAYLAND_DISPLAY="$(basename "$(ls "$XDG_RUNTIME_DIR"/wayland-[0-9] 2>/dev/null | head -1)")"
@@ -63,15 +68,40 @@ session() {   # session TAG GLASS(1|0)
     DBUS_SESSION_BUS_ADDRESS="$(tr '\0' '\n' < /proc/$(pgrep -x avyx-shell | head -1)/environ 2>/dev/null | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p')"
     echo "[$tag] bus: ${DBUS_SESSION_BUS_ADDRESS:-none}"
     ctl() { timeout 10 avyx-ctl "$@" >>"$OUT/$tag-ctl.log" 2>&1 || echo "ctl $* failed" >>"$OUT/$tag-ctl.log"; }
+    if [ "$autohide" = 1 ]; then
+        # auto-hide scenario: the bars start out of sight, come back on command and with the pointer, and leave again
+        cp "$OUT/$tag-desktop.png" "$OUT/$tag-1-hidden.png"
+        ctl reveal:6; sleep 2; grim "$OUT/$tag-2-revealed-by-command.png" 2>>"$OUT/grim.log"
+        sleep 9; grim "$OUT/$tag-3-hidden-again.png" 2>>"$OUT/grim.log"
+        if command -v wlrctl >/dev/null 2>&1; then
+            wlrctl pointer move 0 3000 >"$OUT/$tag-pointer.log" 2>&1; sleep 2.5; grim "$OUT/$tag-4-dock-by-pointer.png" 2>>"$OUT/grim.log"
+            wlrctl pointer move 0 -3000 >>"$OUT/$tag-pointer.log" 2>&1; sleep 3; grim "$OUT/$tag-5-bar-by-pointer.png" 2>>"$OUT/grim.log"
+            wlrctl pointer move 0 600 >>"$OUT/$tag-pointer.log" 2>&1; sleep 4; grim "$OUT/$tag-6-after-leaving.png" 2>>"$OUT/grim.log"
+        else
+            echo "wlrctl is not available: the pointer part of the test did not run" > "$OUT/$tag-pointer.log"
+        fi
+        cp "$XDG_RUNTIME_DIR/avyx-shell.log" "$OUT/$tag-shell.log" 2>/dev/null
+        pkill -x glass_client 2>/dev/null; pkill -x labwc 2>/dev/null; pkill -x avyx-shell 2>/dev/null; pkill -x avyx-session 2>/dev/null; sleep 1
+        return
+    fi
     ctl launcher; sleep 3; grim "$OUT/$tag-launcher.png" 2>>"$OUT/grim.log"; ctl launcher; sleep 1.5
     ctl panel:wifi; sleep 2.5; grim "$OUT/$tag-panel.png" 2>>"$OUT/grim.log"; ctl launcher; sleep 1; ctl launcher; sleep 1.5
     ctl "notify:Glass test|The notification card is glass too"; sleep 2.5; grim "$OUT/$tag-notify.png" 2>>"$OUT/grim.log"
+    # the AVYX menu, and the sound / brightness / Bluetooth panels with their sliders
+    ctl menu:0; sleep 2; grim "$OUT/$tag-menu-avyx.png" 2>>"$OUT/grim.log"; ctl menu:close; sleep 1
+    ctl panel:volume; sleep 2.5; grim "$OUT/$tag-panel-volume.png" 2>>"$OUT/grim.log"; ctl launcher; sleep 1; ctl launcher; sleep 1.5
+    ctl panel:brightness; sleep 2.5; grim "$OUT/$tag-panel-brightness.png" 2>>"$OUT/grim.log"; ctl launcher; sleep 1; ctl launcher; sleep 1.5
+    ctl panel:bluetooth; sleep 2.5; grim "$OUT/$tag-panel-bluetooth.png" 2>>"$OUT/grim.log"; ctl launcher; sleep 1; ctl launcher; sleep 1.5
+    ctl panel:notifications; sleep 2.5; grim "$OUT/$tag-panel-notifications.png" 2>>"$OUT/grim.log"; ctl launcher; sleep 1; ctl launcher; sleep 1.5
     pkill -x avyx-files 2>/dev/null; sleep 1
     # started directly (its output is kept); a software-GL start of a GTK window takes a while
     GSK_RENDERER=cairo GTK_A11Y=none avyx-files >"$OUT/$tag-files-app.log" 2>&1 &
     sleep 18
     grim "$OUT/$tag-files.png" 2>>"$OUT/grim.log"
     pgrep -x avyx-files >/dev/null && echo "[$tag] avyx-files running" || echo "[$tag] avyx-files NOT running"
+    # the menu bar belongs to the application in front: its Go menu, and "Show Hidden Files" called over D-Bus
+    ctl menu:5; sleep 2; grim "$OUT/$tag-files-menu.png" 2>>"$OUT/grim.log"; ctl menu:close; sleep 1
+    ctl act:toggle-hidden; sleep 3; grim "$OUT/$tag-files-hidden.png" 2>>"$OUT/grim.log"
     # the app's output can be huge (a warning in a loop); keep what shows the cause, never the whole file
     pkill -x avyx-files 2>/dev/null; sleep 1
     fl="$OUT/$tag-files-app.log"
@@ -88,6 +118,15 @@ session() {   # session TAG GLASS(1|0)
     pkill -x avyx-store 2>/dev/null; sleep 1
     echo "[$tag] store log: $(stat -c%s "$OUT/$tag-store-app.log" 2>/dev/null) bytes"
     head -c 4000 "$OUT/$tag-store-app.log" > "$OUT/$tag-store-app.log.head" 2>/dev/null; rm -f "$OUT/$tag-store-app.log"
+    for page in firewall encryption; do
+        pkill -x avyx-settings 2>/dev/null; sleep 1
+        GSK_RENDERER=cairo GTK_A11Y=none avyx-settings "$page" >"$OUT/$tag-settings-$page.log" 2>&1 &
+        sleep 20
+        grim "$OUT/$tag-settings-$page.png" 2>>"$OUT/grim.log"
+        pgrep -x avyx-settings >/dev/null && echo "[$tag] avyx-settings $page running" || echo "[$tag] avyx-settings $page NOT running"
+        head -c 3000 "$OUT/$tag-settings-$page.log" > "$OUT/$tag-settings-$page.log.head"; rm -f "$OUT/$tag-settings-$page.log"
+    done
+    pkill -x avyx-settings 2>/dev/null; sleep 1
     cp "$XDG_RUNTIME_DIR"/*.log "$OUT/" 2>/dev/null
     cp "$XDG_RUNTIME_DIR"/labwc*.log "$OUT/" 2>/dev/null
     for f in "$XDG_RUNTIME_DIR"/labwc-glass.log "$XDG_RUNTIME_DIR"/labwc.log; do [ -f "$f" ] && cp "$f" "$OUT/$tag-$(basename "$f")"; done
@@ -98,6 +137,7 @@ session() {   # session TAG GLASS(1|0)
 }
 session glass 1
 session stock 0
+session autohide 1 1
 
 python3 - "$OUT" <<'PY' | tee "$OUT/SHELL-RESULT.txt"
 import os, sys
@@ -139,6 +179,43 @@ for n in ("launcher", "panel", "notify", "files"):
     Image.fromarray(np.clip(dd * 6, 0, 255).astype(np.uint8)).save(os.path.join(out, "diff-%s.png" % n))
     Image.fromarray(np.concatenate([b, a], axis=1).astype(np.uint8)).save(os.path.join(out, "side-%s.png" % n))
     check("[%s] the glass material changes the picture (rim of the surface)" % n, changed >= 150, "%d pixels differ by more than 6" % changed)
+# auto-hide: where the dock and the left half of the top bar are, the hidden and the shown states must differ clearly,
+# and the bars must be gone again after the pointer left
+def part(a, name):
+    h, w = a.shape[:2]
+    return {"dock": a[int(h * 0.84):h, int(w * 0.2):int(w * 0.8)], "bar": a[0:int(h * 0.04), 0:int(w * 0.45)]}[name]
+def ah(n):
+    p = os.path.join(out, "autohide-%s.png" % n)
+    return np.asarray(Image.open(p).convert("RGB")).astype(np.float32) if os.path.exists(p) else None
+hid = ah("1-hidden")
+if hid is None:
+    check("auto-hide session produced its screenshots", False, "missing")
+else:
+    def diff(a, b, region):
+        return float(np.abs(part(a, region) - part(b, region)).mean())
+    rev = ah("2-revealed-by-command"); again = ah("3-hidden-again")
+    if rev is not None:
+        check("auto-hide: reveal shows the dock", diff(hid, rev, "dock") > 3.0, "dock change %.2f" % diff(hid, rev, "dock"))
+        check("auto-hide: reveal shows the top bar", diff(hid, rev, "bar") > 3.0, "top bar change %.2f" % diff(hid, rev, "bar"))
+    if again is not None:
+        check("auto-hide: both bars hide again by themselves", diff(hid, again, "dock") < 1.5 and diff(hid, again, "bar") < 1.5, "dock %.2f, top bar %.2f" % (diff(hid, again, "dock"), diff(hid, again, "bar")))
+    d4, d5, d6 = ah("4-dock-by-pointer"), ah("5-bar-by-pointer"), ah("6-after-leaving")
+    if d4 is None:
+        print("INFO  auto-hide with the real pointer was not tested: %s" % open(os.path.join(out, "autohide-pointer.log"), errors="ignore").read().strip()[:200])
+    else:
+        check("auto-hide: pointer at the bottom edge brings the dock back", diff(hid, d4, "dock") > 3.0, "dock change %.2f" % diff(hid, d4, "dock"))
+        if d5 is not None:
+            check("auto-hide: pointer at the top edge brings the top bar back", diff(hid, d5, "bar") > 3.0, "top bar change %.2f" % diff(hid, d5, "bar"))
+            check("auto-hide: the dock left again after the pointer moved away", diff(hid, d5, "dock") < 1.5, "dock change %.2f" % diff(hid, d5, "dock"))
+        if d6 is not None:
+            check("auto-hide: both bars are gone after the pointer left", diff(hid, d6, "dock") < 1.5 and diff(hid, d6, "bar") < 1.5, "dock %.2f, top bar %.2f" % (diff(hid, d6, "dock"), diff(hid, d6, "bar")))
+# Files: "Show Hidden Files" called over D-Bus must change the window
+fa, fb = shot("glass", "files"), shot("glass", "files-hidden")
+if fa is not None and fb is not None:
+    ch = int((np.abs(fa - fb).mean(axis=2) > 6).sum())
+    check("menu action over D-Bus (Files: Show Hidden Files) changes the window", ch >= 100, "%d pixels changed" % ch)
+for n in ("menu-avyx", "panel-volume", "panel-brightness", "panel-bluetooth", "panel-notifications", "files-menu", "settings-firewall", "settings-encryption"):
+    print("INFO  screenshot %s: %s" % (n, "present" if shot("glass", n) is not None else "MISSING"))
 def read(n):
     p = os.path.join(out, n)
     return open(p, errors="ignore").read().strip() if os.path.exists(p) else ""

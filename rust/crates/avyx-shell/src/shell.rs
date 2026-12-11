@@ -357,6 +357,7 @@ impl Shell {
             }
             "menu" => {
                 // menu:<n> opens a menu of the top bar (0 = AVYX menu, 1 = application menu, ...); used by the tests
+                self.topbar.w.close_menus();
                 if let Ok(n) = arg.parse::<usize>() {
                     self.panels.close();
                     self.topbar.w.open_menu(n);
