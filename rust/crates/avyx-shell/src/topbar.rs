@@ -2,7 +2,6 @@
 use avyx_core::config::{self, px};
 use avyx_core::{audio, bluetooth, net, power};
 use avyx_ui::gtk::{self, glib, prelude::*};
-use crate::autohide::{self, AutoHide};
 use avyx_ui::layer::{layer_window, Edge, KeyboardMode, Layer, LayerShell};
 use avyx_ui::widgets::{bg, icon, menu_popover};
 use crate::menus::{self, Items};
@@ -37,7 +36,6 @@ pub struct Widgets {
 pub struct TopBar {
     pub win: gtk::Window,
     pub w: Rc<Widgets>,
-    pub hide: AutoHide,
 }
 
 /// Distance from the screen edge to the first/last visible thing in the bar (left logo, right power icon).
@@ -216,9 +214,7 @@ impl TopBar {
             });
         }
         win.present();
-        let hide = AutoHide::new(app, &win, Edge::Top, 0, |w| w.height().max(px(30)));
-        hide.set_enabled(autohide::wanted("topbar_autohide"));
-        TopBar { win, w, hide }
+        TopBar { win, w }
     }
 
     pub fn button(&self, name: &str) -> Option<gtk::Button> {

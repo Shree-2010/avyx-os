@@ -89,7 +89,7 @@ impl Dock {
             magnify: Cell::new(config::settings().lock().unwrap().get_bool("magnify", true) && !profile_basic),
             sig: RefCell::new(String::new()),
         });
-        let hide = AutoHide::new(app, &win, Edge::Bottom, px(8), |_| px(BASE) + px(22) + px(8));
+        let hide = AutoHide::new(app, &win, px(BASE) + px(22) + px(8));
         let dock = Dock { win, hide, inner };
         dock.rebuild();
 
@@ -108,8 +108,8 @@ impl Dock {
         let d = dock.clone();
         motion.connect_leave(move |_| d.magnify_at(None));
         dock.inner.row.add_controller(motion);
-        dock.win.present();
         dock.hide.set_enabled(autohide::wanted("dock_autohide"));
+        dock.win.present();
         dock
     }
 
