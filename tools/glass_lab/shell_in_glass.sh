@@ -80,7 +80,10 @@ session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0)
         ctl reveal:6; sleep 2; grim "$OUT/$tag-2-revealed-by-command.png" 2>>"$OUT/grim.log"
         sleep 9; grim "$OUT/$tag-3-hidden-again.png" 2>>"$OUT/grim.log"
         if command -v wlrctl >/dev/null 2>&1; then
-            wlrctl pointer move 0 3000 >"$OUT/$tag-pointer.log" 2>&1; sleep 2.5; grim "$OUT/$tag-4-dock-by-pointer.png" 2>>"$OUT/grim.log"
+            # to the middle of the bottom edge: first into the top left corner (the position is then known), then down and right
+            wlrctl pointer move -5000 -5000 >"$OUT/$tag-pointer.log" 2>&1; sleep 1
+            grim "$OUT/$tag-3b-pointer-at-corner.png" 2>>"$OUT/grim.log"
+            wlrctl pointer move 640 5000 >>"$OUT/$tag-pointer.log" 2>&1; sleep 2.5; grim "$OUT/$tag-4-dock-by-pointer.png" 2>>"$OUT/grim.log"
             wlrctl pointer move 0 -3000 >>"$OUT/$tag-pointer.log" 2>&1; sleep 3; grim "$OUT/$tag-5-bar-by-pointer.png" 2>>"$OUT/grim.log"
             wlrctl pointer move 0 600 >>"$OUT/$tag-pointer.log" 2>&1; sleep 4; grim "$OUT/$tag-6-after-leaving.png" 2>>"$OUT/grim.log"
         else
