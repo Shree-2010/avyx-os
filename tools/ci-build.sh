@@ -135,6 +135,9 @@ if command -v unsquashfs >/dev/null 2>&1 && [ -f binary/live/filesystem.squashfs
   unsquashfs -lls binary/live/filesystem.squashfs 2>/dev/null | awk '$1 ~ /^-/ { n=split($NF,a,"/"); d=(n>1?a[2]:"")"/"(n>2?a[3]:"")"/"(n>3?a[4]:""); s[d]+=$3 } END { for (k in s) printf "%d\t%s\n", s[k]/1048576, k }' | sort -rn | head -60 > build-logs/squashfs-contents.txt || true
 fi
 cp -f chroot/usr/share/doc/avyx/FIRMWARE-TRIM.txt build-logs/firmware-trim.txt 2>/dev/null || true
+cp -f chroot/usr/share/doc/avyx/WINE-STRIP.txt build-logs/wine-strip.txt 2>/dev/null || true
+# the biggest single files of the image (guides the next round of trimming)
+( cd chroot && find usr opt var lib -xdev -type f -size +12M -printf '%s\t%p\n' 2>/dev/null | sort -rn | head -50 | awk -F'\t' '{ printf "%d MB\t%s\n", $1/1048576, $2 }' ) > build-logs/biggest-files.txt || true
 iso="$(ls -1 ./*.iso | head -n1)"
 final="out/AVYX-OS-${VER}-amd64.iso"
 mv "$iso" "$final"
