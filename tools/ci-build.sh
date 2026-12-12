@@ -78,8 +78,9 @@ mkdir -p "$OUT/usr/share/doc/avyx"
 # mksquashfs from PATH, so a small wrapper adds the block size; the calls are logged as evidence.
 cat > /usr/local/bin/mksquashfs <<'WRAP'
 #!/bin/sh
-echo "mksquashfs $* -b 1048576" >> /tmp/mksquashfs-calls.log
-exec /usr/bin/mksquashfs "$@" -b 1048576
+echo "mksquashfs $* -b 1048576 -wildcards -e (apt lists and caches)" >> /tmp/mksquashfs-calls.log
+# (package indices and download caches have no use on the running system)
+exec /usr/bin/mksquashfs "$@" -b 1048576 -wildcards -e 'var/lib/apt/lists/*' 'var/cache/apt/*.bin' 'var/cache/apt/archives/*.deb'
 WRAP
 chmod 0755 /usr/local/bin/mksquashfs
 : > /tmp/mksquashfs-calls.log
@@ -103,6 +104,7 @@ lb config \
   --iso-application "AVYX OS" \
   --iso-publisher "AVYX; https://github.com/Shree-2010/avyx-os" \
   --iso-volume "AVYX_OS" \
+  --firmware-chroot false --firmware-binary false \
   --chroot-squashfs-compression-type zstd \
   --chroot-squashfs-compression-level 19 \
   --bootappend-live "boot=live components quiet splash noeject username=avyx hostname=avyx locales=en_US.UTF-8 timezone=Asia/Kolkata keyboard-layouts=us plymouth.ignore-serial-consoles console=ttyS0,115200 console=tty0 slab_nomerge init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off lockdown=integrity"
@@ -128,6 +130,11 @@ dpkg-query --admindir=chroot/var/lib/dpkg -Wf '${Installed-Size}\t${Package}\n' 
 ( cd chroot && du -xm -d2 usr opt var lib 2>/dev/null | sort -rn | head -45 ) > build-logs/folder-sizes.txt || true
 cp -f /tmp/mksquashfs-calls.log build-logs/mksquashfs-calls.txt 2>/dev/null || true
 ls -l binary/live/filesystem.squashfs 2>/dev/null | tee build-logs/squashfs-size.txt || true
+# what the compressed image really holds (sizes before compression), by folder
+if command -v unsquashfs >/dev/null 2>&1 && [ -f binary/live/filesystem.squashfs ]; then
+  unsquashfs -lls binary/live/filesystem.squashfs 2>/dev/null | awk '$1 ~ /^-/ { n=split($NF,a,"/"); d=(n>1?a[2]:"")"/"(n>2?a[3]:"")"/"(n>3?a[4]:""); s[d]+=$3 } END { for (k in s) printf "%d\t%s\n", s[k]/1048576, k }' | sort -rn | head -60 > build-logs/squashfs-contents.txt || true
+fi
+cp -f chroot/usr/share/doc/avyx/FIRMWARE-TRIM.txt build-logs/firmware-trim.txt 2>/dev/null || true
 iso="$(ls -1 ./*.iso | head -n1)"
 final="out/AVYX-OS-${VER}-amd64.iso"
 mv "$iso" "$final"

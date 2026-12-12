@@ -1,0 +1,33 @@
+#!/bin/sh
+# Keep the image small: firmware packages for hardware that old Intel laptops do not have (server network cards,
+# AMD/NVIDIA GPUs, ARM SoCs, TV tuners, telephony cards ...) are removed again here. live-build installs the full
+# "firmware-linux" bundle on its own; the packages that are kept were chosen in config/package-lists/avyx.list.chroot.
+# Runs before the initramfs is rebuilt (0020), so the initramfs does not carry the removed firmware either.
+export DEBIAN_FRONTEND=noninteractive
+LOG=/usr/share/doc/avyx/FIRMWARE-TRIM.txt
+mkdir -p /usr/share/doc/avyx
+before=$(du -sm /usr/lib/firmware 2>/dev/null | cut -f1)
+{
+  echo "firmware folder before: ${before} MB"
+  for p in firmware-linux firmware-linux-nonfree firmware-amd-graphics firmware-nvidia-graphics \
+           firmware-nvidia-tesla-535-gsp firmware-netronome firmware-marvell-prestera firmware-bnx2 firmware-bnx2x \
+           firmware-cavium firmware-myricom firmware-netxen firmware-qlogic firmware-ivtv firmware-siano firmware-ast \
+           firmware-cirrus firmware-libertas firmware-mediatek firmware-ipw2x00 firmware-zd1211 firmware-carl9170 \
+           atmel-firmware dahdi-firmware-nonfree firmware-b43-installer firmware-b43legacy-installer; do
+    if dpkg -s "$p" >/dev/null 2>&1; then
+      if apt-get -y purge "$p" >/dev/null 2>&1; then echo "purged $p"; else echo "COULD NOT purge $p"; fi
+    fi
+  done
+  # Wi-Fi 6/6E/7 chips of 2020 and later (not in old laptops); the older Atheros chips stay
+  for d in ath11k ath12k; do
+    [ -d "/usr/lib/firmware/$d" ] && rm -rf "/usr/lib/firmware/$d" && echo "removed /usr/lib/firmware/$d"
+  done
+  after=$(du -sm /usr/lib/firmware 2>/dev/null | cut -f1)
+  echo "firmware folder after: ${after} MB"
+  echo "what is left:"
+  du -sm /usr/lib/firmware/* 2>/dev/null | sort -rn | head -25
+  echo "firmware packages left:"
+  dpkg -l 'firmware-*' 2>/dev/null | awk '/^ii/ {print $2, $3}'
+} > "$LOG" 2>&1
+cat "$LOG"
+exit 0
