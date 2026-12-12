@@ -46,7 +46,7 @@ impl Pill {
         // resting state: magnifier, "Search or Ask", microphone
         let idle = gtk::Box::new(gtk::Orientation::Horizontal, px(8));
         idle.add_css_class("pill-idle");
-        let find = icon("system-search", px(14));
+        let find = icon("system-search-symbolic", px(14));
         find.add_css_class("pill-find");
         let hint = gtk::Label::new(Some("Search or Ask"));
         hint.set_xalign(0.0);
