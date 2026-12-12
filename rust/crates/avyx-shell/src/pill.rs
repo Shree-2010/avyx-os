@@ -1,4 +1,9 @@
-//! The AVYX Pill: a small dark capsule at the top centre that confirms quick actions (volume, brightness) and fades away.
+//! The AVYX Pill: a glass capsule at the top centre, just under the menu bar.
+//!
+//! At rest it reads "Search or Ask": a click opens the launcher, where applications are searched, sums are worked
+//! out and commands are run. The small microphone button switches the microphone on and off (the system has no voice
+//! assistant). For a moment after a quick action (volume, brightness, microphone) the capsule shows that action and
+//! then goes back to its resting state.
 use crate::toast::MarginExt;
 use avyx_core::config::px;
 use avyx_ui::gtk::{self, glib, prelude::*};
@@ -11,29 +16,92 @@ use std::rc::Rc;
 pub struct Pill {
     win: gtk::Window,
     root: gtk::Box,
+    stack: gtk::Stack,
     icon: gtk::Image,
     text: gtk::Label,
     bar: gtk::ProgressBar,
+    mic: gtk::Button,
     gen: Rc<Cell<u32>>,
+}
+
+/// Whether the resting capsule is wanted (Settings, Dock & Menu Bar). On by default.
+pub fn wanted() -> bool {
+    std::env::var("AVYX_NO_PILL").is_err() && avyx_core::config::settings().lock().map(|s| s.get_bool("ask_pill", true)).unwrap_or(true)
 }
 
 impl Pill {
     pub fn new(app: &gtk::Application) -> Self {
-        let win = layer_window(app, "avyx-pill", Layer::Overlay, &[Edge::Top], 0, KeyboardMode::None);
+        let win = layer_window(app, "avyx-pill", Layer::Top, &[Edge::Top], 0, KeyboardMode::None);
         win.set_margin_top_compat(px(6));
-        let root = gtk::Box::new(gtk::Orientation::Horizontal, px(10));
+        let root = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         root.add_css_class("avyx-pill");
+        root.set_halign(gtk::Align::Center);
+
+        let stack = gtk::Stack::new();
+        stack.set_transition_type(gtk::StackTransitionType::Crossfade);
+        stack.set_transition_duration(160);
+        stack.set_hhomogeneous(false);
+        stack.set_hexpand(true);
+
+        // resting state: magnifier, "Search or Ask", microphone
+        let idle = gtk::Box::new(gtk::Orientation::Horizontal, px(8));
+        idle.add_css_class("pill-idle");
+        let find = icon("system-search", px(14));
+        find.add_css_class("pill-find");
+        let hint = gtk::Label::new(Some("Search or Ask"));
+        hint.set_xalign(0.0);
+        hint.set_hexpand(true);
+        hint.add_css_class("pill-hint");
+        idle.append(&find);
+        idle.append(&hint);
+        let mic = gtk::Button::new();
+        mic.set_child(Some(&icon("audio-input-microphone-symbolic", px(14))));
+        mic.add_css_class("pill-mic");
+        mic.set_has_frame(false);
+        mic.set_focusable(false);
+        mic.set_tooltip_text(Some("Microphone on or off"));
+        idle.append(&mic);
+        stack.add_named(&idle, Some("idle"));
+
+        // a quick action: icon, text and level
+        let info = gtk::Box::new(gtk::Orientation::Horizontal, px(10));
+        info.add_css_class("pill-info");
+        info.set_halign(gtk::Align::Center);
         let ic = icon("audio-volume-high-symbolic", px(16));
         let text = gtk::Label::new(None);
         let bar = gtk::ProgressBar::new();
         bar.add_css_class("pill-bar");
         bar.set_valign(gtk::Align::Center);
         bar.set_size_request(px(110), -1);
-        root.append(&ic);
-        root.append(&text);
-        root.append(&bar);
+        info.append(&ic);
+        info.append(&text);
+        info.append(&bar);
+        stack.add_named(&info, Some("info"));
+        stack.set_visible_child_name("idle");
+        root.append(&stack);
         win.set_child(Some(&root));
-        Pill { win, root, icon: ic, text, bar, gen: Rc::new(Cell::new(0)) }
+        avyx_ui::glass::attach(&win, &[root.clone().upcast::<gtk::Widget>()], px(99));
+
+        let pill = Pill { win, root, stack, icon: ic, text, bar, mic: mic.clone(), gen: Rc::new(Cell::new(0)) };
+
+        // a click anywhere on the resting capsule opens the launcher (the microphone button has its own action)
+        let click = gtk::GestureClick::new();
+        click.connect_released(|_, _, _, _| crate::shell::invoke("launcher"));
+        idle.add_controller(click);
+        mic.connect_clicked(|_| crate::shell::invoke("mic"));
+        pill.apply_wanted();
+        pill
+    }
+
+    /// Shows or hides the resting capsule according to the setting.
+    pub fn apply_wanted(&self) {
+        if wanted() {
+            self.stack.set_visible_child_name("idle");
+            self.root.remove_css_class("pill-out");
+            self.win.present();
+        } else {
+            self.win.set_visible(false);
+        }
     }
 
     /// Shows the capsule with an icon, a text and, when given, a level bar (0.0 to 1.0).
@@ -48,21 +116,36 @@ impl Pill {
             None => self.bar.set_visible(false),
         }
         self.root.remove_css_class("pill-out");
+        self.stack.set_visible_child_name("info");
         self.win.present();
         let g = self.gen.get() + 1;
         self.gen.set(g);
-        let (win, root, gen) = (self.win.clone(), self.root.clone(), self.gen.clone());
+        let me = self.clone();
         glib::timeout_add_local_once(std::time::Duration::from_millis(1500), move || {
-            if gen.get() != g {
+            if me.gen.get() != g {
                 return;
             }
-            root.add_css_class("pill-out");
-            glib::timeout_add_local_once(std::time::Duration::from_millis(300), move || {
-                if gen.get() == g {
-                    win.set_visible(false);
-                }
-            });
+            if wanted() {
+                me.stack.set_visible_child_name("idle");
+            } else {
+                me.root.add_css_class("pill-out");
+                let me2 = me.clone();
+                glib::timeout_add_local_once(std::time::Duration::from_millis(300), move || {
+                    if me2.gen.get() == g {
+                        me2.win.set_visible(false);
+                    }
+                });
+            }
         });
+    }
+
+    /// The microphone button shows the state it will switch to when it is pressed: lit while the microphone is muted.
+    pub fn set_mic_muted(&self, muted: bool) {
+        if muted {
+            self.mic.add_css_class("muted");
+        } else {
+            self.mic.remove_css_class("muted");
+        }
     }
 }
 
@@ -71,4 +154,11 @@ pub fn read_volume() -> Option<(f64, bool)> {
     let out = avyx_core::sys::run(&["wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@"])?;
     let v: f64 = out.split_whitespace().nth(1)?.parse().ok()?;
     Some((v, out.contains("MUTED")))
+}
+
+/// Whether the default microphone is muted, read from WirePlumber (None when there is no microphone).
+pub fn read_mic_muted() -> Option<bool> {
+    let out = avyx_core::sys::run(&["wpctl", "get-volume", "@DEFAULT_AUDIO_SOURCE@"])?;
+    out.split_whitespace().nth(1)?.parse::<f64>().ok()?;
+    Some(out.contains("MUTED"))
 }

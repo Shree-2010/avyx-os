@@ -94,6 +94,13 @@ session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0)
         return
     fi
     ctl launcher; sleep 3; grim "$OUT/$tag-launcher.png" 2>>"$OUT/grim.log"; ctl launcher; sleep 1.5
+    # Search or Ask: the resting capsule is in the desktop shot; switched off, a quick action shown on it, and the launcher's answer line
+    ctl pill:off; sleep 2; grim "$OUT/$tag-pill-off.png" 2>>"$OUT/grim.log"
+    ctl pill:on; sleep 2; grim "$OUT/$tag-pill-on.png" 2>>"$OUT/grim.log"
+    ctl pill:flash; sleep 1; grim "$OUT/$tag-pill-flash.png" 2>>"$OUT/grim.log"; sleep 2.5
+    ctl "ask:12*(3+4)"; sleep 3; grim "$OUT/$tag-ask-calc.png" 2>>"$OUT/grim.log"; ctl launcher; sleep 1.5
+    ctl "ask:weather today"; sleep 3; grim "$OUT/$tag-ask-web.png" 2>>"$OUT/grim.log"; ctl launcher; sleep 1.5
+    ctl "ask:> echo hi"; sleep 3; grim "$OUT/$tag-ask-run.png" 2>>"$OUT/grim.log"; ctl launcher; sleep 1.5
     ctl panel:wifi; sleep 2.5; grim "$OUT/$tag-panel.png" 2>>"$OUT/grim.log"; ctl launcher; sleep 1; ctl launcher; sleep 1.5
     ctl "notify:Glass test|The notification card is glass too"; sleep 2.5; grim "$OUT/$tag-notify.png" 2>>"$OUT/grim.log"
     # the AVYX menu, and the sound / brightness / Bluetooth panels with their sliders
@@ -223,12 +230,37 @@ else:
             check("auto-hide: pointer at the top edge changes nothing on the top bar", diff(hid, d5, "bar") < 2.5, "top bar change %.2f" % diff(hid, d5, "bar"))
         if d6 is not None:
             check("auto-hide: the dock is gone after the pointer left", diff(hid, d6, "dock") < 1.5, "dock change %.2f" % diff(hid, d6, "dock"))
+# Search or Ask: the capsule under the menu bar is there, goes away with the setting, and the launcher shows its answer line
+pon, poff, pfl = shot("glass", "pill-on"), shot("glass", "pill-off"), shot("glass", "pill-flash")
+if pon is None or poff is None:
+    check("Search or Ask: screenshots exist", False, "missing")
+else:
+    h, w = pon.shape[:2]
+    def cap(a):
+        return a[int(h * 0.03):int(h * 0.10), int(w * 0.34):int(w * 0.66)]
+    cpx = int((np.abs(cap(pon) - cap(poff)).mean(axis=2) > 6).sum())
+    check("Search or Ask: the capsule is drawn under the menu bar and the setting removes it", cpx >= 300, "%d pixels differ between capsule on and off" % cpx)
+    bar_same = float(np.abs(pon[0:int(h * 0.03), :] - poff[0:int(h * 0.03), :]).mean())
+    check("Search or Ask: the menu bar does not change with the capsule", bar_same < 2.0, "menu bar change %.2f" % bar_same)
+    if pfl is not None:
+        fpx = int((np.abs(cap(pfl) - cap(pon)).mean(axis=2) > 6).sum())
+        check("Search or Ask: a quick action is shown on the capsule", fpx >= 150, "%d pixels differ" % fpx)
+lau = shot("glass", "launcher")
+for n in ("ask-calc", "ask-web", "ask-run"):
+    a = shot("glass", n)
+    if a is None or lau is None:
+        check("Search or Ask: [%s] screenshot exists" % n, False, "missing")
+        continue
+    hh, ww = a.shape[:2]
+    reg = (slice(int(hh * 0.08), int(hh * 0.30)), slice(int(ww * 0.25), int(ww * 0.75)))
+    cpx = int((np.abs(a[reg] - lau[reg]).mean(axis=2) > 6).sum())
+    check("Search or Ask: [%s] the launcher shows an answer line" % n, cpx >= 400, "%d pixels differ from the empty launcher" % cpx)
 # Files: "Show Hidden Files" called over D-Bus must change the window
 fa, fb = shot("glass", "files"), shot("glass", "files-hidden")
 if fa is not None and fb is not None:
     ch = int((np.abs(fa - fb).mean(axis=2) > 6).sum())
     check("menu action over D-Bus (Files: Show Hidden Files) changes the window", ch >= 100, "%d pixels changed" % ch)
-for n in ("menu-avyx", "panel-volume", "panel-brightness", "panel-bluetooth", "panel-notifications", "files-menu", "settings-firewall", "settings-encryption"):
+for n in ("pill-on", "ask-calc", "ask-web", "ask-run", "menu-avyx", "panel-volume", "panel-brightness", "panel-bluetooth", "panel-notifications", "files-menu", "settings-firewall", "settings-encryption"):
     print("INFO  screenshot %s: %s" % (n, "present" if shot("glass", n) is not None else "MISSING"))
 def read(n):
     p = os.path.join(out, n)

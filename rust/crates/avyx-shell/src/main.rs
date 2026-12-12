@@ -1,4 +1,5 @@
 //! AVYX shell: desktop, top bar, dock, launcher, panels, notifications and lock screen in one process.
+mod ask;
 mod autohide;
 mod desktop;
 mod dock;

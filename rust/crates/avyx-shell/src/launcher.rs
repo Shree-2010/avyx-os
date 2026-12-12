@@ -1,4 +1,5 @@
 //! Full-screen application launcher (Super key): glass grid, search, keyboard navigation, most used first.
+use crate::ask::{self, Ask};
 use avyx_core::config::{self, px};
 use avyx_ui::catalog::{self, AppEntry};
 use avyx_ui::gtk::{self, gio, glib, prelude::*};
@@ -13,6 +14,11 @@ struct Inner {
     apps: RefCell<Vec<AppEntry>>,
     query: RefCell<String>,
     scroll: gtk::ScrolledWindow,
+    answer: gtk::Box,
+    answer_icon: gtk::Image,
+    answer_title: gtk::Label,
+    answer_sub: gtk::Label,
+    ask: RefCell<Ask>,
 }
 
 #[derive(Clone)]
@@ -44,9 +50,27 @@ impl Launcher {
         field.set_size_request(px(520), -1);
         let search = gtk::SearchEntry::new();
         search.set_hexpand(true);
-        search.set_placeholder_text(Some("Search applications"));
+        search.set_placeholder_text(Some("Search or Ask"));
         field.append(&search);
         root.append(&field);
+
+        // the answer line: a sum worked out, a command to run, or a web search for what was typed
+        let answer = gtk::Box::new(gtk::Orientation::Horizontal, px(12));
+        answer.add_css_class("ask-row");
+        answer.set_halign(gtk::Align::Center);
+        answer.set_size_request(px(520), -1);
+        answer.set_visible(false);
+        let answer_icon = avyx_ui::widgets::icon("system-search", px(22));
+        let texts = gtk::Box::new(gtk::Orientation::Vertical, px(2));
+        texts.set_hexpand(true);
+        let answer_title = avyx_ui::widgets::label("", "ask-title");
+        answer_title.set_ellipsize(gtk::pango::EllipsizeMode::End);
+        let answer_sub = avyx_ui::widgets::label("", "ask-sub");
+        texts.append(&answer_title);
+        texts.append(&answer_sub);
+        answer.append(&answer_icon);
+        answer.append(&texts);
+        root.append(&answer);
 
         let flow = gtk::FlowBox::new();
         flow.set_selection_mode(gtk::SelectionMode::Single);
@@ -68,7 +92,7 @@ impl Launcher {
         // the launcher is one glass pane over the desktop
         avyx_ui::glass::attach(&win, &[root.clone().upcast::<gtk::Widget>()], px(28));
 
-        let l = Launcher(Rc::new(Inner { win, search, flow, apps: RefCell::new(Vec::new()), query: RefCell::new(String::new()), scroll }));
+        let l = Launcher(Rc::new(Inner { win, search, flow, apps: RefCell::new(Vec::new()), query: RefCell::new(String::new()), scroll, answer: answer.clone(), answer_icon, answer_title, answer_sub, ask: RefCell::new(Ask::None) }));
         l.reload();
 
         // search
@@ -77,6 +101,7 @@ impl Launcher {
             *me.0.query.borrow_mut() = s.text().to_string().to_lowercase();
             me.0.flow.invalidate_filter();
             me.select_first_visible();
+            me.update_answer(s.text().as_str());
         });
         let me = l.clone();
         l.0.flow.set_filter_func(move |child| {
@@ -94,10 +119,20 @@ impl Launcher {
         l.0.flow.connect_child_activated(move |_, child| me.launch_index(child.index() as usize));
         let me = l.clone();
         l.0.search.connect_activate(move |_| {
+            // a sum or a command (">") wins over applications; a web search only when no application matches
+            if me.run_answer() {
+                return;
+            }
             if let Some(c) = me.0.flow.selected_children().first() {
                 me.launch_index(c.index() as usize);
             }
         });
+        let me = l.clone();
+        let tap = gtk::GestureClick::new();
+        tap.connect_released(move |_, _, _, _| {
+            me.run_answer();
+        });
+        answer.add_controller(tap);
 
         // keys: Escape closes; arrows move the selection; typing goes to the search field
         let keys = gtk::EventControllerKey::new();
@@ -161,6 +196,69 @@ impl Launcher {
             self.0.flow.append(&tile);
         }
         *self.0.apps.borrow_mut() = apps;
+    }
+
+    /// Shows the answer line for what is typed (a sum, a command or a web search) or hides it.
+    fn update_answer(&self, raw: &str) {
+        let q = raw.trim().to_lowercase();
+        let any_app = q.is_empty() || self.0.apps.borrow().iter().any(|a| a.name.to_lowercase().contains(&q) || a.generic.to_lowercase().contains(&q) || a.keywords.to_lowercase().contains(&q));
+        let a = ask::classify(raw, any_app);
+        match &a {
+            Ask::None => self.0.answer.set_visible(false),
+            Ask::Calc(r) => {
+                self.0.answer_icon.set_icon_name(Some("accessories-calculator"));
+                self.0.answer_title.set_label(&format!("= {r}"));
+                self.0.answer_sub.set_label("Press Return to copy the result");
+                self.0.answer.set_visible(true);
+            }
+            Ask::Run(c) => {
+                self.0.answer_icon.set_icon_name(Some("utilities-terminal"));
+                self.0.answer_title.set_label(&format!("Run “{c}”"));
+                self.0.answer_sub.set_label("Press Return to run this command");
+                self.0.answer.set_visible(true);
+            }
+            Ask::Web(t) => {
+                self.0.answer_icon.set_icon_name(Some("system-search"));
+                self.0.answer_title.set_label(&format!("Search the web for “{t}”"));
+                self.0.answer_sub.set_label("Press Return to open the search in your browser");
+                self.0.answer.set_visible(true);
+            }
+        }
+        *self.0.ask.borrow_mut() = a;
+    }
+
+    /// Carries out the answer line. Returns false when there is none.
+    fn run_answer(&self) -> bool {
+        let a = self.0.ask.borrow().clone();
+        match a {
+            Ask::None => false,
+            Ask::Calc(r) => {
+                if let Some(d) = gtk::gdk::Display::default() {
+                    d.clipboard().set_text(&r);
+                }
+                self.hide();
+                crate::shell::invoke(&format!("toast:Copied {r}"));
+                true
+            }
+            Ask::Run(c) => {
+                match glib::shell_parse_argv(c.as_str()) {
+                    Ok(argv) => {
+                        let v: Vec<String> = argv.iter().map(|s| s.to_string_lossy().into_owned()).collect();
+                        self.hide();
+                        if !config::spawn_vec(&v) {
+                            crate::shell::invoke(&format!("toast:Cannot start {}", v[0]));
+                        }
+                    }
+                    Err(_) => self.0.answer_sub.set_label("That command is not valid"),
+                }
+                true
+            }
+            Ask::Web(t) => {
+                self.hide();
+                config::spawn(&["xdg-open", &ask::web_url(&t)]);
+                true
+            }
+        }
     }
 
     fn launch_index(&self, i: usize) {
@@ -231,11 +329,20 @@ impl Launcher {
 
     pub fn show(&self) {
         self.0.search.set_text("");
+        self.0.answer.set_visible(false);
+        *self.0.ask.borrow_mut() = Ask::None;
         *self.0.query.borrow_mut() = String::new();
         self.0.flow.invalidate_filter();
         self.0.win.present();
         self.0.search.grab_focus();
         self.select_first_visible();
+    }
+
+    /// Opens the launcher with `text` already typed into the search field (tests).
+    pub fn show_with(&self, text: &str) {
+        self.show();
+        self.0.search.set_text(text);
+        self.0.search.set_position(-1);
     }
 
     pub fn hide(&self) {

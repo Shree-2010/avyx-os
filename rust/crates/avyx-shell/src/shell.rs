@@ -313,6 +313,34 @@ impl Shell {
                     });
                 });
             }
+            "pill" if config::is_test() => match arg {
+                // tests: switch the resting capsule on or off, or show a quick action on it
+                "off" | "on" => {
+                    config::settings().lock().unwrap().set("ask_pill", serde_json::Value::from(arg == "on"));
+                    self.pill.apply_wanted();
+                }
+                "flash" => self.pill.show("audio-volume-high-symbolic", "Volume 60%", Some(0.6)),
+                _ => {}
+            },
+            "ask" if config::is_test() => self.launcher.show_with(arg),
+            "mic" => {
+                // the microphone button of the Pill: switch the default microphone on or off and say which it is now
+                config::spawn(&["wpctl", "set-mute", "@DEFAULT_AUDIO_SOURCE@", "toggle"]);
+                let pill = self.pill.clone();
+                glib::timeout_add_local_once(std::time::Duration::from_millis(150), move || {
+                    avyx_ui::widgets::bg(crate::pill::read_mic_muted, move |m| match m {
+                        Some(true) => {
+                            pill.set_mic_muted(true);
+                            pill.show("microphone-sensitivity-muted-symbolic", "Microphone off", None)
+                        }
+                        Some(false) => {
+                            pill.set_mic_muted(false);
+                            pill.show("audio-input-microphone-symbolic", "Microphone on", None)
+                        }
+                        None => pill.show("dialog-warning-symbolic", "No microphone found", None),
+                    });
+                });
+            }
             "brightness-up" | "brightness-down" => {
                 match avyx_core::power::brightness() {
                     None => self.pill.show("dialog-warning-symbolic", "This screen has no brightness control", None),
@@ -372,6 +400,7 @@ impl Shell {
                 avyx_ui::theme::apply_icon_theme();
                 self.dock.rebuild();
                 self.dock.hide.set_enabled(crate::autohide::wanted("dock_autohide"));
+                self.pill.apply_wanted();
             }
             "reveal" => {
                 // reveal[:seconds] brings the dock up and keeps it there (tests, screenshots)
