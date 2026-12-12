@@ -1,0 +1,13 @@
+name: wine-probe
+on:
+  push:
+    branches: [wine-probe]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          for n in 1 2 3 4 5 6; do docker pull debian:trixie && break; sleep 20; done
+          docker run --rm -v "$PWD:/w" debian:trixie bash /w/probe.sh 2>&1 | tail -n 150
