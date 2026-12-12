@@ -31,15 +31,14 @@ iputils-ping
 
 # --- firmware and microcode ---
 # chosen one by one: the "firmware-linux-nonfree" bundle also carries firmware for server network cards, GPUs of other
-# makers and more, which is a large part of the image and is of no use to a laptop. AMD Radeon GPU firmware is left out
-# on purpose (the target is Intel laptops); AMD graphics then run unaccelerated.
+# makers and more, which is a large part of the image and is of no use to a laptop. AMD Radeon GPU firmware, MediaTek and the Wi-Fi 6/7 chips of
+# 2020 and later are left out on purpose (the target is old Intel laptops); AMD graphics then run unaccelerated.
 firmware-linux-free
 firmware-misc-nonfree
 firmware-iwlwifi
 firmware-realtek
 firmware-atheros
 firmware-brcm80211
-firmware-mediatek
 firmware-intel-graphics
 firmware-intel-misc
 firmware-sof-signed
