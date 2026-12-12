@@ -1,0 +1,113 @@
+    Checking avyx-core v27.1.0 (/__w/avyx-os/avyx-os/rust/crates/avyx-core)
+    Checking avyx-ctl v27.1.0 (/__w/avyx-os/avyx-os/rust/crates/avyx-ctl)
+    Checking avyx-wm v27.1.0 (/__w/avyx-os/avyx-os/rust/crates/avyx-wm)
+    Checking avyx-install v27.1.0 (/__w/avyx-os/avyx-os/rust/crates/avyx-install)
+    Checking avyx-qemu v27.1.0 (/__w/avyx-os/avyx-os/rust/crates/avyx-qemu)
+warning: value assigned to `last` is never read
+  --> crates/avyx-qemu/src/main.rs:71:17
+   |
+71 |         let mut last = String::new();
+   |                 ^^^^
+   |
+   = help: maybe it is overwritten before being read?
+   = note: `#[warn(unused_assignments)]` on by default
+
+warning: field `mode` is never read
+   --> crates/avyx-qemu/src/main.rs:161:5
+    |
+160 | struct VmSpec<'a> {
+    |        ------ field in this struct
+161 |     mode: &'a str,
+    |     ^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: `avyx-qemu` (bin "avyx-qemu") generated 2 warnings
+    Checking avyx-ui v27.1.0 (/__w/avyx-os/avyx-os/rust/crates/avyx-ui)
+    Checking avyx-session v27.1.0 (/__w/avyx-os/avyx-os/rust/crates/avyx-session)
+    Checking avyx-apps v27.1.0 (/__w/avyx-os/avyx-os/rust/crates/avyx-apps)
+    Checking avyx-shell v27.1.0 (/__w/avyx-os/avyx-os/rust/crates/avyx-shell)
+warning: unused import: `Edge`
+ --> crates/avyx-shell/src/runbox.rs:4:36
+  |
+4 | use avyx_ui::layer::{layer_window, Edge, KeyboardMode, Layer};
+  |                                    ^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: methods `is_shown` and `is_enabled` are never used
+   --> crates/avyx-shell/src/autohide.rs:137:12
+    |
+45  | impl AutoHide {
+    | ------------- methods in this implementation
+...
+137 |     pub fn is_shown(&self) -> bool {
+    |            ^^^^^^^^
+...
+141 |     pub fn is_enabled(&self) -> bool {
+    |            ^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: field `win` is never read
+ --> crates/avyx-shell/src/desktop.rs:8:9
+  |
+7 | pub struct Desktop {
+  |            ------- field in this struct
+8 |     pub win: gtk::Window,
+  |         ^^^
+
+warning: fields `entry`, `pinned`, and `running` are never read
+  --> crates/avyx-shell/src/dock.rs:19:5
+   |
+17 | struct Item {
+   |        ---- fields in this struct
+18 |     id: String,
+19 |     entry: Option<AppEntry>,
+   |     ^^^^^
+20 |     pinned: bool,
+   |     ^^^^^^
+21 |     running: bool,
+   |     ^^^^^^^
+
+warning: method `icon_center` is never used
+   --> crates/avyx-shell/src/dock.rs:414:12
+    |
+59  | impl Dock {
+    | --------- method in this implementation
+...
+414 |     pub fn icon_center(&self, id: &str) -> Option<(f64, f64)> {
+    |            ^^^^^^^^^^^
+
+warning: field `time` is never read
+  --> crates/avyx-shell/src/notify.rs:31:9
+   |
+25 | pub struct Note {
+   |            ---- field in this struct
+...
+31 |     pub time: i64,
+   |         ^^^^
+   |
+   = note: `Note` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `win` is never read
+  --> crates/avyx-shell/src/topbar.rs:37:9
+   |
+36 | pub struct TopBar {
+   |            ------ field in this struct
+37 |     pub win: gtk::Window,
+   |         ^^^
+
+warning: field `full` is never read
+  --> crates/avyx-shell/src/toplevels.rs:19:9
+   |
+12 | pub struct Win {
+   |            --- field in this struct
+...
+19 |     pub full: bool,
+   |         ^^^^
+   |
+   = note: `Win` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: `avyx-shell` (bin "avyx-shell") generated 8 warnings (run `cargo fix --bin "avyx-shell"` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 2.20s
