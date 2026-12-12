@@ -1,0 +1,24 @@
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x140 with 0x110
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x14b with 0x111
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x14c with 0x112
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x110 with 0x110
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x111 with 0x111
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x112 with 0x112
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x113 with 0x113
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x114 with 0x114
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x115 with 0x115
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x116 with 0x116
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x117 with 0x117
+00:00:00.004 [INFO] [../src/src/config/rcxml.c:2524] read config file /tmp/tmp.wWjI2ykq7L/rc.xml
+00:00:00.004 [INFO] [../src/src/config/rcxml.c:2219] load default mouse bindings
+00:00:00.004 [DEBUG] [../src/src/config/rcxml.c:2069] Loaded 32 merged mousebinds
+00:00:00.004 [INFO] [../src/src/config/rcxml.c:2337] load default window switcher fields
+00:00:00.004 [DEBUG] [../src/src/main.c:309] LABWC_PID=12255
+00:00:00.004 [DEBUG] [../src/src/main.c:316] LABWC_VER=0.20.2
+00:00:00.004 [INFO] [../src/src/server.c:483] leaving render-only GPU card0 to applications
+00:00:00.004 [INFO] [backend/backend.c:342] Loading user-specified backends due to WLR_BACKENDS: headless
+00:00:00.004 [INFO] [backend/headless/backend.c:60] Creating headless backend
+00:00:00.004 [DEBUG] [../src/src/server.c:812] headless backend already exists
+00:00:00.004 [INFO] [render/fx_renderer/util.c:71] Opening DRM render node '/dev/dri/card0' from WLR_RENDER_DRM_DEVICE
+00:00:00.020 [INFO] [render/egl.c:205] Supported EGL client extensions: EGL_EXT_device_base EGL_EXT_device_enumeration EGL_EXT_device_query EGL_EXT_platform_base EGL_KHR_client_get_all_proc_addresses EGL_EXT_client_extensions EGL_KHR_debug EGL_EXT_platform_device EGL_EXT_explicit_device EGL_EXT_platform_wayland EGL_KHR_platform_wayland EGL_EXT_platform_x11 EGL_KHR_platform_x11 EGL_EXT_platform_xcb EGL_MESA_platform_gbm EGL_KHR_platform_gbm EGL_MESA_platform_surfaceless
+00:00:00.021 [DEBUG] [render/egl.c:526] Using EGL device /dev/dri/card0

@@ -1,0 +1,42 @@
+PASS  both sessions produced a screenshot  ()
+PASS  the dock differs with the glass material  (dock region change 2.50)
+PASS  the top bar differs with the glass material  (3613 pixels differ by more than 3 (mean 0.40))
+PASS  the rest of the screen is unchanged  (wallpaper region change 0.00)
+INFO  launcher: pixels changed by the glass material 16166 (mean change 0.64)
+PASS  [launcher] the glass material changes the picture (rim of the surface)  (16166 pixels differ by more than 6)
+INFO  panel: pixels changed by the glass material 14308 (mean change 0.81)
+PASS  [panel] the glass material changes the picture (rim of the surface)  (14308 pixels differ by more than 6)
+INFO  notify: pixels changed by the glass material 10108 (mean change 0.53)
+PASS  [notify] the glass material changes the picture (rim of the surface)  (10108 pixels differ by more than 6)
+INFO  files: pixels changed by the glass material 11454 (mean change 0.63)
+PASS  [files] the glass material changes the picture (rim of the surface)  (11454 pixels differ by more than 6)
+PASS  auto-hide: the top bar stays visible while the dock is hidden  (top bar differs from the always-visible one by 0.00, contrast 51.2)
+PASS  auto-hide: reveal shows the dock  (dock change 31.51)
+PASS  auto-hide: the top bar does not move on reveal  (top bar change 0.00)
+PASS  auto-hide: the dock hides again by itself  (dock change 0.00)
+PASS  auto-hide: pointer at the bottom edge brings the dock back  (dock change 31.51)
+PASS  auto-hide: the dock left again after the pointer moved to the top  (dock change 0.00)
+PASS  auto-hide: pointer at the top edge changes nothing on the top bar  (top bar change 0.00)
+PASS  auto-hide: the dock is gone after the pointer left  (dock change 0.00)
+PASS  Search or Ask: the capsule is drawn under the menu bar and the setting removes it  (5219 pixels differ between capsule on and off)
+PASS  Search or Ask: the menu bar does not change with the capsule  (menu bar change 0.00)
+PASS  Search or Ask: a quick action is shown on the capsule  (3055 pixels differ)
+PASS  Search or Ask: [ask-calc] the launcher shows an answer line  (26550 pixels differ from the empty launcher)
+PASS  Search or Ask: [ask-web] the launcher shows an answer line  (26667 pixels differ from the empty launcher)
+PASS  Search or Ask: [ask-run] the launcher shows an answer line  (26507 pixels differ from the empty launcher)
+PASS  menu action over D-Bus (Files: Show Hidden Files) changes the window  (4791 pixels changed)
+INFO  screenshot pill-on: present
+INFO  screenshot ask-calc: present
+INFO  screenshot ask-web: present
+INFO  screenshot ask-run: present
+INFO  screenshot menu-avyx: present
+INFO  screenshot panel-volume: present
+INFO  screenshot panel-brightness: present
+INFO  screenshot panel-bluetooth: present
+INFO  screenshot panel-notifications: present
+INFO  screenshot files-menu: present
+INFO  screenshot settings-firewall: present
+INFO  screenshot settings-encryption: present
+PASS  the session started the AVYX compositor and kept it (no fallback)  (marker: 'glass')
+PASS  the reference session used no glass  (marker: 'stock')
+OVERALL: PASS

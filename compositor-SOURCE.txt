@@ -1,0 +1,62 @@
+AVYX compositor: labwc fork with a compositor-side glass material.
+Source: https://github.com/singularityos-lab/labwc.git
+Revision: 56dbcff215f2af31afb9331e9523e2e2959dbcaa
+
+Bundled (linked statically), fetched by the build from the revisions below:
+--- subprojects/libdrm.wrap
+--- subprojects/libsfdo.wrap
+url = https://gitlab.freedesktop.org/vyivel/libsfdo.git
+revision = v0.1.4
+--- subprojects/libxkbcommon.wrap
+--- subprojects/pixman.wrap
+url = https://gitlab.freedesktop.org/pixman/pixman.git
+revision = pixman-0.46.4
+--- subprojects/scenefx.wrap
+url = https://github.com/wlrfx/scenefx.git
+revision = 37ccd723bef49e6891156ffafce8f549f01446cc
+--- subprojects/scenefx/subprojects/tracy.wrap
+url=https://github.com/wolfpld/tracy.git
+revision=v0.13.1
+--- subprojects/wayland-protocols.wrap
+--- subprojects/wayland.wrap
+--- subprojects/wlroots.wrap
+url = https://gitlab.freedesktop.org/wlroots/wlroots.git
+revision = 0.20
+--- subprojects/wlroots/subprojects/libdisplay-info.wrap
+url = https://gitlab.freedesktop.org/emersion/libdisplay-info.git
+revision = HEAD
+--- subprojects/wlroots/subprojects/libdrm.wrap
+url = https://gitlab.freedesktop.org/mesa/drm.git
+revision = HEAD
+--- subprojects/wlroots/subprojects/libliftoff.wrap
+url = https://gitlab.freedesktop.org/emersion/libliftoff.git
+revision = HEAD
+--- subprojects/wlroots/subprojects/libxkbcommon.wrap
+url = https://github.com/xkbcommon/libxkbcommon.git
+revision = HEAD
+--- subprojects/wlroots/subprojects/pixman.wrap
+url = https://gitlab.freedesktop.org/pixman/pixman.git
+revision = HEAD
+--- subprojects/wlroots/subprojects/seatd.wrap
+url = https://git.sr.ht/~kennylevinsen/seatd
+revision = HEAD
+--- subprojects/wlroots/subprojects/wayland-protocols.wrap
+url = https://gitlab.freedesktop.org/wayland/wayland-protocols.git
+revision = HEAD
+--- subprojects/wlroots/subprojects/wayland.wrap
+url = https://gitlab.freedesktop.org/wayland/wayland.git
+revision = HEAD
+
+Commits actually fetched:
+subprojects/libdrm 92e145ce8f6aa0d22ed52e29e81845008d53c3d3
+subprojects/libsfdo 82115b19317f065ea3c4f52e62549bec81521203
+subprojects/libxkbcommon 410800e7f09200cdc31dd7416628d71eba807c01
+subprojects/pixman 9cc163c9da0fb4da430641715313d95a6ec466d9
+subprojects/scenefx 37ccd723bef49e6891156ffafce8f549f01446cc
+subprojects/wayland-protocols 18c75ca1ac8eb1aaa5f9ef0bb0ceaf01bf4fec95
+subprojects/wayland f2ecaa61a3a82944ae069de5413104ab7ba2109f
+subprojects/wlroots d783533489e1f75d6886c2ab5c5960090ef268f8
+
+Patches applied by the build: the patches that the labwc fork itself carries in subprojects/packagefiles, plus one AVYX patch to SceneFX (tools/compositor-patches/scenefx-avyx-clear-glass.patch in https://github.com/Shree-2010/avyx-os): the glass material samples the backdrop without blur.
+The AVYX refraction shader is loaded at run time from /usr/share/avyx/labwc/avyx-liquid.frag.
+Licences: labwc GPL-2.0-only; wlroots, SceneFX, pixman, libxkbcommon, wayland MIT; libsfdo BSD-2-Clause.

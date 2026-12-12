@@ -1,0 +1,41 @@
+   --> crates/avyx-shell/src/dock.rs:414:12
+    |
+59  | impl Dock {
+    | --------- method in this implementation
+...
+414 |     pub fn icon_center(&self, id: &str) -> Option<(f64, f64)> {
+    |            ^^^^^^^^^^^
+
+warning: field `time` is never read
+  --> crates/avyx-shell/src/notify.rs:31:9
+   |
+25 | pub struct Note {
+   |            ---- field in this struct
+...
+31 |     pub time: i64,
+   |         ^^^^
+   |
+   = note: `Note` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `win` is never read
+  --> crates/avyx-shell/src/topbar.rs:37:9
+   |
+36 | pub struct TopBar {
+   |            ------ field in this struct
+37 |     pub win: gtk::Window,
+   |         ^^^
+
+warning: field `full` is never read
+  --> crates/avyx-shell/src/toplevels.rs:19:9
+   |
+12 | pub struct Win {
+   |            --- field in this struct
+...
+19 |     pub full: bool,
+   |         ^^^^
+   |
+   = note: `Win` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: `avyx-shell` (bin "avyx-shell") generated 8 warnings (run `cargo fix --bin "avyx-shell"` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 1m 55s
+missing binary: avyx-mark

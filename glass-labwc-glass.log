@@ -1,0 +1,16 @@
+00:00:00.004 [ERROR] [../src/src/config/rcxml.c:1607] <windowSwitcher show="" /> is deprecated. Use <windowSwitcher><osd show="" />
+00:00:00.004 [ERROR] [../src/src/config/rcxml.c:1631] <windowSwitcher allWorkspaces="" /> is deprecated. Use <action name="NextWindow" workspace=""> instead.
+00:00:00.004 [ERROR] [../src/src/config/rcxml.c:1515] <snapping><range> is deprecated. Use <snapping><range inner="" outer=""> instead.
+00:00:00.020 [ERROR] [render/egl.c:493] Failed to get DRM device: Invalid argument
+pci id for fd 13: 1414:0006, driver (null)
+pci id for fd 14: 1414:0006, driver (null)
+kmsro: driver missing
+00:00:00.116 [ERROR] [types/wlr_drm.c:217] drmGetDevice2 failed
+00:00:00.116 [ERROR] [types/wlr_linux_dmabuf_v1.c:896] drmGetDeviceFromDevId failed: Inappropriate ioctl for device
+pci id for fd 12: 1414:0006, driver (null)
+pci id for fd 21: 1414:0006, driver (null)
+kmsro: driver missing
+pci id for fd 28: 1414:0006, driver (null)
+pci id for fd 29: 1414:0006, driver (null)
+kmsro: driver missing
+/tmp/tmp.snOy1u0UFi/avyx-labwc/autostart: 3: avyx-mark: not found

@@ -1,0 +1,304 @@
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x140 with 0x110
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x14b with 0x111
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x14c with 0x112
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x110 with 0x110
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x111 with 0x111
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x112 with 0x112
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x113 with 0x113
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x114 with 0x114
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x115 with 0x115
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x116 with 0x116
+00:00:00.004 [INFO] [../src/src/config/tablet.c:113] Adding button map for 0x117 with 0x117
+00:00:00.004 [INFO] [../src/src/config/rcxml.c:2524] read config file /tmp/tmp.7DU4Hce3Wm/rc.xml
+00:00:00.004 [INFO] [../src/src/config/rcxml.c:2219] load default mouse bindings
+00:00:00.004 [DEBUG] [../src/src/config/rcxml.c:2069] Loaded 32 merged mousebinds
+00:00:00.004 [INFO] [../src/src/config/rcxml.c:2337] load default window switcher fields
+00:00:00.004 [DEBUG] [../src/src/main.c:309] LABWC_PID=12141
+00:00:00.004 [DEBUG] [../src/src/main.c:316] LABWC_VER=0.20.2
+00:00:00.005 [INFO] [../src/src/server.c:483] leaving render-only GPU card0 to applications
+00:00:00.005 [INFO] [backend/backend.c:342] Loading user-specified backends due to WLR_BACKENDS: headless
+00:00:00.005 [INFO] [backend/headless/backend.c:60] Creating headless backend
+00:00:00.005 [DEBUG] [../src/src/server.c:812] headless backend already exists
+00:00:00.005 [INFO] [render/fx_renderer/util.c:71] Opening DRM render node '/dev/dri/card1' from WLR_RENDER_DRM_DEVICE
+00:00:00.021 [INFO] [render/egl.c:205] Supported EGL client extensions: EGL_EXT_device_base EGL_EXT_device_enumeration EGL_EXT_device_query EGL_EXT_platform_base EGL_KHR_client_get_all_proc_addresses EGL_EXT_client_extensions EGL_KHR_debug EGL_EXT_platform_device EGL_EXT_explicit_device EGL_EXT_platform_wayland EGL_KHR_platform_wayland EGL_EXT_platform_x11 EGL_KHR_platform_x11 EGL_EXT_platform_xcb EGL_MESA_platform_gbm EGL_KHR_platform_gbm EGL_MESA_platform_surfaceless
+00:00:00.022 [ERROR] [render/egl.c:493] Failed to get DRM device: Invalid argument
+00:00:00.022 [DEBUG] [render/egl.c:549] DRM device '/dev/dri/card1' has no render node, falling back to primary node
+pci id for fd 13: 1414:0006, driver (null)
+pci id for fd 14: 1414:0006, driver (null)
+kmsro: driver missing
+00:00:00.025 [INFO] [util/env.c:9] Loading WLR_RENDERER_ALLOW_SOFTWARE option: 1
+00:00:00.025 [INFO] [render/egl.c:332] Using software rendering
+00:00:00.025 [INFO] [render/egl.c:369] Using EGL 1.5
+00:00:00.025 [INFO] [render/egl.c:370] Supported EGL display extensions: EGL_ANDROID_blob_cache EGL_ANDROID_native_fence_sync EGL_EXT_buffer_age EGL_EXT_config_select_group EGL_EXT_create_context_robustness EGL_EXT_image_dma_buf_import EGL_EXT_image_dma_buf_import_modifiers EGL_EXT_query_reset_notification_strategy EGL_EXT_surface_compression EGL_KHR_cl_event2 EGL_KHR_config_attribs EGL_KHR_context_flush_control EGL_KHR_create_context EGL_KHR_create_context_no_error EGL_KHR_fence_sync EGL_KHR_get_all_proc_addresses EGL_KHR_gl_colorspace EGL_KHR_gl_renderbuffer_image EGL_KHR_gl_texture_2D_image EGL_KHR_gl_texture_3D_image EGL_KHR_gl_texture_cubemap_image EGL_KHR_image EGL_KHR_image_base EGL_KHR_image_pixmap EGL_KHR_no_config_context EGL_KHR_reusable_sync EGL_KHR_surfaceless_context EGL_EXT_pixel_format_float EGL_KHR_wait_sync EGL_MESA_configless_context EGL_MESA_gl_interop EGL_MESA_image_dma_buf_export EGL_MESA_query_driver EGL_MESA_x11_native_visual_id 
+00:00:00.025 [INFO] [render/egl.c:372] Supported EGL device extensions: EGL_MESA_device_software EGL_EXT_device_drm_render_node
+00:00:00.025 [INFO] [render/egl.c:374] EGL vendor: Mesa Project
+00:00:00.025 [DEBUG] [render/egl.c:120] Supported DMA-BUF formats:
+00:00:00.025 [DEBUG] [render/egl.c:169]   AB4H (0x48344241)
+00:00:00.025 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.025 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.025 [DEBUG] [render/egl.c:169]   XB4H (0x48344258)
+00:00:00.025 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.025 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.025 [DEBUG] [render/egl.c:169]   AB48 (0x38344241)
+00:00:00.025 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.025 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.025 [DEBUG] [render/egl.c:169]   XB48 (0x38344258)
+00:00:00.025 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.025 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.025 [DEBUG] [render/egl.c:169]   AR30 (0x30335241)
+00:00:00.025 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.025 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.025 [DEBUG] [render/egl.c:169]   XR30 (0x30335258)
+00:00:00.025 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.025 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   AB30 (0x30334241)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   XB30 (0x30334258)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   AR24 (0x34325241)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   AB24 (0x34324241)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   XR24 (0x34325258)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   XB24 (0x34324258)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   AR15 (0x35315241)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   AB15 (0x35314241)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   AR12 (0x32315241)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   AB12 (0x32314241)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   RG16 (0x36314752)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   R8 (0x20203852)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   R16 (0x20363152)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   GR88 (0x38385247)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   GR32 (0x32335247)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   YUV9 (0x39565559)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   YU11 (0x31315559)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   YU12 (0x32315559)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   YU16 (0x36315559)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   YU24 (0x34325559)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   YVU9 (0x39555659)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   YV11 (0x31315659)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   YV12 (0x32315659)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   YV16 (0x36315659)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   YV24 (0x34325659)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   NV12 (0x3231564E)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   NV21 (0x3132564E)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   NV15 (0x3531564E)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   NV20 (0x3032564E)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   P010 (0x30313050)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   P012 (0x32313050)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   P016 (0x36313050)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   P030 (0x30333050)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   NV16 (0x3631564E)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   AYUV (0x56555941)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   XYUV (0x56555958)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   Y410 (0x30313459)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   Y412 (0x32313459)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   Y416 (0x36313459)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   YUYV (0x56595559)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   YVYU (0x55595659)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   UYVY (0x59565955)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   VYUY (0x59555956)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   Y210 (0x30313259)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   Y212 (0x32313259)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:169]   Y216 (0x36313259)
+00:00:00.026 [DEBUG] [render/egl.c:103]     INVALID (0x00FFFFFFFFFFFFFF): ✓ texture  ✓ render
+00:00:00.026 [DEBUG] [render/egl.c:103]     LINEAR (0x0000000000000000): ✓ texture  ✗ render
+00:00:00.026 [DEBUG] [render/egl.c:189] EGL DMA-BUF format modifiers supported
+00:00:00.035 [DEBUG] [render/egl.c:439] Created EGL context using OpenGL ES 2.0
+00:00:00.035 [DEBUG] [render/egl.c:603] Using EGL_PLATFORM_GBM_KHR
+00:00:00.036 [INFO] [render/fx_renderer/fx_renderer.c:488] Creating scenefx FX renderer
+00:00:00.036 [INFO] [render/fx_renderer/fx_renderer.c:489] Using OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1
+00:00:00.036 [INFO] [render/fx_renderer/fx_renderer.c:490] GL vendor: Mesa
+00:00:00.036 [INFO] [render/fx_renderer/fx_renderer.c:491] GL renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+00:00:00.036 [INFO] [render/fx_renderer/fx_renderer.c:495] Supported FX extensions: GL_EXT_blend_minmax GL_EXT_multi_draw_arrays GL_EXT_texture_filter_anisotropic GL_EXT_texture_compression_s3tc GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_rgtc GL_EXT_texture_format_BGRA8888 GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth24 GL_OES_element_index_uint GL_OES_fbo_render_mipmap GL_OES_mapbuffer GL_OES_rgb8_rgba8 GL_OES_standard_derivatives GL_OES_stencil8 GL_OES_texture_3D GL_OES_texture_float GL_OES_texture_float_linear GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_texture_npot GL_OES_vertex_half_float GL_EXT_draw_instanced GL_EXT_texture_sRGB_decode GL_OES_EGL_image GL_OES_depth_texture GL_OES_packed_depth_stencil GL_EXT_texture_type_2_10_10_10_REV GL_NV_conditional_render GL_OES_get_program_binary GL_APPLE_texture_max_level GL_EXT_discard_framebuffer GL_EXT_read_format_bgra GL_EXT_texture_storage GL_NV_pack_subimage GL_NV_texture_barrier GL_EXT_frag_depth GL_NV_fbo_color_attachments GL_OES_EGL_image_external GL_OES_EGL_sync GL_OES_vertex_array_object GL_OES_viewport_array GL_ANGLE_pack_reverse_row_order GL_ANGLE_texture_compression_dxt3 GL_ANGLE_texture_compression_dxt5 GL_EXT_occlusion_query_boolean GL_EXT_robustness GL_EXT_texture_rg GL_EXT_unpack_subimage GL_NV_draw_buffers GL_NV_read_buffer GL_NV_read_depth GL_NV_read_depth_stencil GL_NV_read_stencil GL_APPLE_sync GL_EXT_draw_buffers GL_EXT_instanced_arrays GL_EXT_map_buffer_range GL_EXT_shadow_samplers GL_KHR_debug GL_KHR_robustness GL_KHR_texture_compression_astc_ldr GL_NV_generate_mipmap_sRGB GL_NV_pixel_buffer_object GL_OES_depth_texture_cube_map GL_OES_required_internalformat GL_OES_surfaceless_context GL_EXT_color_buffer_float GL_EXT_debug_label GL_EXT_sRGB_write_control GL_EXT_separate_shader_objects GL_EXT_shader_framebuffer_fetch GL_EXT_shader_group_vote GL_EXT_shader_implicit_conversions GL_EXT_shader_integer_mix GL_EXT_tessellation_point_size GL_EXT_tessellation_shader GL_ANDROID_extension_pack_es31a GL_ARM_shader_framebuffer_fetch_depth_stencil GL_EXT_base_instance GL_EXT_compressed_ETC1_RGB8_sub_texture GL_EXT_copy_image GL_EXT_draw_buffers_indexed GL_EXT_draw_elements_base_vertex GL_EXT_gpu_shader5 GL_EXT_multi_draw_indirect GL_EXT_polygon_offset_clamp GL_EXT_primitive_bounding_box GL_EXT_render_snorm GL_EXT_shader_io_blocks GL_EXT_texture_border_clamp GL_EXT_texture_buffer GL_EXT_texture_cube_map_array GL_EXT_texture_norm16 GL_EXT_texture_view GL_KHR_blend_equation_advanced GL_KHR_blend_equation_advanced_coherent GL_KHR_context_flush_control GL_KHR_robust_buffer_access_behavior GL_NV_image_formats GL_NV_shader_noperspective_interpolation GL_OES_copy_image GL_OES_draw_buffers_indexed GL_OES_draw_elements_base_vertex GL_OES_gpu_shader5 GL_OES_primitive_bounding_box GL_OES_sample_shading GL_OES_sample_variables GL_OES_shader_io_blocks GL_OES_shader_multisample_interpolation GL_OES_tessellation_point_size GL_OES_tessellation_shader GL_OES_texture_border_clamp GL_OES_texture_buffer GL_OES_texture_cube_map_array GL_OES_texture_stencil8 GL_OES_texture_storage_multisample_2d_array GL_OES_texture_view GL_EXT_blend_func_extended GL_EXT_buffer_storage GL_EXT_float_blend GL_EXT_geometry_point_size GL_EXT_geometry_shader GL_EXT_texture_filter_minmax GL_EXT_texture_sRGB_R8 GL_EXT_texture_sRGB_RG8 GL_KHR_no_error GL_KHR_texture_compression_astc_sliced_3d GL_OES_EGL_image_external_essl3 GL_OES_geometry_point_size GL_OES_geometry_shader GL_OES_shader_image_atomic GL_EXT_clear_texture GL_EXT_clip_cull_distance GL_EXT_conservative_depth GL_EXT_disjoint_timer_query GL_EXT_texture_compression_s3tc_srgb GL_MESA_shader_integer_functions GL_EXT_clip_control GL_EXT_color_buffer_half_float GL_EXT_memory_object GL_EXT_memory_object_fd GL_EXT_texture_compression_bptc GL_EXT_texture_mirror_clamp_to_edge GL_KHR_parallel_shader_compile GL_NV_alpha_to_coverage_dither_control GL_EXT_EGL_image_storage GL_EXT_shader_framebuffer_fetch_non_coherent GL_EXT_texture_shadow_lod GL_MESA_framebuffer_flip_y GL_OVR_multiview GL_OVR_multiview2 GL_EXT_depth_clamp GL_EXT_texture_query_lod GL_MESA_sampler_objects GL_EXT_EGL_image_storage_compression GL_EXT_texture_storage_compression GL_MESA_bgra 
+00:00:00.036 [DEBUG] [render/fx_renderer/fx_renderer.c:551] GPU reset notifications are enabled
+00:00:00.051 [INFO] [render/fx_renderer/fx_renderer.c:603] FX RENDERER: Shaders Initialized Successfully
+00:00:00.051 [DEBUG] [render/egl.c:1007] EGL device has no render node
+00:00:00.051 [ERROR] [types/wlr_drm.c:217] drmGetDevice2 failed
+00:00:00.051 [ERROR] [types/wlr_linux_dmabuf_v1.c:896] drmGetDeviceFromDevId failed: Inappropriate ioctl for device
+00:00:00.051 [DEBUG] [render/allocator/allocator.c:115] Trying to create gbm allocator
+pci id for fd 12: 1414:0006, driver (null)
+pci id for fd 22: 1414:0006, driver (null)
+kmsro: driver missing
+00:00:00.054 [DEBUG] [render/allocator/gbm.c:188] Created GBM allocator with backend drm
+00:00:00.054 [DEBUG] [render/allocator/gbm.c:191] Using DRM node /dev/dri/card1
+00:00:00.054 [DEBUG] [render/allocator/allocator.c:115] Trying to create gbm allocator
+pci id for fd 28: 1414:0006, driver (null)
+pci id for fd 29: 1414:0006, driver (null)
+kmsro: driver missing
+00:00:00.056 [DEBUG] [render/allocator/gbm.c:188] Created GBM allocator with backend drm
+00:00:00.056 [DEBUG] [render/allocator/gbm.c:191] Using DRM node /dev/dri/card1
+00:00:00.056 [DEBUG] [xcursor/wlr_xcursor.c:233] Loaded cursor theme 'default' at size 24 (26 available cursors)
+00:00:00.056 [INFO] [../src/src/input/cursor.c:1745] Cursor theme is missing cursor names, using fallback
+00:00:00.058 [DEBUG] [../src/src/config/keybind.c:136] Found layout English (US)
+00:00:00.058 [INFO] [../src/src/background-effect.c:902] ext-background-effect-v1: advertised with capabilities 0x1
+00:00:00.058 [DEBUG] [../src/src/background-effect.c:931] ext-background-effect-v1: blur parameters: passes=3 radius=5 noise=0.020 brightness=0.90 contrast=0.90 saturation=1.10 strength=1.00
+00:00:00.058 [DEBUG] [types/wlr_drm_lease_v1.c:679] No DRM backend supplied, failed to create wlr_drm_lease_v1_manager
+00:00:00.058 [DEBUG] [../src/src/server.c:1121] Failed to create wlr_drm_lease_device_v1
+00:00:00.058 [INFO] [../src/src/server.c:1122] VR will not be available
+00:00:00.059 [INFO] [backend/headless/backend.c:17] Starting headless backend
+00:00:00.059 [DEBUG] [../src/src/output.c:584] enable output HEADLESS-1
+00:00:00.059 [DEBUG] [../src/src/output.c:499] testing modes for HEADLESS-1
+00:00:00.059 [DEBUG] [../src/src/output.c:573] no working fixed mode found for output HEADLESS-1
+00:00:00.059 [DEBUG] [types/output/render.c:123] Attaching empty buffer to output for modeset
+00:00:00.059 [DEBUG] [types/output/swapchain.c:27] Choosing primary buffer format XR24 (0x34325258) for output 'HEADLESS-1'
+00:00:00.059 [DEBUG] [types/output/swapchain.c:96] Testing swapchain for output 'HEADLESS-1'
+00:00:00.059 [DEBUG] [render/swapchain.c:103] Allocating new swapchain buffer
+00:00:00.059 [DEBUG] [render/allocator/gbm.c:118] Allocated 1280x720 GBM buffer with format XR24 (0x34325258), modifier INVALID (0x00FFFFFFFFFFFFFF)
+00:00:00.059 [DEBUG] [render/fx_renderer/fx_framebuffer.c:153] Created GL FBO for buffer 1280x720
+00:00:00.062 [DEBUG] [types/output/render.c:123] Attaching empty buffer to output for modeset
+00:00:00.064 [DEBUG] [render/swapchain.c:103] Allocating new swapchain buffer
+00:00:00.064 [DEBUG] [render/allocator/gbm.c:118] Allocated 10x16 GBM buffer with format AR24 (0x34325241), modifier INVALID (0x00FFFFFFFFFFFFFF)
+00:00:00.064 [DEBUG] [render/fx_renderer/fx_framebuffer.c:153] Created GL FBO for buffer 10x16
+00:00:00.100 [DEBUG] [render/allocator/gbm.c:118] Allocated 1280x720 GBM buffer with format XB24 (0x34324258), modifier INVALID (0x00FFFFFFFFFFFFFF)
+00:00:00.100 [DEBUG] [render/fx_renderer/fx_framebuffer.c:153] Created GL FBO for buffer 1280x720
+00:00:00.100 [DEBUG] [render/allocator/gbm.c:118] Allocated 1280x720 GBM buffer with format AB24 (0x34324241), modifier INVALID (0x00FFFFFFFFFFFFFF)
+00:00:00.100 [DEBUG] [render/fx_renderer/fx_framebuffer.c:153] Created GL FBO for buffer 1280x720
+00:00:00.100 [DEBUG] [render/allocator/gbm.c:118] Allocated 1280x720 GBM buffer with format AB24 (0x34324241), modifier INVALID (0x00FFFFFFFFFFFFFF)
+00:00:00.100 [DEBUG] [render/fx_renderer/fx_framebuffer.c:153] Created GL FBO for buffer 1280x720
+00:00:00.101 [DEBUG] [render/allocator/gbm.c:118] Allocated 1280x720 GBM buffer with format XB24 (0x34324258), modifier INVALID (0x00FFFFFFFFFFFFFF)
+00:00:00.101 [DEBUG] [render/fx_renderer/fx_framebuffer.c:153] Created GL FBO for buffer 1280x720
+00:00:00.101 [DEBUG] [render/allocator/gbm.c:118] Allocated 1280x720 GBM buffer with format XB24 (0x34324258), modifier INVALID (0x00FFFFFFFFFFFFFF)
+00:00:00.101 [DEBUG] [render/fx_renderer/fx_framebuffer.c:153] Created GL FBO for buffer 1280x720
+00:00:00.161 [DEBUG] [render/swapchain.c:103] Allocating new swapchain buffer
+00:00:00.161 [DEBUG] [render/allocator/gbm.c:118] Allocated 10x16 GBM buffer with format AR24 (0x34325241), modifier INVALID (0x00FFFFFFFFFFFFFF)
+00:00:00.161 [DEBUG] [render/fx_renderer/fx_framebuffer.c:153] Created GL FBO for buffer 10x16
+00:00:00.161 [DEBUG] [../src/src/server.c:1185] WAYLAND_DISPLAY=wayland-0
+00:00:00.162 [INFO] [../src/src/priority.c:24] no system bus for priority: Could not connect: No such file or directory
+00:00:02.705 [DEBUG] [types/wlr_compositor.c:785] New wlr_surface 0x55bfd1b2d1f0 (res 0x55bfd1b3ccf0)
+00:00:02.705 [DEBUG] [types/xdg_shell/wlr_xdg_surface.c:441] new xdg_surface 0x55bfd1b18da0 (res 0x55bfd1b3cd80)
+00:00:02.707 [DEBUG] [../src/src/action.c:1733] Handling action 35: MoveTo
+00:00:02.707 [DEBUG] [../src/src/view-impl-common.c:55] [map] identifier=backdrop, title=backdrop
+00:00:02.707 [DEBUG] [render/allocator/gbm.c:118] Allocated 640x420 GBM buffer with format AR24 (0x34325241), modifier INVALID (0x00FFFFFFFFFFFFFF)
+00:00:02.707 [DEBUG] [render/fx_renderer/fx_framebuffer.c:153] Created GL FBO for buffer 640x420
+00:00:02.807 [INFO] [../src/src/xdg.c:396] client (backdrop) did not respond to configure request in 100 ms
+00:00:03.651 [DEBUG] [types/scene/wlr_scene.c:3270] Direct scan-out enabled
+00:00:04.707 [DEBUG] [types/output/render.c:142] Disabling direct scan-out on output 'HEADLESS-1' (locks: 1)
+00:00:04.707 [DEBUG] [types/output/output.c:1004] Direct scan-out disabled by lock
+00:00:04.707 [DEBUG] [types/scene/wlr_scene.c:3270] Direct scan-out disabled
+00:00:04.716 [DEBUG] [types/output/render.c:142] Enabling direct scan-out on output 'HEADLESS-1' (locks: 0)
+00:00:04.739 [DEBUG] [types/wlr_compositor.c:785] New wlr_surface 0x55bfd19f2740 (res 0x55bfd19bcfe0)
+00:00:04.739 [DEBUG] [types/wlr_layer_shell_v1.c:521] new layer_surface 0x55bfd19d13f0 (res 0x55bfd1aaaf20)
+00:00:04.741 [DEBUG] [../src/src/layers.c:237] interactive-none '0x55bfd19d13f0'
+00:00:07.241 [DEBUG] [types/output/render.c:142] Disabling direct scan-out on output 'HEADLESS-1' (locks: 1)
+00:00:07.245 [DEBUG] [types/output/render.c:142] Enabling direct scan-out on output 'HEADLESS-1' (locks: 0)
+00:00:07.267 [DEBUG] [types/scene/wlr_scene.c:3270] Direct scan-out enabled
+00:00:07.869 [DEBUG] [types/wlr_compositor.c:785] New wlr_surface 0x55bfd19f2740 (res 0x55bfd1aaa8f0)
+00:00:07.869 [DEBUG] [types/wlr_layer_shell_v1.c:521] new layer_surface 0x55bfd19d13f0 (res 0x55bfd1a2ad20)
+00:00:07.870 [DEBUG] [../src/src/layers.c:237] interactive-none '0x55bfd19d13f0'
+00:00:07.870 [DEBUG] [types/scene/wlr_scene.c:3270] Direct scan-out disabled
+00:00:10.371 [DEBUG] [types/output/render.c:142] Disabling direct scan-out on output 'HEADLESS-1' (locks: 1)
+00:00:10.375 [DEBUG] [types/output/render.c:142] Enabling direct scan-out on output 'HEADLESS-1' (locks: 0)
+00:00:10.397 [DEBUG] [types/scene/wlr_scene.c:3270] Direct scan-out enabled
+00:00:10.999 [DEBUG] [types/wlr_compositor.c:785] New wlr_surface 0x55bfd19f2740 (res 0x55bfd1b4e4a0)
+00:00:10.999 [DEBUG] [types/wlr_layer_shell_v1.c:521] new layer_surface 0x55bfd1ac6180 (res 0x55bfd1a895f0)
+00:00:11.001 [DEBUG] [../src/src/background-effect.c:625] ext-background-effect-v1: created 1 blur node(s) for surface 0x55bfd19f2740 covering 560x240
+00:00:11.001 [DEBUG] [../src/src/layers.c:237] interactive-none '0x55bfd1ac6180'
+00:00:11.001 [DEBUG] [types/scene/wlr_scene.c:3270] Direct scan-out disabled
+00:00:13.501 [DEBUG] [types/output/render.c:142] Disabling direct scan-out on output 'HEADLESS-1' (locks: 1)
+00:00:13.504 [DEBUG] [types/output/render.c:142] Enabling direct scan-out on output 'HEADLESS-1' (locks: 0)
+00:00:13.545 [DEBUG] [types/scene/wlr_scene.c:3270] Direct scan-out enabled
+00:00:14.147 [DEBUG] [types/wlr_compositor.c:785] New wlr_surface 0x55bfd19f2740 (res 0x55bfd1aaa8f0)
+00:00:14.147 [DEBUG] [types/wlr_layer_shell_v1.c:521] new layer_surface 0x55bfd19d1090 (res 0x55bfd19f4a00)
+00:00:14.149 [DEBUG] [../src/src/background-effect.c:625] ext-background-effect-v1: created 1 blur node(s) for surface 0x55bfd19f2740 covering 560x240
+00:00:14.149 [DEBUG] [../src/src/layers.c:237] interactive-none '0x55bfd19d1090'
+00:00:14.149 [DEBUG] [types/scene/wlr_scene.c:3270] Direct scan-out disabled
+00:00:16.649 [DEBUG] [types/output/render.c:142] Disabling direct scan-out on output 'HEADLESS-1' (locks: 1)
+00:00:16.652 [DEBUG] [types/output/render.c:142] Enabling direct scan-out on output 'HEADLESS-1' (locks: 0)
+00:00:16.696 [DEBUG] [../src/src/input/keyboard.c:278] translated keysym matched
+00:00:16.696 [DEBUG] [../src/src/action.c:1733] Handling action 35: MoveTo
+00:00:18.710 [DEBUG] [types/output/render.c:142] Disabling direct scan-out on output 'HEADLESS-1' (locks: 1)
+00:00:18.713 [DEBUG] [types/output/render.c:142] Enabling direct scan-out on output 'HEADLESS-1' (locks: 0)
+00:00:18.750 [DEBUG] [../src/src/input/keyboard.c:278] translated keysym matched
+00:00:18.750 [DEBUG] [../src/src/action.c:1733] Handling action 35: MoveTo
+00:00:20.763 [DEBUG] [types/output/render.c:142] Disabling direct scan-out on output 'HEADLESS-1' (locks: 1)
+00:00:20.766 [DEBUG] [types/output/render.c:142] Enabling direct scan-out on output 'HEADLESS-1' (locks: 0)
+00:00:20.808 [DEBUG] [types/scene/wlr_scene.c:3270] Direct scan-out enabled
+00:00:21.409 [DEBUG] [render/allocator/gbm.c:118] Allocated 640x420 GBM buffer with format AR24 (0x34325241), modifier INVALID (0x00FFFFFFFFFFFFFF)
+00:00:21.409 [DEBUG] [render/fx_renderer/fx_framebuffer.c:153] Created GL FBO for buffer 640x420

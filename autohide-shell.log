@@ -1,0 +1,12 @@
+
+(avyx-shell:16516): Gtk-WARNING **: 17:56:40.246: Unable to acquire the address of the accessibility bus: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files. If you are attempting to run GTK without a11y support, GTK_A11Y should be set to 'none'.
+autohide: hide
+autohide: edge strip mapped
+autohide: reveal 6 s (enabled true, shown false)
+autohide: show
+autohide: hide
+autohide: edge strip mapped
+autohide: pointer on the edge strip (enter, settled true)
+autohide: show
+autohide: hide
+autohide: edge strip mapped
