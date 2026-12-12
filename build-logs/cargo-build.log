@@ -1,0 +1,301 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded downcast-rs v1.2.1
+  Downloaded cairo-rs v0.20.12
+  Downloaded wayland-protocols v0.32.12
+  Downloaded proc-macro2 v1.0.107
+  Downloaded winnow v1.0.5
+  Downloaded xml-rs v0.8.29
+  Downloaded wayland-sys v0.31.11
+  Downloaded target-lexicon v0.13.5
+  Downloaded memoffset v0.9.1
+  Downloaded wayland-protocols-wlr v0.3.12
+  Downloaded zmij v1.0.23
+  Downloaded wayland-backend v0.3.17
+  Downloaded smallvec v1.16.6
+  Downloaded wayland-client v0.31.15
+  Downloaded glib-sys v0.20.10
+  Downloaded indexmap v2.14.2
+  Downloaded hashbrown v0.17.2
+  Downloaded gtk4-sys v0.9.6
+  Downloaded serde_json v1.0.154
+  Downloaded quick-xml v0.41.0
+  Downloaded futures-util v0.3.34
+  Downloaded gio v0.20.12
+  Downloaded cc v1.12.0
+  Downloaded gio-sys v0.20.10
+  Downloaded pango v0.20.12
+  Downloaded glib-macros v0.20.12
+  Downloaded syn v3.0.10
+  Downloaded syn v2.0.119
+  Downloaded glib v0.20.12
+  Downloaded gdk4-sys v0.9.6
+  Downloaded gdk4 v0.9.6
+  Downloaded rustix v1.1.6
+  Downloaded gdk-pixbuf-sys v0.20.10
+  Downloaded futures-channel v0.3.34
+  Downloaded gtk4 v0.9.7
+  Downloaded crossbeam-utils v0.8.23
+  Downloaded toml_edit v0.25.21+spec-1.1.0
+  Downloaded serde_core v1.0.229
+  Downloaded semver v1.0.28
+  Downloaded gtk4-macros v0.9.5
+  Downloaded khronos_api v3.1.0
+  Downloaded gl_generator v0.14.0
+  Downloaded gl v0.14.0
+  Downloaded cfg-expr v0.20.11
+  Downloaded toml_writer v1.2.0+spec-1.1.0
+  Downloaded parking v2.2.1
+  Downloaded itoa v1.0.19
+  Downloaded heck v0.5.0
+  Downloaded gtk4-layer-shell v0.4.0
+  Downloaded futures-core v0.3.34
+  Downloaded event-listener v5.4.2
+  Downloaded concurrent-queue v2.5.0
+  Downloaded futures-task v0.3.34
+  Downloaded equivalent v1.0.3
+  Downloaded wayland-scanner v0.31.11
+  Downloaded version-compare v0.2.1
+  Downloaded pango-sys v0.20.10
+  Downloaded gsk4 v0.9.6
+  Downloaded libc v0.2.191
+  Downloaded graphene-sys v0.20.10
+  Downloaded futures-io v0.3.34
+  Downloaded futures-executor v0.3.34
+  Downloaded cfg-if v1.0.5
+  Downloaded unicode-ident v1.0.27
+  Downloaded system-deps v7.0.8
+  Downloaded slab v0.4.12
+  Downloaded shlex v2.0.1
+  Downloaded serde_spanned v1.1.3
+  Downloaded scoped-tls v1.0.1
+  Downloaded proc-macro-crate v3.5.0
+  Downloaded graphene-rs v0.20.10
+  Downloaded field-offset v0.3.6
+  Downloaded event-listener-strategy v0.5.4
+  Downloaded dlib v0.5.3
+  Downloaded toml_datetime v1.1.3+spec-1.1.0
+  Downloaded quote v1.0.47
+  Downloaded log v0.4.35
+  Downloaded autocfg v1.5.1
+  Downloaded async-channel v2.5.0
+  Downloaded pkg-config v0.3.34
+  Downloaded memchr v2.8.3
+  Downloaded errno v0.3.15
+  Downloaded bitflags v2.13.2
+  Downloaded toml_parser v1.1.7+spec-1.1.0
+  Downloaded toml v1.2.3+spec-1.1.0
+  Downloaded rustc_version v0.4.1
+  Downloaded pin-project-lite v0.2.19
+  Downloaded libloading v0.8.9
+  Downloaded gtk4-layer-shell-sys v0.3.0
+  Downloaded gsk4-sys v0.9.6
+  Downloaded gobject-sys v0.20.10
+  Downloaded gdk-pixbuf v0.20.10
+  Downloaded futures-macro v0.3.34
+  Downloaded find-msvc-tools v0.1.16
+  Downloaded cairo-sys-rs v0.20.10
+  Downloaded linux-raw-sys v0.12.1
+   Compiling pkg-config v0.3.34
+   Compiling winnow v1.0.5
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling target-lexicon v0.13.5
+   Compiling smallvec v1.16.6
+   Compiling heck v0.5.0
+   Compiling serde_spanned v1.1.3
+   Compiling version-compare v0.2.1
+   Compiling proc-macro2 v1.0.107
+   Compiling cfg-expr v0.20.11
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling memchr v2.8.3
+   Compiling toml v1.2.3+spec-1.1.0
+   Compiling bitflags v2.13.2
+   Compiling system-deps v7.0.8
+   Compiling hashbrown v0.17.2
+   Compiling equivalent v1.0.3
+   Compiling pin-project-lite v0.2.19
+   Compiling futures-core v0.3.34
+   Compiling syn v3.0.10
+   Compiling serde_core v1.0.229
+   Compiling indexmap v2.14.2
+   Compiling zmij v1.0.23
+   Compiling glib-sys v0.20.10
+   Compiling gobject-sys v0.20.10
+   Compiling gio-sys v0.20.10
+   Compiling toml_edit v0.25.21+spec-1.1.0
+   Compiling syn v2.0.119
+   Compiling proc-macro-crate v3.5.0
+   Compiling serde_json v1.0.154
+   Compiling futures-task v0.3.34
+   Compiling slab v0.4.12
+   Compiling gdk-pixbuf-sys v0.20.10
+   Compiling cairo-sys-rs v0.20.10
+   Compiling pango-sys v0.20.10
+   Compiling itoa v1.0.19
+   Compiling futures-channel v0.3.34
+   Compiling futures-macro v0.3.34
+   Compiling gdk4-sys v0.9.6
+   Compiling graphene-sys v0.20.10
+   Compiling futures-util v0.3.34
+   Compiling gio v0.20.12
+   Compiling glib-macros v0.20.12
+   Compiling gsk4-sys v0.9.6
+   Compiling futures-io v0.3.34
+   Compiling avyx-core v27.1.0 (/work/rust/crates/avyx-core)
+   Compiling cfg-if v1.0.5
+   Compiling futures-executor v0.3.34
+   Compiling find-msvc-tools v0.1.16
+   Compiling shlex v2.0.1
+   Compiling libloading v0.8.9
+   Compiling cc v1.12.0
+   Compiling gtk4-sys v0.9.6
+   Compiling wayland-sys v0.31.11
+   Compiling semver v1.0.28
+   Compiling rustix v1.1.6
+   Compiling autocfg v1.5.1
+   Compiling rustc_version v0.4.1
+   Compiling memoffset v0.9.1
+   Compiling dlib v0.5.3
+   Compiling linux-raw-sys v0.12.1
+   Compiling wayland-backend v0.3.17
+   Compiling log v0.4.35
+   Compiling quick-xml v0.41.0
+   Compiling field-offset v0.3.6
+   Compiling glib v0.20.12
+   Compiling wayland-client v0.31.15
+   Compiling scoped-tls v1.0.1
+   Compiling downcast-rs v1.2.1
+   Compiling wayland-scanner v0.31.11
+   Compiling crossbeam-utils v0.8.23
+   Compiling gtk4-macros v0.9.5
+   Compiling gtk4-layer-shell-sys v0.3.0
+   Compiling parking v2.2.1
+   Compiling event-listener v5.4.2
+   Compiling concurrent-queue v2.5.0
+   Compiling event-listener-strategy v0.5.4
+   Compiling avyx-session v27.1.0 (/work/rust/crates/avyx-session)
+   Compiling async-channel v2.5.0
+   Compiling cairo-rs v0.20.12
+   Compiling graphene-rs v0.20.10
+   Compiling wayland-protocols v0.32.12
+   Compiling wayland-protocols-wlr v0.3.12
+   Compiling avyx-wm v27.1.0 (/work/rust/crates/avyx-wm)
+   Compiling gdk-pixbuf v0.20.10
+   Compiling pango v0.20.12
+   Compiling gdk4 v0.9.6
+   Compiling avyx-install v27.1.0 (/work/rust/crates/avyx-install)
+   Compiling avyx-qemu v27.1.0 (/work/rust/crates/avyx-qemu)
+warning: value assigned to `last` is never read
+  --> crates/avyx-qemu/src/main.rs:71:17
+   |
+71 |         let mut last = String::new();
+   |                 ^^^^
+   |
+   = help: maybe it is overwritten before being read?
+   = note: `#[warn(unused_assignments)]` on by default
+
+warning: field `mode` is never read
+   --> crates/avyx-qemu/src/main.rs:161:5
+    |
+160 | struct VmSpec<'a> {
+    |        ------ field in this struct
+161 |     mode: &'a str,
+    |     ^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+   Compiling gsk4 v0.9.6
+   Compiling gtk4 v0.9.7
+warning: `avyx-qemu` (bin "avyx-qemu") generated 2 warnings
+   Compiling gtk4-layer-shell v0.4.0
+   Compiling avyx-ui v27.1.0 (/work/rust/crates/avyx-ui)
+   Compiling avyx-apps v27.1.0 (/work/rust/crates/avyx-apps)
+   Compiling avyx-ctl v27.1.0 (/work/rust/crates/avyx-ctl)
+   Compiling avyx-shell v27.1.0 (/work/rust/crates/avyx-shell)
+warning: unused import: `Edge`
+ --> crates/avyx-shell/src/runbox.rs:4:36
+  |
+4 | use avyx_ui::layer::{layer_window, Edge, KeyboardMode, Layer};
+  |                                    ^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: methods `is_shown` and `is_enabled` are never used
+   --> crates/avyx-shell/src/autohide.rs:137:12
+    |
+45  | impl AutoHide {
+    | ------------- methods in this implementation
+...
+137 |     pub fn is_shown(&self) -> bool {
+    |            ^^^^^^^^
+...
+141 |     pub fn is_enabled(&self) -> bool {
+    |            ^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: field `win` is never read
+ --> crates/avyx-shell/src/desktop.rs:8:9
+  |
+7 | pub struct Desktop {
+  |            ------- field in this struct
+8 |     pub win: gtk::Window,
+  |         ^^^
+
+warning: fields `entry`, `pinned`, and `running` are never read
+  --> crates/avyx-shell/src/dock.rs:19:5
+   |
+17 | struct Item {
+   |        ---- fields in this struct
+18 |     id: String,
+19 |     entry: Option<AppEntry>,
+   |     ^^^^^
+20 |     pinned: bool,
+   |     ^^^^^^
+21 |     running: bool,
+   |     ^^^^^^^
+
+warning: method `icon_center` is never used
+   --> crates/avyx-shell/src/dock.rs:414:12
+    |
+59  | impl Dock {
+    | --------- method in this implementation
+...
+414 |     pub fn icon_center(&self, id: &str) -> Option<(f64, f64)> {
+    |            ^^^^^^^^^^^
+
+warning: field `time` is never read
+  --> crates/avyx-shell/src/notify.rs:31:9
+   |
+25 | pub struct Note {
+   |            ---- field in this struct
+...
+31 |     pub time: i64,
+   |         ^^^^
+   |
+   = note: `Note` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `win` is never read
+  --> crates/avyx-shell/src/topbar.rs:37:9
+   |
+36 | pub struct TopBar {
+   |            ------ field in this struct
+37 |     pub win: gtk::Window,
+   |         ^^^
+
+warning: field `full` is never read
+  --> crates/avyx-shell/src/toplevels.rs:19:9
+   |
+12 | pub struct Win {
+   |            --- field in this struct
+...
+19 |     pub full: bool,
+   |         ^^^^
+   |
+   = note: `Win` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: `avyx-shell` (bin "avyx-shell") generated 8 warnings (run `cargo fix --bin "avyx-shell"` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 3m 33s

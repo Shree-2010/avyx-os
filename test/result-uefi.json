@@ -1,0 +1,258 @@
+{
+  "accel": "kvm",
+  "cpu_model": "SandyBridge",
+  "gfx_profile": "AVYX_MARK gfx_profile basic",
+  "graphics": "QEMU std VGA, no 3D (software rendering in the guest)",
+  "idle_ram_used_mb": 465,
+  "marks": {
+    "app_files": {
+      "line": "AVYX_MARK app_files running=true processes=1",
+      "wall_s": 125.7
+    },
+    "app_settings": {
+      "line": "AVYX_MARK app_settings running=true processes=1",
+      "wall_s": 109.5
+    },
+    "app_store": {
+      "line": "AVYX_MARK app_store running=true processes=1",
+      "wall_s": 117.5
+    },
+    "brave_gui": {
+      "line": "AVYX_MARK brave_gui running=true processes=10 after=25s",
+      "wall_s": 211.2
+    },
+    "brave_headless": {
+      "line": "AVYX_MARK brave_headless FAIL",
+      "wall_s": 186.0
+    },
+    "brave_version": {
+      "line": "AVYX_MARK brave_version Brave Browser 159.1.101.63",
+      "wall_s": 125.7
+    },
+    "cmdline": {
+      "line": "AVYX_MARK cmdline BOOT_IMAGE=/live/vmlinuz-6.12.121+deb13-amd64 boot=live components quiet splash noeject username=avyx hostname=avyx locales=en_US.UTF-8 timezone=Asia/Kolkata keyboard-layouts=us plymouth.ignore-serial-consoles console=ttyS0,115200 console=tty0 slab_nomerge init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off lockdown=integrity findiso=",
+      "wall_s": 15.4
+    },
+    "compat_appimage": {
+      "line": "AVYX_MARK compat_appimage libfuse2=true",
+      "wall_s": 45.4
+    },
+    "compat_build": {
+      "line": "AVYX_MARK compat_build flathub_remote: present (signed repository file from dl.flathub.org, GPG key inside) | flatpak: 1.16.6-1~deb13u4 | wine64: 10.0~repack-6 | wine32: 10.0~repack-6 | waydroid: 1.6.3+ds-3~bpo13+1 (from trixie-backports; the Android image is NOT included, it is downloaded by Waydroid on first set-up)",
+      "wall_s": 44.9
+    },
+    "compat_flatpak": {
+      "line": "AVYX_MARK compat_flatpak version=[Flatpak 1.16.6] flathub_file=true system_remotes=[flathub]",
+      "wall_s": 45.4
+    },
+    "compat_sizes_kib": {
+      "line": "AVYX_MARK compat_sizes_kib flatpak=8431 libwine:amd64=742841 libwine:i386=623166 lxc=1619 python3=83 waydroid=474 wine32:i386=804 wine64=739",
+      "wall_s": 44.9
+    },
+    "compat_waydroid": {
+      "line": "AVYX_MARK compat_waydroid installed=true version=[1.6.3] unit_enabled=[disabled] lxc_units=[disabled disabled] kernel_config=[CONFIG_ANDROID_BINDER_IPC=m] binder_module=[/lib/modules/6.12.121+deb13-amd64/kernel/drivers/android/binder_linux.ko.xz] binder_nodes_after_modprobe=[/dev/binder /dev/hwbinder /dev/vndbinder]",
+      "wall_s": 45.9
+    },
+    "compat_wine": {
+      "line": "AVYX_MARK compat_wine version=[wine-10.0 (Debian 10.0~repack-6)] wine32=[ii  10.0~repack-6]",
+      "wall_s": 44.9
+    },
+    "compat_wine_run": {
+      "line": "AVYX_MARK compat_wine_run 64bit=ok seconds=8 32bit=wow64_in_one_prefix",
+      "wall_s": 55.9
+    },
+    "compositor_in_use": {
+      "line": "AVYX_MARK compositor_in_use stock",
+      "wall_s": 18.7
+    },
+    "desktop_idle": {
+      "line": "AVYX_MARK desktop_idle mem_used_mb=465 mem_total_mb=3915 uptime=35.24",
+      "wall_s": 43.9
+    },
+    "diag_begin": {
+      "line": "AVYX_MARK diag_begin glass_compositor",
+      "wall_s": 18.2
+    },
+    "diag_end": {
+      "line": "AVYX_MARK diag_end glass_compositor",
+      "wall_s": 18.7
+    },
+    "done": {
+      "line": "AVYX_MARK done",
+      "wall_s": 211.2
+    },
+    "enc_bitlocker": {
+      "line": "AVYX_MARK enc_bitlocker cryptsetup=[cryptsetup 2.7.5 flags: UDEV BLKID KEYRING KERNEL_CAPI HW_OPAL] bitlk_support=[4]",
+      "wall_s": 94.3
+    },
+    "enc_vault": {
+      "line": "AVYX_MARK enc_vault result=PASS create=ok open=ok user_write=ok listed_while_open=[citest,] close=ok plaintext_in_file=none wrong_password=rejected reopen_and_read=ok",
+      "wall_s": 94.3
+    },
+    "enc_veracrypt": {
+      "line": "AVYX_MARK enc_veracrypt version=[VeraCrypt 1.26.31] gui_launcher=true",
+      "wall_s": 94.3
+    },
+    "enc_veracrypt_build": {
+      "line": "AVYX_MARK enc_veracrypt_build signature: valid, made with the key 5069A233D55A0EEB174A5FC3821ACD02680D16DE | veracrypt: 1.26.31-1~deb13-1 from https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_1.26.31/veracrypt-1.26.31-Debian-13-amd64.deb",
+      "wall_s": 94.3
+    },
+    "enc_veracrypt_run": {
+      "line": "AVYX_MARK enc_veracrypt_run create=ok mount_write_read=ok plaintext_in_file=none",
+      "wall_s": 101.8
+    },
+    "fw_after_test": {
+      "line": "AVYX_MARK fw_after_test enabled=on stealth=on log=off allow= loaded=yes",
+      "wall_s": 79.3
+    },
+    "fw_loaded": {
+      "line": "AVYX_MARK fw_loaded input_policy_drop=true forward_policy_drop=true",
+      "wall_s": 55.9
+    },
+    "fw_netns": {
+      "line": "AVYX_MARK fw_netns result=PASS default_tcp=blocked default_ping=ignored allow_lan_tcp=open removed_tcp=blocked stealth_off_ping=answered stealth_on_ping=ignored firewall_off_tcp=open firewall_on_again_tcp=blocked",
+      "wall_s": 79.3
+    },
+    "fw_status": {
+      "line": "AVYX_MARK fw_status enabled=on stealth=on log=off allow= loaded=yes",
+      "wall_s": 55.9
+    },
+    "getty_active": {
+      "line": "AVYX_MARK getty_active uptime=6.94",
+      "wall_s": 15.4
+    },
+    "gfx_profile": {
+      "line": "AVYX_MARK gfx_profile basic",
+      "wall_s": 18.2
+    },
+    "glass_compositor": {
+      "line": "AVYX_MARK glass_compositor present=true version=[labwc 0.20.2 (-xwayland -nls +rsvg +libsfdo) wlroots-0.20.2] missing_libs=0",
+      "wall_s": 18.2
+    },
+    "icon_theme": {
+      "line": "AVYX_MARK icon_theme svg_files=76 index_theme=true gtk_default=gtk-icon-theme-name=AVYX-Aura",
+      "wall_s": 44.9
+    },
+    "kernel": {
+      "line": "AVYX_MARK kernel 6.12.121+deb13-amd64",
+      "wall_s": 15.4
+    },
+    "mpv_version": {
+      "line": "AVYX_MARK mpv_version mpv v0.40.0 Copyright © 2000-2025 mpv/MPlayer/mplayer2 projects",
+      "wall_s": 211.2
+    },
+    "python_packages": {
+      "line": "AVYX_MARK python_packages count=10 [libpython3-stdlib libpython3.13-minimal libpython3.13-stdlib python3 python3-dbus python3-gbinder python3-gi python3-minimal python3.13 python3.13-minimal]",
+      "wall_s": 211.2
+    },
+    "rootfs": {
+      "line": "AVYX_MARK rootfs overlay overlay",
+      "wall_s": 15.4
+    },
+    "security_accounts": {
+      "line": "AVYX_MARK security_accounts users=1 empty_password=1 root_locked=true live=true",
+      "wall_s": 44.9
+    },
+    "security_apparmor": {
+      "line": "AVYX_MARK security_apparmor enabled=Y profiles=133",
+      "wall_s": 44.9
+    },
+    "security_cmdline": {
+      "line": "AVYX_MARK security_cmdline present=7 missing=0",
+      "wall_s": 44.9
+    },
+    "security_cpu_vulns": {
+      "line": "AVYX_MARK security_cpu_vulns unmitigated=1 [spec_store_bypass]",
+      "wall_s": 44.9
+    },
+    "security_disk_encryption": {
+      "line": "AVYX_MARK security_disk_encryption none",
+      "wall_s": 44.9
+    },
+    "security_firewall": {
+      "line": "AVYX_MARK security_firewall input_drop=true forward_drop=true",
+      "wall_s": 44.9
+    },
+    "security_listeners": {
+      "line": "AVYX_MARK security_listeners count=0 []",
+      "wall_s": 44.9
+    },
+    "security_lockdown": {
+      "line": "AVYX_MARK security_lockdown none_[integrity]_confidentiality",
+      "wall_s": 44.9
+    },
+    "security_secureboot": {
+      "line": "AVYX_MARK security_secureboot unknown",
+      "wall_s": 44.9
+    },
+    "security_sshd": {
+      "line": "AVYX_MARK security_sshd not_running",
+      "wall_s": 44.9
+    },
+    "security_suid": {
+      "line": "AVYX_MARK security_suid count=30",
+      "wall_s": 44.9
+    },
+    "security_sysctl": {
+      "line": "AVYX_MARK security_sysctl pass=22 fail=0",
+      "wall_s": 44.9
+    },
+    "shell_ready": {
+      "line": "AVYX_MARK shell_ready uptime=9.94 shell",
+      "wall_s": 18.2
+    },
+    "userspace": {
+      "line": "AVYX_MARK userspace uptime=6.91",
+      "wall_s": 15.4
+    }
+  },
+  "mode": "uefi",
+  "ram_mb": 4096,
+  "reached_desktop": true,
+  "reached_userspace": true,
+  "reason_stopped": "marker done",
+  "screenshots": [
+    "uefi-0001s.png",
+    "uefi-0002s.png",
+    "uefi-0003s.png",
+    "uefi-0004s.png",
+    "uefi-0010s.png",
+    "uefi-0011s.png",
+    "uefi-0012s.png",
+    "uefi-0013s.png",
+    "uefi-0016s.png",
+    "uefi-0019s.png",
+    "uefi-0023s.png",
+    "uefi-0026s.png",
+    "uefi-0029s.png",
+    "uefi-0033s.png",
+    "uefi-0036s.png",
+    "uefi-0039s.png",
+    "uefi-0043s.png",
+    "uefi-0046s.png",
+    "uefi-0049s.png",
+    "uefi-0053s.png",
+    "uefi-0056s.png",
+    "uefi-0059s.png",
+    "uefi-0063s.png",
+    "uefi-0066s.png",
+    "uefi-0069s.png",
+    "uefi-0073s.png",
+    "uefi-0076s.png",
+    "uefi-0079s.png",
+    "uefi-0083s.png",
+    "uefi-0086s.png",
+    "uefi-0089s.png",
+    "uefi-0105s.png",
+    "uefi-0120s.png",
+    "uefi-0135s.png",
+    "uefi-0150s.png",
+    "uefi-0166s.png",
+    "uefi-0181s.png",
+    "uefi-0196s.png",
+    "uefi-0211s.png",
+    "uefi-0219s.png"
+  ],
+  "vcpus": 2,
+  "wall_seconds_total": 220.1
+}

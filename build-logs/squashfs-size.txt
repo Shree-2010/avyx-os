@@ -1,0 +1,1 @@
+-rw-r--r-- 1 root root 1067315200 Dec 12 18:06 binary/live/filesystem.squashfs

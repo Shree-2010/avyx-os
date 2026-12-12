@@ -1,0 +1,330 @@
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-audit
++ echo '== avyx-audit'
+== avyx-audit
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-audit
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x0678e0 0x00000000000678e0 0x00000000000678e0 0x003720 0x003720 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-audit
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-audit
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-browser
++ echo '== avyx-browser'
+== avyx-browser
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-browser
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x054600 0x0000000000055600 0x0000000000055600 0x002a00 0x002a00 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-browser
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-browser
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-calculator
++ echo '== avyx-calculator'
+== avyx-calculator
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-calculator
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x09b788 0x000000000009b788 0x000000000009b788 0x006878 0x006878 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-calculator
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-calculator
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-ci
++ echo '== avyx-ci'
+== avyx-ci
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-ci
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x0705d0 0x00000000000705d0 0x00000000000705d0 0x003a30 0x003a30 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-ci
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-ci
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-ctl
++ echo '== avyx-ctl'
+== avyx-ctl
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-ctl
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x04f7b8 0x000000000004f7b8 0x000000000004f7b8 0x002848 0x002848 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-ctl
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-ctl
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-editor
++ echo '== avyx-editor'
+== avyx-editor
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-editor
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x09a518 0x000000000009a518 0x000000000009a518 0x006ae8 0x006ae8 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-editor
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-editor
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-files
++ echo '== avyx-files'
+== avyx-files
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-files
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x0a7090 0x00000000000a7090 0x00000000000a7090 0x006f70 0x006f70 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-files
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-files
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-firewall
++ echo '== avyx-firewall'
+== avyx-firewall
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-firewall
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x065ca8 0x0000000000066ca8 0x0000000000066ca8 0x003358 0x003358 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-firewall
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-firewall
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-install
++ echo '== avyx-install'
+== avyx-install
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-install
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x085b10 0x0000000000086b10 0x0000000000086b10 0x0044f0 0x0044f0 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-install
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-install
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-installer
++ echo '== avyx-installer'
+== avyx-installer
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-installer
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x0bc368 0x00000000000bc368 0x00000000000bc368 0x007c98 0x007c98 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-installer
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-installer
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-mark
++ echo '== avyx-mark'
+== avyx-mark
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-mark
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x04d948 0x000000000004e948 0x000000000004e948 0x0026b8 0x0026b8 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-mark
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-mark
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-media
++ echo '== avyx-media'
+== avyx-media
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-media
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x078790 0x0000000000078790 0x0000000000078790 0x003870 0x003870 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-media
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-media
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-monitor
++ echo '== avyx-monitor'
+== avyx-monitor
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-monitor
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x0afdf8 0x00000000000b0df8 0x00000000000b0df8 0x007208 0x007208 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-monitor
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-monitor
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-photos
++ echo '== avyx-photos'
+== avyx-photos
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-photos
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x098638 0x0000000000099638 0x0000000000099638 0x0069c8 0x0069c8 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-photos
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-photos
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-screenshot
++ echo '== avyx-screenshot'
+== avyx-screenshot
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-screenshot
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x0a9ca0 0x00000000000aaca0 0x00000000000aaca0 0x007360 0x007360 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-screenshot
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-screenshot
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-session
++ echo '== avyx-session'
+== avyx-session
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-session
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x0735d8 0x00000000000745d8 0x00000000000745d8 0x003a28 0x003a28 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-session
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-session
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-settings
++ echo '== avyx-settings'
+== avyx-settings
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-settings
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x148328 0x0000000000149328 0x0000000000149328 0x00acd8 0x00acd8 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-settings
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-settings
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-shell
++ echo '== avyx-shell'
+== avyx-shell
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-shell
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x140a18 0x0000000000140a18 0x0000000000140a18 0x00b5e8 0x00b5e8 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-shell
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-shell
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-store
++ echo '== avyx-store'
+== avyx-store
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-store
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x0ccbf0 0x00000000000cdbf0 0x00000000000cdbf0 0x008410 0x008410 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-store
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-store
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-update
++ echo '== avyx-update'
+== avyx-update
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-update
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x05c1f0 0x000000000005c1f0 0x000000000005c1f0 0x002e10 0x002e10 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-update
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-update
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-vault
++ echo '== avyx-vault'
+== avyx-vault
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-vault
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x064e48 0x0000000000065e48 0x0000000000065e48 0x0031b8 0x0031b8 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-vault
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-vault
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
++ for f in "$OUT"/usr/bin/avyx-*
+++ basename config/includes.chroot_after_packages/usr/bin/avyx-wm
++ echo '== avyx-wm'
+== avyx-wm
++ readelf -lW config/includes.chroot_after_packages/usr/bin/avyx-wm
++ grep -E 'GNU_RELRO|GNU_STACK'
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x0766e8 0x00000000000776e8 0x00000000000776e8 0x006918 0x006918 R   0x1
++ readelf -hW config/includes.chroot_after_packages/usr/bin/avyx-wm
++ grep -E Type:
+  Type:                              DYN (Position-Independent Executable file)
++ readelf -dW config/includes.chroot_after_packages/usr/bin/avyx-wm
++ grep -E 'BIND_NOW|FLAGS'
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE

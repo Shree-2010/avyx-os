@@ -1,0 +1,14 @@
+{
+  "accel": "kvm",
+  "install_marks": {
+    "install_disk": "AVYX_MARK install_disk /dev/vda",
+    "install_done": "AVYX_MARK install_done",
+    "install_start": "AVYX_MARK install_start user=avyx2 firmware=bios"
+  },
+  "install_ok": true,
+  "installed_system_reached_desktop": true,
+  "mode": "bios",
+  "reason": "guest powered off",
+  "user": "avyx2",
+  "wall_seconds": 52.2
+}
