@@ -1,0 +1,35 @@
+#!/bin/sh
+# Keep the image small: Debian's Wine ships its Windows-format DLLs (about 1.3 GB) with debug information, which makes
+# up about 825 MB of them (measured in CI). Debug information is only for debugging Wine itself; it is removed here with
+# the MinGW strip tool (headers are untouched, so Wine still recognises its own DLLs). The tool is removed again.
+# Failure is not fatal: the image is then simply larger. CI runs a 64-bit and a 32-bit Windows program afterwards.
+export DEBIAN_FRONTEND=noninteractive
+LOG=/usr/share/doc/avyx/WINE-STRIP.txt
+mkdir -p /usr/share/doc/avyx
+{
+  before64=$(du -sm /usr/lib/x86_64-linux-gnu/wine 2>/dev/null | cut -f1)
+  before32=$(du -sm /usr/lib/i386-linux-gnu/wine 2>/dev/null | cut -f1)
+  echo "wine folders before: x86_64 ${before64:-none} MB, i386 ${before32:-none} MB"
+  if [ -d /usr/lib/x86_64-linux-gnu/wine ] || [ -d /usr/lib/i386-linux-gnu/wine ]; then
+    if apt-get update -qq && apt-get install -y --no-install-recommends binutils-mingw-w64-x86-64 binutils-mingw-w64-i686 >/dev/null 2>&1; then
+      n64=0; n32=0
+      for f in $(find /usr/lib/x86_64-linux-gnu/wine/x86_64-windows -type f 2>/dev/null); do
+        head -c2 "$f" | grep -q MZ && x86_64-w64-mingw32-strip --strip-debug "$f" 2>/dev/null && n64=$((n64 + 1))
+      done
+      for f in $(find /usr/lib/i386-linux-gnu/wine/i386-windows /usr/lib/x86_64-linux-gnu/wine/i386-windows -type f 2>/dev/null); do
+        head -c2 "$f" | grep -q MZ && i686-w64-mingw32-strip --strip-debug "$f" 2>/dev/null && n32=$((n32 + 1))
+      done
+      echo "stripped: $n64 64-bit and $n32 32-bit Windows-format files"
+      apt-get -y purge binutils-mingw-w64-x86-64 binutils-mingw-w64-i686 >/dev/null 2>&1 && echo "strip tools removed again"
+    else
+      echo "could not install the MinGW strip tools: nothing stripped"
+    fi
+  else
+    echo "no Wine in the image: nothing to do"
+  fi
+  after64=$(du -sm /usr/lib/x86_64-linux-gnu/wine 2>/dev/null | cut -f1)
+  after32=$(du -sm /usr/lib/i386-linux-gnu/wine 2>/dev/null | cut -f1)
+  echo "wine folders after: x86_64 ${after64:-none} MB, i386 ${after32:-none} MB"
+} > "$LOG" 2>&1
+cat "$LOG"
+exit 0
