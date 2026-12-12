@@ -150,7 +150,7 @@ pub fn personalization(_ctx: &Rc<Ctx>) -> gtk::Widget {
     b.connect_clicked(|_| {
         {
             let mut s = settings().lock().unwrap();
-            for k in ["wallpaper", "ui_scale", "magnify", "clock24", "lock_at_start", "dnd", "dock_pinned", "dock_autohide", "widget_clock", "widget_calendar", "widget_battery", "widget_system"] {
+            for k in ["wallpaper", "ui_scale", "magnify", "clock24", "lock_at_start", "dnd", "dock_pinned", "dock_autohide", "ask_pill", "widget_clock", "widget_calendar", "widget_battery", "widget_system"] {
                 s.remove(k);
             }
         }
@@ -225,6 +225,12 @@ pub fn dock(_ctx: &Rc<Ctx>) -> gtk::Widget {
     c.append(&ui::switch_row("Magnify icons under the pointer", "", on, |v| set_bool("magnify", v)));
     let hide_dock = settings().lock().unwrap().get_bool("dock_autohide", true);
     c.append(&ui::switch_row("Hide the Dock automatically", "The Dock fades away when you are not using it. Move the pointer to the bottom edge of the screen to bring it back. The menu bar at the top always stays.", hide_dock, |v| set_bool("dock_autohide", v)));
+    p.append(&c);
+
+    p.append(&ui::head("Menu bar"));
+    let c = ui::card();
+    let pill = settings().lock().unwrap().get_bool("ask_pill", true);
+    c.append(&ui::switch_row("Show Search or Ask under the menu bar", "A glass capsule at the top centre of the screen. Click it to search applications, work out a sum, run a command (start with >) or search the web. Its microphone button switches the microphone on and off; there is no voice assistant.", pill, |v| set_bool("ask_pill", v)));
     p.append(&c);
 
     p.append(&ui::head("Pinned applications"));
