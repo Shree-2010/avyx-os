@@ -127,9 +127,11 @@ pub fn start(app: &gtk::Application) {
     SHELL.with(|s| *s.borrow_mut() = Some(shell.clone()));
     // Light or Dark changed (Settings, or Automatic reached 07:00 / 19:00): the wallpaper that goes with it, and redraw the widgets
     let sh = shell.clone();
+    avyx_ui::theme::sync_gtk_settings_files();
     avyx_ui::theme::on_appearance_change(move || {
         sh.desktop.reload_wallpaper();
         sh.widgets.apply();
+        avyx_ui::theme::sync_gtk_settings_files();
     });
 
     // keep the top bar's application name, its menus and the bell in step with the windows and notifications

@@ -121,6 +121,8 @@ session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0) APPEARANCE(dark|light)
     ctl act:toggle-hidden; sleep 3; grim "$OUT/$tag-files-hidden.png" 2>>"$OUT/grim.log"
     # the app's output can be huge (a warning in a loop); keep what shows the cause, never the whole file
     pkill -x avyx-files 2>/dev/null; sleep 1
+    # what the shell wrote for programs that are not AVYX programs: Light and Dark in the user's GTK settings
+    cat "$HOME/.config/gtk-4.0/settings.ini" > "$OUT/$tag-gtk4-settings.txt" 2>&1
     fl="$OUT/$tag-files-app.log"
     echo "[$tag] files log: $(stat -c%s "$fl" 2>/dev/null) bytes, $(wc -l < "$fl" 2>/dev/null) lines"
     { echo "== most repeated lines"; sort "$fl" | uniq -c | sort -rn | head -15 | cut -c1-300; echo "== first 60 lines"; head -60 "$fl" | cut -c1-300; echo "== last 20 lines"; tail -20 "$fl" | cut -c1-300; } > "$fl.summary" 2>&1
@@ -157,7 +159,7 @@ session stock 0
 session autohide 1 1
 session light 1 0 light
 
-python3 - "$OUT" <<'PY' | tee "$OUT/SHELL-RESULT.txt"
+REPO="$REPO" python3 - "$OUT" <<'PY' | tee "$OUT/SHELL-RESULT.txt"
 import os, sys
 import numpy as np
 from PIL import Image
@@ -232,6 +234,16 @@ else:
             check("auto-hide: pointer at the top edge changes nothing on the top bar", diff(hid, d5, "bar") < 2.5, "top bar change %.2f" % diff(hid, d5, "bar"))
         if d6 is not None:
             check("auto-hide: the dock is gone after the pointer left", diff(hid, d6, "dock") < 1.5, "dock change %.2f" % diff(hid, d6, "dock"))
+# the session must not force a GTK theme (it made every list dark in Light); the shell keeps the user's GTK settings in step
+def textfile(name):
+    try:
+        return open(os.path.join(out, name), errors="ignore").read()
+    except OSError:
+        return ""
+src = open(os.path.join(os.environ.get("REPO", "."), "rust/crates/avyx-session/src/main.rs"), errors="ignore").read()
+check("Light and Dark: the session does not force a GTK theme", "GTK_THEME" not in src, "GTK_THEME present" if "GTK_THEME" in src else "")
+check("Light and Dark: GTK settings say light in Light", "gtk-application-prefer-dark-theme=0" in textfile("light-gtk4-settings.txt"), textfile("light-gtk4-settings.txt").strip()[:80])
+check("Light and Dark: GTK settings say dark in Dark", "gtk-application-prefer-dark-theme=1" in textfile("glass-gtk4-settings.txt"), textfile("glass-gtk4-settings.txt").strip()[:80])
 # Light and Dark: the same session in both appearances; the light one is clearly lighter, windows are light, the accent is blue
 def lum(a):
     return float((a[..., 0] * 0.2126 + a[..., 1] * 0.7152 + a[..., 2] * 0.0722).mean())

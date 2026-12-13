@@ -225,6 +225,31 @@ pub fn current_icon_theme() -> String {
     }
 }
 
+/// Writes `gtk-application-prefer-dark-theme` into the user's GTK 3 and GTK 4 settings, keeping every other line, so that
+/// programs that are not AVYX programs (Brave's dialogs, Flatpak apps) follow Light and Dark too. The shell calls this at
+/// start and whenever the appearance changes.
+pub fn sync_gtk_settings_files() {
+    let want = format!("gtk-application-prefer-dark-theme={}", if is_light() { 0 } else { 1 });
+    for v in ["gtk-3.0", "gtk-4.0"] {
+        let dir = avyx_core::config::home().join(".config").join(v);
+        let file = dir.join("settings.ini");
+        let old = std::fs::read_to_string(&file).unwrap_or_default();
+        if old.lines().any(|l| l.trim() == want) {
+            continue;
+        }
+        let mut lines: Vec<String> = old.lines().filter(|l| !l.trim_start().starts_with("gtk-application-prefer-dark-theme")).map(|l| l.to_string()).collect();
+        match lines.iter().position(|l| l.trim() == "[Settings]") {
+            Some(i) => lines.insert(i + 1, want.clone()),
+            None => {
+                lines.insert(0, "[Settings]".to_string());
+                lines.insert(1, want.clone());
+            }
+        }
+        let _ = std::fs::create_dir_all(&dir);
+        let _ = std::fs::write(&file, lines.join("\n") + "\n");
+    }
+}
+
 pub fn apply_icon_theme() {
     if let Some(s) = gtk::Settings::default() {
         s.set_gtk_icon_theme_name(Some(&current_icon_theme()));
