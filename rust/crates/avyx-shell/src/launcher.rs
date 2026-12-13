@@ -343,6 +343,7 @@ impl Launcher {
         *self.0.ask.borrow_mut() = Ask::None;
         *self.0.query.borrow_mut() = String::new();
         self.0.flow.invalidate_filter();
+        avyx_ui::motion::fade_in(&self.0.win, 170);
         self.0.win.present();
         self.0.search.grab_focus();
         self.select_first_visible();
@@ -356,7 +357,14 @@ impl Launcher {
     }
 
     pub fn hide(&self) {
-        self.0.win.set_visible(false);
+        if !self.0.win.is_visible() {
+            return;
+        }
+        let w = self.0.win.clone();
+        avyx_ui::motion::fade_out(&self.0.win, 130, move || {
+            w.set_visible(false);
+            w.set_opacity(1.0);
+        });
     }
 
     pub fn toggle(&self) {

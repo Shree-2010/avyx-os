@@ -145,7 +145,10 @@ pub fn popovers_open() -> bool {
 }
 
 fn track_popover(pop: &gtk::Popover) {
-    pop.connect_map(|_| OPEN_POPOVERS.with(|c| c.set(c.get() + 1)));
+    pop.connect_map(|p| {
+        OPEN_POPOVERS.with(|c| c.set(c.get() + 1));
+        crate::motion::fade_in(p, 140);
+    });
     pop.connect_unmap(|_| OPEN_POPOVERS.with(|c| c.set((c.get() - 1).max(0))));
 }
 

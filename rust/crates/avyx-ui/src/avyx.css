@@ -161,7 +161,7 @@ button.lock-power:hover { background: rgba(255,255,255,0.32); }
 window.avyx-app { background-color: $win; color: $fg; border-radius: @12@px;
     box-shadow: 0 @22@px @60@px $wshadow, 0 0 0 1px $hair2; }
 window.avyx-app.dialog { background-color: $win; }
-.app-header { padding: 0 @12@px; min-height: @44@px; background-color: $win; background-image: none; border-bottom: 1px solid $hair;
+.app-header { padding: 0 @12@px; min-height: @44@px; background-color: $fill1; background-image: none; border-bottom: 1px solid $hair;
     border-radius: @12@px @12@px 0 0; box-shadow: none; }
 .app-title { font-size: @13@px; font-weight: 600; color: $fg; }
 .win-dots { margin-right: @10@px; }
@@ -268,7 +268,7 @@ progressbar.inst trough { background: $fill2; border-radius: 99px; min-height: @
 progressbar.inst progress { background: $accent; border-radius: 99px; min-height: @8@px; min-width: 0; margin: 0; border: none; }
 
 /* ---------------------------------------------------------------- calculator (dark in both appearances, orange keys) */
-window.calc { background: #1c1c1e; }
+window.calc { background: rgba(28,28,30,0.62); }
 window.calc label { color: #fff; }
 .calc-display { font-size: @46@px; font-weight: 300; padding: @8@px @18@px @14@px; }
 .calc-expr { font-size: @14@px; color: rgba(255,255,255,0.60); padding: 0 @20@px; }
@@ -361,3 +361,8 @@ switch:checked { background-color: $accent; background-image: none; border: none
 switch slider { background-color: #ffffff; background-image: none; border-radius: 99px; min-width: @18@px; min-height: @18@px; margin: @2@px; border: none; box-shadow: 0 @1@px @3@px rgba(0,0,0,0.30); }
 
 window.avyx-layer > box.edge-sensor-test { background: rgba(255, 40, 40, 0.9); }
+
+/* ---------------------------------------------------------------- motion: controls ease between their states */
+button.menu, button.status, button.btn, button.tool, button.row, button.side, button.pop-row, button.spot-row, button.ctl, button.mi,
+button.win-dot, list.items row, flowboxchild, .desk-icon, .ask-row, entry.field, .set-row {
+    transition: background-color 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out, box-shadow 140ms ease-out, opacity 140ms ease-out; }

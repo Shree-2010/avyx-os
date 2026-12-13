@@ -94,7 +94,8 @@ session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0) APPEARANCE(dark|light)
         pkill -x glass_client 2>/dev/null; pkill -x labwc 2>/dev/null; pkill -x avyx-shell 2>/dev/null; pkill -x avyx-session 2>/dev/null; sleep 1
         return
     fi
-    ctl launcher; sleep 3; grim "$OUT/$tag-launcher.png" 2>>"$OUT/grim.log"; ctl launcher; sleep 1.5
+    # the launcher fades in (six times slower in the lab): one photograph right after it opens, one when it has settled
+    ctl launcher; grim "$OUT/$tag-launcher-early.png" 2>>"$OUT/grim.log"; sleep 3; grim "$OUT/$tag-launcher.png" 2>>"$OUT/grim.log"; ctl launcher; sleep 0.5; grim "$OUT/$tag-launcher-closing.png" 2>>"$OUT/grim.log"; sleep 2
     # Search or Ask: the resting capsule is in the desktop shot; switched off, a quick action shown on it, and the launcher's answer line
     ctl pill:off; sleep 2; grim "$OUT/$tag-pill-off.png" 2>>"$OUT/grim.log"
     ctl pill:on; sleep 2; grim "$OUT/$tag-pill-on.png" 2>>"$OUT/grim.log"
@@ -244,6 +245,22 @@ src = open(os.path.join(os.environ.get("REPO", "."), "rust/crates/avyx-session/s
 check("Light and Dark: the session does not force a GTK theme", "GTK_THEME" not in src, "GTK_THEME present" if "GTK_THEME" in src else "")
 check("Light and Dark: GTK settings say light in Light", "gtk-application-prefer-dark-theme=0" in textfile("light-gtk4-settings.txt"), textfile("light-gtk4-settings.txt").strip()[:80])
 check("Light and Dark: GTK settings say dark in Dark", "gtk-application-prefer-dark-theme=1" in textfile("glass-gtk4-settings.txt"), textfile("glass-gtk4-settings.txt").strip()[:80])
+# AVYX Glass in the style sheet: the surfaces of windows are translucent in both appearances (alpha under 0.8)
+import re
+theme = open(os.path.join(os.environ.get("REPO", "."), "rust/crates/avyx-ui/src/theme.rs"), errors="ignore").read()
+for tok in ("win", "side", "group", "menu"):
+    alphas = [float(a) for a in re.findall(r'\("%s", "rgba\([^)]*,\s*([0-9.]+)\)"\)' % tok, theme)]
+    check("Glass: the '%s' surface is translucent in Light and in Dark" % tok, len(alphas) == 2 and all(a < 0.8 for a in alphas), "alpha %s" % alphas)
+# Motion: the launcher is half transparent right after it opens and again while it closes, and solid in between
+import numpy as np
+le, lf, lc = shot("glass", "launcher-early"), shot("glass", "launcher"), shot("glass", "launcher-closing")
+if le is None or lf is None or lc is None:
+    check("Motion: the launcher fades in and out", False, "missing screenshots")
+else:
+    d_open = float(np.abs(le.astype(int) - lf.astype(int)).mean())
+    d_close = float(np.abs(lc.astype(int) - lf.astype(int)).mean())
+    check("Motion: the launcher fades in (the first photograph differs from the settled one)", d_open > 1.0, "mean difference %.2f" % d_open)
+    check("Motion: the launcher fades out (a photograph while it closes differs from the settled one)", d_close > 1.0, "mean difference %.2f" % d_close)
 # Light and Dark: the same session in both appearances; the light one is clearly lighter, windows are light, the accent is blue
 def lum(a):
     return float((a[..., 0] * 0.2126 + a[..., 1] * 0.7152 + a[..., 2] * 0.0722).mean())

@@ -24,13 +24,20 @@ impl Toast {
 
     pub fn show(&self, text: &str) {
         self.label.set_label(text);
+        if !self.win.is_visible() {
+            avyx_ui::motion::fade_in(&self.win, 160);
+        }
         self.win.present();
         let g = self.gen.get() + 1;
         self.gen.set(g);
         let (win, gen) = (self.win.clone(), self.gen.clone());
         glib::timeout_add_local_once(std::time::Duration::from_millis(2600), move || {
             if gen.get() == g {
-                win.set_visible(false);
+                let w = win.clone();
+                avyx_ui::motion::fade_out(&win, 220, move || {
+                    w.set_visible(false);
+                    w.set_opacity(1.0);
+                });
             }
         });
     }

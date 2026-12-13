@@ -161,6 +161,7 @@ impl Notifications {
             txt.append(&b);
         }
         card.append(&txt);
+        avyx_ui::motion::fade_in(&card, 260);
         self.0.col.prepend(&card);
         self.0.win.present();
         let click = gtk::GestureClick::new();
