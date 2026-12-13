@@ -6,7 +6,109 @@ use gtk::prelude::*;
 const CSS: &str = include_str!("avyx.css");
 pub const ICON_THEME: &str = "AVYX-Aura";
 
-/// Replace every `@N@` marker by N scaled to this screen.
+use avyx_core::appearance::{self, Appearance};
+use std::cell::{Cell, RefCell};
+
+/// The colours of one appearance. Every `$name` in the stylesheet is replaced by the value listed here.
+const LIGHT: &[(&str, &str)] = &[
+    ("fg", "rgba(0,0,0,0.86)"),
+    ("fg2", "rgba(0,0,0,0.55)"),
+    ("fg3", "rgba(0,0,0,0.32)"),
+    ("hair", "rgba(0,0,0,0.10)"),
+    ("hair2", "rgba(0,0,0,0.17)"),
+    ("fill1", "rgba(0,0,0,0.045)"),
+    ("fill2", "rgba(0,0,0,0.08)"),
+    ("fill3", "rgba(0,0,0,0.13)"),
+    ("accent", "#007aff"),
+    ("accent2", "#2b8dff"),
+    ("asoft", "rgba(0,122,255,0.16)"),
+    ("onacc", "#ffffff"),
+    ("red", "#ff3b30"),
+    ("green", "#34c759"),
+    ("win", "#f4f4f6"),
+    ("side", "#ebebef"),
+    ("group", "#ffffff"),
+    ("field", "#ffffff"),
+    ("btn", "#ffffff"),
+    ("btn2", "#f1f1f4"),
+    ("btnbd", "rgba(0,0,0,0.14)"),
+    ("btnsh", "rgba(0,0,0,0.10)"),
+    ("sw", "rgba(0,0,0,0.17)"),
+    ("trough", "rgba(0,0,0,0.14)"),
+    ("selside", "rgba(0,0,0,0.10)"),
+    ("bar", "rgba(255,255,255,0.55)"),
+    ("dock", "rgba(255,255,255,0.42)"),
+    ("dockbd", "rgba(255,255,255,0.65)"),
+    ("menu", "rgba(248,248,250,0.82)"),
+    ("card", "rgba(255,255,255,0.58)"),
+    ("glassbd", "rgba(255,255,255,0.70)"),
+    ("glassln", "rgba(0,0,0,0.10)"),
+    ("hi", "rgba(255,255,255,0.60)"),
+    ("gshadow", "rgba(0,0,0,0.18)"),
+    ("wshadow", "rgba(0,0,0,0.28)"),
+    ("scrim", "rgba(255,255,255,0.38)"),
+];
+
+const DARK: &[(&str, &str)] = &[
+    ("fg", "rgba(255,255,255,0.92)"),
+    ("fg2", "rgba(255,255,255,0.60)"),
+    ("fg3", "rgba(255,255,255,0.34)"),
+    ("hair", "rgba(255,255,255,0.10)"),
+    ("hair2", "rgba(255,255,255,0.17)"),
+    ("fill1", "rgba(255,255,255,0.06)"),
+    ("fill2", "rgba(255,255,255,0.11)"),
+    ("fill3", "rgba(255,255,255,0.18)"),
+    ("accent", "#0a84ff"),
+    ("accent2", "#3b9bff"),
+    ("asoft", "rgba(10,132,255,0.30)"),
+    ("onacc", "#ffffff"),
+    ("red", "#ff453a"),
+    ("green", "#30d158"),
+    ("win", "#1e1e20"),
+    ("side", "#262629"),
+    ("group", "#2a2a2d"),
+    ("field", "rgba(255,255,255,0.08)"),
+    ("btn", "rgba(255,255,255,0.15)"),
+    ("btn2", "rgba(255,255,255,0.22)"),
+    ("btnbd", "rgba(255,255,255,0.06)"),
+    ("btnsh", "rgba(0,0,0,0.25)"),
+    ("sw", "rgba(255,255,255,0.24)"),
+    ("trough", "rgba(255,255,255,0.20)"),
+    ("selside", "rgba(255,255,255,0.14)"),
+    ("bar", "rgba(24,24,28,0.42)"),
+    ("dock", "rgba(34,34,38,0.46)"),
+    ("dockbd", "rgba(255,255,255,0.20)"),
+    ("menu", "rgba(40,40,44,0.80)"),
+    ("card", "rgba(38,38,42,0.55)"),
+    ("glassbd", "rgba(255,255,255,0.16)"),
+    ("glassln", "rgba(0,0,0,0.35)"),
+    ("hi", "rgba(255,255,255,0.14)"),
+    ("gshadow", "rgba(0,0,0,0.40)"),
+    ("wshadow", "rgba(0,0,0,0.55)"),
+    ("scrim", "rgba(0,0,0,0.34)"),
+];
+
+thread_local! {
+    static CURRENT: Cell<Appearance> = const { Cell::new(Appearance::Dark) };
+    static PROVIDER: RefCell<Option<gtk::CssProvider>> = const { RefCell::new(None) };
+    static ON_CHANGE: RefCell<Vec<Box<dyn Fn()>>> = const { RefCell::new(Vec::new()) };
+}
+
+/// The appearance the stylesheet was last built for.
+pub fn current() -> Appearance {
+    CURRENT.with(|c| c.get())
+}
+
+pub fn is_light() -> bool {
+    current() == Appearance::Light
+}
+
+/// Calls `f` whenever the appearance changes (Settings, or Automatic reaching 07:00 or 19:00).
+pub fn on_appearance_change(f: impl Fn() + 'static) {
+    ON_CHANGE.with(|v| v.borrow_mut().push(Box::new(f)));
+}
+
+/// Replace every `@N@` marker by N scaled to this screen, and every `$name` by its colour in the current appearance.
 pub fn scaled_css() -> String {
     let mut out = String::with_capacity(CSS.len() + 256);
     let mut rest = CSS;
@@ -25,6 +127,17 @@ pub fn scaled_css() -> String {
         }
     }
     out.push_str(rest);
+    paint(&out, if is_light() { LIGHT } else { DARK })
+}
+
+/// Fills in the colour names (longest first, so that `$fg2` is not read as `$fg` followed by a 2).
+fn paint(css: &str, palette: &[(&str, &str)]) -> String {
+    let mut names: Vec<&(&str, &str)> = palette.iter().collect();
+    names.sort_by_key(|(n, _)| std::cmp::Reverse(n.len()));
+    let mut out = css.to_string();
+    for (n, v) in names {
+        out = out.replace(&format!("${n}"), v);
+    }
     out
 }
 
@@ -45,10 +158,37 @@ pub fn init_screen() -> (i32, i32) {
 
 pub fn apply() {
     let Some(display) = gdk::Display::default() else { return };
+    CURRENT.with(|c| c.set(appearance::resolve()));
     let p = gtk::CssProvider::new();
     p.load_from_string(&scaled_css());
     gtk::style_context_add_provider_for_display(&display, &p, gtk::STYLE_PROVIDER_PRIORITY_USER);
+    PROVIDER.with(|cell| *cell.borrow_mut() = Some(p));
     apply_icon_theme();
+    // every program watches for a change of appearance: the Settings page, or Automatic reaching 07:00 / 19:00
+    gtk::glib::timeout_add_seconds_local(2, || {
+        refresh();
+        gtk::glib::ControlFlow::Continue
+    });
+}
+
+/// Rebuilds the stylesheet when the appearance changed since it was built.
+pub fn refresh() {
+    let now = appearance::resolve();
+    if now == current() {
+        return;
+    }
+    CURRENT.with(|c| c.set(now));
+    PROVIDER.with(|cell| {
+        if let Some(p) = cell.borrow().as_ref() {
+            p.load_from_string(&scaled_css());
+        }
+    });
+    apply_icon_theme();
+    ON_CHANGE.with(|v| {
+        for f in v.borrow().iter() {
+            f();
+        }
+    });
 }
 
 /// Names of the icon themes installed on this system: folders with an `index.theme` that lists icon directories.
@@ -86,7 +226,7 @@ pub fn current_icon_theme() -> String {
 pub fn apply_icon_theme() {
     if let Some(s) = gtk::Settings::default() {
         s.set_gtk_icon_theme_name(Some(&current_icon_theme()));
-        s.set_gtk_application_prefer_dark_theme(true);
+        s.set_gtk_application_prefer_dark_theme(!is_light());
         s.set_gtk_font_name(Some("Inter 10"));
     }
 }

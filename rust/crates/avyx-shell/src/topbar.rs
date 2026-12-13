@@ -155,11 +155,11 @@ impl TopBar {
             right.append(&b);
             b
         };
-        let net_i = icon("network-wireless", px(17));
-        let bt_i = icon("network-bluetooth", px(16));
-        let vol_i = icon("audio-volume-high", px(17));
-        let br_i = icon("avyx-brightness", px(17));
-        let bat_i = icon("battery", px(19));
+        let net_i = icon("network-wireless-symbolic", px(16));
+        let bt_i = icon("bluetooth-active-symbolic", px(15));
+        let vol_i = icon("audio-volume-high-symbolic", px(16));
+        let br_i = icon("display-brightness-symbolic", px(16));
+        let bat_i = icon("battery-level-80-symbolic", px(18));
         let bat_label = gtk::Label::new(None);
         let bat_box = gtk::Box::new(gtk::Orientation::Horizontal, px(4));
         bat_box.append(&bat_i);
@@ -167,7 +167,7 @@ impl TopBar {
         let clock = gtk::Label::new(None);
         clock.set_margin_start(px(8));
         clock.set_margin_end(px(8));
-        let bell = icon("notification", px(16));
+        let bell = icon("preferences-system-notifications-symbolic", px(15));
         let bell_count = gtk::Label::new(None);
         bell_count.add_css_class("bell-count");
         let bell_box = gtk::Box::new(gtk::Orientation::Horizontal, px(4));
@@ -178,9 +178,9 @@ impl TopBar {
         status_btn("volume", vol_i.upcast_ref());
         status_btn("brightness", br_i.upcast_ref());
         status_btn("battery", bat_box.upcast_ref());
-        let search_i = icon("system-search", px(16));
+        let search_i = icon("system-search-symbolic", px(15));
         status_btn("search", search_i.upcast_ref());
-        let settings_i = icon("avyx-settings", px(16));
+        let settings_i = icon("emblem-system-symbolic", px(15));
         status_btn("settings", settings_i.upcast_ref());
         status_btn("clock", clock.upcast_ref());
         status_btn("notifications", bell_box.upcast_ref());
@@ -315,7 +315,7 @@ impl Widgets {
             move |(kind, wifi_on, bat, bright, vol, bt_hw)| {
                 me.net.set_icon_name(Some(match (kind, wifi_on) {
                     (net::Kind::Ethernet, _) => "network-wired-symbolic",
-                    (net::Kind::Wifi, _) => "network-wireless",
+                    (net::Kind::Wifi, _) => "network-wireless-symbolic",
                     (_, Some(false)) => "network-wireless-disabled-symbolic",
                     _ => "network-wireless-offline-symbolic",
                 }));
@@ -340,14 +340,14 @@ impl Widgets {
                     None => me.bat_label.set_label(""),
                 }
                 if let Some((v, m)) = vol {
-                    me.vol.set_icon_name(Some(if m || v <= 0.001 { "audio-volume-muted" } else { "audio-volume-high" }));
+                    me.vol.set_icon_name(Some(if m || v <= 0.001 { "audio-volume-muted-symbolic" } else { "audio-volume-high-symbolic" }));
                 }
             },
         );
     }
 
     pub fn set_notes(&self, count: usize, dnd: bool) {
-        self.bell.set_icon_name(Some(if dnd { "weather-clear-night-symbolic" } else { "notification" }));
+        self.bell.set_icon_name(Some(if dnd { "weather-clear-night-symbolic" } else { "preferences-system-notifications-symbolic" }));
         let show = count > 0 && !dnd;
         self.bell_count.set_label(&if show { count.to_string() } else { String::new() });
         self.bell_count.set_visible(show);

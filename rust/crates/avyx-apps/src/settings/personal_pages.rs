@@ -22,8 +22,50 @@ fn is_picture(p: &std::path::Path) -> bool {
     p.extension().and_then(|e| e.to_str()).map(|e| matches!(e.to_lowercase().as_str(), "jpg" | "jpeg" | "png" | "webp")).unwrap_or(false)
 }
 
+/// Light, Dark and Automatic as three thumbnails (Automatic: light from 07:00 to 19:00).
+fn appearance_picker() -> gtk::Widget {
+    let row = gtk::Box::new(gtk::Orientation::Horizontal, px(14));
+    row.set_margin_top(px(2));
+    row.set_margin_bottom(px(6));
+    let current = avyx_core::appearance::choice();
+    let picks: Rc<RefCell<Vec<(&'static str, gtk::Button)>>> = Rc::new(RefCell::new(Vec::new()));
+    for (id, name) in [("light", "Light"), ("dark", "Dark"), ("auto", "Automatic")] {
+        let b = gtk::Button::new();
+        b.add_css_class("appearance-pick");
+        if id == current {
+            b.add_css_class("sel");
+        }
+        let col = gtk::Box::new(gtk::Orientation::Vertical, px(6));
+        let thumb = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        thumb.add_css_class("appearance-thumb");
+        thumb.add_css_class(id);
+        col.append(&thumb);
+        let l = label(name, "");
+        l.set_xalign(0.5);
+        col.append(&l);
+        b.set_child(Some(&col));
+        let picks2 = picks.clone();
+        b.connect_clicked(move |_| {
+            settings().lock().unwrap().set("appearance", serde_json::json!(id));
+            for (pid, pb) in picks2.borrow().iter() {
+                if *pid == id {
+                    pb.add_css_class("sel");
+                } else {
+                    pb.remove_css_class("sel");
+                }
+            }
+            reload_shell();
+        });
+        row.append(&b);
+        picks.borrow_mut().push((id, b));
+    }
+    row.upcast()
+}
+
 pub fn wallpaper(ctx: &Rc<Ctx>) -> gtk::Widget {
     let p = ui::page("Wallpaper & Appearance");
+    p.append(&ui::head("Appearance"));
+    p.append(&appearance_picker());
     p.append(&ui::head("Wallpaper"));
     let mut files: Vec<PathBuf> = std::fs::read_dir(data_dir().join("wallpapers")).map(|rd| rd.flatten().map(|e| e.path()).filter(|p| is_picture(p)).collect()).unwrap_or_default();
     files.sort();
@@ -97,9 +139,8 @@ pub fn wallpaper(ctx: &Rc<Ctx>) -> gtk::Widget {
     });
     p.append(&own);
 
-    p.append(&ui::head("Appearance"));
+    p.append(&ui::head("Glass"));
     let c = ui::card();
-    c.append(&ui::value_row("Style", "AVYX Dark (the only style in this version)"));
     let glass_on = settings().lock().unwrap().get_bool("glass", true);
     c.append(&ui::switch_row("AVYX Glass", "Clear glass panels (dock, menus, launcher, windows) that bend what is behind them along their edge. It needs the graphics driver of a real graphics chip, and a slow computer may run smoother with it off. Takes effect at the next sign-in.", glass_on, |v| set_bool("glass", v)));
     p.append(&c);
@@ -150,7 +191,7 @@ pub fn personalization(_ctx: &Rc<Ctx>) -> gtk::Widget {
     b.connect_clicked(|_| {
         {
             let mut s = settings().lock().unwrap();
-            for k in ["wallpaper", "ui_scale", "magnify", "clock24", "lock_at_start", "dnd", "dock_pinned", "dock_autohide", "ask_pill", "widget_clock", "widget_calendar", "widget_battery", "widget_system"] {
+            for k in ["wallpaper", "ui_scale", "magnify", "clock24", "lock_at_start", "dnd", "dock_pinned", "dock_autohide", "ask_pill", "appearance", "widget_clock", "widget_calendar", "widget_battery", "widget_system"] {
                 s.remove(k);
             }
         }

@@ -169,6 +169,31 @@ const PAGES: &[(&str, &str, Builder)] = &[
     ("about", "System Information", admin_pages::about as Builder),
 ];
 
+/// The small coloured square in front of each page in the sidebar: a symbolic icon and its tint class.
+fn chip_for(id: &str) -> (&'static str, &'static str) {
+    match id {
+        "wifi" => ("network-wireless-symbolic", "chip-blue"),
+        "bluetooth" => ("bluetooth-symbolic", "chip-blue"),
+        "display" => ("video-display-symbolic", "chip-blue"),
+        "wallpaper" => ("preferences-desktop-wallpaper-symbolic", "chip-cyan"),
+        "personalization" => ("starred-symbolic", "chip-purple"),
+        "sound" => ("audio-volume-high-symbolic", "chip-pink"),
+        "keyboard" => ("input-keyboard-symbolic", "chip-gray"),
+        "mouse" => ("input-mouse-symbolic", "chip-gray"),
+        "notifications" => ("preferences-system-notifications-symbolic", "chip-red"),
+        "power" => ("battery-full-symbolic", "chip-green"),
+        "apps" => ("view-app-grid-symbolic", "chip-blue"),
+        "dock" => ("view-grid-symbolic", "chip-gray"),
+        "datetime" => ("preferences-system-time-symbolic", "chip-blue"),
+        "language" => ("preferences-desktop-locale-symbolic", "chip-blue"),
+        "users" => ("system-users-symbolic", "chip-blue"),
+        "privacy" => ("system-lock-screen-symbolic", "chip-blue"),
+        "firewall" => ("security-high-symbolic", "chip-red"),
+        "encryption" => ("channel-secure-symbolic", "chip-gray"),
+        _ => ("dialog-information-symbolic", "chip-gray"),
+    }
+}
+
 pub fn main() -> glib::ExitCode {
     run("org.avyx.settings", "Settings", 1000, 680, |win| {
         let ctx = Rc::new(Ctx { win: win.clone(), admin: RefCell::new(None) });
@@ -186,6 +211,7 @@ pub fn main() -> glib::ExitCode {
         content.set_vexpand(true);
         let side = gtk::Box::new(gtk::Orientation::Vertical, px(2));
         side.add_css_class("files-side");
+        side.add_css_class("settings-side");
         side.set_width_request(px(230));
         let buttons: Rc<RefCell<Vec<(String, gtk::Button)>>> = Rc::new(RefCell::new(Vec::new()));
 
@@ -214,8 +240,24 @@ pub fn main() -> glib::ExitCode {
             } else if i == 10 {
                 side.append(&label("SYSTEM", "side-head"));
             }
-            let b = gtk::Button::with_label(name);
+            let b = gtk::Button::new();
             b.add_css_class("side");
+            let row = gtk::Box::new(gtk::Orientation::Horizontal, px(9));
+            let (glyph, tint) = chip_for(id);
+            let chip = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+            chip.add_css_class("side-chip");
+            chip.add_css_class(tint);
+            chip.set_halign(gtk::Align::Center);
+            chip.set_valign(gtk::Align::Center);
+            let g = avyx_ui::widgets::icon(glyph, px(14));
+            g.set_hexpand(true);
+            g.set_halign(gtk::Align::Center);
+            chip.append(&g);
+            row.append(&chip);
+            let l = gtk::Label::new(Some(name));
+            l.set_xalign(0.0);
+            row.append(&l);
+            b.set_child(Some(&row));
             let (show, id2) = (show.clone(), id.to_string());
             b.connect_clicked(move |_| (*show)(&id2));
             side.append(&b);
