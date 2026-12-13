@@ -4,6 +4,7 @@ use avyx_core::apps;
 use avyx_core::config::{data_dir, px, settings, spawn, wallpaper_path};
 use avyx_ui::widgets::label;
 use gtk::gio;
+use gtk::glib;
 use gtk::prelude::*;
 use std::cell::RefCell;
 use std::path::PathBuf;
@@ -161,6 +162,7 @@ pub fn wallpaper(ctx: &Rc<Ctx>) -> gtk::Widget {
         }
     });
     c.append(&ui::row("Icon pack", "AVYX Aura is the default. More packs (Papirus, Breeze) can be installed from the AVYX Store; a pack you own can be copied into the folder .local/share/icons in your home folder and appears here.", Some(d.upcast_ref())));
+    c.append(&mactahoe_row(themes.iter().any(|t| t == super::icon_pack::NAME)));
     p.append(&c);
 
     p.append(&ui::head("Desktop widgets"));
@@ -175,6 +177,59 @@ pub fn wallpaper(ctx: &Rc<Ctx>) -> gtk::Widget {
     c.append(&ui::switch_row("System", "Processor load, memory in use and how long the computer has been running.", ws, |v| set_bool("widget_system", v)));
     p.append(&c);
     p.upcast()
+}
+
+/// The row that downloads the optional MacTahoe icon pack from its author's GitHub page (it is not in the system image).
+fn mactahoe_row(installed: bool) -> gtk::Box {
+    let ctl = gtk::Box::new(gtk::Orientation::Vertical, px(4));
+    ctl.set_halign(gtk::Align::End);
+    let b = crate::button(if installed { "Installed" } else { "Download" }, "");
+    b.set_sensitive(!installed);
+    b.set_halign(gtk::Align::End);
+    let status = label("", "dim-label");
+    status.set_wrap(true);
+    status.set_max_width_chars(34);
+    status.set_xalign(1.0);
+    ctl.append(&b);
+    ctl.append(&status);
+    let st = status.clone();
+    b.connect_clicked(move |b| {
+        b.set_sensitive(false);
+        b.set_label("Downloading…");
+        st.set_text("About 100 MB; this takes a minute or two.");
+        let (tx, rx) = async_channel::bounded::<Result<(), String>>(1);
+        let dir = avyx_core::config::home().join(".local/share/icons");
+        std::thread::spawn(move || {
+            let _ = tx.send_blocking(super::icon_pack::install_mactahoe(&dir));
+        });
+        let (b, st) = (b.clone(), st.clone());
+        glib::spawn_future_local(async move {
+            match rx.recv().await {
+                Ok(Ok(())) => {
+                    settings().lock().unwrap().set("icon_theme", serde_json::json!(super::icon_pack::NAME));
+                    super::write_gtk_icon_theme(super::icon_pack::NAME);
+                    b.set_label("Installed");
+                    st.set_text("MacTahoe is now your icon pack. Open this page again to see it in the list.");
+                    reload_shell();
+                }
+                Ok(Err(e)) => {
+                    b.set_label("Try again");
+                    b.set_sensitive(true);
+                    st.set_text(&e);
+                }
+                Err(_) => {
+                    b.set_label("Try again");
+                    b.set_sensitive(true);
+                    st.set_text("The download stopped unexpectedly.");
+                }
+            }
+        });
+    });
+    ui::row(
+        "MacTahoe icon pack (optional download)",
+        "A macOS-style icon pack by vinceliuice (GPL-3.0), downloaded from github.com/vinceliuice/MacTahoe-icon-theme and installed for you only. It imitates macOS, including Apple's logo and Apple's own app icons, which are Apple's trademarks; AVYX is not affiliated with Apple and does not include the pack in the system image.",
+        Some(ctl.upcast_ref()),
+    )
 }
 
 pub fn personalization(_ctx: &Rc<Ctx>) -> gtk::Widget {

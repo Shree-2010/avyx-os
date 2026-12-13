@@ -17,6 +17,7 @@ zstd
 xz-utils
 ca-certificates
 curl
+git
 nano
 less
 pciutils
