@@ -11,6 +11,7 @@ use std::rc::Rc;
 use std::time::{Duration, Instant};
 
 pub mod admin_pages;
+pub mod icon_pack;
 pub mod net_pages;
 pub mod personal_pages;
 mod security_pages;

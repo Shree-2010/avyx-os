@@ -41,6 +41,12 @@ rule = '<windowRules><windowRule identifier="backdrop"><action name="MoveTo" x="
 open(p, "w").write(s.replace("</labwc_config>", rule + "</labwc_config>"))
 PY
 mkdir -p /run/avyx
+# the optional icon pack (not in the image): fetched from its author's repository at the pinned commit by the same code
+# that the Settings button runs, then used by the light session below
+PACKHOME="$(mktemp -d)"
+( export HOME="$PACKHOME"; AVYX_TEST=1 timeout 900 avyx-settings --fetch-icon-pack "$PACKHOME/icons" ) > "$OUT/iconpack.log" 2>&1
+{ echo "apps_svg=$(ls "$PACKHOME/icons/MacTahoe/apps/scalable" 2>/dev/null | wc -l)"; echo "$(grep '^Inherits=' "$PACKHOME/icons/MacTahoe/index.theme" 2>/dev/null)"; echo "variants=$(ls "$PACKHOME/icons" 2>/dev/null | tr '\n' ' ')"; } > "$OUT/iconpack-stats.txt"
+[ -d "$PACKHOME/icons/MacTahoe" ] && cp -a "$PACKHOME/icons/MacTahoe" /usr/share/icons/MacTahoe
 
 session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0) APPEARANCE(dark|light)
     local tag="$1" glass="$2" autohide="${3:-0}" appearance="${4:-dark}"
@@ -56,6 +62,8 @@ session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0) APPEARANCE(dark|light)
     if [ "$autohide" = 1 ]; then unset AVYX_NO_AUTOHIDE; else export AVYX_NO_AUTOHIDE=1; fi
     export AVYX_TEST=1 AVYX_FAKE_BATTERY=73,charging
     echo hello > "$HOME/visible.txt"; echo hidden > "$HOME/.hidden-test"
+    # the light session uses the downloaded icon pack, to see that the shell works with a pack other than AVYX Aura
+    if [ "$tag" = light ] && [ -d /usr/share/icons/MacTahoe ]; then mkdir -p "$HOME/.config/avyx"; printf '{"icon_theme":"MacTahoe"}' > "$HOME/.config/avyx/shell.json"; fi
     env avyx-session >"$OUT/$tag-session.log" 2>&1 &
     for i in $(seq 1 60); do ls "$XDG_RUNTIME_DIR"/wayland-[0-9] >/dev/null 2>&1 && break; sleep 0.5; done
     export WAYLAND_DISPLAY; WAYLAND_DISPLAY="$(basename "$(ls "$XDG_RUNTIME_DIR"/wayland-[0-9] 2>/dev/null | head -1)")"
@@ -245,6 +253,13 @@ src = open(os.path.join(os.environ.get("REPO", "."), "rust/crates/avyx-session/s
 check("Light and Dark: the session does not force a GTK theme", "GTK_THEME" not in src, "GTK_THEME present" if "GTK_THEME" in src else "")
 check("Light and Dark: GTK settings say light in Light", "gtk-application-prefer-dark-theme=0" in textfile("light-gtk4-settings.txt"), textfile("light-gtk4-settings.txt").strip()[:80])
 check("Light and Dark: GTK settings say dark in Dark", "gtk-application-prefer-dark-theme=1" in textfile("glass-gtk4-settings.txt"), textfile("glass-gtk4-settings.txt").strip()[:80])
+import re
+ip, ist = textfile("iconpack.log"), textfile("iconpack-stats.txt")
+m = re.search(r"apps_svg=(\d+)", ist)
+check("Icon pack: MacTahoe downloads from its author's repository and installs", "ICONPACK OK" in ip, ip.strip()[-200:])
+check("Icon pack: the author's installer produced the application icons", bool(m) and int(m.group(1)) > 100, ist.strip()[:160])
+check("Icon pack: icons it does not have come from AVYX Aura", "Inherits=AVYX-Aura,hicolor" in ist, ist.strip()[:160])
+check("Icon pack: only the main variant is kept", "MacTahoe-light" not in ist and "MacTahoe-dark" not in ist, ist.strip()[:160])
 # AVYX Glass in the style sheet: the surfaces of windows are translucent in both appearances (alpha under 0.8)
 import re
 theme = open(os.path.join(os.environ.get("REPO", "."), "rust/crates/avyx-ui/src/theme.rs"), errors="ignore").read()
