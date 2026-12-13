@@ -47,6 +47,7 @@ const LIGHT: &[(&str, &str)] = &[
     ("gshadow", "rgba(0,0,0,0.18)"),
     ("wshadow", "rgba(0,0,0,0.28)"),
     ("scrim", "rgba(255,255,255,0.38)"),
+    ("logo", "invert(1)"),
 ];
 
 const DARK: &[(&str, &str)] = &[
@@ -86,6 +87,7 @@ const DARK: &[(&str, &str)] = &[
     ("gshadow", "rgba(0,0,0,0.40)"),
     ("wshadow", "rgba(0,0,0,0.55)"),
     ("scrim", "rgba(0,0,0,0.34)"),
+    ("logo", "none"),
 ];
 
 thread_local! {

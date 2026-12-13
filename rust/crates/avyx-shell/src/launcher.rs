@@ -24,6 +24,15 @@ struct Inner {
 #[derive(Clone)]
 pub struct Launcher(Rc<Inner>);
 
+thread_local! {
+    static OPEN: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Whether the launcher is on screen.
+pub fn is_open() -> bool {
+    OPEN.with(|o| o.get())
+}
+
 fn use_counts() -> serde_json::Map<String, serde_json::Value> {
     config::settings().lock().unwrap().get("app_counts").and_then(|v| v.as_object().cloned()).unwrap_or_default()
 }
@@ -102,6 +111,8 @@ impl Launcher {
             me.select_first_visible();
             me.update_answer(s.text().as_str());
         });
+        l.0.win.connect_map(|_| OPEN.with(|o| o.set(true)));
+        l.0.win.connect_unmap(|_| OPEN.with(|o| o.set(false)));
         let me = l.clone();
         l.0.flow.set_filter_func(move |child| {
             let q = me.0.query.borrow();

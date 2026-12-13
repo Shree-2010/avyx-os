@@ -243,6 +243,8 @@ pub fn main() -> glib::ExitCode {
             let b = gtk::Button::new();
             b.add_css_class("side");
             let row = gtk::Box::new(gtk::Orientation::Horizontal, px(9));
+            row.set_halign(gtk::Align::Fill);
+            row.set_hexpand(true);
             let (glyph, tint) = chip_for(id);
             let chip = gtk::Box::new(gtk::Orientation::Horizontal, 0);
             chip.add_css_class("side-chip");
@@ -256,6 +258,8 @@ pub fn main() -> glib::ExitCode {
             row.append(&chip);
             let l = gtk::Label::new(Some(name));
             l.set_xalign(0.0);
+            l.set_hexpand(true);
+            l.set_halign(gtk::Align::Fill);
             row.append(&l);
             b.set_child(Some(&row));
             let (show, id2) = (show.clone(), id.to_string());
