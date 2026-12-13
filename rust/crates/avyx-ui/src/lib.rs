@@ -2,6 +2,7 @@
 pub mod catalog;
 pub mod glass;
 pub mod layer;
+pub mod motion;
 pub mod theme;
 pub mod widgets;
 

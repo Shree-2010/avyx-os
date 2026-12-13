@@ -2,6 +2,8 @@
 use avyx_core::config::px;
 use gtk::glib;
 use gtk::prelude::*;
+use std::cell::Cell;
+use std::rc::Rc;
 
 pub mod compat;
 pub mod settings;
@@ -38,6 +40,23 @@ pub fn run(app_id: &str, title: &str, width: i32, height: i32, build: impl Fn(&g
         win.set_child(Some(&content));
         // AVYX Glass: the header bar and the content are one glass pane (the compositor bends the backdrop along its rim)
         avyx_ui::glass::attach(win.upcast_ref::<gtk::Window>(), &[header.clone().upcast::<gtk::Widget>(), content.clone()], px(14));
+        // windows fade in when they open and out when they close; the window that does not close (an application that asks
+        // first) comes back at once
+        let closing = Rc::new(Cell::new(false));
+        win.connect_close_request(move |w| {
+            if closing.get() {
+                return glib::Propagation::Proceed;
+            }
+            closing.set(true);
+            let (c, ww) = (closing.clone(), w.clone());
+            avyx_ui::motion::fade_out(w, 150, move || {
+                ww.close();
+                ww.set_opacity(1.0);
+                c.set(false);
+            });
+            glib::Propagation::Stop
+        });
+        avyx_ui::motion::fade_in(&win, 220);
         win.present();
     });
     // our own arguments (file names) are read by the programs themselves; GTK must not parse them

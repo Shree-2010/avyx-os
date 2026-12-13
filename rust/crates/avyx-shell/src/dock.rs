@@ -30,6 +30,9 @@ struct Inner {
     tl: Toplevels,
     magnify: Cell<bool>,
     sig: RefCell<String>,
+    /// icon sizes the pointer asks for; the icons move toward them a little every frame
+    target: RefCell<Vec<i32>>,
+    easing: Cell<bool>,
 }
 
 #[derive(Clone)]
@@ -90,6 +93,8 @@ impl Dock {
             tl,
             magnify: Cell::new(config::settings().lock().unwrap().get_bool("magnify", true) && !profile_basic),
             sig: RefCell::new(String::new()),
+            target: RefCell::new(Vec::new()),
+            easing: Cell::new(false),
         });
         let hide = AutoHide::new(app, &win, px(BASE) + px(22) + px(8));
         let dock = Dock { win, hide, inner };
@@ -385,10 +390,13 @@ impl Dock {
     }
 
     fn magnify_at(&self, x: Option<f64>) {
-        let items = self.inner.items.borrow();
         let on = self.inner.magnify.get();
-        for it in items.iter() {
-            let size = match (x, on) {
+        let targets: Vec<i32> = self
+            .inner
+            .items
+            .borrow()
+            .iter()
+            .map(|it| match (x, on) {
                 (Some(px_x), true) => match it.btn.compute_bounds(&self.inner.row) {
                     Some(b) => {
                         let c = (b.x() + b.width() / 2.0) as f64;
@@ -399,10 +407,43 @@ impl Dock {
                     None => px(BASE),
                 },
                 _ => px(BASE),
-            };
-            if it.img.pixel_size() != size {
-                it.img.set_pixel_size(size);
+            })
+            .collect();
+        *self.inner.target.borrow_mut() = targets;
+        if !self.inner.easing.get() {
+            self.inner.easing.set(true);
+            let d = self.clone();
+            glib::timeout_add_local(std::time::Duration::from_millis(16), move || d.ease_step());
+        }
+    }
+
+    /// One frame of the zoom: every icon covers 40 % of the way to the size the pointer asks for, so the icons swell when
+    /// the pointer arrives and settle back when it leaves instead of jumping.
+    fn ease_step(&self) -> glib::ControlFlow {
+        let items = self.inner.items.borrow();
+        let target = self.inner.target.borrow();
+        let mut moving = false;
+        for (i, it) in items.iter().enumerate() {
+            let goal = target.get(i).copied().unwrap_or(px(BASE));
+            let cur = it.img.pixel_size();
+            if cur == goal {
+                continue;
             }
+            if cur <= 0 {
+                it.img.set_pixel_size(goal);
+                continue;
+            }
+            let diff = goal - cur;
+            let step = (diff as f64 * 0.4).round() as i32;
+            let step = if step == 0 { diff.signum() } else { step };
+            it.img.set_pixel_size(cur + step);
+            moving = true;
+        }
+        if moving {
+            glib::ControlFlow::Continue
+        } else {
+            self.inner.easing.set(false);
+            glib::ControlFlow::Break
         }
     }
 
