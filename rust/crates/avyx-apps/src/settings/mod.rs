@@ -252,8 +252,9 @@ pub fn main() -> glib::ExitCode {
             chip.set_halign(gtk::Align::Center);
             chip.set_valign(gtk::Align::Center);
             let g = avyx_ui::widgets::icon(glyph, px(14));
-            g.set_hexpand(true);
             g.set_halign(gtk::Align::Center);
+            g.set_hexpand(false);
+            chip.set_hexpand(false);
             chip.append(&g);
             row.append(&chip);
             let l = gtk::Label::new(Some(name));
@@ -268,6 +269,9 @@ pub fn main() -> glib::ExitCode {
             buttons.borrow_mut().push((id.to_string(), b));
         }
         let side_scroll = gtk::ScrolledWindow::new();
+        // the sidebar keeps its own width; the page gets the rest (an expanding child would otherwise split the width in two)
+        side.set_hexpand(false);
+        side_scroll.set_hexpand(false);
         side_scroll.set_child(Some(&side));
         side_scroll.set_hscrollbar_policy(gtk::PolicyType::Never);
         side_scroll.add_css_class("files-side");
