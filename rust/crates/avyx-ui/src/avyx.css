@@ -221,6 +221,8 @@ flowboxchild { border-radius: @8@px; padding: @6@px @4@px; }
 flowboxchild:hover { background: $fill1; }
 flowboxchild:selected { background: $fill3; }
 flowboxchild label { font-size: @12@px; font-weight: 400; }
+/* lists never take their colours from the GTK theme: Light and Dark come from the tokens only */
+list, listview, flowbox { background-color: transparent; color: $fg; }
 list.items { background: transparent; }
 list.items row { padding: @5@px @12@px; border-radius: @6@px; margin: 0 @8@px; background: transparent; }
 list.items row:hover { background: $fill1; }

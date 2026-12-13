@@ -85,7 +85,6 @@ fn main() {
         ("SDL_VIDEODRIVER", "wayland"),
         ("XCURSOR_THEME", "Adwaita"),
         ("XCURSOR_SIZE", "24"),
-        ("GTK_THEME", "Adwaita:dark"),
     ];
     for (k, v) in envs {
         if std::env::var_os(k).is_none() {
