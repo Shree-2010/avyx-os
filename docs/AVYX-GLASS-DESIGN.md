@@ -9,11 +9,18 @@ Design rules (they follow the "restrained glass" contract of the macOS design gu
 
 1. **The window is the outer container.** Application windows have no rounded shell or card inside them. Sidebars,
    content, inspectors and forms are panes separated by hairlines.
-2. **Start with zero cards.** Settings groups are flat sections (a hairline above, hairlines between rows). A box is
-   added only when the content needs a boundary.
+2. **Start with zero cards.** Settings groups are grouped forms (one rounded section per group with hairlines between
+   rows), the way a macOS settings window is built; nothing else gets a box.
 3. **Glass belongs to system chrome**: the menu bar, the Dock, the AVYX Pill, the launcher, the panels and menus of the
    menu bar, notifications. Rows, list items and form controls are not glass.
 4. **No competing borders and shadows.** Selection is one translucent fill; list rows have no shadow.
+
+## Appearance
+
+Settings > Wallpaper & Appearance offers Light, Dark and Automatic (the default; light from 07:00 to 19:00 by the
+computer's clock). Every program follows a change within about two seconds. The light appearance comes with the
+original "Daylight" wallpaper (`tools/gen_wallpaper_day.py`), the dark one with the dusk scene. The accent colour is
+blue, the calendar's "today" is red, switches and sliders are flat with a round white knob.
 
 ## Pane map
 

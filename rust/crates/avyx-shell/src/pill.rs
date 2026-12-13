@@ -22,6 +22,8 @@ pub struct Pill {
     bar: gtk::ProgressBar,
     mic: gtk::Button,
     gen: Rc<Cell<u32>>,
+    /// whether the capsule is on screen at the moment (it steps aside for menus, panels and the launcher)
+    shown: Rc<Cell<bool>>,
 }
 
 /// Whether the resting capsule is wanted (Settings, Dock & Menu Bar). On by default.
@@ -82,7 +84,7 @@ impl Pill {
         win.set_child(Some(&root));
         avyx_ui::glass::attach(&win, &[root.clone().upcast::<gtk::Widget>()], px(99));
 
-        let pill = Pill { win, root, stack, icon: ic, text, bar, mic: mic.clone(), gen: Rc::new(Cell::new(0)) };
+        let pill = Pill { win, root, stack, icon: ic, text, bar, mic: mic.clone(), gen: Rc::new(Cell::new(0)), shown: Rc::new(Cell::new(false)) };
 
         // a click anywhere on the resting capsule opens the launcher (the microphone button has its own action)
         let click = gtk::GestureClick::new();
@@ -90,6 +92,24 @@ impl Pill {
         idle.add_controller(click);
         mic.connect_clicked(|_| crate::shell::invoke("mic"));
         pill.apply_wanted();
+        // the capsule steps aside while a menu, a panel or the launcher is open, so that it never covers them
+        let p2 = pill.clone();
+        glib::timeout_add_local(std::time::Duration::from_millis(150), move || {
+            if p2.stack.visible_child_name().as_deref() == Some("info") {
+                return glib::ControlFlow::Continue;
+            }
+            let want = wanted() && !avyx_ui::glass::popovers_open() && !crate::launcher::is_open();
+            if want != p2.shown.get() {
+                p2.shown.set(want);
+                if want {
+                    p2.root.remove_css_class("pill-out");
+                    p2.win.present();
+                } else {
+                    p2.win.set_visible(false);
+                }
+            }
+            glib::ControlFlow::Continue
+        });
         pill
     }
 
@@ -98,8 +118,10 @@ impl Pill {
         if wanted() {
             self.stack.set_visible_child_name("idle");
             self.root.remove_css_class("pill-out");
+            self.shown.set(true);
             self.win.present();
         } else {
+            self.shown.set(false);
             self.win.set_visible(false);
         }
     }
@@ -117,6 +139,7 @@ impl Pill {
         }
         self.root.remove_css_class("pill-out");
         self.stack.set_visible_child_name("info");
+        self.shown.set(true);
         self.win.present();
         let g = self.gen.get() + 1;
         self.gen.set(g);
@@ -125,13 +148,13 @@ impl Pill {
             if me.gen.get() != g {
                 return;
             }
-            if wanted() {
-                me.stack.set_visible_child_name("idle");
-            } else {
+            me.stack.set_visible_child_name("idle");
+            if !wanted() {
                 me.root.add_css_class("pill-out");
                 let me2 = me.clone();
                 glib::timeout_add_local_once(std::time::Duration::from_millis(300), move || {
                     if me2.gen.get() == g {
+                        me2.shown.set(false);
                         me2.win.set_visible(false);
                     }
                 });
