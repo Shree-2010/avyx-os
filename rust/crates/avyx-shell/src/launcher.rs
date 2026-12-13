@@ -89,8 +89,7 @@ impl Launcher {
         root.append(&scroll);
         root.add_css_class("launcher-panel");
         win.set_child(Some(&root));
-        // the launcher is one glass pane over the desktop
-        avyx_ui::glass::attach(&win, &[root.clone().upcast::<gtk::Widget>()], px(28));
+        // like Launchpad: the icons sit straight on a tinted screen, no panel around them
 
         let l = Launcher(Rc::new(Inner { win, search, flow, apps: RefCell::new(Vec::new()), query: RefCell::new(String::new()), scroll, answer: answer.clone(), answer_icon, answer_title, answer_sub, ask: RefCell::new(Ask::None) }));
         l.reload();

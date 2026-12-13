@@ -125,6 +125,12 @@ pub fn start(app: &gtk::Application) {
 
     let shell = Rc::new(Shell { app: app.clone(), desktop, widgets, topbar, dock, launcher, panels, notes: notes.clone(), lock, toast, pill, runbox, wins: wins.clone() });
     SHELL.with(|s| *s.borrow_mut() = Some(shell.clone()));
+    // Light or Dark changed (Settings, or Automatic reached 07:00 / 19:00): the wallpaper that goes with it, and redraw the widgets
+    let sh = shell.clone();
+    avyx_ui::theme::on_appearance_change(move || {
+        sh.desktop.reload_wallpaper();
+        sh.widgets.apply();
+    });
 
     // keep the top bar's application name, its menus and the bell in step with the windows and notifications
     let sh = shell.clone();
@@ -393,6 +399,7 @@ impl Shell {
             }
             "reload" => {
                 config::settings().lock().unwrap().reload();
+                avyx_ui::theme::refresh();
                 self.dock.magnify_enabled(config::settings().lock().unwrap().get_bool("magnify", true));
                 self.notes.set_dnd(config::settings().lock().unwrap().get_bool("dnd", false));
                 self.desktop.reload_wallpaper();

@@ -13,7 +13,7 @@ pub fn page(title_text: &str) -> gtk::Box {
 }
 
 pub fn head(text: &str) -> gtk::Label {
-    label(&text.to_uppercase(), "set-head")
+    label(text, "set-head")
 }
 
 pub fn card() -> gtk::Box {

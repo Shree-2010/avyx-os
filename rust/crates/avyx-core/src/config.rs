@@ -4,7 +4,7 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Mutex, OnceLock};
 
-pub const ACCENT_HEX: &str = "#ff8a1f";
+pub const ACCENT_HEX: &str = "#0a84ff";
 pub const VERSION: &str = "27A1";
 
 pub fn data_dir() -> PathBuf {
@@ -73,6 +73,13 @@ pub fn scale_for(w: i32, h: i32) -> f64 {
 pub fn wallpaper_path() -> Option<PathBuf> {
     if let Some(p) = settings().lock().unwrap().get_str("wallpaper") {
         let p = PathBuf::from(p);
+        if p.exists() {
+            return Some(p);
+        }
+    }
+    // no wallpaper chosen: the dusk scene in the dark appearance, the daylight scene in the light one
+    if crate::appearance::resolve() == crate::appearance::Appearance::Light {
+        let p = data_dir().join("wallpapers/daylight.jpg");
         if p.exists() {
             return Some(p);
         }

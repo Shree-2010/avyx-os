@@ -83,11 +83,18 @@ fn draw_clock(cr: &cairo::Context, w: i32, h: i32) {
     let (w, h) = (w as f64, h as f64);
     let r = w.min(h) / 2.0 - 2.0;
     cr.translate(w / 2.0, h / 2.0);
+    // ink: dark on a white dial in the light appearance, white on a dark dial in the dark one
+    let light = avyx_ui::theme::is_light();
+    let ink = if light { 0.0 } else { 1.0 };
     // dial
     cr.arc(0.0, 0.0, r, 0.0, TAU);
-    cr.set_source_rgba(0.03, 0.02, 0.09, 0.50);
+    if light {
+        cr.set_source_rgba(1.0, 1.0, 1.0, 0.85);
+    } else {
+        cr.set_source_rgba(0.06, 0.06, 0.08, 0.55);
+    }
     let _ = cr.fill_preserve();
-    cr.set_source_rgba(1.0, 1.0, 1.0, 0.34);
+    cr.set_source_rgba(ink, ink, ink, 0.22);
     cr.set_line_width(1.2);
     let _ = cr.stroke();
     // minute and hour ticks
@@ -97,14 +104,14 @@ fn draw_clock(cr: &cairo::Context, w: i32, h: i32) {
         let hour = i % 5 == 0;
         let (r1, r2) = (r * 0.94, if hour { r * 0.86 } else { r * 0.90 });
         cr.set_line_width(if hour { 2.0 } else { 1.0 });
-        cr.set_source_rgba(1.0, 1.0, 1.0, if hour { 0.92 } else { 0.40 });
+        cr.set_source_rgba(ink, ink, ink, if hour { 0.85 } else { 0.35 });
         cr.move_to(r1 * a.sin(), -r1 * a.cos());
         cr.line_to(r2 * a.sin(), -r2 * a.cos());
         let _ = cr.stroke();
     }
     // numerals
     cr.select_font_face("Inter", cairo::FontSlant::Normal, cairo::FontWeight::Bold);
-    cr.set_source_rgba(1.0, 1.0, 1.0, 0.96);
+    cr.set_source_rgba(ink, ink, ink, 0.92);
     for n in 1..=12 {
         let a = n as f64 * TAU / 12.0;
         centered_text(cr, &n.to_string(), r * 0.70 * a.sin(), -r * 0.70 * a.cos(), r * 0.19);
@@ -117,11 +124,11 @@ fn draw_clock(cr: &cairo::Context, w: i32, h: i32) {
         cr.line_to(len * angle.sin(), -len * angle.cos());
         let _ = cr.stroke();
     };
-    cr.set_source_rgba(1.0, 1.0, 1.0, 1.0);
+    cr.set_source_rgba(ink, ink, ink, 1.0);
     hand((hh + mm / 60.0) * TAU / 12.0, r * 0.48, r * 0.075, r * 0.08);
     hand((mm + ss / 60.0) * TAU / 60.0, r * 0.72, r * 0.05, r * 0.10);
     // second hand and the cap in the middle
-    cr.set_source_rgba(1.0, 0.54, 0.12, 1.0);
+    cr.set_source_rgba(1.0, 0.58, 0.0, 1.0);
     hand(ss * TAU / 60.0, r * 0.80, r * 0.022, r * 0.16);
     cr.arc(0.0, 0.0, r * 0.045, 0.0, TAU);
     let _ = cr.fill();
@@ -134,7 +141,8 @@ fn draw_battery(cr: &cairo::Context, w: i32, h: i32, percent: u32, charging: boo
     let ring = r * 0.17;
     cr.translate(w / 2.0, h / 2.0);
     cr.set_line_width(ring);
-    cr.set_source_rgba(1.0, 1.0, 1.0, 0.16);
+    let ink = if avyx_ui::theme::is_light() { 0.0 } else { 1.0 };
+    cr.set_source_rgba(ink, ink, ink, 0.14);
     cr.arc(0.0, 0.0, r - ring / 2.0, 0.0, TAU);
     let _ = cr.stroke();
     let frac = (percent.min(100) as f64) / 100.0;
@@ -149,7 +157,7 @@ fn draw_battery(cr: &cairo::Context, w: i32, h: i32, percent: u32, charging: boo
         let _ = cr.stroke();
     }
     cr.select_font_face("Inter", cairo::FontSlant::Normal, cairo::FontWeight::Bold);
-    cr.set_source_rgba(1.0, 1.0, 1.0, 1.0);
+    cr.set_source_rgba(ink, ink, ink, 0.92);
     centered_text(cr, &format!("{percent}%"), 0.0, 0.0, r * 0.42);
 }
 

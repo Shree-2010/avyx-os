@@ -42,8 +42,9 @@ open(p, "w").write(s.replace("</labwc_config>", rule + "</labwc_config>"))
 PY
 mkdir -p /run/avyx
 
-session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0)
-    local tag="$1" glass="$2" autohide="${3:-0}"
+session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0) APPEARANCE(dark|light)
+    local tag="$1" glass="$2" autohide="${3:-0}" appearance="${4:-dark}"
+    export AVYX_APPEARANCE="$appearance"
     pkill -x labwc 2>/dev/null; pkill -x avyx-shell 2>/dev/null; pkill -x avyx-session 2>/dev/null; pkill -x dbus-daemon 2>/dev/null; pkill -x avyx-files 2>/dev/null; sleep 1
     unset DBUS_SESSION_BUS_ADDRESS   # the previous session's bus must not leak into this one
     rm -f /run/avyx/*
@@ -134,7 +135,7 @@ session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0)
     pkill -x avyx-store 2>/dev/null; sleep 1
     echo "[$tag] store log: $(stat -c%s "$OUT/$tag-store-app.log" 2>/dev/null) bytes"
     head -c 4000 "$OUT/$tag-store-app.log" > "$OUT/$tag-store-app.log.head" 2>/dev/null; rm -f "$OUT/$tag-store-app.log"
-    for page in firewall encryption; do
+    for page in firewall encryption wallpaper; do
         pkill -x avyx-settings 2>/dev/null; sleep 1
         GSK_RENDERER=cairo GTK_A11Y=none avyx-settings "$page" >"$OUT/$tag-settings-$page.log" 2>&1 &
         sleep 20
@@ -154,6 +155,7 @@ session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0)
 session glass 1
 session stock 0
 session autohide 1 1
+session light 1 0 light
 
 python3 - "$OUT" <<'PY' | tee "$OUT/SHELL-RESULT.txt"
 import os, sys
@@ -230,6 +232,24 @@ else:
             check("auto-hide: pointer at the top edge changes nothing on the top bar", diff(hid, d5, "bar") < 2.5, "top bar change %.2f" % diff(hid, d5, "bar"))
         if d6 is not None:
             check("auto-hide: the dock is gone after the pointer left", diff(hid, d6, "dock") < 1.5, "dock change %.2f" % diff(hid, d6, "dock"))
+# Light and Dark: the same session in both appearances; the light one is clearly lighter, windows are light, the accent is blue
+def lum(a):
+    return float((a[..., 0] * 0.2126 + a[..., 1] * 0.7152 + a[..., 2] * 0.0722).mean())
+for name in ("desktop", "settings-wallpaper", "files", "launcher", "panel-volume", "store"):
+    d, l = shot("glass", name), shot("light", name)
+    if d is None or l is None:
+        check("Light and Dark: [%s] screenshots exist" % name, False, "missing")
+        continue
+    check("Light and Dark: [%s] the light appearance is lighter" % name, lum(l) > lum(d) + 15, "light %.0f, dark %.0f" % (lum(l), lum(d)))
+sd, sl = shot("glass", "settings-wallpaper"), shot("light", "settings-wallpaper")
+if sd is not None and sl is not None:
+    h, w = sl.shape[:2]
+    mid = lambda a: a[int(h * 0.3):int(h * 0.7), int(w * 0.35):int(w * 0.65)]
+    check("Light and Dark: the Settings page is light in Light and dark in Dark", lum(mid(sl)) > 190 and lum(mid(sd)) < 90, "light %.0f, dark %.0f" % (lum(mid(sl)), lum(mid(sd))))
+    blue = (sl[..., 2] > 200) & (sl[..., 0] < 60) & (sl[..., 1] > 90) & (sl[..., 1] < 170)
+    check("Light and Dark: the accent colour is blue", int(blue.sum()) >= 400, "%d accent pixels" % int(blue.sum()))
+    orange = (sl[..., 0] > 230) & (sl[..., 1] > 110) & (sl[..., 1] < 170) & (sl[..., 2] < 60)
+    check("Light and Dark: no orange accent is left in Settings", int(orange.sum()) < 400, "%d orange pixels" % int(orange.sum()))
 # Search or Ask: the capsule under the menu bar is there, goes away with the setting, and the launcher shows its answer line
 pon, poff, pfl = shot("glass", "pill-on"), shot("glass", "pill-off"), shot("glass", "pill-flash")
 if pon is None or poff is None:

@@ -230,7 +230,8 @@ fn main() -> glib::ExitCode {
         let mm = m.clone();
         m.graph.set_draw_func(move |_, cr, w, h| {
             let (w, h) = (w as f64, h as f64);
-            cr.set_source_rgba(1.0, 1.0, 1.0, 0.06);
+            let ink = if avyx_ui::theme::is_light() { 0.0 } else { 1.0 };
+            cr.set_source_rgba(ink, ink, ink, 0.06);
             cr.rectangle(0.0, 0.0, w, h);
             let _ = cr.fill();
             let hist = mm.hist.borrow();
@@ -245,9 +246,9 @@ fn main() -> glib::ExitCode {
             }
             cr.line_to(w, h);
             cr.close_path();
-            cr.set_source_rgba(1.0, 0.54, 0.12, 0.35);
+            cr.set_source_rgba(0.04, 0.52, 1.0, 0.30);
             let _ = cr.fill_preserve();
-            cr.set_source_rgba(1.0, 0.6, 0.2, 1.0);
+            cr.set_source_rgba(0.04, 0.52, 1.0, 1.0);
             cr.set_line_width(2.0);
             let _ = cr.stroke();
         });

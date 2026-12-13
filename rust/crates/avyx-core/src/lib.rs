@@ -1,4 +1,5 @@
 //! AVYX core: paths, settings, application catalogue and the system services the shell and the apps talk to.
+pub mod appearance;
 pub mod apps;
 pub mod audio;
 pub mod bluetooth;
