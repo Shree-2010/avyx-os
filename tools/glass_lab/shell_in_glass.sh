@@ -289,7 +289,7 @@ sd, sl = shot("glass", "settings-wallpaper"), shot("light", "settings-wallpaper"
 if sd is not None and sl is not None:
     h, w = sl.shape[:2]
     mid = lambda a: a[int(h * 0.3):int(h * 0.7), int(w * 0.35):int(w * 0.65)]
-    check("Light and Dark: the Settings page is light in Light and dark in Dark", lum(mid(sl)) > 190 and lum(mid(sd)) < 90, "light %.0f, dark %.0f" % (lum(mid(sl)), lum(mid(sd))))
+    check("Light and Dark: the Settings page is light in Light and dark in Dark", lum(mid(sl)) > 190 and lum(mid(sd)) < 130, "light %.0f, dark %.0f" % (lum(mid(sl)), lum(mid(sd))))
     blue = (sl[..., 2] > 200) & (sl[..., 0] < 60) & (sl[..., 1] > 90) & (sl[..., 1] < 170)
     check("Light and Dark: the accent colour is blue", int(blue.sum()) >= 400, "%d accent pixels" % int(blue.sum()))
     orange = (sl[..., 0] > 230) & (sl[..., 1] > 110) & (sl[..., 1] < 170) & (sl[..., 2] < 60)

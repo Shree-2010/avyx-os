@@ -46,7 +46,7 @@ impl AppEntry {
 
     pub fn image(&self, size: i32) -> gtk::Image {
         let img = match &self.src {
-            Source::Builtin(a) => gtk::Image::from_icon_name(a.icon),
+            Source::Builtin(a) => gtk::Image::from_icon_name(&crate::widgets::themed_name(a.icon)),
             Source::Desktop(ai) => match ai.icon() {
                 Some(ic) => gtk::Image::from_gicon(&ic),
                 None => gtk::Image::from_icon_name("application-x-executable"),
