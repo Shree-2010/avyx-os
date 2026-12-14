@@ -14,7 +14,48 @@ fn aura_file(name: &str) -> Option<std::path::PathBuf> {
 
 /// An icon from the current icon pack. If another pack was chosen in Settings and it has no icon of this name, the
 /// AVYX Aura icon is used instead of a "missing image" symbol.
+/// The standard icon name that a pack other than AVYX Aura draws for one of AVYX's own application names (the AVYX names
+/// exist only in Aura). The launcher icon is left out on purpose (the pack's Start icon is a logo).
+fn standard_name(name: &str) -> Option<&'static str> {
+    Some(match name {
+        "avyx-files" | "avyx-finder" => "system-file-manager",
+        "avyx-store" => "system-software-install",
+        "avyx-settings" => "preferences-system",
+        "avyx-terminal" => "utilities-terminal",
+        "avyx-browser" => "internet-web-browser",
+        "avyx-calculator" => "accessories-calculator",
+        "avyx-calendar" => "office-calendar",
+        "avyx-camera" => "camera-photo",
+        "avyx-mail" => "internet-mail",
+        "avyx-music" => "multimedia-audio-player",
+        "avyx-video" => "multimedia-video-player",
+        "avyx-notes" => "accessories-text-editor",
+        "avyx-photos" => "image-x-generic",
+        "avyx-system-monitor" => "utilities-system-monitor",
+        "avyx-trash" => "user-trash",
+        _ => return None,
+    })
+}
+
+/// The icon name to ask the current pack for: an AVYX application name becomes the standard name when another pack than
+/// AVYX Aura is in use and draws that standard icon.
+pub fn themed_name(name: &str) -> String {
+    if let (Some(display), Some(settings)) = (gtk::gdk::Display::default(), gtk::Settings::default()) {
+        let pack = settings.gtk_icon_theme_name().map(|s| s.to_string()).unwrap_or_default();
+        if pack != crate::theme::ICON_THEME {
+            if let Some(alias) = standard_name(name) {
+                if gtk::IconTheme::for_display(&display).has_icon(alias) {
+                    return alias.to_string();
+                }
+            }
+        }
+    }
+    name.to_string()
+}
+
 pub fn icon(name: &str, size: i32) -> gtk::Image {
+    let themed = themed_name(name);
+    let name = themed.as_str();
     let i = gtk::Image::from_icon_name(name);
     let known = gtk::gdk::Display::default().map(|d| gtk::IconTheme::for_display(&d).has_icon(name)).unwrap_or(true);
     if !known {
