@@ -10,6 +10,9 @@ REPO="https://github.com/vinceliuice/MacTahoe-icon-theme.git"
 COMMIT="839848b9a8a38a92a6936e30c4abe35cc6f2546d"
 NAME="MacTahoe"
 dest="${1:?icons dir}"; doc="${2:-}"
+# absolute paths: the author's installer runs from the checkout, not from the folder this script was started in
+mkdir -p "$dest"; dest="$(cd "$dest" && pwd)"
+if [ -n "$doc" ]; then mkdir -p "$doc"; doc="$(cd "$doc" && pwd)"; fi
 work="$(mktemp -d)"; trap 'rm -rf "$work"' EXIT
 git init -q "$work"
 for n in 1 2 3 4; do git -C "$work" fetch -q --depth 1 "$REPO" "$COMMIT" && break; echo "fetch failed ($n), retrying" >&2; sleep 10; done

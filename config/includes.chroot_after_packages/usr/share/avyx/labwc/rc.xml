@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <labwc_config>
   <core>
-    <decoration>client</decoration>
+    <decoration>server</decoration>
     <gap>0</gap>
     <adaptiveSync>no</adaptiveSync>
   </core>
