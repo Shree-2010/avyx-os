@@ -113,6 +113,18 @@ fn boot_marker() {
     let svgs = sh("find /usr/share/icons/AVYX-Aura -name '*.svg' | wc -l");
     let idx = Path::new("/usr/share/icons/AVYX-Aura/index.theme").exists();
     m(&format!("icon_theme svg_files={} index_theme={} gtk_default={}", svgs.trim(), idx, sh("grep -h icon-theme-name /etc/gtk-4.0/settings.ini").trim()));
+    // MacTahoe (the author's repository at a pinned commit) is part of the image and is the default pack
+    m(&format!(
+        "icon_pack_mactahoe svg_files={} apps_svg={} index_theme={} inherits=[{}] light_dark_variants_kept={} apple_logo_start_here_files={} icon_cache={} build=[{}]",
+        sh("find -L /usr/share/icons/MacTahoe -name '*.svg' | wc -l").trim(),
+        sh("find -L /usr/share/icons/MacTahoe/apps -name '*.svg' | wc -l").trim(),
+        Path::new("/usr/share/icons/MacTahoe/index.theme").exists(),
+        sh("grep -h '^Inherits=' /usr/share/icons/MacTahoe/index.theme").trim(),
+        sh("ls -d /usr/share/icons/MacTahoe-light /usr/share/icons/MacTahoe-dark 2>/dev/null | wc -l").trim(),
+        sh("find /usr/share/icons/MacTahoe -name 'start-here*' | wc -l").trim(),
+        Path::new("/usr/share/icons/MacTahoe/icon-theme.cache").exists(),
+        sh("tr '\\n' ' ' < /usr/share/doc/avyx/MACTAHOE-BUILD.txt").trim(),
+    ));
     // programs from other systems: what is installed is read from the system, and Wine is also run for real
     // (headless, in a throwaway prefix, as the normal user). Nothing here decides whether the boot test passes; the
     // release notes list exactly what was measured.

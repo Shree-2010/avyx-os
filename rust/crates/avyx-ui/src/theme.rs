@@ -5,6 +5,9 @@ use gtk::prelude::*;
 
 const CSS: &str = include_str!("avyx.css");
 pub const ICON_THEME: &str = "AVYX-Aura";
+/// The icon pack that is selected until the person chooses another one: MacTahoe (vinceliuice, GPL-3.0) is part of the
+/// system image; AVYX Aura is the fallback and the source of the icons of AVYX's own applications.
+pub const DEFAULT_PACK: &str = "MacTahoe";
 
 use avyx_core::appearance::{self, Appearance};
 use std::cell::{Cell, RefCell};
@@ -213,14 +216,25 @@ pub fn installed_icon_themes() -> Vec<String> {
             }
         }
     }
-    v.sort_by(|a, b| (a != ICON_THEME, a.to_lowercase()).cmp(&(b != ICON_THEME, b.to_lowercase())));
+    let rank = |n: &str| if n == DEFAULT_PACK { 0 } else if n == ICON_THEME { 1 } else { 2 };
+    v.sort_by(|a, b| (rank(a), a.to_lowercase()).cmp(&(rank(b), b.to_lowercase())));
     v
 }
 
-/// The icon theme chosen in Settings, or AVYX Aura when none is chosen or the chosen one is gone.
+fn pack_exists(name: &str) -> bool {
+    let home = avyx_core::config::home();
+    [std::path::PathBuf::from("/usr/share/icons"), std::path::PathBuf::from("/usr/local/share/icons"), home.join(".local/share/icons"), home.join(".icons")]
+        .iter()
+        .any(|d| d.join(name).join("index.theme").exists())
+}
+
+/// The icon theme chosen in Settings; MacTahoe while none is chosen (or the chosen one is gone); AVYX Aura when MacTahoe
+/// is not installed either.
 pub fn current_icon_theme() -> String {
-    match avyx_core::config::settings().lock().unwrap().get_str("icon_theme") {
-        Some(t) if t != ICON_THEME && installed_icon_themes().contains(&t) => t,
+    let chosen = avyx_core::config::settings().lock().unwrap().get_str("icon_theme");
+    match chosen {
+        Some(t) if t == ICON_THEME || pack_exists(&t) => t,
+        _ if pack_exists(DEFAULT_PACK) => DEFAULT_PACK.to_string(),
         _ => ICON_THEME.to_string(),
     }
 }

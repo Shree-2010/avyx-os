@@ -5,8 +5,11 @@ chmod 0600 /etc/nftables.conf
 chmod 0440 /etc/sudoers.d/05-avyx-defaults /etc/sudoers.d/90-avyx-live
 chmod 0755 /usr/bin/avyx-* 2>/dev/null || true
 chmod 0755 /usr/share/avyx/labwc/autostart
-chown -R root:root /usr/share/avyx /usr/share/icons/AVYX-Aura /etc/avyx 2>/dev/null || true
-gtk-update-icon-cache -f /usr/share/icons/AVYX-Aura 2>/dev/null || true
+chown -R root:root /usr/share/avyx /usr/share/icons/AVYX-Aura /usr/share/icons/MacTahoe /etc/avyx 2>/dev/null || true
+# icon caches (GTK 4 reads the same cache format; the tool is gtk4-update-icon-cache in Debian 13)
+for t in AVYX-Aura MacTahoe; do
+  gtk4-update-icon-cache -f -t /usr/share/icons/$t 2>/dev/null || gtk-update-icon-cache -f -t /usr/share/icons/$t 2>/dev/null || true
+done
 update-mime-database /usr/share/mime 2>/dev/null || true
 # brightness keys: the "video" group may write the backlight
 cat > /etc/udev/rules.d/90-avyx-backlight.rules <<'EOT'

@@ -62,6 +62,7 @@ xwayland
 # --- compositor and the libraries the Rust shell links to ---
 labwc
 libgtk-4-1
+libgtk-4-bin
 libgtk4-layer-shell0
 librsvg2-common
 gdk-pixbuf2.0-bin
