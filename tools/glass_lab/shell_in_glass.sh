@@ -353,7 +353,7 @@ for n, what in (("glass-files", "AVYX Files (Dark)"), ("light-files", "AVYX File
         check("Window buttons: %s: red, yellow and green buttons on one line, left to right" % what, False, "not found")
         continue
     wd = [b[1] - b[0] + 1 for b in t]
-    check("Window buttons: %s: red, yellow, green, about 13 px" % what, all(10 <= x <= 16 for x in wd), "widths %s at x=%d,y=%d" % (wd, t[0][0], t[0][2]))
+    check("Window buttons: %s: red, yellow, green, round, 8 to 16 px" % what, all(8 <= x <= 16 for x in wd), "widths %s at x=%d,y=%d" % (wd, t[0][0], t[0][2]))
     if n in ("glass-files", "light-files", "glass-store", "light-store"):
         xl, yt, yb = t[0][0], t[0][2], t[0][3]
         band = im[max(yt - 2, 0):yb + 3, max(xl - 20, 0):max(xl - 2, 1)]

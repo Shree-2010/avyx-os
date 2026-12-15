@@ -256,7 +256,8 @@ windowcontrols button.close:hover, windowcontrols button.minimize:hover, windowc
 windowcontrols button.close { background-color: #ff5f57; }
 windowcontrols button.minimize { background-color: #febc2e; }
 windowcontrols button.maximize { background-color: #28c840; }
-windowcontrols button image { opacity: 0; color: rgba(0,0,0,0.6); -gtk-icon-size: 8px; }
+windowcontrols button image, windowcontrols button:hover image { opacity: 0; color: rgba(0,0,0,0.6); -gtk-icon-size: 8px;
+  padding: 0; margin: 0; min-width: 0; min-height: 0; background: none; box-shadow: none; }
 windowcontrols:hover button image { opacity: 1; }
 window:backdrop windowcontrols button.close, window:backdrop windowcontrols button.minimize, window:backdrop windowcontrols button.maximize { background-color: #d4d4d8; }
 "#;
@@ -270,7 +271,7 @@ headerbar button.titlebutton, .titlebar button.titlebutton, headerbar button.tit
 headerbar button.titlebutton.close, .titlebar button.titlebutton.close { background-color: #ff5f57; }
 headerbar button.titlebutton.minimize, .titlebar button.titlebutton.minimize { background-color: #febc2e; }
 headerbar button.titlebutton.maximize, .titlebar button.titlebutton.maximize { background-color: #28c840; }
-headerbar button.titlebutton image, .titlebar button.titlebutton image { opacity: 0; color: rgba(0,0,0,0.6); }
+headerbar button.titlebutton image, .titlebar button.titlebutton image { opacity: 0; color: rgba(0,0,0,0.6); padding: 0; margin: 0; min-width: 0; min-height: 0; background: none; box-shadow: none; }
 headerbar button.titlebutton:hover image, .titlebar button.titlebutton:hover image { opacity: 1; }
 headerbar:backdrop button.titlebutton, .titlebar:backdrop button.titlebutton { background-color: #d4d4d8; }
 "#;
