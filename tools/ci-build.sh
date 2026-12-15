@@ -15,7 +15,7 @@ done
 apt-get update
 apt-get install -y --no-install-recommends \
   live-build debootstrap squashfs-tools xorriso mtools dosfstools ca-certificates \
-  grub-pc-bin grub-efi-amd64-bin syslinux syslinux-common syslinux-utils isolinux gnupg curl \
+  grub-pc-bin grub-efi-amd64-bin syslinux syslinux-common syslinux-utils isolinux gnupg curl git \
   cargo rustc pkg-config build-essential libgtk-4-dev libgtk4-layer-shell-dev libwayland-dev binutils
 
 # ---------------------------------------------------------------- Rust programs
@@ -70,6 +70,9 @@ cat build-logs/compositor-status.txt
 mkdir -p "$OUT/usr/share" "$OUT/usr/share/icons"
 cp -a data/share/avyx "$OUT/usr/share/"
 rm -rf "$OUT/usr/share/icons/AVYX-Aura"; cp -a data/icons/AVYX-Aura "$OUT/usr/share/icons/"
+# the MacTahoe icon theme (the author's repository at a pinned commit, the author's installer) is part of the image
+bash tools/fetch-mactahoe.sh "$OUT/usr/share/icons" "$OUT/usr/share/doc/avyx" 2>&1 | tee build-logs/mactahoe.log
+cp "$OUT/usr/share/doc/avyx/MACTAHOE-BUILD.txt" build-logs/mactahoe-build.txt
 mkdir -p "$OUT/etc"; printf '%s\n' "$VER" > "$OUT/etc/avyx-version"
 mkdir -p "$OUT/usr/share/doc/avyx"
 ( cd data/icons/AVYX-Aura && find . -type f | sort | xargs sha256sum ) > "$OUT/usr/share/doc/avyx/aura-icons.sha256"

@@ -15,5 +15,10 @@ fn main() -> glib::ExitCode {
             }
         };
     }
+    // `avyx-settings --print-icon-theme` (tests only): prints the icon pack that this account uses
+    if a.len() == 2 && a[1] == "--print-icon-theme" && avyx_core::config::is_test() {
+        println!("{}", avyx_ui::theme::current_icon_theme());
+        return glib::ExitCode::SUCCESS;
+    }
     avyx_apps::settings::main()
 }

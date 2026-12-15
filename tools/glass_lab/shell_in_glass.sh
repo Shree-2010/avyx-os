@@ -41,12 +41,13 @@ rule = '<windowRules><windowRule identifier="backdrop"><action name="MoveTo" x="
 open(p, "w").write(s.replace("</labwc_config>", rule + "</labwc_config>"))
 PY
 mkdir -p /run/avyx
-# the optional icon pack (not in the image): fetched from its author's repository at the pinned commit by the same code
-# that the Settings button runs, then used by the light session below
+# the icon pack: (1) the code that the Settings button runs fetches it into a throw-away folder; (2) the script that the ISO
+# build runs installs it into /usr/share/icons the way the image has it, and every session below uses it as the default
 PACKHOME="$(mktemp -d)"
 ( export HOME="$PACKHOME"; AVYX_TEST=1 timeout 900 avyx-settings --fetch-icon-pack "$PACKHOME/icons" ) > "$OUT/iconpack.log" 2>&1
 { echo "apps_svg=$(ls "$PACKHOME/icons/MacTahoe/apps/scalable" 2>/dev/null | wc -l)"; echo "$(grep '^Inherits=' "$PACKHOME/icons/MacTahoe/index.theme" 2>/dev/null)"; echo "variants=$(ls "$PACKHOME/icons" 2>/dev/null | tr '\n' ' ')"; } > "$OUT/iconpack-stats.txt"
-[ -d "$PACKHOME/icons/MacTahoe" ] && cp -a "$PACKHOME/icons/MacTahoe" /usr/share/icons/MacTahoe
+bash "$REPO/tools/fetch-mactahoe.sh" /usr/share/icons /usr/share/doc/avyx > "$OUT/mactahoe-image.log" 2>&1
+{ echo "image_theme=$(ls -d /usr/share/icons/MacTahoe 2>/dev/null)"; echo "variants=$(ls -d /usr/share/icons/MacTahoe-light /usr/share/icons/MacTahoe-dark 2>/dev/null | wc -l)"; echo "start_here=$(find /usr/share/icons/MacTahoe -name 'start-here*' | wc -l)"; echo "$(grep '^Inherits=' /usr/share/icons/MacTahoe/index.theme 2>/dev/null)"; echo "apps_svg=$(ls /usr/share/icons/MacTahoe/apps/scalable 2>/dev/null | wc -l)"; echo "default_pack=$(HOME="$(mktemp -d)" AVYX_TEST=1 avyx-settings --print-icon-theme 2>&1 | tail -1)"; echo "build=$(tr '\n' ' ' < /usr/share/doc/avyx/MACTAHOE-BUILD.txt 2>/dev/null)"; } > "$OUT/mactahoe-image-stats.txt"
 
 session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0) APPEARANCE(dark|light)
     local tag="$1" glass="$2" autohide="${3:-0}" appearance="${4:-dark}"
@@ -62,8 +63,7 @@ session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0) APPEARANCE(dark|light)
     if [ "$autohide" = 1 ]; then unset AVYX_NO_AUTOHIDE; else export AVYX_NO_AUTOHIDE=1; fi
     export AVYX_TEST=1 AVYX_FAKE_BATTERY=73,charging
     echo hello > "$HOME/visible.txt"; echo hidden > "$HOME/.hidden-test"
-    # the light session uses the downloaded icon pack, to see that the shell works with a pack other than AVYX Aura
-    if [ "$tag" = light ] && [ -d /usr/share/icons/MacTahoe ]; then mkdir -p "$HOME/.config/avyx"; printf '{"icon_theme":"MacTahoe"}' > "$HOME/.config/avyx/shell.json"; fi
+    # no icon pack is chosen here: every session starts with the default pack of the image (MacTahoe)
     env avyx-session >"$OUT/$tag-session.log" 2>&1 &
     for i in $(seq 1 60); do ls "$XDG_RUNTIME_DIR"/wayland-[0-9] >/dev/null 2>&1 && break; sleep 0.5; done
     export WAYLAND_DISPLAY; WAYLAND_DISPLAY="$(basename "$(ls "$XDG_RUNTIME_DIR"/wayland-[0-9] 2>/dev/null | head -1)")"
@@ -260,6 +260,11 @@ check("Icon pack: MacTahoe downloads from its author's repository and installs",
 check("Icon pack: the author's installer produced the application icons", bool(m) and int(m.group(1)) > 100, ist.strip()[:160])
 check("Icon pack: icons it does not have come from AVYX Aura", "Inherits=AVYX-Aura,hicolor" in ist, ist.strip()[:160])
 check("Icon pack: only the main variant is kept", "MacTahoe-light" not in ist and "MacTahoe-dark" not in ist, ist.strip()[:160])
+imst = textfile("mactahoe-image-stats.txt")
+check("Image icon pack: installed by the build script as the author's installer makes it", "image_theme=/usr/share/icons/MacTahoe" in imst and "Inherits=AVYX-Aura,hicolor" in imst, imst.strip()[:200])
+check("Image icon pack: the application icons are there (more than 100)", bool(re.search(r"apps_svg=(\d{3,})", imst)), imst.strip()[:200])
+check("Image icon pack: no light/dark variants and no Apple-logo icon (start-here)", "variants=0" in imst and "start_here=0" in imst, imst.strip()[:200])
+check("Image icon pack: it is the icon pack of a new account (default)", "default_pack=MacTahoe" in imst, imst.strip()[:200])
 # AVYX Glass in the style sheet: the surfaces of windows are translucent in both appearances (alpha under 0.8)
 import re
 theme = open(os.path.join(os.environ.get("REPO", "."), "rust/crates/avyx-ui/src/theme.rs"), errors="ignore").read()

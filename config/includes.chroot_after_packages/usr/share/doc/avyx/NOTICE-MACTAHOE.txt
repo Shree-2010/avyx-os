@@ -1,0 +1,18 @@
+MacTahoe icon theme
+===================
+
+Author: vinceliuice and contributors (see MACTAHOE-AUTHORS). Licence: GNU General Public License v3 (MACTAHOE-COPYING).
+Source: https://github.com/vinceliuice/MacTahoe-icon-theme , commit 839848b9a8a38a92a6936e30c4abe35cc6f2546d
+(the icons are SVG files; the pack is its own source. MACTAHOE-BUILD.txt records what the image contains).
+
+The build fetches that one commit from the author's repository, checks that it is exactly that commit, and runs the
+author's own install.sh. AVYX did not draw or edit any icon of it. Differences from the author's installation:
+  - the two variants that only repeat the main one (MacTahoe-light, MacTahoe-dark) are not kept;
+  - index.theme inherits AVYX-Aura and hicolor, so the icons of AVYX's own applications (which the pack does not draw)
+    come from AVYX Aura;
+  - the icon "start-here" (the Apple logo) is not kept: AVYX shows its own logo in its top bar.
+
+Trademarks: the pack contains recreations of the application icons of Apple's operating system (Finder, Safari, App Store
+and others). Those designs are Apple's trademarks and trade dress. AVYX OS is not affiliated with, endorsed by or
+sponsored by Apple Inc. They are included because the owner of the AVYX OS project asked for this pack exactly as its
+author published it; remove the folder /usr/share/icons/MacTahoe to take them out (the desktop then uses AVYX Aura).

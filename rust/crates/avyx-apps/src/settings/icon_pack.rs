@@ -1,12 +1,13 @@
-//! An optional icon pack that is not part of the system image: MacTahoe by vinceliuice (GPL-3.0), fetched from its
-//! author's GitHub repository when the person asks for it in Settings.
+//! The MacTahoe icon pack by vinceliuice (GPL-3.0). The system image already contains it (the build fetches the author's
+//! repository at one pinned commit and runs the author's installer, see `tools/fetch-mactahoe.sh`); this module does the
+//! same on a running system, for a person who removed the pack and wants it back.
 //!
-//! The pack is the author's own work, taken as it is: this module fetches one pinned commit, checks that it received
-//! exactly that commit, and runs the author's own `install.sh`. Nothing of it is drawn or changed by AVYX except one
-//! line of `index.theme` (the packs that the author does not draw fall back to AVYX Aura instead of Breeze).
+//! The pack is the author's own work, taken as it is: one pinned commit is fetched, it is checked that exactly that commit
+//! arrived, and the author's own `install.sh` runs. AVYX changes only: the two variants that repeat the main one are not
+//! kept, the pack falls back to AVYX Aura for icons it does not draw, and the icon that is the Apple logo is not kept.
 //!
-//! It is not in the system image because it contains the Apple logo and recreations of Apple's own application icons;
-//! those are Apple's trademarks and AVYX is not affiliated with Apple.
+//! The pack contains recreations of Apple's own application icons; those are Apple's trademarks and AVYX is not
+//! affiliated with Apple.
 use std::path::Path;
 use std::process::{Command, Stdio};
 
@@ -56,6 +57,8 @@ fn install_in(work: &Path, icons_dir: &Path) -> Result<(), String> {
     if !dir.join("index.theme").exists() || !dir.join("apps").exists() {
         return Err("the author's installer did not finish".to_string());
     }
+    // the Apple logo is not kept (AVYX shows its own logo there)
+    let _ = Command::new("find").arg(&dir).args(["-name", "start-here*", "-delete"]).stdin(Stdio::null()).output();
     // only the main variant is kept (the light and dark variants are copies that repeat 40 MB)
     for v in ["-light", "-dark"] {
         let _ = std::fs::remove_dir_all(icons_dir.join(format!("{NAME}{v}")));

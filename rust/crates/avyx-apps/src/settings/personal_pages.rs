@@ -161,7 +161,7 @@ pub fn wallpaper(ctx: &Rc<Ctx>) -> gtk::Widget {
             reload_shell();
         }
     });
-    c.append(&ui::row("Icon pack", "AVYX Aura is the default. More packs (Papirus, Breeze) can be installed from the AVYX Store; a pack you own can be copied into the folder .local/share/icons in your home folder and appears here.", Some(d.upcast_ref())));
+    c.append(&ui::row("Icon pack", "MacTahoe is the default. AVYX Aura is the pack AVYX\u{2019}s own applications are drawn in. More packs (Papirus, Breeze) can be installed from the AVYX Store; a pack you own can be copied into the folder .local/share/icons in your home folder and appears here.", Some(d.upcast_ref())));
     c.append(&mactahoe_row(themes.iter().any(|t| t == super::icon_pack::NAME)));
     p.append(&c);
 
@@ -179,7 +179,8 @@ pub fn wallpaper(ctx: &Rc<Ctx>) -> gtk::Widget {
     p.upcast()
 }
 
-/// The row that downloads the optional MacTahoe icon pack from its author's GitHub page (it is not in the system image).
+/// The row for the MacTahoe icon pack. It is part of the system image ("Installed"); the download is only there for a
+/// system from which the pack was removed.
 fn mactahoe_row(installed: bool) -> gtk::Box {
     let ctl = gtk::Box::new(gtk::Orientation::Vertical, px(4));
     ctl.set_halign(gtk::Align::End);
