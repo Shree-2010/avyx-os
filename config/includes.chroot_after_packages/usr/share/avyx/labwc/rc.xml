@@ -8,9 +8,19 @@
   <theme>
     <name>AVYX</name>
     <cornerRadius>12</cornerRadius>
+    <!-- window buttons on the left, in the order of macOS: close, minimise, zoom (the colon ends the left side) -->
+    <titlebar>
+      <layout>close,iconify,max:</layout>
+      <showTitle>yes</showTitle>
+    </titlebar>
     <font place="" name="Inter" size="10" />
     <font place="ActiveWindow" name="Inter" slant="normal" weight="bold" size="10" />
   </theme>
+  <!-- older labwc versions read the titlebar element here -->
+  <titlebar>
+    <layout>close,iconify,max:</layout>
+    <showTitle>yes</showTitle>
+  </titlebar>
   <focus>
     <followMouse>no</followMouse>
     <raiseOnFocus>yes</raiseOnFocus>

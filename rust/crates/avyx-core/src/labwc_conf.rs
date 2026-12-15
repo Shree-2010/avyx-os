@@ -16,11 +16,16 @@ pub fn glass_active() -> bool {
     fs::read_to_string(COMPOSITOR_FILE).map(|t| t.trim() == "glass").unwrap_or(false)
 }
 
+/// The blur settings also decide how far around a glass surface the compositor redraws the picture behind it (2^(passes+1)
+/// x radius, here 24 px). The refraction at the rim reads up to about 14 px from the edge; with a smaller redraw margin
+/// (it was 4 px) the rim sampled pixels that still held the previous picture, including the window's own coloured buttons,
+/// and showed a faint copy of them. No blur pass runs for the liquid glass, so the larger values cost nothing to draw.
+///
 /// Extra sections for the AVYX compositor: the glass is clear (no blur: the AVYX build copies the backdrop as it is;
 /// one blur pass stays configured only because the compositor draws no material without it) and the colours of the
 /// backdrop are left alone. The AVYX refraction shader replaces the stock material.
 fn glass_block() -> &'static str {
-    "<blur><passes>1</passes><radius>1</radius><noise>0</noise><brightness>1.0</brightness><contrast>1.0</contrast><saturation>1.0</saturation></blur>\n  \
+    "<blur><passes>2</passes><radius>3</radius><noise>0</noise><brightness>1.0</brightness><contrast>1.0</contrast><saturation>1.0</saturation></blur>\n  \
      <liquid><refraction>2.2</refraction><saturation>1.0</saturation><highlight>0.6</highlight></liquid>\n  \
      <shaders><liquid>avyx-liquid.frag</liquid></shaders>\n"
 }
@@ -73,6 +78,10 @@ pub fn generate_for(glass: bool) -> PathBuf {
         copy_dir(&sys, &dst)?;
         let rc = dst.join("rc.xml");
         let mut text = fs::read_to_string(&rc)?;
+        // the window frame follows Light and Dark (two themes: AVYX and AVYX-Dark)
+        if crate::appearance::resolve() == crate::appearance::Appearance::Dark {
+            text = text.replace("<name>AVYX</name>", "<name>AVYX-Dark</name>");
+        }
         if let (Some(a), Some(b)) = (text.find("<libinput>"), text.find("</libinput>")) {
             text = format!("{}{}{}", &text[..a], libinput_block(), &text[b + "</libinput>".len()..]);
         }

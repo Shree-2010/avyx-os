@@ -262,6 +262,39 @@ fn valid_user(u: &str) -> bool {
     !u.is_empty() && u.len() <= 32 && u.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_' || c == '-')
 }
 
+/// Asks for the new password twice and sets it for `user` (the administrator prompt comes first where sudo wants one; in
+/// the live session, where there is no password yet, nothing is asked first). `done` runs after it was changed.
+pub fn change_password(ctx: &Rc<Ctx>, user: &str, status: &gtk::Label, done: Rc<dyn Fn()>) {
+    let (ctx2, user2, status2) = (ctx.clone(), user.to_string(), status.clone());
+    ctx.with_admin("Enter your current password to change it.", move |_cur| {
+        let (ctx3, user3, status3, done3) = (ctx2.clone(), user2.clone(), status2.clone(), done.clone());
+        ui::ask(&ctx2.win, "New password", "Use at least 8 characters.", true, "Next", move |first| {
+            let (ctx4, user4, status4, first2, done4) = (ctx3.clone(), user3.clone(), status3.clone(), first.clone(), done3.clone());
+            ui::ask(&ctx3.win, "Confirm new password", "Type the new password again.", true, "Set password", move |second| {
+                if first2 != second {
+                    ui::report(&status4, Err("The two passwords are not the same".into()), "");
+                    return;
+                }
+                if first2.chars().count() < 8 || first2.contains(['\n', '\0']) {
+                    ui::report(&status4, Err("Use at least 8 characters".into()), "");
+                    return;
+                }
+                let (ctx5, st, done5) = (ctx4.clone(), status4.clone(), done4.clone());
+                ctx4.admin_run_input("Changing the password needs your password.", vec!["chpasswd".into()], format!("{}:{}\n", user4, first2), move |r| {
+                    let ok = r.is_ok();
+                    if ok {
+                        ctx5.forget_admin();
+                    }
+                    ui::report(&st, r, "Password set");
+                    if ok {
+                        (*done5)();
+                    }
+                });
+            });
+        });
+    });
+}
+
 pub fn users(ctx: &Rc<Ctx>) -> gtk::Widget {
     let p = ui::page("Users & Accounts");
     let user = auth::current_user();
@@ -306,32 +339,7 @@ pub fn users(ctx: &Rc<Ctx>) -> gtk::Widget {
     let change_pw = crate::button("Change…", "");
     {
         let (ctx, user, status) = (ctx.clone(), user.clone(), status.clone());
-        change_pw.connect_clicked(move |_| {
-            let (ctx2, user2, status2) = (ctx.clone(), user.clone(), status.clone());
-            ctx.with_admin("Enter your current password to change it.", move |_cur| {
-                let (ctx3, user3, status3) = (ctx2.clone(), user2.clone(), status2.clone());
-                ui::ask(&ctx2.win, "New password", "Use at least 8 characters.", true, "Next", move |first| {
-                    let (ctx4, user4, status4, first2) = (ctx3.clone(), user3.clone(), status3.clone(), first.clone());
-                    ui::ask(&ctx3.win, "Confirm new password", "Type the new password again.", true, "Change password", move |second| {
-                        if first2 != second {
-                            ui::report(&status4, Err("The two passwords are not the same".into()), "");
-                            return;
-                        }
-                        if first2.chars().count() < 8 || first2.contains(['\n', '\0']) {
-                            ui::report(&status4, Err("Use at least 8 characters".into()), "");
-                            return;
-                        }
-                        let (ctx5, st) = (ctx4.clone(), status4.clone());
-                        ctx4.admin_run_input("Changing the password needs your password.", vec!["chpasswd".into()], format!("{}:{}\n", user4, first2), move |r| {
-                            if r.is_ok() {
-                                ctx5.forget_admin();
-                            }
-                            ui::report(&st, r, "Password changed");
-                        });
-                    });
-                });
-            });
-        });
+        change_pw.connect_clicked(move |_| change_password(&ctx, &user, &status, Rc::new(|| {})));
     }
     c.append(&ui::row("Password", "", Some(change_pw.upcast_ref())));
     c.append(&ui::row("", "", Some(status.upcast_ref())));

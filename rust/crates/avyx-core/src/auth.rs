@@ -52,29 +52,51 @@ pub fn sudo_run(password: &str, argv: &[&str]) -> Result<String, String> {
     sudo_run_input(password, argv, "")
 }
 
+/// True when sudo lets this user run commands without any password (the live session of the ISO is set up that way).
+/// Cached credentials are ignored (`-k`), so this is true only when no password is needed at all.
+pub fn sudo_passwordless() -> bool {
+    use std::process::{Command, Stdio};
+    Command::new("sudo").args(["-n", "-k", "true"]).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).status().map(|s| s.success()).unwrap_or(false)
+}
+
 /// Like [`sudo_run`], and the command reads `input` on its standard input (sudo itself reads only the first line, the
 /// password, so the rest reaches the command). Used for `chpasswd` and for writing root-owned files without putting
 /// secrets or contents on a command line, where `ps` would show them.
+///
+/// Where sudo asks for no password (the live session) it reads no password line either, so the password line would
+/// have reached the command as a blank first line of its input: that is tried first, without it. Only when sudo says
+/// that it needs a password is the password sent.
 pub fn sudo_run_input(password: &str, argv: &[&str], input: &str) -> Result<String, String> {
     use std::io::Write;
     use std::process::{Command, Stdio};
-    let mut child = Command::new("sudo")
-        .args(["-S", "-p", "", "--"])
-        .args(argv)
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()
-        .map_err(|e| format!("cannot run sudo: {e}"))?;
-    if let Some(mut si) = child.stdin.take() {
-        let _ = si.write_all(password.as_bytes());
-        let _ = si.write_all(b"\n");
-        let _ = si.write_all(input.as_bytes());
+    let run = |with_password: bool| -> Result<(bool, String, String), String> {
+        let mut c = Command::new("sudo");
+        if with_password {
+            c.args(["-S", "-p", "", "--"]);
+        } else {
+            c.args(["-n", "--"]);
+        }
+        let mut child = c.args(argv).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().map_err(|e| format!("cannot run sudo: {e}"))?;
+        if let Some(mut si) = child.stdin.take() {
+            if with_password {
+                let _ = si.write_all(password.as_bytes());
+                let _ = si.write_all(b"\n");
+            }
+            let _ = si.write_all(input.as_bytes());
+        }
+        let out = child.wait_with_output().map_err(|e| e.to_string())?;
+        Ok((out.status.success(), String::from_utf8_lossy(&out.stdout).to_string(), String::from_utf8_lossy(&out.stderr).to_string()))
+    };
+    let (ok, stdout, stderr) = run(false)?;
+    if ok {
+        return Ok(stdout);
     }
-    let out = child.wait_with_output().map_err(|e| e.to_string())?;
-    let stderr = String::from_utf8_lossy(&out.stderr).to_string();
-    if out.status.success() {
-        Ok(String::from_utf8_lossy(&out.stdout).to_string())
+    if !(stderr.contains("password is required") || stderr.contains("a terminal is required")) {
+        return Err(stderr.trim().to_string());
+    }
+    let (ok, stdout, stderr) = run(true)?;
+    if ok {
+        Ok(stdout)
     } else if stderr.contains("incorrect password") || stderr.contains("Sorry, try again") {
         Err("Wrong password".into())
     } else {

@@ -36,6 +36,7 @@ const LIGHT: &[(&str, &str)] = &[
     ("btn2", "rgba(255,255,255,0.48)"),
     ("btnbd", "rgba(0,0,0,0.14)"),
     ("btnsh", "rgba(0,0,0,0.10)"),
+    ("dotoff", "#d4d4d8"),
     ("sw", "rgba(0,0,0,0.17)"),
     ("trough", "rgba(0,0,0,0.14)"),
     ("selside", "rgba(0,0,0,0.10)"),
@@ -76,6 +77,7 @@ const DARK: &[(&str, &str)] = &[
     ("btn2", "rgba(255,255,255,0.22)"),
     ("btnbd", "rgba(255,255,255,0.06)"),
     ("btnsh", "rgba(0,0,0,0.25)"),
+    ("dotoff", "#55555a"),
     ("sw", "rgba(255,255,255,0.24)"),
     ("trough", "rgba(255,255,255,0.20)"),
     ("selside", "rgba(255,255,255,0.14)"),
@@ -239,28 +241,76 @@ pub fn current_icon_theme() -> String {
     }
 }
 
-/// Writes `gtk-application-prefer-dark-theme` into the user's GTK 3 and GTK 4 settings, keeping every other line, so that
-/// programs that are not AVYX programs (Brave's dialogs, Flatpak apps) follow Light and Dark too. The shell calls this at
-/// start and whenever the appearance changes.
+/// The marker that says a `gtk.css` was written by AVYX (a file without it belongs to the person and is never touched).
+const GTK_CSS_MARK: &str = "/* AVYX window buttons";
+
+/// Traffic-light window buttons for programs that draw their own title bar with GTK 4 / libadwaita (GNOME programs,
+/// Flatpak programs): round 13 px buttons in red, yellow and green on the left, a symbol that appears while the pointer is
+/// over the group, grey while the window is not in front.
+const GTK4_BUTTONS_CSS: &str = r#"/* AVYX window buttons (written by AVYX OS; delete this file to get the program's own buttons back) */
+windowcontrols button.close, windowcontrols button.minimize, windowcontrols button.maximize,
+windowcontrols button.close:hover, windowcontrols button.minimize:hover, windowcontrols button.maximize:hover {
+  min-width: 13px; min-height: 13px; padding: 0; margin: 0 3px; border-radius: 50%;
+  background-image: none; box-shadow: none; border: 1px solid rgba(0,0,0,0.16);
+}
+windowcontrols button.close { background-color: #ff5f57; }
+windowcontrols button.minimize { background-color: #febc2e; }
+windowcontrols button.maximize { background-color: #28c840; }
+windowcontrols button image { opacity: 0; color: rgba(0,0,0,0.6); -gtk-icon-size: 8px; }
+windowcontrols:hover button image { opacity: 1; }
+window:backdrop windowcontrols button.close, window:backdrop windowcontrols button.minimize, window:backdrop windowcontrols button.maximize { background-color: #d4d4d8; }
+"#;
+
+/// The same for programs that use GTK 3 (headerbar and title bar buttons).
+const GTK3_BUTTONS_CSS: &str = r#"/* AVYX window buttons (written by AVYX OS; delete this file to get the program's own buttons back) */
+headerbar button.titlebutton, .titlebar button.titlebutton, headerbar button.titlebutton:hover, .titlebar button.titlebutton:hover {
+  min-width: 13px; min-height: 13px; padding: 0; margin: 0 3px; border-radius: 50%;
+  background-image: none; box-shadow: none; border: 1px solid rgba(0,0,0,0.16);
+}
+headerbar button.titlebutton.close, .titlebar button.titlebutton.close { background-color: #ff5f57; }
+headerbar button.titlebutton.minimize, .titlebar button.titlebutton.minimize { background-color: #febc2e; }
+headerbar button.titlebutton.maximize, .titlebar button.titlebutton.maximize { background-color: #28c840; }
+headerbar button.titlebutton image, .titlebar button.titlebutton image { opacity: 0; color: rgba(0,0,0,0.6); }
+headerbar button.titlebutton:hover image, .titlebar button.titlebutton:hover image { opacity: 1; }
+headerbar:backdrop button.titlebutton, .titlebar:backdrop button.titlebutton { background-color: #d4d4d8; }
+"#;
+
+/// Writes the settings that other programs read from the user's GTK 3 and GTK 4 files, keeping every other line:
+/// `gtk-application-prefer-dark-theme` (so that Brave's dialogs and Flatpak programs follow Light and Dark) and
+/// `gtk-decoration-layout` (close, minimise, zoom on the left, as on a Mac); and the style sheet that draws the window
+/// buttons of programs with their own title bar as traffic lights. The shell calls this at start and whenever the
+/// appearance changes. A `gtk.css` that the person wrote is left alone.
 pub fn sync_gtk_settings_files() {
-    let want = format!("gtk-application-prefer-dark-theme={}", if is_light() { 0 } else { 1 });
-    for v in ["gtk-3.0", "gtk-4.0"] {
+    let want = [
+        format!("gtk-application-prefer-dark-theme={}", if is_light() { 0 } else { 1 }),
+        "gtk-decoration-layout=close,minimize,maximize:".to_string(),
+    ];
+    for (v, css) in [("gtk-3.0", GTK3_BUTTONS_CSS), ("gtk-4.0", GTK4_BUTTONS_CSS)] {
         let dir = avyx_core::config::home().join(".config").join(v);
         let file = dir.join("settings.ini");
         let old = std::fs::read_to_string(&file).unwrap_or_default();
-        if old.lines().any(|l| l.trim() == want) {
-            continue;
-        }
-        let mut lines: Vec<String> = old.lines().filter(|l| !l.trim_start().starts_with("gtk-application-prefer-dark-theme")).map(|l| l.to_string()).collect();
-        match lines.iter().position(|l| l.trim() == "[Settings]") {
-            Some(i) => lines.insert(i + 1, want.clone()),
-            None => {
-                lines.insert(0, "[Settings]".to_string());
-                lines.insert(1, want.clone());
+        if !want.iter().all(|w| old.lines().any(|l| l.trim() == w)) {
+            let keys: Vec<&str> = want.iter().map(|w| w.split('=').next().unwrap_or("")).collect();
+            let mut lines: Vec<String> = old.lines().filter(|l| !keys.iter().any(|k| l.trim_start().starts_with(k))).map(|l| l.to_string()).collect();
+            let at = match lines.iter().position(|l| l.trim() == "[Settings]") {
+                Some(i) => i + 1,
+                None => {
+                    lines.insert(0, "[Settings]".to_string());
+                    1
+                }
+            };
+            for (n, w) in want.iter().enumerate() {
+                lines.insert(at + n, w.clone());
             }
+            let _ = std::fs::create_dir_all(&dir);
+            let _ = std::fs::write(&file, lines.join("\n") + "\n");
         }
-        let _ = std::fs::create_dir_all(&dir);
-        let _ = std::fs::write(&file, lines.join("\n") + "\n");
+        let css_file = dir.join("gtk.css");
+        let existing = std::fs::read_to_string(&css_file).unwrap_or_default();
+        if (existing.trim().is_empty() || existing.contains(GTK_CSS_MARK)) && existing != css {
+            let _ = std::fs::create_dir_all(&dir);
+            let _ = std::fs::write(&css_file, css);
+        }
     }
 }
 

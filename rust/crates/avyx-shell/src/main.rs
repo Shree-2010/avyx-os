@@ -3,6 +3,7 @@ mod ask;
 mod autohide;
 mod desktop;
 mod dock;
+mod idle;
 mod launcher;
 mod menus;
 mod lock;
