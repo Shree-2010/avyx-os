@@ -601,7 +601,7 @@ fn notes(a: &HashMap<String, String>) -> Res<bool> {
                             apps.push_str(&format!("- {k}: **{line}** — this check did not pass in the test VM (details in the evidence branch).\n"));
                         } else if k == "enc_veracrypt_run" && (line.contains("FAIL") || line.contains("FOUND")) {
                             apps.push_str(&format!("- {k}: **{line}** — the VeraCrypt create/mount round trip did not complete in the test VM.\n"));
-                        } else if k.starts_with("compat_") || k.starts_with("fw_") || k.starts_with("enc_") || k.starts_with("brave") || matches!(k.as_str(), "python_packages" | "icon_theme" | "icon_pack_mactahoe" | "mpv_version" | "kernel" | "glass_compositor") {
+                        } else if k.starts_with("compat_") || k.starts_with("fw_") || k.starts_with("enc_") || k.starts_with("brave") || matches!(k.as_str(), "python_packages" | "icon_theme" | "icon_pack_mactahoe" | "password_set" | "mpv_version" | "kernel" | "glass_compositor") {
                             apps.push_str(&format!("- {k}: `{line}`\n"));
                         }
                     }

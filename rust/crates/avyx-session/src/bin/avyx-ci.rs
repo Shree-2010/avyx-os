@@ -125,6 +125,19 @@ fn boot_marker() {
         Path::new("/usr/share/icons/MacTahoe/icon-theme.cache").exists(),
         sh("tr '\\n' ' ' < /usr/share/doc/avyx/MACTAHOE-BUILD.txt").trim(),
     ));
+    // Settings -> Lock Screen sets a password through sudo, as the live user, and in the live session sudo asks for none.
+    // The same call that Settings makes (avyx_core::auth::sudo_run_input) is run here as the live user (a second run of this
+    // program, see `--sudo-input-test`): it sets a password on a throw-away account, and a command that reads its standard
+    // input gets exactly the text it was sent (a blank first line is what made chpasswd refuse before).
+    {
+        let user = sh("id -un 1000 2>/dev/null").trim().to_string();
+        let _ = sh("useradd -M -s /usr/sbin/nologin avyxpwtest 2>&1; rm -f /tmp/avyx-input-test");
+        let ran = sh(&format!("su -s /bin/sh {user} -c '/usr/bin/avyx-ci --sudo-input-test' 2>&1"));
+        let exact = fs::read_to_string("/tmp/avyx-input-test").map(|t| t == "line\n").unwrap_or(false);
+        let shadow = sh("grep '^avyxpwtest:' /etc/shadow | cut -d: -f2 | cut -c1-3");
+        m(&format!("password_set as={} {} stdin_exact={} hash_prefix=[{}]", user, ran.trim().replace('\n', " "), exact, shadow.trim()));
+        let _ = sh("userdel avyxpwtest 2>&1; rm -f /tmp/avyx-input-test");
+    }
     // programs from other systems: what is installed is read from the system, and Wine is also run for real
     // (headless, in a throwaway prefix, as the normal user). Nothing here decides whether the boot test passes; the
     // release notes list exactly what was measured.
@@ -431,6 +444,13 @@ fn autoinstall() {
 }
 
 fn main() {
+    // run as the live user by the boot test: what Settings does to set a password, on a throw-away account
+    if std::env::args().nth(1).as_deref() == Some("--sudo-input-test") {
+        let set = avyx_core::auth::sudo_run_input("", &["chpasswd"], "avyxpwtest:Correct-Horse-9\n");
+        let tee = avyx_core::auth::sudo_run_input("", &["tee", "/tmp/avyx-input-test"], "line\n");
+        println!("passwordless_sudo={} chpasswd_ok={} chpasswd_err=[{}] tee_ok={}", avyx_core::auth::sudo_passwordless(), set.is_ok(), set.as_ref().err().map(|e| e.as_str()).unwrap_or(""), tee.is_ok());
+        return;
+    }
     if !serial().starts_with("AVYX-CI") {
         return;
     }

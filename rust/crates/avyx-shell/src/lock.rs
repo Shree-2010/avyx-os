@@ -122,14 +122,31 @@ impl LockScreen {
         self.0.locked.set(true);
         self.0.entry.set_text("");
         self.0.msg.set_label("");
-        self.0.notes.set_label(&match pending_notes {
-            0 => String::new(),
-            1 => "1 notification".to_string(),
-            n => format!("{n} notifications"),
-        });
+        // what the person chose to show (Settings → Lock Screen): a line of their own and the number of notifications
+        let (message, show_count) = {
+            let st = config::settings().lock().unwrap();
+            (st.get_str("lock_message").unwrap_or_default().trim().to_string(), st.get_bool("lock_notes", true))
+        };
+        let count = match (show_count, pending_notes) {
+            (false, _) | (_, 0) => String::new(),
+            (true, 1) => "1 notification".to_string(),
+            (true, n) => format!("{n} notifications"),
+        };
+        self.0.notes.set_label(&[message, count].iter().filter(|s| !s.is_empty()).cloned().collect::<Vec<_>>().join("\n"));
+        self.0.entry.set_placeholder_text(Some("Enter password"));
         self.tick();
         self.0.win.present();
         self.0.entry.grab_focus();
+        // an account without a password opens on Return: say so, and where to set one
+        let (user, me) = (self.0.user.clone(), self.clone());
+        bg(move || avyx_core::auth::check_password(&user, ""), move |none| {
+            if none && me.0.locked.get() {
+                me.0.entry.set_placeholder_text(Some("Press Return to unlock"));
+                if me.0.msg.label().is_empty() {
+                    me.0.msg.set_label("No password is set. Set one in Settings \u{2192} Lock Screen.");
+                }
+            }
+        });
     }
 
     pub fn try_password(&self, pw: &str) {

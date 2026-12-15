@@ -141,3 +141,4 @@ wine wine64 libwine fonts-wine winetricks cabextract unzip
 flatpak libfuse2t64
 # Android: tools Waydroid needs at run time (Waydroid itself comes from trixie-backports in hook 0070); adb installs APKs
 adb dnsmasq-base
+swayidle

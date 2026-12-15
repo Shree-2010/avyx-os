@@ -1,4 +1,4 @@
-//! AVYX Settings: one window, a sidebar and 17 pages. Every control on every page changes something real (a service,
+//! AVYX Settings: one window, a sidebar and 20 pages. Every control on every page changes something real (a service,
 //! a setting the shell reads, or a system file through sudo); nothing here is decoration.
 use crate::{args, run};
 use avyx_core::auth;
@@ -12,6 +12,7 @@ use std::time::{Duration, Instant};
 
 pub mod admin_pages;
 pub mod icon_pack;
+pub mod lock_page;
 pub mod net_pages;
 pub mod personal_pages;
 mod security_pages;
@@ -56,6 +57,11 @@ impl Ctx {
 
     /// Runs `done` with an administrator password: from the short-lived cache, or after asking for it.
     pub fn with_admin(self: &Rc<Self>, why: &str, done: impl FnOnce(String) + 'static) {
+        // where sudo asks for no password (the live session) there is nothing to ask
+        if auth::sudo_passwordless() {
+            done(String::new());
+            return;
+        }
         let cached = self.admin.borrow().as_ref().filter(|(_, t)| t.elapsed() < Duration::from_secs(300)).map(|(p, _)| p.clone());
         if let Some(p) = cached {
             done(p);
@@ -164,6 +170,7 @@ const PAGES: &[(&str, &str, Builder)] = &[
     ("datetime", "Date & Time", admin_pages::datetime as Builder),
     ("language", "Language & Region", admin_pages::language as Builder),
     ("users", "Users & Accounts", admin_pages::users as Builder),
+    ("lock", "Lock Screen", lock_page::lock as Builder),
     ("privacy", "Privacy & Security", admin_pages::privacy as Builder),
     ("firewall", "Firewall", security_pages::firewall as Builder),
     ("encryption", "Encryption", security_pages::encryption as Builder),
@@ -188,7 +195,8 @@ fn chip_for(id: &str) -> (&'static str, &'static str) {
         "datetime" => ("preferences-system-time-symbolic", "chip-blue"),
         "language" => ("preferences-desktop-locale-symbolic", "chip-blue"),
         "users" => ("system-users-symbolic", "chip-blue"),
-        "privacy" => ("system-lock-screen-symbolic", "chip-blue"),
+        "lock" => ("system-lock-screen-symbolic", "chip-blue"),
+        "privacy" => ("preferences-system-privacy-symbolic", "chip-blue"),
         "firewall" => ("security-high-symbolic", "chip-red"),
         "encryption" => ("channel-secure-symbolic", "chip-gray"),
         _ => ("dialog-information-symbolic", "chip-gray"),

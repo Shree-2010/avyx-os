@@ -19,7 +19,7 @@ echo "phase 2 render device: ${WLR_RENDER_DRM_DEVICE:-none} ${MESA_LOADER_DRIVER
 
 apt-get install -y -qq --no-install-recommends cargo rustc pkg-config build-essential \
     libgtk-4-dev libgtk4-layer-shell-dev libglib2.0-dev libcairo2-dev libpango1.0-dev libgdk-pixbuf-2.0-dev libgraphene-1.0-dev \
-    dbus dbus-bin dbus-user-session fonts-inter adwaita-icon-theme librsvg2-common procps wlrctl >/dev/null 2>&1 || echo "apt install failed"
+    dbus dbus-bin dbus-user-session fonts-inter adwaita-icon-theme librsvg2-common procps wlrctl foot swayidle python3-gi gir1.2-gtk-4.0 >/dev/null 2>&1 || echo "apt install failed"
 
 ( cd "$REPO/rust" && cargo build --release -p avyx-shell -p avyx-session -p avyx-ctl -p avyx-wm -p avyx-apps --bin avyx-shell --bin avyx-session --bin avyx-ctl --bin avyx-wm --bin avyx-files --bin avyx-store --bin avyx-settings --bin avyx-firewall --bin avyx-vault 2>&1 | tail -40 ) | tee "$OUT/shell-cargo.log" | tail -25
 B="$REPO/rust/target/release"
@@ -136,6 +136,25 @@ session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0) APPEARANCE(dark|light)
     echo "[$tag] files log: $(stat -c%s "$fl" 2>/dev/null) bytes, $(wc -l < "$fl" 2>/dev/null) lines"
     { echo "== most repeated lines"; sort "$fl" | uniq -c | sort -rn | head -15 | cut -c1-300; echo "== first 60 lines"; head -60 "$fl" | cut -c1-300; echo "== last 20 lines"; tail -20 "$fl" | cut -c1-300; } > "$fl.summary" 2>&1
     rm -f "$fl"
+    # window frames of programs that are not AVYX programs: foot asks the compositor for the frame, the GTK 4 program draws
+    # its own title bar; both must show the red, yellow and green buttons on the left. The runtime configuration is kept too.
+    cp "$XDG_RUNTIME_DIR/avyx-labwc/rc.xml" "$OUT/$tag-rc.xml" 2>/dev/null
+    if command -v foot >/dev/null 2>&1; then
+        foot -T "Terminal window" sleep 120 >"$OUT/$tag-foot.log" 2>&1 &
+        sleep 12; grim "$OUT/$tag-frame-foot.png" 2>>"$OUT/grim.log"
+        pgrep -x foot >/dev/null && echo "[$tag] foot running" || echo "[$tag] foot NOT running"
+        pkill -x foot; sleep 1
+    else
+        echo "foot is not installed in the lab" > "$OUT/$tag-foot.log"
+    fi
+    if python3 -c "import gi; gi.require_version('Gtk','4.0')" 2>>"$OUT/$tag-csd.log"; then
+        GSK_RENDERER=cairo GTK_A11Y=none python3 "$HERE/csd_client.py" >>"$OUT/$tag-csd.log" 2>&1 &
+        sleep 14; grim "$OUT/$tag-frame-csd.png" 2>>"$OUT/grim.log"
+        pkill -f csd_client.py; sleep 1
+    else
+        echo "python3-gi / GTK 4 typelib not available: the client-side frame was not tested" >> "$OUT/$tag-csd.log"
+    fi
+    cat "$HOME/.config/gtk-4.0/gtk.css" > "$OUT/$tag-gtk4-css.txt" 2>&1
     # the Store, alone on the desktop, to see its "programs from other systems" section (statuses read "Not installed"
     # here because the lab container has no Wine/Flatpak/Waydroid; the layout and the honest Mac row are what is checked)
     pkill -x avyx-store 2>/dev/null; sleep 1
@@ -146,7 +165,7 @@ session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0) APPEARANCE(dark|light)
     pkill -x avyx-store 2>/dev/null; sleep 1
     echo "[$tag] store log: $(stat -c%s "$OUT/$tag-store-app.log" 2>/dev/null) bytes"
     head -c 4000 "$OUT/$tag-store-app.log" > "$OUT/$tag-store-app.log.head" 2>/dev/null; rm -f "$OUT/$tag-store-app.log"
-    for page in firewall encryption wallpaper; do
+    for page in firewall encryption wallpaper lock; do
         pkill -x avyx-settings 2>/dev/null; sleep 1
         GSK_RENDERER=cairo GTK_A11Y=none avyx-settings "$page" >"$OUT/$tag-settings-$page.log" 2>&1 &
         sleep 20
@@ -155,6 +174,26 @@ session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0) APPEARANCE(dark|light)
         head -c 3000 "$OUT/$tag-settings-$page.log" > "$OUT/$tag-settings-$page.log.head"; rm -f "$OUT/$tag-settings-$page.log"
     done
     pkill -x avyx-settings 2>/dev/null; sleep 1
+    if [ "$tag" = light ]; then
+        # idle lock: the setting is written to the file Settings writes, the shell reloads it, swayidle runs, and the screen
+        # locks by itself while nothing is touched (six seconds in the lab; the choices in Settings start at one minute)
+        python3 - <<'PY'
+import json, os
+p = os.path.expanduser("~/.config/avyx/shell.json")
+try:
+    d = json.load(open(p))
+except Exception:
+    d = {}
+d["lock_after"] = 6
+d["lock_message"] = "If found, call 555-0100"
+os.makedirs(os.path.dirname(p), exist_ok=True)
+json.dump(d, open(p, "w"))
+PY
+        ctl reload; sleep 3
+        pgrep -a swayidle > "$OUT/$tag-swayidle.txt" 2>&1 || echo "swayidle is not running" > "$OUT/$tag-swayidle.txt"
+        sleep 14; grim "$OUT/$tag-idle-locked.png" 2>>"$OUT/grim.log"
+        ctl "lockpw:"; sleep 3; grim "$OUT/$tag-idle-unlocked.png" 2>>"$OUT/grim.log"
+    fi
     cp "$XDG_RUNTIME_DIR"/*.log "$OUT/" 2>/dev/null
     cp "$XDG_RUNTIME_DIR"/labwc*.log "$OUT/" 2>/dev/null
     for f in "$XDG_RUNTIME_DIR"/labwc-glass.log "$XDG_RUNTIME_DIR"/labwc.log; do [ -f "$f" ] && cp "$f" "$OUT/$tag-$(basename "$f")"; done
@@ -265,6 +304,80 @@ check("Image icon pack: installed by the build script as the author's installer 
 check("Image icon pack: the application icons are there (more than 100)", bool(re.search(r"apps_svg=(\d{3,})", imst)), imst.strip()[:200])
 check("Image icon pack: no light/dark variants and no Apple-logo icon (start-here)", "variants=0" in imst and "start_here=0" in imst, imst.strip()[:200])
 check("Image icon pack: it is the icon pack of a new account (default)", "default_pack=MacTahoe" in imst, imst.strip()[:200])
+# Window buttons: every kind of window shows red, yellow and green buttons of about 13 px on the left, in that order and
+# on one line; and the glass never shows a copy of them at the rim (the compositor redraws too small a margin around the
+# glass surface when its blur settings are small: the rim then bends pixels that still hold the buttons of the last frame)
+def pic(n):
+    p = os.path.join(out, n + ".png")
+    return np.asarray(Image.open(p).convert("RGB")).astype(int) if os.path.exists(p) else None
+def clusters(mask, lo=40, hi=320):
+    pts = set(zip(*np.nonzero(mask)))
+    found = []
+    while pts:
+        start = pts.pop(); stack = [start]; comp = [start]
+        while stack:
+            y, x = stack.pop()
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    q = (y + dy, x + dx)
+                    if q in pts:
+                        pts.remove(q); stack.append(q); comp.append(q)
+        if lo <= len(comp) <= hi:
+            ys = [c[0] for c in comp]; xs = [c[1] for c in comp]
+            found.append((min(xs), max(xs), min(ys), max(ys), len(comp)))
+    return found
+def colour_mask(im, col, tol=42):
+    return (np.abs(im[..., 0] - col[0]) <= tol) & (np.abs(im[..., 1] - col[1]) <= tol) & (np.abs(im[..., 2] - col[2]) <= tol)
+def traffic_lights(im):
+    """The first red, yellow, green triple on one line (left to right), as three bounding boxes, or None."""
+    sub = im[30:610]
+    reds = clusters(colour_mask(sub, (255, 95, 87))); yels = clusters(colour_mask(sub, (254, 188, 46))); grns = clusters(colour_mask(sub, (40, 200, 64)))
+    for r in sorted(reds, key=lambda b: (b[2], b[0])):
+        cy = (r[2] + r[3]) / 2.0; rx = (r[0] + r[1]) / 2.0
+        for y in yels:
+            if abs((y[2] + y[3]) / 2.0 - cy) <= 3 and 14 <= (y[0] + y[1]) / 2.0 - rx <= 34:
+                for g in grns:
+                    if abs((g[2] + g[3]) / 2.0 - cy) <= 3 and 14 <= (g[0] + g[1]) / 2.0 - (y[0] + y[1]) / 2.0 <= 34:
+                        return [(b[0], b[1], b[2] + 30, b[3] + 30) for b in (r, y, g)]
+    return None
+for n, what in (("glass-files", "AVYX Files (Dark)"), ("light-files", "AVYX Files (Light)"), ("glass-store", "AVYX Store (Dark)"), ("light-store", "AVYX Store (Light)"),
+                ("glass-frame-foot", "a program that gets its frame from the compositor (Dark)"), ("light-frame-foot", "a program that gets its frame from the compositor (Light)"),
+                ("stock-frame-foot", "a program with the compositor's frame, stock compositor"),
+                ("glass-frame-csd", "a GTK 4 program with its own title bar (Dark)"), ("light-frame-csd", "a GTK 4 program with its own title bar (Light)")):
+    im = pic(n)
+    if im is None:
+        check("Window buttons: %s: screenshot exists" % what, False, "missing")
+        continue
+    t = traffic_lights(im)
+    if t is None:
+        check("Window buttons: %s: red, yellow and green buttons on one line, left to right" % what, False, "not found")
+        continue
+    wd = [b[1] - b[0] + 1 for b in t]
+    check("Window buttons: %s: red, yellow, green, about 13 px" % what, all(10 <= x <= 16 for x in wd), "widths %s at x=%d,y=%d" % (wd, t[0][0], t[0][2]))
+    if n in ("glass-files", "light-files", "glass-store", "light-store"):
+        xl, yt, yb = t[0][0], t[0][2], t[0][3]
+        band = im[max(yt - 2, 0):yb + 3, max(xl - 20, 0):max(xl - 2, 1)]
+        red = (band[..., 0] - np.maximum(band[..., 1], band[..., 2])) >= 40
+        check("Glass: %s: no copy of the red button at the rim of the glass" % what, int(red.sum()) <= 3, "%d red pixels left of the button" % int(red.sum()))
+rc_g, rc_l = textfile("glass-rc.xml"), textfile("light-rc.xml")
+check("Window frame: the Dark session uses the dark frame theme, the Light one the light theme", "<name>AVYX-Dark</name>" in rc_g and "<name>AVYX</name>" in rc_l, "dark %s, light %s" % ("AVYX-Dark" in rc_g, "<name>AVYX</name>" in rc_l))
+check("Window frame: the buttons are on the left (close, minimise, zoom)", "<layout>close,iconify,max:</layout>" in rc_l, "")
+check("Glass: the redraw margin around glass surfaces is large enough for the refraction", "<passes>2</passes><radius>3</radius>" in rc_g.replace(" ", ""), "")
+gcss = textfile("light-gtk4-css.txt")
+check("Window buttons: the shell wrote the traffic-light style sheet for GTK 4 programs", "AVYX window buttons" in gcss and "#ff5f57" in gcss, gcss.strip()[:60])
+check("Window buttons: GTK settings put the buttons on the left", "gtk-decoration-layout=close,minimize,maximize:" in textfile("light-gtk4-settings.txt"), "")
+# Lock Screen: the settings page exists and opened; the idle timer runs and the screen locks by itself
+lp = pic("light-settings-lock")
+check("Lock Screen: the settings page opened and drew (no crash)", lp is not None and float(lp.std()) > 12 and "panicked" not in textfile("light-settings-lock.log.head"), "see light-settings-lock.png; log: %s" % textfile("light-settings-lock.log.head").strip()[:100])
+sw = textfile("light-swayidle.txt")
+check("Lock Screen: the idle timer (swayidle) runs with the chosen time", "swayidle" in sw and "timeout 6" in sw, sw.strip()[:120])
+lk, dk = pic("light-idle-locked"), pic("light-desktop")
+if lk is not None and dk is not None:
+    h, w = lk.shape[:2]
+    dock_d = float(np.abs(lk[int(h * 0.84):, int(w * 0.2):int(w * 0.8)] - dk[int(h * 0.84):, int(w * 0.2):int(w * 0.8)]).mean())
+    check("Lock Screen: the screen locked by itself after the idle time", dock_d > 4.0, "the dock area changed by %.1f (the lock screen covers it)" % dock_d)
+else:
+    check("Lock Screen: the idle-lock screenshot exists", False, "missing")
 # AVYX Glass in the style sheet: the surfaces of windows are translucent in both appearances (alpha under 0.8)
 import re
 theme = open(os.path.join(os.environ.get("REPO", "."), "rust/crates/avyx-ui/src/theme.rs"), errors="ignore").read()
