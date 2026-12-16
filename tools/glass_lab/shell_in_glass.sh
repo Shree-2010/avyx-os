@@ -49,6 +49,20 @@ PACKHOME="$(mktemp -d)"
 bash "$REPO/tools/fetch-mactahoe.sh" /usr/share/icons /usr/share/doc/avyx > "$OUT/mactahoe-image.log" 2>&1
 { echo "image_theme=$(ls -d /usr/share/icons/MacTahoe 2>/dev/null)"; echo "variants=$(ls -d /usr/share/icons/MacTahoe-light /usr/share/icons/MacTahoe-dark 2>/dev/null | wc -l)"; echo "start_here=$(find /usr/share/icons/MacTahoe -name 'start-here*' | wc -l)"; echo "$(grep '^Inherits=' /usr/share/icons/MacTahoe/index.theme 2>/dev/null)"; echo "apps_svg=$(ls /usr/share/icons/MacTahoe/apps/scalable 2>/dev/null | wc -l)"; echo "default_pack=$(HOME="$(mktemp -d)" AVYX_TEST=1 avyx-settings --print-icon-theme 2>&1 | tail -1)"; echo "build=$(tr '\n' ' ' < /usr/share/doc/avyx/MACTAHOE-BUILD.txt 2>/dev/null)"; } > "$OUT/mactahoe-image-stats.txt"
 
+# the pointer onto the red close button of the window in screenshot $1, and a screenshot named $2 with the pointer there
+# (the hover pictures: a symbol in the button, and no grey square around it); the pointer then goes back to the corner
+hover_dot() {
+    local pos x y
+    pos=$(python3 "$HERE/dotpos.py" "$1" 2>/dev/null)
+    if [ -z "$pos" ] || [ "$pos" = none ] || ! command -v wlrctl >/dev/null 2>&1; then echo "[$tag] hover: not done for $1 (${pos:-no position})"; return; fi
+    x=${pos% *}; y=${pos#* }
+    wlrctl pointer move -5000 -5000 >>"$OUT/$tag-hover.log" 2>&1; sleep 0.5
+    wlrctl pointer move "$x" "$y" >>"$OUT/$tag-hover.log" 2>&1; sleep 2.5
+    grim "$OUT/$tag-$2.png" 2>>"$OUT/grim.log"
+    echo "[$tag] hover: pointer on ($x,$y) for $2"
+    wlrctl pointer move -5000 -5000 >>"$OUT/$tag-hover.log" 2>&1; sleep 1
+}
+
 session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0) APPEARANCE(dark|light)
     local tag="$1" glass="$2" autohide="${3:-0}" appearance="${4:-dark}"
     export AVYX_APPEARANCE="$appearance"
@@ -125,6 +139,7 @@ session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0) APPEARANCE(dark|light)
     sleep 18
     grim "$OUT/$tag-files.png" 2>>"$OUT/grim.log"
     pgrep -x avyx-files >/dev/null && echo "[$tag] avyx-files running" || echo "[$tag] avyx-files NOT running"
+    hover_dot "$OUT/$tag-files.png" hover-files
     # the menu bar belongs to the application in front: its Go menu, and "Show Hidden Files" called over D-Bus
     ctl menu:5; sleep 2; grim "$OUT/$tag-files-menu.png" 2>>"$OUT/grim.log"; ctl menu:close; sleep 1
     ctl act:toggle-hidden; sleep 3; grim "$OUT/$tag-files-hidden.png" 2>>"$OUT/grim.log"
@@ -142,6 +157,7 @@ session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0) APPEARANCE(dark|light)
     if command -v foot >/dev/null 2>&1; then
         foot -T "Terminal window" sleep 120 >"$OUT/$tag-foot.log" 2>&1 &
         sleep 12; grim "$OUT/$tag-frame-foot.png" 2>>"$OUT/grim.log"
+        hover_dot "$OUT/$tag-frame-foot.png" hover-foot
         pgrep -x foot >/dev/null && echo "[$tag] foot running" || echo "[$tag] foot NOT running"
         pkill -x foot; sleep 1
     else
@@ -150,6 +166,7 @@ session() {   # session TAG GLASS(1|0) AUTOHIDE(1|0) APPEARANCE(dark|light)
     if python3 -c "import gi; gi.require_version('Gtk','4.0')" 2>>"$OUT/$tag-csd.log"; then
         GSK_RENDERER=cairo GTK_A11Y=none python3 "$HERE/csd_client.py" >>"$OUT/$tag-csd.log" 2>&1 &
         sleep 14; grim "$OUT/$tag-frame-csd.png" 2>>"$OUT/grim.log"
+        hover_dot "$OUT/$tag-frame-csd.png" hover-csd
         pkill -f csd_client.py; sleep 1
     else
         echo "python3-gi / GTK 4 typelib not available: the client-side frame was not tested" >> "$OUT/$tag-csd.log"
@@ -361,6 +378,49 @@ for n, what in (("glass-files", "AVYX Files (Dark)"), ("light-files", "AVYX File
         # only that red counts
         red = colour_mask(band, (255, 95, 87), 28)
 check("Glass: %s: no copy of the red button at the rim of the glass" % what, int(red.sum()) <= 3, "%d red pixels left of the button" % int(red.sum()))
+# the pointer on the close button: a symbol shows in it, the button stays round, and nothing grey is drawn around it
+def hover_check(base, hov, what):
+    a, b = pic(base), pic(hov)
+    if a is None or b is None:
+        check("Window buttons, pointer over the close button: %s: screenshots exist" % what, False, "missing: %s" % ", ".join(n for n, x in ((base, a), (hov, b)) if x is None))
+        return
+    t = traffic_lights(a)
+    if t is None:
+        return   # reported by the check above
+    ix, iy = int(round((t[0][0] + t[0][1]) / 2.0)), int(round((t[0][2] + t[0][3]) / 2.0))
+    bg = b[iy - 10, ix].astype(int)
+    corners = [b[iy + dy, ix + dx].astype(int) for dy in (-5, 5) for dx in (-5, 5)]
+    worst = max(int(np.abs(c - bg).max()) for c in corners)
+    check("Window buttons, pointer over the close button: %s: no grey square around the round button" % what, worst <= 26, "largest corner difference %d (bar colour %s)" % (worst, bg.tolist()))
+    box_a, box_b = a[iy - 6:iy + 7, ix - 6:ix + 7].astype(int), b[iy - 6:iy + 7, ix - 6:ix + 7].astype(int)
+    d = float(np.abs(box_a - box_b).mean())
+    check("Window buttons, pointer over the close button: %s: a symbol shows in the button" % what, d >= 4.0, "mean change inside the button %.1f" % d)
+    reds = [c for c in clusters(colour_mask(b[iy - 12:iy + 13, ix - 12:ix + 13], (255, 95, 87), 60), 30, 400)]
+    w_h = [(c[1] - c[0] + 1, c[3] - c[2] + 1) for c in reds]
+    ok = bool(w_h) and any(8 <= w <= 16 and 8 <= h <= 16 and abs(w - h) <= 2 for w, h in w_h)
+    check("Window buttons, pointer over the close button: %s: still round" % what, ok, "sizes %s" % w_h)
+for base, hov, what in (("glass-frame-foot", "glass-hover-foot", "compositor frame (Dark)"), ("light-frame-foot", "light-hover-foot", "compositor frame (Light)"),
+                        ("glass-frame-csd", "glass-hover-csd", "GTK program with its own title bar (Dark)"), ("light-frame-csd", "light-hover-csd", "GTK program with its own title bar (Light)"),
+                        ("glass-files", "glass-hover-files", "AVYX Files (Dark)"), ("light-files", "light-hover-files", "AVYX Files (Light)")):
+    hover_check(base, hov, what)
+# the Dock: its translucent plate lies behind the icons, so that the icons keep their colours (the plate used to veil them;
+# the most colourful fifth of an icon's pixels had a saturation of 0.55 in Light under the plate, 0.85 without it)
+from PIL import Image as _Img
+def top_sat(im, box):
+    x0, y0, x1, y1 = box
+    hsv = np.array(_Img.fromarray(im[y0:y1, x0:x1].astype("uint8")).convert("HSV")).astype(float) / 255.0
+    sat, val = hsv[..., 1], hsv[..., 2]
+    sel = sat[val > 0.5]
+    if sel.size < 20:
+        return 0.0
+    return float(np.sort(sel)[-max(1, int(0.2 * sel.size)):].mean())
+for n, what in (("glass-desktop", "Dark"), ("light-desktop", "Light")):
+    im = pic(n)
+    if im is None or im.shape[0] < 700:
+        check("Dock: the icons keep their colours (%s)" % what, False, "screenshot missing")
+        continue
+    sm, sf = top_sat(im, (742, 668, 784, 708)), top_sat(im, (385, 668, 427, 708))
+    check("Dock: the icons keep their colours, the plate does not veil them (%s)" % what, min(sm, sf) >= 0.72, "colour strength of the Music icon %.2f, of the Finder icon %.2f (at least 0.72)" % (sm, sf))
 rc_g, rc_l = textfile("glass-rc.xml"), textfile("light-rc.xml")
 check("Window frame: the Dark session uses the dark frame theme, the Light one the light theme", "<name>AVYX-Dark</name>" in rc_g and "<name>AVYX</name>" in rc_l, "dark %s, light %s" % ("AVYX-Dark" in rc_g, "<name>AVYX</name>" in rc_l))
 check("Window frame: the buttons are on the left (close, minimise, zoom)", "<layout>close,iconify,max:</layout>" in rc_l, "")
