@@ -245,35 +245,35 @@ pub fn current_icon_theme() -> String {
 const GTK_CSS_MARK: &str = "/* AVYX window buttons";
 
 /// Traffic-light window buttons for programs that draw their own title bar with GTK 4 / libadwaita (GNOME programs,
-/// Flatpak programs): round 13 px buttons in red, yellow and green on the left, a symbol that appears while the pointer is
+/// Flatpak programs): round 13 px dots (drawn as a gradient, so that they stay round whatever size the program gives the button) in red, yellow and green on the left, a symbol that appears while the pointer is
 /// over the group, grey while the window is not in front.
 const GTK4_BUTTONS_CSS: &str = r#"/* AVYX window buttons (written by AVYX OS; delete this file to get the program's own buttons back) */
 windowcontrols button.close, windowcontrols button.minimize, windowcontrols button.maximize,
 windowcontrols button.close:hover, windowcontrols button.minimize:hover, windowcontrols button.maximize:hover {
-  min-width: 13px; min-height: 13px; padding: 0; margin: 0 3px; border-radius: 50%;
-  background-image: none; box-shadow: none; border: 1px solid rgba(0,0,0,0.16);
+  min-width: 13px; min-height: 13px; padding: 0; margin: 0 3px; border: none; border-radius: 0;
+  box-shadow: none; background-color: transparent;
 }
-windowcontrols button.close { background-color: #ff5f57; }
-windowcontrols button.minimize { background-color: #febc2e; }
-windowcontrols button.maximize { background-color: #28c840; }
+windowcontrols button.close { background-image: radial-gradient(circle closest-side, #ff5f57 0px, #ff5f57 5.7px, #df443d 6.2px, rgba(0,0,0,0) 6.8px); }
+windowcontrols button.minimize { background-image: radial-gradient(circle closest-side, #febc2e 0px, #febc2e 5.7px, #dea022 6.2px, rgba(0,0,0,0) 6.8px); }
+windowcontrols button.maximize { background-image: radial-gradient(circle closest-side, #28c840 0px, #28c840 5.7px, #1aa92a 6.2px, rgba(0,0,0,0) 6.8px); }
 windowcontrols button image, windowcontrols button:hover image { opacity: 0; color: rgba(0,0,0,0.6); -gtk-icon-size: 8px;
   padding: 0; margin: 0; min-width: 0; min-height: 0; background: none; box-shadow: none; }
 windowcontrols:hover button image { opacity: 1; }
-window:backdrop windowcontrols button.close, window:backdrop windowcontrols button.minimize, window:backdrop windowcontrols button.maximize { background-color: #d4d4d8; }
+window:backdrop windowcontrols button.close, window:backdrop windowcontrols button.minimize, window:backdrop windowcontrols button.maximize { background-image: radial-gradient(circle closest-side, #d4d4d8 0px, #d4d4d8 5.7px, #bdbdc2 6.2px, rgba(0,0,0,0) 6.8px); }
 "#;
 
 /// The same for programs that use GTK 3 (headerbar and title bar buttons).
 const GTK3_BUTTONS_CSS: &str = r#"/* AVYX window buttons (written by AVYX OS; delete this file to get the program's own buttons back) */
 headerbar button.titlebutton, .titlebar button.titlebutton, headerbar button.titlebutton:hover, .titlebar button.titlebutton:hover {
-  min-width: 13px; min-height: 13px; padding: 0; margin: 0 3px; border-radius: 50%;
-  background-image: none; box-shadow: none; border: 1px solid rgba(0,0,0,0.16);
+  min-width: 13px; min-height: 13px; padding: 0; margin: 0 3px; border: none; border-radius: 0;
+  box-shadow: none; background-color: transparent;
 }
-headerbar button.titlebutton.close, .titlebar button.titlebutton.close { background-color: #ff5f57; }
-headerbar button.titlebutton.minimize, .titlebar button.titlebutton.minimize { background-color: #febc2e; }
-headerbar button.titlebutton.maximize, .titlebar button.titlebutton.maximize { background-color: #28c840; }
+headerbar button.titlebutton.close, .titlebar button.titlebutton.close { background-image: radial-gradient(circle closest-side, #ff5f57 0px, #ff5f57 5.7px, #df443d 6.2px, rgba(0,0,0,0) 6.8px); }
+headerbar button.titlebutton.minimize, .titlebar button.titlebutton.minimize { background-image: radial-gradient(circle closest-side, #febc2e 0px, #febc2e 5.7px, #dea022 6.2px, rgba(0,0,0,0) 6.8px); }
+headerbar button.titlebutton.maximize, .titlebar button.titlebutton.maximize { background-image: radial-gradient(circle closest-side, #28c840 0px, #28c840 5.7px, #1aa92a 6.2px, rgba(0,0,0,0) 6.8px); }
 headerbar button.titlebutton image, .titlebar button.titlebutton image { opacity: 0; color: rgba(0,0,0,0.6); padding: 0; margin: 0; min-width: 0; min-height: 0; background: none; box-shadow: none; }
 headerbar button.titlebutton:hover image, .titlebar button.titlebutton:hover image { opacity: 1; }
-headerbar:backdrop button.titlebutton, .titlebar:backdrop button.titlebutton { background-color: #d4d4d8; }
+headerbar:backdrop button.titlebutton, .titlebar:backdrop button.titlebutton { background-image: radial-gradient(circle closest-side, #d4d4d8 0px, #d4d4d8 5.7px, #bdbdc2 6.2px, rgba(0,0,0,0) 6.8px); }
 "#;
 
 /// Writes the settings that other programs read from the user's GTK 3 and GTK 4 files, keeping every other line:

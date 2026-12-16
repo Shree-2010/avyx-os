@@ -357,8 +357,10 @@ for n, what in (("glass-files", "AVYX Files (Dark)"), ("light-files", "AVYX File
     if n in ("glass-files", "light-files", "glass-store", "light-store"):
         xl, yt, yb = t[0][0], t[0][2], t[0][3]
         band = im[max(yt - 2, 0):yb + 3, max(xl - 20, 0):max(xl - 2, 1)]
-        red = (band[..., 0] - np.maximum(band[..., 1], band[..., 2])) >= 40
-        check("Glass: %s: no copy of the red button at the rim of the glass" % what, int(red.sum()) <= 3, "%d red pixels left of the button" % int(red.sum()))
+        # a copy of the button has the button's own red; the backdrop can be reddish too (the bridge of the wallpaper), so
+        # only that red counts
+        red = colour_mask(band, (255, 95, 87), 28)
+check("Glass: %s: no copy of the red button at the rim of the glass" % what, int(red.sum()) <= 3, "%d red pixels left of the button" % int(red.sum()))
 rc_g, rc_l = textfile("glass-rc.xml"), textfile("light-rc.xml")
 check("Window frame: the Dark session uses the dark frame theme, the Light one the light theme", "<name>AVYX-Dark</name>" in rc_g and "<name>AVYX</name>" in rc_l, "dark %s, light %s" % ("AVYX-Dark" in rc_g, "<name>AVYX</name>" in rc_l))
 check("Window frame: the buttons are on the left (close, minimise, zoom)", "<layout>close,iconify,max:</layout>" in rc_l, "")

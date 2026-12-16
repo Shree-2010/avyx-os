@@ -34,9 +34,10 @@ pub fn lock(ctx: &Rc<Ctx>) -> gtk::Widget {
     ctl.append(&state);
     ctl.append(&button);
     c.append(&ui::row("Password", "Asked on the lock screen and for administrator actions.", Some(ctl.upcast_ref())));
-    let status = ui::status("", "set-hint");
-    c.append(&ui::row("", "", Some(status.upcast_ref())));
     p.append(&c);
+    // the result of setting the password (empty until there is one)
+    let status = ui::status("", "set-hint");
+    p.append(&status);
     let advice = ui::note("");
     advice.set_visible(false);
     p.append(&advice);
