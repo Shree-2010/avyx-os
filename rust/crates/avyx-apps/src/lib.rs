@@ -72,11 +72,11 @@ pub fn add_action(win: &gtk::ApplicationWindow, name: &str, f: impl Fn() + 'stat
     app.add_action(&a);
 }
 
-/// Close, minimise and maximise as three 13 px round dots (red, yellow, green) on the left of the header bar, as on a Mac:
+/// Close, minimise and maximise as three 12 px round dots (a Mac's size, 8 px apart, whatever the interface size) (red, yellow, green) on the left of the header bar, as on a Mac:
 /// a symbol (cross, bar, two triangles) shows in all three while the pointer is over the group, and the dots are grey while
 /// the window is not the one in front.
 fn window_dots(win: &gtk::ApplicationWindow) -> gtk::Box {
-    let dots = gtk::Box::new(gtk::Orientation::Horizontal, px(8));
+    let dots = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     dots.add_css_class("win-dots");
     dots.set_valign(gtk::Align::Center);
     let hover = Rc::new(Cell::new(false));
@@ -89,10 +89,10 @@ fn window_dots(win: &gtk::ApplicationWindow) -> gtk::Box {
         b.set_valign(gtk::Align::Center);
         b.set_halign(gtk::Align::Center);
         b.set_focusable(false);
-        b.set_size_request(px(13), px(13));
+        b.set_size_request(12, 12);
         let da = gtk::DrawingArea::new();
-        da.set_content_width(px(13));
-        da.set_content_height(px(13));
+        da.set_content_width(12);
+        da.set_content_height(12);
         da.set_can_target(false);
         let (h, w) = (hover.clone(), win.clone());
         da.set_draw_func(move |_, cr, width, _height| {

@@ -8,15 +8,16 @@ import os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config/includes.chroot_after_packages/usr/share/themes")
 RED, YEL, GRN = "#ff5f57", "#febc2e", "#28c840"
 GLYPH = {"close": "#4c0002", "iconify": "#975500", "max": "#0b5b17"}
-SIZE = 14
+SIZE = 14      # drawing grid
+PX = 12        # size on screen: 12 px, as the traffic lights of a Mac
 
 
 def svg(body):
-    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{SIZE}" height="{SIZE}" viewBox="0 0 {SIZE} {SIZE}">{body}</svg>\n'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{PX}" height="{PX}" viewBox="0 0 {SIZE} {SIZE}">{body}</svg>\n'
 
 
 def dot(fill, ring):
-    return f'<circle cx="7" cy="7" r="6.3" fill="{fill}" stroke="{ring}" stroke-width="0.6"/>'
+    return f'<circle cx="7" cy="7" r="6.65" fill="{fill}" stroke="{ring}" stroke-width="0.6"/>'
 
 
 def stroke(d, col, w=1.3):
@@ -56,11 +57,13 @@ LIGHT = """# AVYX labwc theme, Light (window frame for apps that do not draw the
 border.width: 1
 padding.width: 0
 padding.height: 0
-window.titlebar.padding.height: 7
-window.titlebar.padding.width: 12
-window.button.width: 14
-window.button.height: 14
+window.titlebar.padding.height: 6
+window.titlebar.padding.width: 14
+window.button.width: 12
+window.button.height: 12
 window.button.spacing: 8
+window.button.hover.bg.color: #00000000
+window.button.hover.bg.corner-radius: 6
 window.active.border.color: #c9c9ce
 window.inactive.border.color: #dedee2
 window.active.title.bg.color: #e8e8ec
@@ -104,11 +107,13 @@ DARK = """# AVYX labwc theme, Dark (window frame for apps that do not draw their
 border.width: 1
 padding.width: 0
 padding.height: 0
-window.titlebar.padding.height: 7
-window.titlebar.padding.width: 12
-window.button.width: 14
-window.button.height: 14
+window.titlebar.padding.height: 6
+window.titlebar.padding.width: 14
+window.button.width: 12
+window.button.height: 12
 window.button.spacing: 8
+window.button.hover.bg.color: #00000000
+window.button.hover.bg.corner-radius: 6
 window.active.border.color: #48484c
 window.inactive.border.color: #38383b
 window.active.title.bg.color: #2e2e31

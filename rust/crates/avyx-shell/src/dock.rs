@@ -73,10 +73,13 @@ impl Dock {
         plate.set_valign(gtk::Align::End);
         plate.set_can_target(false);
         plate.set_height_request(px(BASE) + px(22));
+        // the plate lies BEHIND the icons: as an overlay on top of them its translucent paint veiled every icon (milky in Light,
+        // dim in Dark), which made the Dock look dull. The row still decides the size of the window.
         let overlay = gtk::Overlay::new();
-        overlay.set_child(Some(&row));
-        overlay.add_overlay(&plate);
-        overlay.set_clip_overlay(&plate, false);
+        overlay.set_child(Some(&plate));
+        overlay.add_overlay(&row);
+        overlay.set_measure_overlay(&row, true);
+        overlay.set_clip_overlay(&row, false);
         // the gap under the plate is part of the window (not a layer-shell margin): a pointer resting on the very edge of
         // the screen is then still "on the Dock" and keeps it up after it was brought back with the edge
         overlay.set_margin_bottom(px(8));
