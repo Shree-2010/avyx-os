@@ -1,0 +1,19 @@
+name: desktop-check
+# Resolves the desktops that the installer offers (KDE Plasma, GNOME, Xfce) against Debian 13 and prints the download sizes.
+on:
+  workflow_dispatch:
+  push:
+    branches: [glass-lab]
+    paths:
+      - "config/desktops.conf"
+      - "tools/check-desktops.sh"
+      - ".github/workflows/desktop-check.yml"
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve every desktop on Debian 13
+        run: |
+          for n in 1 2 3 4; do docker pull debian:trixie && break; sleep 15; done
+          docker run --rm -v "$PWD":/work -w /work debian:trixie bash -c 'apt-get update -qq && apt-get install -y -qq --no-install-recommends ca-certificates >/dev/null && bash tools/check-desktops.sh'
