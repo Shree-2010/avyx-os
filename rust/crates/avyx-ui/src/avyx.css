@@ -367,3 +367,31 @@ window.avyx-layer > box.edge-sensor-test { background: rgba(255, 40, 40, 0.9); }
 button.menu, button.status, button.btn, button.tool, button.row, button.side, button.pop-row, button.spot-row, button.ctl, button.mi,
 button.win-dot, list.items row, flowboxchild, .desk-icon, .ask-row, entry.field, .set-row {
     transition: background-color 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out, box-shadow 140ms ease-out, opacity 140ms ease-out; }
+
+/* ---------------------------------------------------------------- picture cards: the installer's desktop choice and the Store */
+.logo-tile { border-radius: @16@px; box-shadow: 0 @2@px @8@px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.28); }
+.logo-mono { color: #fff; font-weight: 800; font-size: @13@px; letter-spacing: 2px; }
+.tile-gnome { background: linear-gradient(145deg, #5a9bdc, #26498f); }
+.tile-avyx { background: linear-gradient(145deg, #7a6cff, #1f6bff); }
+.tile-xfce { background: linear-gradient(145deg, #4fb4f0, #1b6fcf); }
+.tile-kde { background: linear-gradient(145deg, #3bb3ff, #0b57b8); }
+.tile-windows { background: linear-gradient(145deg, #2f9bff, #0a52c4); }
+.tile-linux { background: linear-gradient(145deg, #4a4a4f, #151517); }
+.tile-android { background: linear-gradient(145deg, #4fe58f, #1c9e57); }
+.tile-mac { background: linear-gradient(145deg, #a8a8ae, #4a4a50); }
+.tile-gray { background: linear-gradient(145deg, #9a9aa0, #55555b); }
+.tile-orange { background: linear-gradient(145deg, #ffb340, #ff6a00); }
+.tile-pink { background: linear-gradient(145deg, #ff6b9a, #e0245e); }
+.tile-teal { background: linear-gradient(145deg, #5de0d0, #118c9c); }
+.tile-purple { background: linear-gradient(145deg, #c07cff, #6a35d8); }
+.tile-red { background: linear-gradient(145deg, #ff7a6b, #d4261a); }
+.tile-green { background: linear-gradient(145deg, #7ee06a, #2a9d3a); }
+.tile-indigo { background: linear-gradient(145deg, #7e86ff, #3a3ad8); }
+togglebutton.dcard { all: unset; background: $group; border: 2px solid $hair; border-radius: @18@px; padding: @16@px; }
+togglebutton.dcard:hover { background: $fill1; border-color: $hair2; }
+togglebutton.dcard:checked { background: $asoft; border-color: $accent; }
+.dname { font-size: @17@px; font-weight: 700; color: $fg; }
+.dtag { font-size: @11@px; font-weight: 600; padding: @2@px @9@px; border-radius: 99px; background: $fill2; color: $fg2; }
+.dtag.ok { background: rgba(52,199,89,0.18); color: $green; }
+.dtag.net { background: rgba(255,159,10,0.18); color: #c97a00; }
+.dtag.accent { background: $asoft; color: $accent; }

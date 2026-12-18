@@ -148,3 +148,41 @@ pub fn menu_popover(parent: &impl IsA<gtk::Widget>, items: Vec<Option<MenuItem>>
     crate::glass::attach_popover(&pop, avyx_core::config::px(12), avyx_core::config::px(7));
     pop
 }
+
+/// The folder of the platform and desktop logos (small white and dark glyphs; see /usr/share/doc/avyx/NOTICE-LOGOS.txt).
+pub fn logo_file(name: &str, white: bool) -> Option<std::path::PathBuf> {
+    let p = std::path::PathBuf::from(format!("/usr/share/avyx/logos/{name}-{}.svg", if white { "white" } else { "dark" }));
+    p.exists().then_some(p)
+}
+
+/// A rounded colour tile (`class` picks the colour, see avyx.css: tile-windows, tile-linux, tile-android, tile-mac,
+/// tile-gnome, ...) with a white logo in the middle. With no logo file the monogram text is drawn instead.
+pub fn logo_tile(logo: &str, mono: &str, tile: i32, class: &str) -> gtk::Widget {
+    let b = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    b.add_css_class("logo-tile");
+    b.add_css_class(class);
+    b.set_size_request(tile, tile);
+    b.set_halign(gtk::Align::Start);
+    match (!logo.is_empty()).then(|| logo_file(logo, true)).flatten() {
+        Some(p) => {
+            let img = gtk::Image::new();
+            img.set_from_file(Some(p));
+            img.set_pixel_size(tile * 52 / 100);
+            img.set_halign(gtk::Align::Center);
+            img.set_valign(gtk::Align::Center);
+            img.set_hexpand(true);
+            img.set_vexpand(true);
+            b.append(&img);
+        }
+        None => {
+            let l = gtk::Label::new(Some(mono));
+            l.add_css_class("logo-mono");
+            l.set_halign(gtk::Align::Center);
+            l.set_valign(gtk::Align::Center);
+            l.set_hexpand(true);
+            l.set_vexpand(true);
+            b.append(&l);
+        }
+    }
+    b.upcast()
+}
