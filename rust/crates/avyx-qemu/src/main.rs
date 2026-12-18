@@ -1,7 +1,7 @@
 //! avyx-qemu - CI test harness (build tooling, NOT shipped in the ISO).
 //!
 //!   avyx-qemu boot    --iso X.iso | --disk D.raw --out DIR --mode uefi|bios [--timeout S] [--mem MB] [--smp N] [--cpu M]
-//!   avyx-qemu install --iso X.iso --out DIR --mode uefi|bios [--user NAME] [--disk-gb N] ...
+//!   avyx-qemu install --iso X.iso --out DIR --mode uefi|bios [--user NAME] [--desktop gnome|avyx|xfce|kde] [--disk-gb N] ...
 //!   avyx-qemu notes   --results DIR --version V --sha COMMIT --run-url URL --iso X.iso --sha256 HEX --out notes.md
 //!
 //! `boot` starts QEMU (OVMF for UEFI, SeaBIOS for BIOS), takes screenshots over QMP and records the
@@ -393,6 +393,7 @@ fn install(a: &HashMap<String, String>) -> Res<bool> {
     let iso = a.get("iso").cloned().ok_or("need --iso")?;
     let mode = get("mode", "bios");
     let user = get("user", "student");
+    let desktop = get("desktop", "gnome"); // what the installer is told to install: gnome, avyx, xfce or kde
     let mem: u32 = get("mem", "4096").parse().map_err(|_| "bad --mem")?;
     let smp: u32 = get("smp", "2").parse().map_err(|_| "bad --smp")?;
     let cpu = get("cpu", "SandyBridge");
@@ -414,7 +415,7 @@ fn install(a: &HashMap<String, String>) -> Res<bool> {
         let _ = fs::remove_file(p);
     }
     let kvm = kvm_usable();
-    let mut cmd = base_cmd(&VmSpec { mode: &mode, mem, smp, cpu: &cpu, serial: &serial, marks: &marks_log, sock: &sock, smbios_serial: format!("AVYX-CI-INSTALL-{user}"), kvm });
+    let mut cmd = base_cmd(&VmSpec { mode: &mode, mem, smp, cpu: &cpu, serial: &serial, marks: &marks_log, sock: &sock, smbios_serial: format!("AVYX-CI-INSTALL-{user}@{desktop}"), kvm });
     for x in [
         "-drive".to_string(), format!("file={},if=none,id=target,format=raw", disk.display()),
         "-device".to_string(), "virtio-blk-pci,drive=target".to_string(),
@@ -478,6 +479,7 @@ fn install(a: &HashMap<String, String>) -> Res<bool> {
     let mut result = Map::new();
     result.insert("mode".into(), json!(mode));
     result.insert("user".into(), json!(user));
+    result.insert("desktop".into(), json!(desktop));
     result.insert("install_ok".into(), json!(ok));
     result.insert("reason".into(), json!(reason));
     result.insert("wall_seconds".into(), json!(round1(t0.elapsed().as_secs_f64())));
