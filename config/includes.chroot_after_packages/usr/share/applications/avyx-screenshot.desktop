@@ -6,3 +6,4 @@ Exec=avyx-screenshot
 Icon=avyx-camera
 Terminal=false
 Categories=Utility;
+NotShowIn=GNOME;KDE;XFCE;

@@ -7,3 +7,4 @@ Icon=avyx-photos
 Terminal=false
 Categories=Graphics;Viewer;
 MimeType=image/png;image/jpeg;image/gif;image/bmp;image/tiff;image/svg+xml;image/webp;image/x-icon;
+NotShowIn=GNOME;KDE;XFCE;

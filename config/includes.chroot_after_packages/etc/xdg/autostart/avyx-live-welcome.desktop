@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=AVYX OS welcome (live session)
+Comment=Offers to install AVYX OS; only in the live session
+Exec=sh -c 'test -e /etc/avyx/live.conf && exec avyx-installer'
+Terminal=false
+X-GNOME-Autostart-Delay=4
+NoDisplay=true

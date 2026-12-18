@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Install AVYX OS
+Comment=Install AVYX OS on this computer and choose the desktop
+Exec=avyx-installer
+Icon=system-software-install
+Terminal=false
+Categories=System;

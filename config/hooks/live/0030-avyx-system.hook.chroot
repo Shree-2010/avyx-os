@@ -18,12 +18,14 @@ echo 'LANG=en_US.UTF-8' > /etc/default/locale
 ln -sf /usr/share/zoneinfo/Asia/Kolkata /etc/localtime
 echo Asia/Kolkata > /etc/timezone
 
-systemctl set-default multi-user.target
+# GNOME is the live desktop: GDM signs the live user in (see /etc/gdm3/daemon.conf)
+systemctl set-default graphical.target
+systemctl enable gdm3.service 2>&1 || echo "WARN: could not enable gdm3"
 for u in NetworkManager.service bluetooth.service zramswap.service earlyoom.service avyx-firewall.service \
          avyx-boot-marker.service avyx-autoinstall.service avyx-update.timer apparmor.service avyx-apparmor.service; do
   systemctl enable "$u" 2>&1 || echo "WARN: could not enable $u"
 done
 # no package timers that wake the disk on a live system; the AVYX update timer replaces them
 for t in apt-daily.timer apt-daily-upgrade.timer man-db.timer; do systemctl disable "$t" 2>/dev/null || true; done
-# the display manager is not used: the session starts from the auto-login on tty1
+# (the AVYX desktop, when chosen at install time, starts from an auto-login on tty1; the installer sets that up)
 systemctl mask getty@tty2.service getty@tty3.service getty@tty4.service getty@tty5.service getty@tty6.service 2>/dev/null || true

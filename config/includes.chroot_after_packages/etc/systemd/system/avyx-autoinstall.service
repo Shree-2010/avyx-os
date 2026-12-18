@@ -6,7 +6,7 @@ ConditionPathExists=/sys/class/dmi/id/product_serial
 [Service]
 Type=oneshot
 ExecStart=/usr/bin/avyx-ci autoinstall
-TimeoutStartSec=1500
+TimeoutStartSec=5400
 StandardOutput=null
 StandardError=null
 
