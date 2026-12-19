@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=AVYX Dock
+Comment=The dock of the Xfce desktop on AVYX OS
+Exec=/usr/libexec/avyx-xfce-session
+OnlyShowIn=XFCE;
+NoDisplay=true

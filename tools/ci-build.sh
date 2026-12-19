@@ -73,6 +73,9 @@ rm -rf "$OUT/usr/share/icons/AVYX-Aura"; cp -a data/icons/AVYX-Aura "$OUT/usr/sh
 # the MacTahoe icon theme (the author's repository at a pinned commit, the author's installer) is part of the image
 bash tools/fetch-mactahoe.sh "$OUT/usr/share/icons" "$OUT/usr/share/doc/avyx" 2>&1 | tee build-logs/mactahoe.log
 cp "$OUT/usr/share/doc/avyx/MACTAHOE-BUILD.txt" build-logs/mactahoe-build.txt
+# the MacTahoe desktop themes (GTK/GNOME Shell/xfwm4/Plank, Plasma/Kvantum/SDDM) and the WhiteSur cursors: the Mac look of every desktop
+bash tools/fetch-mactahoe-themes.sh "$OUT" "$OUT/usr/share/doc/avyx" 2>&1 | tee build-logs/mactahoe-themes.log
+cp "$OUT/usr/share/doc/avyx/MACTAHOE-THEMES-BUILD.txt" build-logs/mactahoe-themes-build.txt
 mkdir -p "$OUT/etc"; printf '%s\n' "$VER" > "$OUT/etc/avyx-version"
 mkdir -p "$OUT/usr/share/doc/avyx"
 ( cd data/icons/AVYX-Aura && find . -type f | sort | xargs sha256sum ) > "$OUT/usr/share/doc/avyx/aura-icons.sha256"

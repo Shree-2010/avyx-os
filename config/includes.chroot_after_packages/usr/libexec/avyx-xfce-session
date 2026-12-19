@@ -1,0 +1,30 @@
+#!/bin/sh
+# Xfce on AVYX OS: the Mac-style dock (Plank) and the wallpaper. The rest of the look (themes, panel, window buttons) is in the
+# configuration that every new user gets from /etc/skel. First sign-in only: the dock settings and the wallpaper.
+M="$HOME/.config/avyx/xfce-mac-done"
+mkdir -p "$HOME/.config/avyx"
+if [ ! -e "$M" ]; then
+  if command -v gsettings >/dev/null 2>&1; then
+    P=net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/
+    gsettings set $P theme 'MacTahoe-Light' 2>/dev/null
+    gsettings set $P icon-size 52 2>/dev/null
+    gsettings set $P position 'bottom' 2>/dev/null
+    gsettings set $P hide-mode 'none' 2>/dev/null
+    gsettings set $P zoom-enabled true 2>/dev/null
+    gsettings set $P zoom-percent 140 2>/dev/null
+    gsettings set $P dock-items "['thunar.dockitem','store.dockitem','browser.dockitem','terminal.dockitem','writer.dockitem','settings.dockitem']" 2>/dev/null
+  fi
+  (
+    W=/usr/share/avyx/wallpapers/daylight.jpg
+    sleep 6
+    for out in $(xrandr --query 2>/dev/null | awk '/ connected/{print $1}'); do
+      for s in last-image; do xfconf-query -c xfce4-desktop -p "/backdrop/screen0/monitor$out/workspace0/$s" -n -t string -s "$W" 2>/dev/null; done
+      xfconf-query -c xfce4-desktop -p "/backdrop/screen0/monitor$out/workspace0/image-style" -n -t int -s 5 2>/dev/null
+      xfconf-query -c xfce4-desktop -p "/backdrop/screen0/monitor$out/workspace0/color-style" -n -t int -s 0 2>/dev/null
+    done
+    for p in $(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep -E 'last-image$'); do xfconf-query -c xfce4-desktop -p "$p" -s "$W" 2>/dev/null; done
+    touch "$M"
+  ) &
+fi
+command -v plank >/dev/null 2>&1 && exec plank
+exit 0

@@ -1,0 +1,25 @@
+#!/bin/sh
+# KDE Plasma on AVYX OS, first sign-in of a user: applies the MacTahoe look-and-feel (colours, window decoration, Plasma theme,
+# icons, cursor, Kvantum style and the Mac-style top bar and dock) with Plasma's own tool, then the AVYX wallpaper and font.
+M="$HOME/.config/avyx/kde-mac-done"
+[ -e "$M" ] && exit 0
+mkdir -p "$HOME/.config/avyx"
+i=0
+while [ $i -lt 90 ]; do
+  busctl --user list 2>/dev/null | grep -q org.kde.plasmashell && break
+  i=$((i+1)); sleep 1
+done
+sleep 4
+LNF=com.github.vinceliuice.MacTahoe-Light
+if command -v plasma-apply-lookandfeel >/dev/null 2>&1; then
+  plasma-apply-lookandfeel -a "$LNF" --resetLayout >/dev/null 2>&1 || plasma-apply-lookandfeel -a "$LNF" >/dev/null 2>&1
+fi
+F="Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+if command -v kwriteconfig6 >/dev/null 2>&1; then
+  for k in font menuFont toolBarFont smallestReadableFont; do kwriteconfig6 --file kdeglobals --group General --key $k "$F"; done
+  kwriteconfig6 --file kdeglobals --group WM --key activeFont "Inter,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1"
+fi
+sleep 2
+command -v plasma-apply-wallpaperimage >/dev/null 2>&1 && plasma-apply-wallpaperimage /usr/share/avyx/wallpapers/daylight.jpg >/dev/null 2>&1
+touch "$M"
+exit 0
