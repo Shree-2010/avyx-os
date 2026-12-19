@@ -18,11 +18,13 @@ mkdir -p "$root/usr/share"; root="$(cd "$root" && pwd)"
 if [ -n "$doc" ]; then mkdir -p "$doc"; doc="$(cd "$doc" && pwd)"; fi
 
 export DEBIAN_FRONTEND=noninteractive
-if ! command -v sassc >/dev/null 2>&1; then
-  apt-get update -qq && apt-get install -y --no-install-recommends sassc libglib2.0-dev-bin >/dev/null
-fi
-command -v glib-compile-resources >/dev/null || apt-get install -y --no-install-recommends libglib2.0-dev-bin >/dev/null
-command -v sassc >/dev/null || { echo "themes: sassc is missing" >&2; exit 1; }
+need=""
+command -v sassc >/dev/null 2>&1 || need="$need sassc"
+command -v glib-compile-resources >/dev/null 2>&1 || need="$need libglib2.0-dev-bin"
+command -v xmllint >/dev/null 2>&1 || need="$need libxml2-utils"
+command -v setpriv >/dev/null 2>&1 || need="$need util-linux"
+if [ -n "$need" ]; then apt-get update -qq && apt-get install -y --no-install-recommends $need >/dev/null; fi
+for t in sassc glib-compile-resources xmllint setpriv; do command -v "$t" >/dev/null || { echo "themes: $t is missing" >&2; exit 1; }; done
 
 W="$(mktemp -d)"; chmod 755 "$W"; trap 'rm -rf "$W"' EXIT
 fetch() { # repo commit dir
