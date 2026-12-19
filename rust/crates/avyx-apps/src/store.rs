@@ -104,6 +104,10 @@ const APPS: &[App] = &[
     // Appearance
     apt("Papirus icons", "Appearance", "A colourful open-licence icon pack (GPL-3.0). Choose it in Settings, Wallpaper & Appearance", "preferences-desktop-theme", "", &["papirus-icon-theme"], false),
     apt("Breeze icons", "Appearance", "The KDE icon pack (LGPL). Choose it in Settings, Wallpaper & Appearance", "preferences-desktop-theme", "", &["breeze-icon-theme"], false),
+    // Other desktops (the same packages as `sudo tasksel`); chosen afterwards from the sign-in screen
+    apt("Xfce desktop", "Desktops", "Light and traditional, uses little memory. Download of about 400 MB. Choose it from the gear on the sign-in screen", "logo:xfce|tile-xfce", "", &["task-xfce-desktop"], false),
+    apt("KDE Plasma desktop", "Desktops", "Full-featured and highly adjustable. Download of about 900 MB. Choose it from the gear on the sign-in screen", "logo:kde|tile-kde", "", &["task-kde-desktop"], false),
+    apt("GNOME desktop (full)", "Desktops", "The complete GNOME desktop with its own apps. Download of about 1 GB", "logo:gnome|tile-gnome", "", &["task-gnome-desktop"], false),
     // Helpers for Windows programs and games
     flat("Bottles", "Windows", "Keep each Windows program in its own bottle", "com.usebottles.bottles", "com.usebottles.bottles", &["windows"], true),
     apt("Lutris", "Windows", "One place for Windows games and game stores", "lutris", "lutris", &["lutris"], false),
@@ -122,6 +126,7 @@ const CATS: &[(&str, &str, &str, &str)] = &[
     ("Development", "Development", "applications-development", "chip-gray"),
     ("Utilities", "Utilities", "applications-utilities", "chip-green"),
     ("Appearance", "Appearance", "preferences-desktop-theme", "chip-purple"),
+    ("Desktops", "Desktops", "video-display", "chip-blue"),
 ];
 
 /// Mac programs have no Linux version; the nearest Linux programs, each with what it takes the place of.
@@ -203,6 +208,13 @@ fn idx_of(name: &str) -> Option<usize> {
 
 /// The icon of an app: from the icon pack when it has one, otherwise a rounded tile with the first letter.
 fn app_icon(a: &App, size: i32) -> gtk::Widget {
+    // "logo:<file>|<tile class>": one of the logos of /usr/share/avyx/logos on a colour tile
+    if let Some(spec) = a.icon.strip_prefix("logo:") {
+        let (logo, tile) = spec.split_once('|').unwrap_or((spec, "tile-gray"));
+        let t = logo_tile(logo, "", size, tile);
+        t.set_valign(gtk::Align::Center);
+        return t;
+    }
     let has = !a.icon.is_empty() && gtk::gdk::Display::default().map(|d| gtk::IconTheme::for_display(&d).has_icon(a.icon)).unwrap_or(false);
     if has {
         let img = gtk::Image::from_icon_name(a.icon);
@@ -559,6 +571,9 @@ impl Store {
     fn page_cat(self: &Rc<Self>, cat: &str) -> gtk::Box {
         let b = page_col();
         b.append(&label(cat, "page-title"));
+        if cat == "Desktops" {
+            b.append(&wrapped("Install another desktop next to this one. When it is installed, sign out, press the gear on the sign-in screen and choose it. In a terminal the same thing is: sudo apt update && sudo tasksel", "page-sub"));
+        }
         let idxs: Vec<usize> = APPS.iter().enumerate().filter(|(_, a)| a.cat == cat).map(|(i, _)| i).collect();
         b.append(&self.tiles_of(&idxs));
         b
