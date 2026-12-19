@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=AVYX Mac look for Plasma
+Comment=Applies the MacTahoe look on the first sign-in
+Exec=/usr/libexec/avyx-kde-firstrun
+OnlyShowIn=KDE;
+NoDisplay=true

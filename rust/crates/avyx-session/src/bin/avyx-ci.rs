@@ -155,6 +155,19 @@ fn boot_marker() {
         let (dm, _) = desktop_names(&de);
         m(&format!("desktop_files de={de} default_dm=[{}] graphical_target=[{}]", sh("cat /etc/X11/default-display-manager 2>&1").trim(), sh("systemctl get-default").trim()));
         diag("desktop_packages", &sh(&format!("dpkg-query -W -f='${{Package}}\\n' 2>/dev/null | wc -l; systemctl is-enabled {dm}.service 2>&1; ls /usr/share/xsessions /usr/share/wayland-sessions 2>&1")));
+        // the Mac look is applied by the first-run script of the desktop; wait for it, then record what was set
+        let marker = format!("{home}/.config/avyx/{}-mac-done", de);
+        let applied = wait_for(|| Path::new(&marker).exists(), 150);
+        let uid = sh(&format!("id -u {user}")).trim().to_string();
+        let env = format!("XDG_RUNTIME_DIR=/run/user/{uid} DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{uid}/bus");
+        let probe = if de == "xfce" {
+            format!("DISPLAY=:0 XAUTHORITY={home}/.Xauthority xfconf-query -c xsettings -p /Net/ThemeName; DISPLAY=:0 XAUTHORITY={home}/.Xauthority xfconf-query -c xfwm4 -p /general/theme; DISPLAY=:0 XAUTHORITY={home}/.Xauthority xfconf-query -c xsettings -p /Net/IconThemeName; pgrep -a plank | head -1")
+        } else {
+            "kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage; kreadconfig6 --file kdeglobals --group KDE --key widgetStyle; kreadconfig6 --file kdeglobals --group Icons --key Theme; kreadconfig6 --file kdeglobals --group General --key ColorScheme; kreadconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme; kreadconfig6 --file kcminputrc --group Mouse --key cursorTheme".to_string()
+        };
+        let got = sh(&format!("su -s /bin/sh {user} -c \"{env} HOME={home} {probe}\" 2>&1")).replace('\n', " | ");
+        m(&format!("mac_look de={de} first_run_done={applied} settings=[{}]", got.trim()));
+        sleep(Duration::from_secs(8));
         for (id, bin) in [("store", "avyx-store"), ("files", "avyx-files")] {
             launch_in_session(&user, &home, &de, id, bin);
             let up = wait_for(|| sh(&format!("pgrep -x {bin} | head -1")).trim().parse::<u32>().is_ok(), 40);
@@ -415,7 +428,7 @@ echo "create=$CREATE mount_write_read=$MOUNT plaintext_in_file=$PLAIN"
         // real desktop launch through the shell (what a user does from the dock)
         let uid = sh(&format!("id -u {user}")).trim().to_string();
         let t0 = std::time::Instant::now();
-        launch_in_session(&user, &home, &de, "browser", "brave-browser");
+        launch_in_session(&user, &home, &de, "browser", "brave-browser --password-store=basic");
         let up = wait_for(|| sh("pgrep -f /opt/brave.com/brave/brave | head -1").trim().parse::<u32>().is_ok(), 45);
         if up {
             sleep(Duration::from_secs(25)); // let the first window paint (software rendering is slow)
@@ -463,6 +476,21 @@ fn autoinstall() {
         return;
     }
     m(&format!("install_disk {disk}"));
+    if desktop == "xfce" || desktop == "kde" {
+        // those desktops are downloaded: the live system's network comes up a little after the first boot steps
+        let mut up = false;
+        for n in 0..120 {
+            if !sh("getent hosts deb.debian.org 2>/dev/null").trim().is_empty() {
+                up = true;
+                m(&format!("install_net_up after={n}s"));
+                break;
+            }
+            sleep(Duration::from_secs(1));
+        }
+        if !up {
+            m("install_net_wait gave up after 120 s");
+        }
+    }
     let encrypt = fs::read_to_string("/proc/cmdline").unwrap_or_default().contains("avyx.ci.encrypt=1");
     let cfg = format!(
         "{{\"disk\":\"{disk}\",\"username\":\"{user}\",\"fullname\":\"CI User\",\"password\":\"avyx-ci-pass\",\"hostname\":\"avyx-ci\",\"timezone\":\"Asia/Kolkata\",\"keyboard\":\"us\",\"autologin\":true,\"desktop\":\"{desktop}\",\"encrypt\":{encrypt},\"extra_cmdline\":\"console=ttyS0,115200\"}}"

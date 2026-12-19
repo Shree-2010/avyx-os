@@ -14,3 +14,9 @@ rm -f /etc/cron.daily/brave-browser 2>/dev/null || true
 if [ -d /opt/brave.com/brave/locales ]; then
   find /opt/brave.com/brave/locales -type f ! -name 'en-US.pak' ! -name 'en-GB.pak' -delete
 fi
+
+# no "choose a password for a new keyring" window at the first start of Brave (automatic sign-in never unlocks a keyring):
+# Brave keeps its saved passwords in its own store instead of the desktop keyring
+for f in /usr/share/applications/brave-browser.desktop; do
+  [ -f "$f" ] && sed -i 's|^\(Exec=brave-browser-stable\)|\1 --password-store=basic|' "$f" || true
+done

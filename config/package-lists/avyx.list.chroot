@@ -168,6 +168,7 @@ papers
 xdg-desktop-portal-gnome
 gnome-shell-extension-dashtodock
 gnome-shell-extension-appindicator
+gnome-shell-extensions
 fonts-cantarell
 
 # --- switching desktops later: `sudo tasksel` (Debian's task selector, as in Kali) ---
@@ -194,3 +195,20 @@ gparted
 baobab
 p7zip-full
 htop
+
+# --- more applications that work without a network (office, creative, security, printing, scanning, remote desktop) ---
+inkscape
+audacity
+keepassxc
+remmina
+remmina-plugin-rdp
+remmina-plugin-vnc
+simple-scan
+sane-airscan
+cups
+cups-filters
+printer-driver-gutenprint
+printer-driver-brlaser
+printer-driver-escpr
+printer-driver-hpcups
+system-config-printer-common

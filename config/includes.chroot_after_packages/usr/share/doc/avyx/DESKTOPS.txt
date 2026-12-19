@@ -1,0 +1,20 @@
+Desktops in AVYX OS
+===================
+
+The live session (the USB stick) runs GNOME with the AVYX look: a Dock at the bottom, the MacTahoe icons, the Inter font.
+
+The installer asks which desktop to install, like the Kali Linux installer does:
+
+  GNOME          on the USB stick, needs no internet (the default)
+  AVYX Desktop   on the USB stick, needs no internet: AVYX's own glass desktop
+  Xfce           downloaded from the Debian mirrors while installing (about 400 MB, needs internet)
+  KDE Plasma     downloaded from the Debian mirrors while installing (about 900 MB, needs internet)
+
+The internet is checked before anything on the disk is changed. A downloaded desktop needs a disk of at least 11 GB (Xfce)
+or 12 GB (KDE Plasma).
+
+Changing the desktop later
+  In a terminal (like on Kali Linux):   sudo apt update && sudo tasksel
+  Or in the AVYX Store, category Desktops (the same packages).
+  Afterwards sign out, press the gear on the sign-in screen and choose the session. To make another desktop's sign-in
+  screen the default: sudo dpkg-reconfigure gdm3   (or lightdm / sddm, whichever the new desktop brought).
