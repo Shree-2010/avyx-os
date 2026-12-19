@@ -3,7 +3,7 @@
 //! before the final confirmation page.
 use avyx_apps::{button, run};
 use avyx_core::config::{data_dir, px};
-use avyx_ui::widgets::{bg, label};
+use avyx_ui::widgets::{bg, label, logo_tile};
 use gtk::glib;
 use gtk::prelude::*;
 use serde_json::{json, Value};
@@ -30,7 +30,64 @@ const KEYBOARDS: &[(&str, &str)] = &[
     ("Arabic", "ara"),
 ];
 
-const STEPS: &[&str] = &["welcome", "disk", "account", "review", "progress", "done", "failed"];
+// the pages, in the order of the wizard
+const STEPS: &[&str] = &["welcome", "desktop", "disk", "account", "review", "progress", "done", "failed"];
+const S_DESKTOP: usize = 1;
+const S_DISK: usize = 2;
+const S_ACCOUNT: usize = 3;
+const S_REVIEW: usize = 4;
+const S_PROGRESS: usize = 5;
+const S_DONE: usize = 6;
+const S_FAILED: usize = 7;
+
+/// config/desktops.conf: which desktops the installer offers (the same file the installer backend reads)
+const DESKTOPS_CONF: &str = include_str!("../../../../../config/desktops.conf");
+/// The desktops that are on the image itself (the others are downloaded from the Debian mirrors during the installation).
+const ON_IMAGE: &[&str] = &["gnome", "avyx"];
+const MIN_DISK: u64 = 8 * 1024 * 1024 * 1024;
+const BASE_FOR_DOWNLOADED_DESKTOP: u64 = 9 * 1024 * 1024 * 1024;
+
+#[derive(Clone)]
+struct Desk {
+    id: String,
+    title: String,
+    dl_mb: u64,
+    disk_mb: u64,
+}
+
+impl Desk {
+    fn downloaded(&self) -> bool {
+        !ON_IMAGE.contains(&self.id.as_str())
+    }
+    /// The smallest disk this desktop can be installed on.
+    fn need_bytes(&self) -> u64 {
+        if self.downloaded() { BASE_FOR_DOWNLOADED_DESKTOP + self.disk_mb * 1024 * 1024 } else { MIN_DISK }
+    }
+}
+
+/// The offered desktops in the order of the cards: GNOME (the default), AVYX Desktop, Xfce, KDE Plasma.
+fn desk_list() -> Vec<Desk> {
+    let all: Vec<Desk> = DESKTOPS_CONF
+        .lines()
+        .filter(|l| !l.trim().is_empty() && !l.trim_start().starts_with('#'))
+        .filter_map(|l| {
+            let f: Vec<&str> = l.split('|').map(|x| x.trim()).collect();
+            (f.len() >= 7).then(|| Desk { id: f[0].to_string(), title: f[1].to_string(), dl_mb: f[4].parse().unwrap_or(0), disk_mb: f[5].parse().unwrap_or(0) })
+        })
+        .collect();
+    ["gnome", "avyx", "xfce", "kde"].iter().filter_map(|id| all.iter().find(|d| d.id == *id).cloned()).collect()
+}
+
+/// Card text, logo and colour of a desktop: (logo file, tile colour class, what it is like)
+fn desk_look(id: &str) -> (&'static str, &'static str, &'static str) {
+    match id {
+        "gnome" => ("gnome", "tile-gnome", "Clean and simple, with the AVYX look: a Dock at the bottom and the MacTahoe icons. The desktop of this live session."),
+        "avyx" => ("", "tile-avyx", "AVYX's own glass desktop: top bar, Dock, widgets and AVYX Glass. The lightest on memory, made for older laptops."),
+        "xfce" => ("xfce", "tile-xfce", "Light and traditional, with panels and a menu. Uses very little memory."),
+        "kde" => ("kde", "tile-kde", "Full-featured and endlessly adjustable, a familiar layout for people coming from Windows."),
+        _ => ("", "tile-gray", ""),
+    }
+}
 
 #[derive(Clone)]
 struct DiskInfo {
@@ -52,6 +109,9 @@ struct Wiz {
     next: gtk::Button,
     step: Cell<usize>,
     uefi: Cell<bool>,
+    desks: RefCell<Vec<(gtk::ToggleButton, Desk)>>,
+    net_note: gtk::Label,
+    net_ok: Cell<Option<bool>>,
     disks: RefCell<Vec<(gtk::CheckButton, DiskInfo)>>,
     disk_box: gtk::Box,
     disk_note: gtk::Label,
@@ -121,27 +181,52 @@ impl Wiz {
         self.step.set(step);
         self.stack.set_visible_child_name(STEPS[step]);
         self.error.set_text("");
-        self.back.set_visible(step == 1 || step == 2 || step == 3);
-        self.next.set_visible(step <= 3);
+        self.back.set_visible((S_DESKTOP..=S_REVIEW).contains(&step));
+        self.next.set_visible(step <= S_REVIEW);
+        self.next.set_sensitive(true);
         self.next.set_label(match step {
             0 => "Continue",
-            3 => "Erase disk and install",
+            S_REVIEW => "Erase disk and install",
             _ => "Continue",
         });
-        if step == 3 {
+        if step == S_DESKTOP {
+            self.check_net();
+        }
+        if step == S_REVIEW {
             self.next.remove_css_class("primary");
             self.next.add_css_class("danger");
         } else {
             self.next.remove_css_class("danger");
             self.next.add_css_class("primary");
         }
-        if step == 3 {
+        if step == S_REVIEW {
             self.review.set_markup(&self.review_text());
         }
     }
 
     fn selected_disk(&self) -> Option<DiskInfo> {
         self.disks.borrow().iter().find(|(c, _)| c.is_active()).map(|(_, d)| d.clone())
+    }
+
+    fn desk(&self) -> Desk {
+        self.desks.borrow().iter().find(|(b, _)| b.is_active()).map(|(_, d)| d.clone()).unwrap_or_else(|| desk_list().into_iter().next().unwrap_or(Desk { id: "gnome".into(), title: "GNOME".into(), dl_mb: 0, disk_mb: 0 }))
+    }
+
+    /// Look for the internet in the background (the Debian mirrors are reached for Xfce and KDE Plasma); updates the note on the desktop page.
+    fn check_net(self: &Rc<Self>) {
+        self.net_note.set_text("Checking the internet connection…");
+        let me = self.clone();
+        bg(
+            || Command::new("avyx-install").arg("--check-net").stdin(Stdio::null()).output().map(|o| o.status.success()).unwrap_or(false),
+            move |ok| {
+                me.net_ok.set(Some(ok));
+                me.net_note.set_text(if ok {
+                    "Internet: connected. Every desktop can be installed."
+                } else {
+                    "Internet: not connected. Xfce and KDE Plasma are downloaded during the installation; GNOME and AVYX Desktop are on this USB stick and need none."
+                });
+            },
+        );
     }
 
     fn tz_text(&self) -> String {
@@ -156,7 +241,11 @@ impl Wiz {
         let e = |s: &str| glib::markup_escape_text(s).to_string();
         let disk = self.selected_disk().map(|d| format!("{} ({}) - {}", d.title, human(d.size), d.path)).unwrap_or_default();
         format!(
-            "<b>Disk:</b> {}\n<b>Boot mode:</b> {}\n<b>Name:</b> {}   <b>User:</b> {}\n<b>Computer name:</b> {}\n<b>Time zone:</b> {}   <b>Keyboard:</b> {}\n<b>Sign-in:</b> {}\n\n<span foreground='#ff8a7a' weight='bold'>Everything on this disk will be erased. This cannot be undone.</span>",
+            "<b>Desktop:</b> {}\n<b>Disk:</b> {}\n<b>Boot mode:</b> {}\n<b>Name:</b> {}   <b>User:</b> {}\n<b>Computer name:</b> {}\n<b>Time zone:</b> {}   <b>Keyboard:</b> {}\n<b>Sign-in:</b> {}\n\n<span foreground='#ff8a7a' weight='bold'>Everything on this disk will be erased. This cannot be undone.</span>",
+            e(&{
+                let d = self.desk();
+                if d.downloaded() { format!("{} (downloaded during the installation, about {} MB)", d.title, d.dl_mb) } else { d.title }
+            }),
             e(&disk),
             if self.uefi.get() { "UEFI" } else { "Legacy BIOS" },
             e(self.fullname.text().trim()),
@@ -214,6 +303,7 @@ impl Wiz {
             "timezone": self.tz_text(),
             "keyboard": self.kb_code(),
             "autologin": self.auto.is_active(),
+            "desktop": self.desk().id,
             "firmware": if self.uefi.get() { "uefi" } else { "bios" },
         })
     }
@@ -234,7 +324,7 @@ impl Wiz {
                 let mut n = 0;
                 for d in v["disks"].as_array().cloned().unwrap_or_default() {
                     let size = d["size"].as_u64().unwrap_or(0);
-                    if size < 6 * 1024 * 1024 * 1024 {
+                    if size < MIN_DISK {
                         continue;
                     }
                     let model = d["model"].as_str().unwrap_or("Disk").to_string();
@@ -253,7 +343,7 @@ impl Wiz {
                     n += 1;
                 }
                 if n == 0 {
-                    me.disk_note.set_text("No suitable disk found. A disk needs at least 6 GB, and the USB stick or DVD you started from is never offered.");
+                    me.disk_note.set_text("No suitable disk found. A disk needs at least 8 GB, and the USB stick or DVD you started from is never offered.");
                 } else {
                     me.disk_note.set_text("Choose the disk AVYX OS will be installed on. The whole disk is erased.");
                 }
@@ -263,35 +353,62 @@ impl Wiz {
 
     fn next_clicked(self: &Rc<Self>) {
         match self.step.get() {
-            0 => {
-                self.show(1);
-                self.load_disks();
-            }
-            1 => {
-                if self.selected_disk().is_none() {
-                    self.fail("Choose a disk first.");
-                } else {
-                    self.show(2);
+            0 => self.show(S_DESKTOP),
+            S_DESKTOP => {
+                let d = self.desk();
+                if !d.downloaded() {
+                    self.show(S_DISK);
+                    self.load_disks();
+                    return;
                 }
+                // Xfce and KDE Plasma are downloaded while installing: make sure the internet is there before going on
+                self.next.set_sensitive(false);
+                self.error.set_text("Checking the internet connection…");
+                let me = self.clone();
+                bg(
+                    || Command::new("avyx-install").arg("--check-net").stdin(Stdio::null()).output().map(|o| o.status.success()).unwrap_or(false),
+                    move |ok| {
+                        me.net_ok.set(Some(ok));
+                        me.next.set_sensitive(true);
+                        let d = me.desk();
+                        if ok {
+                            me.show(S_DISK);
+                            me.load_disks();
+                        } else {
+                            me.fail(&format!("{} is downloaded while installing, and the internet cannot be reached. Connect to a network (the network icon in the top bar) and press Continue again, or choose GNOME or AVYX Desktop.", d.title));
+                        }
+                    },
+                );
             }
-            2 => match self.validate_account() {
-                Ok(()) => self.show(3),
+            S_DISK => match self.selected_disk() {
+                None => self.fail("Choose a disk first."),
+                Some(d) => {
+                    let want = self.desk();
+                    if d.size < want.need_bytes() {
+                        self.fail(&format!("{} needs a disk of at least {} GB, and this one has {}. Choose a bigger disk, or go Back and choose another desktop.", want.title, want.need_bytes() >> 30, human(d.size)));
+                    } else {
+                        self.show(S_ACCOUNT);
+                    }
+                }
+            },
+            S_ACCOUNT => match self.validate_account() {
+                Ok(()) => self.show(S_REVIEW),
                 Err(e) => self.fail(&e),
             },
-            3 => self.start_install(),
+            S_REVIEW => self.start_install(),
             _ => {}
         }
     }
 
     fn back_clicked(self: &Rc<Self>) {
         let s = self.step.get();
-        if s > 0 && s <= 3 {
+        if s > 0 && s <= S_REVIEW {
             self.show(s - 1);
         }
     }
 
     fn start_install(self: &Rc<Self>) {
-        self.show(4);
+        self.show(S_PROGRESS);
         self.win.set_deletable(false);
         self.status.set_text("Starting…");
         let cfg = self.config_json().to_string();
@@ -341,14 +458,14 @@ impl Wiz {
                     Msg::Done => {
                         me.win.set_deletable(true);
                         me.stack.set_visible_child_name("done");
-                        me.step.set(5);
+                        me.step.set(S_DONE);
                         break;
                     }
                     Msg::Failed(e) => {
                         me.win.set_deletable(true);
                         me.fail_text.set_text(&e);
                         me.stack.set_visible_child_name("failed");
-                        me.step.set(6);
+                        me.step.set(S_FAILED);
                         break;
                     }
                 }
@@ -377,7 +494,7 @@ fn welcome_page(w: &Rc<Wiz>) -> gtk::Box {
     let t = gtk::Label::new(None);
     t.set_markup("<span size='x-large'>Welcome</span>");
     b.append(&t);
-    let s = label("This will install AVYX OS on your computer. It takes a few minutes. You can also keep trying it from the USB stick without changing anything.", "dim-label");
+    let s = label("This will install AVYX OS on your computer. You will choose the desktop you like (GNOME, AVYX Desktop, Xfce or KDE Plasma), the disk and your account. It takes a few minutes. You can also keep trying it from the USB stick without changing anything.", "dim-label");
     s.set_wrap(true);
     s.set_max_width_chars(52);
     s.set_justify(gtk::Justification::Center);
@@ -389,6 +506,69 @@ fn welcome_page(w: &Rc<Wiz>) -> gtk::Box {
     let win = w.win.clone();
     b2.connect_clicked(move |_| win.close());
     b.append(&b2);
+    b
+}
+
+fn tag(text: &str, kind: &str) -> gtk::Label {
+    let l = gtk::Label::new(Some(text));
+    l.add_css_class("dtag");
+    l.add_css_class(kind);
+    l
+}
+
+fn desktop_page(w: &Rc<Wiz>) -> gtk::Box {
+    let b = page_box();
+    b.append(&title_block("Choose your desktop", "This is how AVYX OS will look and work. You can change it later with: sudo apt update && sudo tasksel"));
+    let grid = gtk::Grid::new();
+    grid.set_column_spacing(px(14) as u32);
+    grid.set_row_spacing(px(14) as u32);
+    grid.set_column_homogeneous(true);
+    grid.set_row_homogeneous(true);
+    grid.set_vexpand(true);
+    let mut first: Option<gtk::ToggleButton> = None;
+    for (i, d) in desk_list().into_iter().enumerate() {
+        let (logo, tile, text) = desk_look(&d.id);
+        let btn = gtk::ToggleButton::new();
+        btn.add_css_class("dcard");
+        if let Some(f) = &first {
+            btn.set_group(Some(f));
+        } else {
+            first = Some(btn.clone());
+            btn.set_active(true);
+        }
+        let row = gtk::Box::new(gtk::Orientation::Horizontal, px(14));
+        let lt = logo_tile(logo, "AVYX", px(64), tile);
+        lt.set_valign(gtk::Align::Start);
+        row.append(&lt);
+        let col = gtk::Box::new(gtk::Orientation::Vertical, px(5));
+        col.set_hexpand(true);
+        col.append(&label(&d.title, "dname"));
+        let t = label(text, "dim-label");
+        t.set_wrap(true);
+        t.set_max_width_chars(32);
+        col.append(&t);
+        let tags = gtk::Box::new(gtk::Orientation::Horizontal, px(6));
+        tags.set_margin_top(px(4));
+        if d.id == "gnome" {
+            tags.append(&tag("Default", "accent"));
+        }
+        if d.downloaded() {
+            tags.append(&tag(&format!("Downloads about {} MB", d.dl_mb), "net"));
+            tags.append(&tag("Needs internet", "net"));
+        } else {
+            tags.append(&tag("On this USB stick", "ok"));
+        }
+        col.append(&tags);
+        row.append(&col);
+        btn.set_child(Some(&row));
+        grid.attach(&btn, (i % 2) as i32, (i / 2) as i32, 1, 1);
+        w.desks.borrow_mut().push((btn, d));
+    }
+    b.append(&grid);
+    w.net_note.set_xalign(0.0);
+    w.net_note.set_wrap(true);
+    w.net_note.add_css_class("dim-label");
+    b.append(&w.net_note);
     b
 }
 
@@ -505,7 +685,7 @@ fn failed_page(w: &Rc<Wiz>) -> gtk::Box {
 }
 
 fn main() -> glib::ExitCode {
-    run("org.avyx.installer", "Install AVYX OS", 780, 560, |win| {
+    run("org.avyx.installer", "Install AVYX OS", 840, 620, |win| {
         let kb_names: Vec<&str> = KEYBOARDS.iter().map(|k| k.0).collect();
         let tz_now = {
             let t = read_first("timedatectl", &["show", "-p", "Timezone", "--value"]);
@@ -518,6 +698,9 @@ fn main() -> glib::ExitCode {
             next: button("Continue", "primary"),
             step: Cell::new(0),
             uefi: Cell::new(std::path::Path::new("/sys/firmware/efi").exists()),
+            desks: RefCell::new(Vec::new()),
+            net_note: gtk::Label::new(None),
+            net_ok: Cell::new(None),
             disks: RefCell::new(Vec::new()),
             disk_box: gtk::Box::new(gtk::Orientation::Vertical, px(8)),
             disk_note: gtk::Label::new(None),
@@ -545,6 +728,7 @@ fn main() -> glib::ExitCode {
         w.stack.set_transition_type(gtk::StackTransitionType::SlideLeftRight);
         w.stack.set_vexpand(true);
         w.stack.add_named(&welcome_page(&w), Some("welcome"));
+        w.stack.add_named(&desktop_page(&w), Some("desktop"));
         w.stack.add_named(&disk_page(&w), Some("disk"));
         w.stack.add_named(&account_page(&w), Some("account"));
         w.stack.add_named(&review_page(&w), Some("review"));

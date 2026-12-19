@@ -6,3 +6,4 @@ Exec=avyx-calculator
 Icon=avyx-calculator
 Terminal=false
 Categories=Utility;Calculator;
+NotShowIn=GNOME;KDE;XFCE;

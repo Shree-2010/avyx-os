@@ -7,3 +7,4 @@ Icon=avyx-notes
 Terminal=false
 Categories=Utility;TextEditor;
 MimeType=text/plain;text/markdown;text/x-csrc;text/x-chdr;text/x-rust;text/x-python;text/x-shellscript;application/x-shellscript;application/json;application/xml;text/csv;text/x-log;
+NotShowIn=GNOME;KDE;XFCE;

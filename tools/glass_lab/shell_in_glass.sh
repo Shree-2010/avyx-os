@@ -388,10 +388,10 @@ def hover_check(base, hov, what):
     if t is None:
         return   # reported by the check above
     ix, iy = int(round((t[0][0] + t[0][1]) / 2.0)), int(round((t[0][2] + t[0][3]) / 2.0))
-    bg = b[iy - 10, ix].astype(int)
-    corners = [b[iy + dy, ix + dx].astype(int) for dy in (-5, 5) for dx in (-5, 5)]
-    worst = max(int(np.abs(c - bg).max()) for c in corners)
-    check("Window buttons, pointer over the close button: %s: no grey square around the round button" % what, worst <= 26, "largest corner difference %d (bar colour %s)" % (worst, bg.tolist()))
+    # the four corners of the button's square (outside the round button) must look the same with and without the pointer on it
+    # (the bar can show the wallpaper through its glass, so the bar colour itself cannot be the reference)
+    worst = max(int(np.abs(b[iy + dy, ix + dx].astype(int) - a[iy + dy, ix + dx].astype(int)).max()) for dy in (-5, 5) for dx in (-5, 5))
+    check("Window buttons, pointer over the close button: %s: no grey square around the round button" % what, worst <= 12, "largest corner change %d with the pointer on the button (at most 12)" % worst)
     box_a, box_b = a[iy - 6:iy + 7, ix - 6:ix + 7].astype(int), b[iy - 6:iy + 7, ix - 6:ix + 7].astype(int)
     d = float(np.abs(box_a - box_b).mean())
     check("Window buttons, pointer over the close button: %s: a symbol shows in the button" % what, d >= 4.0, "mean change inside the button %.1f" % d)

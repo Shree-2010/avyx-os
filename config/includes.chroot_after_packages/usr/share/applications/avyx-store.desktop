@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=AVYX Store
+GenericName=App Store
+Comment=Apps for Linux, Windows and Android, and the Debian archive
+Exec=avyx-store
+Icon=system-software-install
+Terminal=false
+Categories=System;PackageManager;
+Keywords=store;apps;install;software;wine;flatpak;android;

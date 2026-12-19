@@ -367,3 +367,63 @@ window.avyx-layer > box.edge-sensor-test { background: rgba(255, 40, 40, 0.9); }
 button.menu, button.status, button.btn, button.tool, button.row, button.side, button.pop-row, button.spot-row, button.ctl, button.mi,
 button.win-dot, list.items row, flowboxchild, .desk-icon, .ask-row, entry.field, .set-row {
     transition: background-color 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out, box-shadow 140ms ease-out, opacity 140ms ease-out; }
+
+/* ---------------------------------------------------------------- picture cards: the installer's desktop choice and the Store */
+.logo-tile { border-radius: @16@px; box-shadow: 0 @2@px @8@px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.28); }
+.logo-mono { color: #fff; font-weight: 800; font-size: @13@px; letter-spacing: 2px; }
+.tile-gnome { background: linear-gradient(145deg, #5a9bdc, #26498f); }
+.tile-avyx { background: linear-gradient(145deg, #7a6cff, #1f6bff); }
+.tile-xfce { background: linear-gradient(145deg, #4fb4f0, #1b6fcf); }
+.tile-kde { background: linear-gradient(145deg, #3bb3ff, #0b57b8); }
+.tile-windows { background: linear-gradient(145deg, #2f9bff, #0a52c4); }
+.tile-linux { background: linear-gradient(145deg, #4a4a4f, #151517); }
+.tile-android { background: linear-gradient(145deg, #4fe58f, #1c9e57); }
+.tile-mac { background: linear-gradient(145deg, #a8a8ae, #4a4a50); }
+.tile-gray { background: linear-gradient(145deg, #9a9aa0, #55555b); }
+.tile-orange { background: linear-gradient(145deg, #ffb340, #ff6a00); }
+.tile-pink { background: linear-gradient(145deg, #ff6b9a, #e0245e); }
+.tile-teal { background: linear-gradient(145deg, #5de0d0, #118c9c); }
+.tile-purple { background: linear-gradient(145deg, #c07cff, #6a35d8); }
+.tile-red { background: linear-gradient(145deg, #ff7a6b, #d4261a); }
+.tile-green { background: linear-gradient(145deg, #7ee06a, #2a9d3a); }
+.tile-indigo { background: linear-gradient(145deg, #7e86ff, #3a3ad8); }
+togglebutton.dcard { all: unset; background: $group; border: 2px solid $hair; border-radius: @18@px; padding: @16@px; }
+togglebutton.dcard:hover { background: $fill1; border-color: $hair2; }
+togglebutton.dcard:checked { background: $asoft; border-color: $accent; }
+.dname { font-size: @17@px; font-weight: 700; color: $fg; }
+.dtag { font-size: @11@px; font-weight: 600; padding: @2@px @9@px; border-radius: 99px; background: $fill2; color: $fg2; }
+.dtag.ok { background: rgba(52,199,89,0.18); color: $green; }
+.dtag.net { background: rgba(255,159,10,0.18); color: #c97a00; }
+.dtag.accent { background: $asoft; color: $accent; }
+
+/* ---------------------------------------------------------------- the Store */
+.store-page { padding: @22@px @26@px @26@px; }
+.page-title { font-size: @26@px; font-weight: 800; color: $fg; }
+.page-sub { font-size: @13@px; color: $fg2; }
+.page-head { font-size: @19@px; font-weight: 700; color: $fg; margin-top: @12@px; }
+.app-tile { padding: @10@px @8@px; border-radius: @14@px; }
+.app-tile:hover { background: $fill1; }
+.app-tile .logo-tile { border-radius: @13@px; box-shadow: 0 1px @3@px rgba(0,0,0,0.20); }
+.app-tile .logo-mono { font-size: @22@px; letter-spacing: 0; }
+.app-name { font-size: @14@px; font-weight: 600; color: $fg; }
+.app-sub { font-size: @12@px; color: $fg2; }
+button.get-pill { all: unset; padding: @4@px @18@px; border-radius: 99px; background: $asoft; }
+button.get-pill label { color: $accent; font-weight: 700; font-size: @13@px; }
+button.get-pill:hover { background: $accent; }
+button.get-pill:hover label { color: $onacc; }
+button.get-pill:disabled { opacity: 0.6; }
+button.get-pill:disabled:hover { background: $asoft; }
+button.get-pill:disabled:hover label { color: $accent; }
+button.rm-link { all: unset; padding: @2@px @8@px; }
+button.rm-link label { font-size: @11@px; color: $fg3; }
+button.rm-link:hover label { color: $red; }
+button.hero { all: unset; border-radius: @20@px; padding: @18@px; min-height: @96@px; box-shadow: 0 @4@px @16@px rgba(0,0,0,0.20), inset 0 1px 0 rgba(255,255,255,0.25); }
+button.hero:hover { filter: brightness(1.07); }
+button.hero.h-windows { background: linear-gradient(135deg, #3aa0ff, #0b3fa6); }
+button.hero.h-linux { background: linear-gradient(135deg, #5a5a60, #141416); }
+button.hero.h-android { background: linear-gradient(135deg, #56e895, #12894a); }
+button.hero.h-mac { background: linear-gradient(135deg, #b8b8be, #3a3a40); }
+.hero-title { font-size: @20@px; font-weight: 800; color: #fff; }
+.hero-sub { font-size: @13@px; color: rgba(255,255,255,0.88); }
+button.hero .logo-tile { background: rgba(255,255,255,0.20); box-shadow: none; }
+.logo-tile.mini { border-radius: @6@px; box-shadow: none; }

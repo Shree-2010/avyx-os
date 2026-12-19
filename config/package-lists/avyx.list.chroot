@@ -142,3 +142,55 @@ flatpak libfuse2t64
 # Android: tools Waydroid needs at run time (Waydroid itself comes from trixie-backports in hook 0070); adb installs APKs
 adb dnsmasq-base
 swayidle
+
+# --- GNOME: the desktop of the live session, and the first choice of the installer ---
+# A lean set instead of the whole gnome-core task (no mail, maps, weather, contacts, or the file indexer that would keep
+# an old laptop busy). KDE Plasma and Xfce are not on the image (the 2 GiB limit); the installer downloads them on request.
+gdm3
+gnome-shell
+gnome-session
+gnome-settings-daemon
+gnome-control-center
+gnome-menus
+nautilus
+gnome-terminal
+gnome-text-editor
+gnome-system-monitor
+gnome-calculator
+gnome-disk-utility
+gnome-tweaks
+gnome-keyring
+libpam-gnome-keyring
+gvfs-backends
+file-roller
+loupe
+papers
+xdg-desktop-portal-gnome
+gnome-shell-extension-dashtodock
+gnome-shell-extension-appindicator
+fonts-cantarell
+
+# --- switching desktops later: `sudo tasksel` (Debian's task selector, as in Kali) ---
+tasksel
+tasksel-data
+
+# --- applications that work without a network ---
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-gtk3
+libreoffice-style-colibre
+fonts-liberation2
+fonts-dejavu-core
+gimp
+vlc
+gstreamer1.0-plugins-good
+gstreamer1.0-plugins-bad
+gstreamer1.0-plugins-ugly
+gstreamer1.0-libav
+thunderbird
+transmission-gtk
+gparted
+baobab
+p7zip-full
+htop

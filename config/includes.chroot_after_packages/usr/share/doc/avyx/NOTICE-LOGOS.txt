@@ -1,0 +1,21 @@
+Platform logos used by the AVYX Store and the AVYX installer
+============================================================
+
+The files in /usr/share/avyx/logos are small black-and-white glyphs that label what the AVYX Store offers:
+
+  windows-*.svg, linux-*.svg, android-*.svg, mac-*.svg    the four platforms
+  kde-*.svg, gnome-*.svg, xfce-*.svg, debian-*.svg,
+  flathub-*.svg, wine-*.svg                                the desktops and the sources the Store uses
+
+Licences of the drawings
+  windows, linux, android and mac (the Apple glyph) are from Font Awesome Free 6.7.2
+  (https://fontawesome.com), Copyright 2024 Fonticons, Inc., licensed CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). They were recoloured (white or near-black); nothing else changed.
+  kde, gnome, xfce, debian, flathub, wine are from Simple Icons (https://simpleicons.org), CC0 1.0. They were recoloured.
+
+Trademarks
+  Windows is a trademark of Microsoft Corporation. Linux is a trademark of Linus Torvalds. Android is a trademark of
+  Google LLC. Mac and macOS are trademarks of Apple Inc. KDE, GNOME, Xfce, Debian, Flathub and Wine are trademarks
+  or names of their projects. The logos are used only to tell you which kind of application a Store page is about.
+  AVYX OS is not affiliated with, endorsed by or sponsored by any of these companies or projects, and it contains none
+  of their software, wallpapers, fonts, sounds or system images.

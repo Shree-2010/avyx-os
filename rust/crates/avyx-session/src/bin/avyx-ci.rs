@@ -61,6 +61,34 @@ fn first_user() -> (String, String) {
     ("avyx".into(), "/home/avyx".into())
 }
 
+/// The desktop this system starts: "avyx", "gnome", "kde" or "xfce". The live session is GNOME (no file); an installed
+/// system names its choice in /etc/avyx/desktop.
+fn desktop_choice() -> String {
+    fs::read_to_string("/etc/avyx/desktop").ok().map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).unwrap_or_else(|| "gnome".into())
+}
+
+/// (display manager, process that shows the desktop is up) of a desktop other than AVYX's own.
+fn desktop_names(de: &str) -> (&'static str, &'static str) {
+    match de {
+        "kde" => ("sddm", "plasmashell"),
+        "xfce" => ("lightdm", "xfce4-session"),
+        _ => ("gdm3", "gnome-shell"),
+    }
+}
+
+/// Start a program inside the signed-in session of `user`, like a click on its icon (AVYX's shell opens it through
+/// avyx-ctl; in the other desktops it is started directly with that session's display variables).
+fn launch_in_session(user: &str, home: &str, de: &str, avyx_id: &str, argv: &str) {
+    let uid = sh(&format!("id -u {user}")).trim().to_string();
+    let env = format!("XDG_RUNTIME_DIR=/run/user/{uid} DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{uid}/bus");
+    if de == "avyx" {
+        let _ = sh(&format!("su -s /bin/sh {user} -c \"{env} avyx-ctl open:{avyx_id}\" 2>&1"));
+    } else {
+        let disp = if de == "xfce" { format!("DISPLAY=:0 XAUTHORITY={home}/.Xauthority") } else { "WAYLAND_DISPLAY=wayland-0".to_string() };
+        let _ = sh(&format!("su -s /bin/sh {user} -c \"{env} {disp} setsid -f nohup {argv} >/dev/null 2>&1 </dev/null\" 2>&1"));
+    }
+}
+
 fn boot_marker() {
     let _ = fs::create_dir_all("/run/avyx");
     let _ = fs::write("/run/avyx-ci", "");
@@ -68,12 +96,32 @@ fn boot_marker() {
     m(&format!("rootfs {}", sh("findmnt -no FSTYPE,SOURCE / 2>/dev/null").trim().replace('\n', " ")));
     m(&format!("cmdline {}", fs::read_to_string("/proc/cmdline").unwrap_or_default().trim()));
     m(&format!("kernel {}", fs::read_to_string("/proc/sys/kernel/osrelease").unwrap_or_default().trim()));
-    wait_for(|| sh("systemctl is-active getty@tty1.service").trim() == "active", 150);
-    m(&format!("getty_active uptime={}", uptime()));
-    if wait_for(|| Path::new("/run/avyx/shell-ready").exists(), 120) {
-        m(&format!("shell_ready uptime={} {}", uptime(), fs::read_to_string("/run/avyx/shell-ready").unwrap_or_default().trim()));
+    let de = desktop_choice();
+    m(&format!("desktop_choice {de} installed={}", Path::new("/etc/avyx/installed").exists()));
+    if de == "avyx" {
+        wait_for(|| sh("systemctl is-active getty@tty1.service").trim() == "active", 150);
+        m(&format!("getty_active uptime={}", uptime()));
+        if wait_for(|| Path::new("/run/avyx/shell-ready").exists(), 120) {
+            m(&format!("shell_ready uptime={} {}", uptime(), fs::read_to_string("/run/avyx/shell-ready").unwrap_or_default().trim()));
+        } else {
+            m(&format!("shell_ready_TIMEOUT uptime={}", uptime()));
+        }
     } else {
-        m(&format!("shell_ready_TIMEOUT uptime={}", uptime()));
+        // GNOME, KDE Plasma or Xfce: the display manager signs the user in; the desktop is up when its own process runs
+        let (dm, proc_name) = desktop_names(&de);
+        let user_now = first_user().0;
+        let up = wait_for(|| sh(&format!("pgrep -u {user_now} -x {proc_name} | head -1")).trim().parse::<u32>().is_ok(), 240);
+        m(&format!(
+            "desktop_session de={de} dm={dm} dm_active={} process={proc_name} found={up} user={user_now} uptime={}",
+            sh(&format!("systemctl is-active {dm}.service")).trim(),
+            uptime()
+        ));
+        if up {
+            m(&format!("shell_ready uptime={} de={de} session={}", uptime(), sh(&format!("loginctl show-user {user_now} -p Display -p State 2>&1 | tr '\\n' ' '")).trim()));
+        } else {
+            diag("desktop_failed", &sh(&format!("systemctl status {dm}.service --no-pager 2>&1 | head -30; journalctl -b -u {dm}.service --no-pager 2>&1 | tail -60; loginctl list-sessions --no-pager 2>&1; ps -eo pid,user,rss,comm --sort=-rss | head -20")));
+            m(&format!("shell_ready_TIMEOUT uptime={} de={de}", uptime()));
+        }
     }
     m(&format!("gfx_profile {}", fs::read_to_string("/run/avyx/gfx-profile").unwrap_or_default().trim()));
     // the glass compositor: present, starts, has all its libraries; which compositor this session really runs
@@ -101,6 +149,22 @@ fn boot_marker() {
     diag("drm", &sh("ls /sys/class/drm; for c in /sys/class/drm/card[0-9]; do readlink -f $c/device/driver; done; dmesg | grep -iE 'drm|simpledrm|bochs|fb0|efifb' | tail -15"));
     diag("systemd", &sh("systemd-analyze 2>&1; systemd-analyze blame 2>&1 | head -15; systemctl --failed --no-legend 2>&1"));
     diag("journal_warnings", &sh("journalctl -b -p warning --no-pager 2>&1 | tail -40"));
+    if de == "kde" || de == "xfce" {
+        // a desktop that was downloaded during the installation: the session is up; open two AVYX applications so the
+        // screenshot shows that they run there too, then finish (the long checks above all run in the other two desktops)
+        let (dm, _) = desktop_names(&de);
+        m(&format!("desktop_files de={de} default_dm=[{}] graphical_target=[{}]", sh("cat /etc/X11/default-display-manager 2>&1").trim(), sh("systemctl get-default").trim()));
+        diag("desktop_packages", &sh(&format!("dpkg-query -W -f='${{Package}}\\n' 2>/dev/null | wc -l; systemctl is-enabled {dm}.service 2>&1; ls /usr/share/xsessions /usr/share/wayland-sessions 2>&1")));
+        for (id, bin) in [("store", "avyx-store"), ("files", "avyx-files")] {
+            launch_in_session(&user, &home, &de, id, bin);
+            let up = wait_for(|| sh(&format!("pgrep -x {bin} | head -1")).trim().parse::<u32>().is_ok(), 40);
+            sleep(Duration::from_secs(6));
+            m(&format!("app_{id} running={up} processes={}", sh(&format!("pgrep -cx {bin}")).trim()));
+        }
+        sleep(Duration::from_secs(10));
+        m("done");
+        return;
+    }
     diag("accounts", &sh("sudo -n -l -U avyx 2>&1 | head -8; awk -F: '$3>=1000 && $3<60000 {print $1}' /etc/passwd | while read u; do passwd -S \"$u\" 2>&1; done; cat /etc/fstab; findmnt -n /; ls /etc/avyx"));
     diag("apparmor", &sh("systemctl status apparmor.service avyx-apparmor.service --no-pager 2>&1 | head -30; (sudo -n aa-status 2>&1 || aa-status 2>&1) | head -12; ls /etc/apparmor.d | wc -l; ls /sys/kernel/security/apparmor 2>&1 | head -5"));
     diag("login", &sh("systemctl status getty@tty1.service --no-pager 2>&1 | head -14; loginctl list-sessions --no-pager 2>&1; ps -eo pid,user,tty,args | grep -E 'agetty|login|avyx|labwc' | grep -v grep"));
@@ -315,9 +379,8 @@ echo "create=$CREATE mount_write_read=$MOUNT plaintext_in_file=$PLAIN"
     }
     // the AVYX applications, started through the shell like from the dock and left open so the screenshots show them
     {
-        let uid = sh(&format!("id -u {user}")).trim().to_string();
         for (id, bin) in [("settings", "avyx-settings"), ("store", "avyx-store"), ("files", "avyx-files")] {
-            let _ = sh(&format!("su -s /bin/sh {user} -c \"XDG_RUNTIME_DIR=/run/user/{uid} DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{uid}/bus avyx-ctl open:{id}\" 2>&1"));
+            launch_in_session(&user, &home, &de, id, bin);
             let up = wait_for(|| sh(&format!("pgrep -x {bin} | head -1")).trim().parse::<u32>().is_ok(), 25);
             sleep(Duration::from_secs(8));
             let still = sh(&format!("pgrep -cx {bin}")).trim().to_string();
@@ -352,7 +415,7 @@ echo "create=$CREATE mount_write_read=$MOUNT plaintext_in_file=$PLAIN"
         // real desktop launch through the shell (what a user does from the dock)
         let uid = sh(&format!("id -u {user}")).trim().to_string();
         let t0 = std::time::Instant::now();
-        let _ = sh(&format!("su -s /bin/sh {user} -c \"XDG_RUNTIME_DIR=/run/user/{uid} DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{uid}/bus avyx-ctl open:browser\" 2>&1"));
+        launch_in_session(&user, &home, &de, "browser", "brave-browser");
         let up = wait_for(|| sh("pgrep -f /opt/brave.com/brave/brave | head -1").trim().parse::<u32>().is_ok(), 45);
         if up {
             sleep(Duration::from_secs(25)); // let the first window paint (software rendering is slow)
@@ -376,10 +439,12 @@ echo "create=$CREATE mount_write_read=$MOUNT plaintext_in_file=$PLAIN"
 
 fn autoinstall() {
     let s = serial();
-    let Some(user) = s.strip_prefix("AVYX-CI-INSTALL-") else { return };
+    let Some(rest) = s.strip_prefix("AVYX-CI-INSTALL-") else { return };
+    // "<user>" or "<user>@<desktop>" (gnome, avyx, xfce, kde)
+    let (user, desktop) = rest.split_once('@').unwrap_or((rest, "gnome"));
     let _ = fs::create_dir_all("/run/avyx");
     let _ = fs::write("/run/avyx-ci", "");
-    m(&format!("install_start user={user} firmware={}", if Path::new("/sys/firmware/efi").exists() { "uefi" } else { "bios" }));
+    m(&format!("install_start user={user} desktop={desktop} firmware={}", if Path::new("/sys/firmware/efi").exists() { "uefi" } else { "bios" }));
     let mut disk = String::new();
     for _ in 0..40 {
         disk = sh("avyx-install --pick-disk 2>/dev/null").trim().to_string();
@@ -400,7 +465,7 @@ fn autoinstall() {
     m(&format!("install_disk {disk}"));
     let encrypt = fs::read_to_string("/proc/cmdline").unwrap_or_default().contains("avyx.ci.encrypt=1");
     let cfg = format!(
-        "{{\"disk\":\"{disk}\",\"username\":\"{user}\",\"fullname\":\"CI User\",\"password\":\"avyx-ci-pass\",\"hostname\":\"avyx-ci\",\"timezone\":\"Asia/Kolkata\",\"keyboard\":\"us\",\"autologin\":true,\"encrypt\":{encrypt},\"extra_cmdline\":\"console=ttyS0,115200\"}}"
+        "{{\"disk\":\"{disk}\",\"username\":\"{user}\",\"fullname\":\"CI User\",\"password\":\"avyx-ci-pass\",\"hostname\":\"avyx-ci\",\"timezone\":\"Asia/Kolkata\",\"keyboard\":\"us\",\"autologin\":true,\"desktop\":\"{desktop}\",\"encrypt\":{encrypt},\"extra_cmdline\":\"console=ttyS0,115200\"}}"
     );
     let mut child = Command::new("avyx-install").arg("--run").stdin(Stdio::piped()).stdout(OpenOptions::new().create(true).write(true).truncate(true).open("/run/avyx/install.out").map(Stdio::from).unwrap_or(Stdio::null())).stderr(Stdio::null()).spawn();
     let rc = match child.as_mut() {

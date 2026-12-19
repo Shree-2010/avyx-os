@@ -7,3 +7,4 @@ Icon=avyx-files
 Terminal=false
 Categories=System;FileManager;
 MimeType=inode/directory;
+NotShowIn=GNOME;KDE;XFCE;

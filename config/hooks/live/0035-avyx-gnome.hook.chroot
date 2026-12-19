@@ -1,0 +1,85 @@
+#!/bin/sh
+# GNOME as the live desktop: defaults (wallpaper, icons, Mac-style button order, dock), the AVYX session entry for the sign-in
+# screen, and the automatic sign-in session of the live user. Nothing here changes GNOME's own files.
+set -e
+S=/usr/share/glib-2.0/schemas
+W=file:///usr/share/avyx/wallpapers/default.jpg
+D=file:///usr/share/avyx/wallpapers/daylight.jpg
+
+# one override file per schema group: a group whose schema is missing must not break the others
+cat > $S/90_avyx.gschema.override <<OV
+[org.gnome.desktop.background]
+picture-uri='$D'
+picture-uri-dark='$W'
+picture-options='zoom'
+
+[org.gnome.desktop.screensaver]
+picture-uri='$W'
+
+[org.gnome.desktop.interface]
+icon-theme='MacTahoe'
+font-name='Inter 10'
+document-font-name='Inter 10'
+enable-hot-corners=false
+clock-show-weekday=true
+
+[org.gnome.desktop.wm.preferences]
+button-layout='close,minimize,maximize:'
+titlebar-font='Inter Bold 10'
+
+[org.gnome.desktop.peripherals.touchpad]
+tap-to-click=true
+natural-scroll=true
+
+[org.gnome.desktop.sound]
+event-sounds=false
+
+[org.gnome.settings-daemon.plugins.power]
+sleep-inactive-ac-type='nothing'
+
+[org.gnome.shell]
+favorite-apps=['org.gnome.Nautilus.desktop', 'avyx-store.desktop', 'brave-browser.desktop', 'org.gnome.Settings.desktop', 'org.gnome.Terminal.desktop', 'libreoffice-writer.desktop', 'avyx-installer.desktop']
+OV
+if [ -f $S/org.gnome.shell.extensions.dash-to-dock.gschema.xml ]; then
+cat > $S/91_avyx_dock.gschema.override <<OV
+[org.gnome.shell]
+enabled-extensions=['dash-to-dock@micxgx.gmail.com']
+disable-user-extensions=false
+
+[org.gnome.shell.extensions.dash-to-dock]
+dock-position='BOTTOM'
+extend-height=false
+dash-max-icon-size=52
+transparency-mode='DYNAMIC'
+show-trash=true
+click-action='minimize-or-previews'
+OV
+fi
+if [ -f $S/org.gnome.shell.extensions.appindicator.gschema.xml ] || ls /usr/share/gnome-shell/extensions 2>/dev/null | grep -q appindicator; then
+  d=$(ls /usr/share/gnome-shell/extensions | grep -i appindicator | head -1)
+  [ -f $S/91_avyx_dock.gschema.override ] && sed -i "s|enabled-extensions=\[|enabled-extensions=['$d', |" $S/91_avyx_dock.gschema.override || true
+fi
+# a bad key must not stop the build: compile without --strict, and say what happened
+glib-compile-schemas $S 2>&1 || echo "WARN: glib-compile-schemas reported a problem"
+
+# the AVYX desktop is also a session of the sign-in screen
+mkdir -p /usr/share/wayland-sessions
+cat > /usr/share/wayland-sessions/avyx.desktop <<'DE'
+[Desktop Entry]
+Name=AVYX
+Comment=The AVYX desktop (macOS-style shell on the AVYX compositor)
+Exec=/usr/bin/avyx-session
+Type=Application
+DesktopNames=AVYX
+DE
+
+# the live user signs in to GNOME (a session that GDM can find by its file name)
+sess=gnome
+for c in gnome gnome-wayland; do [ -f /usr/share/wayland-sessions/$c.desktop ] && { sess=$c; break; }; done
+mkdir -p /var/lib/AccountsService/users
+printf '[User]\nSession=%s\nXSession=%s\nSystemAccount=false\n' "$sess" "$sess" > /var/lib/AccountsService/users/avyx
+chmod 0600 /var/lib/AccountsService/users/avyx
+echo "GNOME live session: $sess; sessions: $(ls /usr/share/wayland-sessions /usr/share/xsessions 2>/dev/null | tr '\n' ' ')"
+
+# the live medium's hostname/user are set by live-boot; make sure the user's folders exist for Files
+mkdir -p /etc/skel/Desktop

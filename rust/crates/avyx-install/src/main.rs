@@ -20,7 +20,12 @@ const TARGET: &str = "/run/avyx/target";
 const SRC_MNT: &str = "/run/avyx/source";
 const MEDIUM_MNT: &str = "/run/avyx/medium";
 const LIVE_LABEL: &str = "AVYX_OS";
-const MIN_DISK: u64 = 6 * 1024 * 1024 * 1024;
+const MIN_DISK: u64 = 8 * 1024 * 1024 * 1024;
+/// What a desktop that is downloaded during the installation needs on top of the base system (see config/desktops.conf)
+const BASE_FOR_DOWNLOADED_DESKTOP: u64 = 9 * 1024 * 1024 * 1024;
+/// The desktops of the image itself (installed offline); the others are downloaded from the Debian mirrors.
+const ON_IMAGE: &[&str] = &["gnome", "avyx"];
+const DESKTOPS_CONF: &str = include_str!("../../../../config/desktops.conf");
 const GROUPS: &[&str] = &["sudo", "video", "audio", "input", "render", "plugdev", "netdev", "users", "bluetooth", "cdrom"];
 
 type R<T> = Result<T, String>;
@@ -183,6 +188,60 @@ fn pick_disk() -> Option<String> {
     list_disks().into_iter().find(|d| d.size >= MIN_DISK).map(|d| d.path)
 }
 
+// ------------------------------------------------------------------------------------ desktops
+#[derive(Clone)]
+#[allow(dead_code)]
+struct Desk {
+    id: String,
+    title: String,
+    dm: String,
+    session: String,
+    dl_mb: u64,
+    disk_mb: u64,
+    packages: Vec<String>,
+}
+
+impl Desk {
+    /// Desktops that are not on the image are downloaded (and need the internet and more disk space).
+    fn downloaded(&self) -> bool {
+        !ON_IMAGE.contains(&self.id.as_str())
+    }
+}
+
+fn desktops() -> Vec<Desk> {
+    DESKTOPS_CONF
+        .lines()
+        .filter(|l| !l.trim().is_empty() && !l.trim_start().starts_with('#'))
+        .filter_map(|l| {
+            let f: Vec<&str> = l.split('|').map(|x| x.trim()).collect();
+            if f.len() < 7 {
+                return None;
+            }
+            Some(Desk {
+                id: f[0].to_string(),
+                title: f[1].to_string(),
+                dm: f[2].to_string(),
+                session: f[3].to_string(),
+                dl_mb: f[4].parse().unwrap_or(0),
+                disk_mb: f[5].parse().unwrap_or(0),
+                packages: if f[6] == "-" { vec![] } else { f[6].split_whitespace().map(|x| x.to_string()).collect() },
+            })
+        })
+        .collect()
+}
+
+/// Can the Debian mirrors be reached? (checked before the disk is touched, so a missing connection never leaves a half installation)
+fn internet_ok() -> bool {
+    use std::net::{TcpStream, ToSocketAddrs};
+    let Ok(addrs) = "deb.debian.org:80".to_socket_addrs() else {
+        log("internet: deb.debian.org does not resolve");
+        return false;
+    };
+    let ok = addrs.take(4).any(|a| TcpStream::connect_timeout(&a, std::time::Duration::from_secs(8)).is_ok());
+    log(&format!("internet: deb.debian.org reachable = {ok}"));
+    ok
+}
+
 // ------------------------------------------------------------------------------------ validation
 struct Cfg {
     disk: String,
@@ -196,6 +255,7 @@ struct Cfg {
     autologin: bool,
     extra_cmdline: String,
     uefi: bool,
+    desktop: Desk,
 }
 
 fn s(v: &Value, k: &str) -> String {
@@ -225,7 +285,15 @@ fn parse_cfg(v: &Value) -> R<Cfg> {
     }
     let size: u64 = run_soft(&["blockdev", "--getsize64", &disk]).stdout.trim().parse().unwrap_or(0);
     if size < MIN_DISK {
-        return Err(format!("{disk} is too small ({:.1} GB); at least 6 GB is needed", size as f64 / 1e9));
+        return Err(format!("{disk} is too small ({:.1} GB); at least {} GB is needed", size as f64 / 1e9, MIN_DISK >> 30));
+    }
+    let want = if s(v, "desktop").is_empty() { "gnome".to_string() } else { s(v, "desktop") };
+    let desktop = desktops().into_iter().find(|d| d.id == want).ok_or_else(|| format!("Unknown desktop '{want}'"))?;
+    if desktop.downloaded() {
+        let need = BASE_FOR_DOWNLOADED_DESKTOP + desktop.disk_mb * 1024 * 1024;
+        if size < need {
+            return Err(format!("{} needs a disk of at least {} GB ({disk} has {:.1} GB). Choose GNOME or the AVYX desktop, or a bigger disk.", desktop.title, need >> 30, size as f64 / 1e9));
+        }
     }
     let user = s(v, "username");
     let first_ok = user.chars().next().map(|c| c.is_ascii_lowercase() || c == '_').unwrap_or(false);
@@ -266,7 +334,7 @@ fn parse_cfg(v: &Value) -> R<Cfg> {
     if !extra.chars().all(|c| c.is_ascii_alphanumeric() || " =,._:/-".contains(c)) {
         return Err("Invalid kernel options".into());
     }
-    Ok(Cfg { disk, username: user, fullname, password, hostname, timezone: tz, keyboard: kb, variant: var, autologin: v["autologin"].as_bool().unwrap_or(true), extra_cmdline: extra, uefi })
+    Ok(Cfg { disk, username: user, fullname, password, hostname, timezone: tz, keyboard: kb, variant: var, autologin: v["autologin"].as_bool().unwrap_or(true), extra_cmdline: extra, uefi, desktop })
 }
 
 // ------------------------------------------------------------------------------------ steps
@@ -352,7 +420,7 @@ fn find_source(m: &mut Mounts) -> Option<String> {
     None
 }
 
-fn copy_system(src: &str, dst: &str, from_live_root: bool) -> R<()> {
+fn copy_system(src: &str, dst: &str, from_live_root: bool, span: f64) -> R<()> {
     say(15.0, "Copying the system");
     let excludes: Vec<String> = if from_live_root {
         ["/proc/*", "/sys/*", "/dev/*", "/run/*", "/tmp/*", "/mnt/*", "/media/*", "/home/*", "/lost+found", "/usr/lib/live"].iter().map(|e| format!("--exclude={e}")).collect()
@@ -383,7 +451,7 @@ fn copy_system(src: &str, dst: &str, from_live_root: bool) -> R<()> {
                 if let Some(pct) = line.split_whitespace().find(|w| w.ends_with('%')).and_then(|w| w.trim_end_matches('%').parse::<i32>().ok()) {
                     if pct != last {
                         last = pct;
-                        say(15.0 + pct as f64 * 0.65, &format!("Copying the system ({pct}%)"));
+                        say(15.0 + pct as f64 * span, &format!("Copying the system ({pct}%)"));
                     }
                 } else if !line.is_empty() {
                     tail.push(line);
@@ -455,6 +523,201 @@ fn bind_system(m: &mut Mounts, uefi: bool) -> R<()> {
     Ok(())
 }
 
+/// Download and install a desktop that is not on the image (Xfce, KDE Plasma) from the Debian mirrors, into the new system.
+fn install_desktop(d: &Desk) -> R<()> {
+    say(46.0, &format!("Downloading {} (about {} MB)", d.title, d.dl_mb));
+    // name resolution inside the new system: the live system's resolver settings (the image's resolv.conf points into
+    // /run, which is empty there); the file is put back as it was when the packages are in
+    let target_resolv = format!("{TARGET}/etc/resolv.conf");
+    let orig_link = fs::read_link(&target_resolv).ok();
+    let orig_text = if orig_link.is_none() { fs::read_to_string(&target_resolv).ok() } else { None };
+    let live = fs::read_to_string("/etc/resolv.conf").unwrap_or_default();
+    let live = if live.contains("nameserver") { live } else { "nameserver 9.9.9.9\nnameserver 1.1.1.1\n".to_string() };
+    let _ = fs::remove_file(&target_resolv);
+    let _ = fs::write(&target_resolv, live);
+    // the services of the desktop's packages must not be started inside the installer
+    let _ = write("/usr/sbin/policy-rc.d", "#!/bin/sh\nexit 101\n", 0o755);
+    let res = install_desktop_packages(d);
+    remove("/usr/sbin/policy-rc.d");
+    let _ = fs::remove_file(&target_resolv);
+    match (orig_link, orig_text) {
+        (Some(l), _) => {
+            let _ = std::os::unix::fs::symlink(l, &target_resolv);
+        }
+        (None, Some(t)) => {
+            let _ = fs::write(&target_resolv, t);
+        }
+        _ => {}
+    }
+    res
+}
+
+fn install_desktop_packages(d: &Desk) -> R<()> {
+    use std::io::{BufRead, BufReader};
+    let env = [("DEBIAN_FRONTEND", "noninteractive"), ("LC_ALL", "C")];
+    // a Debian source in the new system (the image has one; written only if it is missing)
+    let mut has_debian = false;
+    let mut files = vec![format!("{TARGET}/etc/apt/sources.list")];
+    if let Ok(rd) = fs::read_dir(format!("{TARGET}/etc/apt/sources.list.d")) {
+        files.extend(rd.filter_map(|e| e.ok()).map(|e| e.path().to_string_lossy().into_owned()));
+    }
+    for f in files {
+        if fs::read_to_string(&f).map(|t| t.lines().any(|l| !l.trim_start().starts_with('#') && l.contains("debian.org/debian"))).unwrap_or(false) {
+            has_debian = true;
+        }
+    }
+    if !has_debian {
+        log("no Debian source in the new system: writing one");
+        write(
+            "/etc/apt/sources.list.d/debian.sources",
+            "Types: deb\nURIs: http://deb.debian.org/debian\nSuites: trixie trixie-updates\nComponents: main contrib non-free-firmware\nSigned-By: /usr/share/keyrings/debian-archive-keyring.gpg\n\nTypes: deb\nURIs: http://deb.debian.org/debian-security\nSuites: trixie-security\nComponents: main contrib non-free-firmware\nSigned-By: /usr/share/keyrings/debian-archive-keyring.gpg\n",
+            0o644,
+        )?;
+    }
+    let mut updated = false;
+    for _ in 0..2 {
+        let o = run_in(&["chroot", TARGET, "apt-get", "-o", "Acquire::Retries=3", "-o", "Acquire::http::Timeout=30", "update"], None, &env)?;
+        if o.ok {
+            updated = true;
+            break;
+        }
+    }
+    if !updated {
+        return Err(format!("The package lists of {} could not be downloaded. Check the internet connection and try again.", d.title));
+    }
+    say(48.0, &format!("Downloading {} (0%)", d.title));
+    let mut argv: Vec<String> = ["chroot", TARGET, "apt-get", "-y", "--no-install-recommends", "-o", "APT::Status-Fd=1", "-o", "Acquire::Retries=3", "-o", "Acquire::http::Timeout=30", "-o", "Dpkg::Options::=--force-confold", "-o", "Dpkg::Options::=--force-confdef", "install"]
+        .iter()
+        .map(|x| x.to_string())
+        .collect();
+    argv.extend(d.packages.iter().cloned());
+    log(&format!("$ {}", argv.join(" ")));
+    let errlog = "/tmp/avyx-apt.err";
+    let errf = OpenOptions::new().create(true).write(true).truncate(true).open(errlog).map_err(|e| e.to_string())?;
+    let mut c = Command::new(&argv[0]);
+    c.args(&argv[1..]).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::from(errf));
+    for (k, v) in env {
+        c.env(k, v);
+    }
+    let mut child = c.spawn().map_err(|_| "required program is missing: chroot".to_string())?;
+    let (mut last_dl, mut last_pm) = (-1i32, -1i32);
+    if let Some(so) = child.stdout.take() {
+        for line in BufReader::new(so).lines().map_while(|l| l.ok()) {
+            let mut f = line.splitn(4, ':');
+            let kind = f.next().unwrap_or("");
+            let _name = f.next();
+            let pct = f.next().and_then(|x| x.trim().parse::<f64>().ok());
+            if let Some(pct) = pct {
+                let p = pct as i32;
+                if kind == "dlstatus" && p != last_dl {
+                    last_dl = p;
+                    say(48.0 + pct * 0.12, &format!("Downloading {} ({p}%)", d.title));
+                } else if kind == "pmstatus" && p != last_pm {
+                    last_pm = p;
+                    say(60.0 + pct * 0.20, &format!("Installing {} ({p}%)", d.title));
+                }
+            } else {
+                log(&line);
+            }
+        }
+    }
+    let ok = child.wait().map(|s| s.success()).unwrap_or(false);
+    if !ok {
+        let err = fs::read_to_string(errlog).unwrap_or_default();
+        log(&err);
+        let last = err.lines().rev().find(|l| l.starts_with("E:")).unwrap_or("").to_string();
+        return Err(format!("Installing {} failed. {}", d.title, last));
+    }
+    chroot_soft(&["apt-get", "clean"]);
+    say(80.0, &format!("{} is installed", d.title));
+    Ok(())
+}
+
+/// Which desktop starts, and how the user gets in (automatic sign-in or the sign-in screen).
+fn configure_desktop(cfg: &Cfg) -> R<()> {
+    let (user, d) = (&cfg.username, &cfg.desktop);
+    let ddir = "/etc/systemd/system/getty@tty1.service.d";
+    let key = |text: &str, k: &str| text.lines().find_map(|l| l.strip_prefix(k)).map(|v| v.trim().to_string());
+    // GNOME (its sign-in screen stays on the system whatever is chosen; it is switched off when another desktop is chosen)
+    let live_acc = fs::read_to_string(format!("{TARGET}/var/lib/AccountsService/users/avyx")).unwrap_or_default();
+    let gnome_session = key(&live_acc, "Session=").unwrap_or_else(|| "gnome".to_string());
+    remove("/var/lib/AccountsService/users/avyx");
+    remove("/etc/xdg/autostart/avyx-live-welcome.desktop");
+    write(
+        "/etc/gdm3/daemon.conf",
+        &format!(
+            "[daemon]\nAutomaticLoginEnable={}\nAutomaticLogin={}\nWaylandEnable=true\n\n[security]\n\n[xdmcp]\n\n[chooser]\n\n[debug]\n",
+            cfg.autologin && d.id == "gnome",
+            user
+        ),
+        0o644,
+    )?;
+    write(&format!("/var/lib/AccountsService/users/{user}"), &format!("[User]\nSession={gnome_session}\nSystemAccount=false\n"), 0o600)?;
+    let dm_unit = |dm: &str| -> Option<String> {
+        ["/usr/lib/systemd/system", "/lib/systemd/system"].iter().map(|b| format!("{b}/{dm}.service")).find(|p| Path::new(&format!("{TARGET}{p}")).exists())
+    };
+    match d.id.as_str() {
+        "avyx" => {
+            // AVYX's own desktop starts from the first console (profile.d script); no display manager
+            if cfg.autologin {
+                write(&format!("{ddir}/autologin.conf"), &format!("[Service]\nExecStart=\nExecStart=-/sbin/agetty -o '-f -p -- \\\\u' --noclear --autologin {user} %I $TERM\nType=idle\n"), 0o644)?;
+            } else {
+                write(&format!("{ddir}/autologin.conf"), "", 0o644)?;
+            }
+            chroot_soft(&["systemctl", "disable", "gdm3.service"]);
+            remove("/etc/systemd/system/display-manager.service");
+            chroot_soft(&["systemctl", "set-default", "multi-user.target"]);
+        }
+        id => {
+            write(&format!("{ddir}/autologin.conf"), "", 0o644)?;
+            chroot_soft(&["systemctl", "set-default", "graphical.target"]);
+            if d.dm != "gdm3" {
+                chroot_soft(&["systemctl", "disable", "gdm3.service"]);
+                chroot_soft(&["systemctl", "enable", &format!("{}.service", d.dm)]);
+                let want = format!("{}.service", d.dm);
+                let link = format!("{TARGET}/etc/systemd/system/display-manager.service");
+                let ok = fs::read_link(&link).map(|l| l.to_string_lossy().ends_with(&want)).unwrap_or(false);
+                if !ok {
+                    if let Some(unit) = dm_unit(&d.dm) {
+                        remove("/etc/systemd/system/display-manager.service");
+                        let _ = std::os::unix::fs::symlink(unit, &link);
+                    }
+                }
+                let bin = ["/usr/sbin", "/usr/bin"].iter().map(|b| format!("{b}/{}", d.dm)).find(|p| Path::new(&format!("{TARGET}{p}")).exists());
+                if let Some(b) = bin {
+                    write("/etc/X11/default-display-manager", &format!("{b}\n"), 0o644)?;
+                }
+            }
+            match id {
+                "kde" => {
+                    let sess = ["/usr/share/wayland-sessions/plasma.desktop", "/usr/share/xsessions/plasma.desktop", "/usr/share/xsessions/plasmax11.desktop"]
+                        .iter()
+                        .find(|p| Path::new(&format!("{TARGET}{p}")).exists())
+                        .map(|p| p.rsplit('/').next().unwrap_or("plasma.desktop").to_string());
+                    let mut conf = String::new();
+                    if cfg.autologin {
+                        conf.push_str(&format!("[Autologin]\nUser={user}\n"));
+                        if let Some(s) = sess {
+                            conf.push_str(&format!("Session={s}\n"));
+                        }
+                    }
+                    write("/etc/sddm.conf.d/avyx.conf", &conf, 0o644)?;
+                }
+                "xfce" => {
+                    let mut conf = String::from("[Seat:*]\nuser-session=xfce\n");
+                    if cfg.autologin {
+                        conf.push_str(&format!("autologin-user={user}\nautologin-user-timeout=0\nautologin-session=xfce\n"));
+                    }
+                    write("/etc/lightdm/lightdm.conf.d/50-avyx.conf", &conf, 0o644)?;
+                }
+                _ => {}
+            }
+        }
+    }
+    write("/etc/avyx/desktop", &format!("{}\n", d.id), 0o644)?;
+    Ok(())
+}
+
 fn configure(cfg: &Cfg, esp: &Option<String>, root: &str) -> R<()> {
     say(82.0, "Setting up your account");
     let (user, host) = (&cfg.username, &cfg.hostname);
@@ -494,13 +757,8 @@ fn configure(cfg: &Cfg, esp: &Option<String>, root: &str) -> R<()> {
     remove("/etc/sudoers.d/90-avyx-live");
     remove("/etc/sudoers.d/live");
 
-    // login: automatic (then the lock screen asks for the password) or the normal text login that starts the desktop
-    let ddir = "/etc/systemd/system/getty@tty1.service.d";
-    if cfg.autologin {
-        write(&format!("{ddir}/autologin.conf"), &format!("[Service]\nExecStart=\nExecStart=-/sbin/agetty -o '-f -p -- \\\\u' --noclear --autologin {user} %I $TERM\nType=idle\n"), 0o644)?;
-    } else {
-        write(&format!("{ddir}/autologin.conf"), "", 0o644)?;
-    }
+    // which desktop starts and how the user gets in (automatic sign-in or the sign-in screen)
+    configure_desktop(cfg)?;
     remove("/etc/avyx/live.conf");
     write("/etc/avyx/installed", &format!("installed {}\n", chrono_like_now()), 0o644)?;
     write("/etc/machine-id", "", 0o644)?;
@@ -553,6 +811,16 @@ fn install(cfg_json: &Value) -> R<()> {
     }
     say(1.0, "Checking");
     let cfg = parse_cfg(cfg_json)?;
+    if cfg.desktop.downloaded() {
+        // before anything on the disk is touched
+        say(2.0, &format!("Checking the internet connection ({} is downloaded during the installation)", cfg.desktop.title));
+        if !internet_ok() {
+            return Err(format!(
+                "{} is downloaded during the installation, but the internet cannot be reached. Connect to a network and try again, or choose GNOME or the AVYX desktop (they are on this USB stick and need no internet). Nothing was changed on your disk.",
+                cfg.desktop.title
+            ));
+        }
+    }
     let mut mounts = Mounts::default();
     let res = (|| -> R<()> {
         fs::create_dir_all(RUN).map_err(|e| e.to_string())?;
@@ -566,7 +834,7 @@ fn install(cfg_json: &Value) -> R<()> {
                 ("/".to_string(), true)
             }
         };
-        copy_system(&src, TARGET, from_live)?;
+        copy_system(&src, TARGET, from_live, if cfg.desktop.downloaded() { 0.30 } else { 0.65 })?;
         for d in ["proc", "sys", "dev", "run", "tmp", "mnt", "media", "home"] {
             let _ = fs::create_dir_all(format!("{TARGET}/{d}"));
         }
@@ -575,6 +843,9 @@ fn install(cfg_json: &Value) -> R<()> {
             let _ = fs::set_permissions(format!("{TARGET}/tmp"), fs::Permissions::from_mode(0o1777));
         }
         bind_system(&mut mounts, cfg.uefi)?;
+        if cfg.desktop.downloaded() {
+            install_desktop(&cfg.desktop)?;
+        }
         configure(&cfg, &esp, &root)?;
         install_bootloader(&cfg, &esp, &mut mounts)?;
         say(97.0, "Finishing");
@@ -624,6 +895,10 @@ fn main() {
                 std::process::exit(1);
             }
         }
+    } else if has("--check-net") {
+        let ok = internet_ok();
+        println!("{}", if ok { "online" } else { "offline" });
+        std::process::exit(if ok { 0 } else { 1 });
     } else if has("--simulate") {
         simulate();
         println!("@@DONE");
@@ -646,7 +921,7 @@ fn main() {
             }
         }
     } else {
-        eprintln!("usage: avyx-install --list-disks | --pick-disk | --simulate | --run  (config JSON on stdin)");
+        eprintln!("usage: avyx-install --list-disks | --pick-disk | --check-net | --simulate | --run  (config JSON on stdin)");
         std::process::exit(2);
     }
 }
