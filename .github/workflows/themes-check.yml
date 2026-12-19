@@ -1,0 +1,18 @@
+name: themes-check
+# Builds the MacTahoe desktop themes exactly as the ISO build does (Debian 13 container) and lists what came out.
+on:
+  workflow_dispatch:
+  push:
+    branches: [glass-lab]
+    paths:
+      - "tools/fetch-mactahoe-themes.sh"
+      - ".github/workflows/themes-check.yml"
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the themes
+        run: |
+          for n in 1 2 3 4; do docker pull debian:trixie && break; sleep 15; done
+          docker run --rm -v "$PWD":/work -w /work debian:trixie bash -c 'apt-get update -qq && apt-get install -y -qq --no-install-recommends ca-certificates git >/dev/null && mkdir -p /tmp/o/usr/share/avyx/wallpapers && bash tools/fetch-mactahoe-themes.sh /tmp/o /tmp/o/doc && echo ---- && (cd /tmp/o && find . -maxdepth 4 -type d | sort | head -80) && du -sh /tmp/o/usr/share/* /tmp/o/etc/skel/.config/gtk-4.0'
