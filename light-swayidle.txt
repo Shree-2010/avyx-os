@@ -1,0 +1,1 @@
+20001 swayidle -w timeout 6 avyx-ctl lock before-sleep avyx-ctl lock

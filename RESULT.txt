@@ -1,0 +1,16 @@
+== session default
+PASS  [default] the window behind is visible through the panel (baseline)  (detail 4.04)
+PASS  [default] blur mode removes detail (platform check, stock look)  (blur 1.24 vs none 4.04)
+stock liquid: interior detail 5.48 vs baseline 4.04
+== session avyx0 (info only): blur passes 0 -> rim change 0.1 (expected ~0: the material is skipped; not used)
+== session avyx1
+PASS  [avyx1] the window behind is visible through the panel (baseline)  (detail 4.04)
+PASS  [avyx1] no blur: the interior keeps its detail  (liquid 4.04 vs none 4.04)
+PASS  [avyx1] no blur: the backdrop seen through the interior is pixel-identical to the baseline  (mean pixel change 0.00 (a blur of 2 px gives about 9))
+PASS  [avyx1] refraction: the rim bends the backdrop, the area just inside it is untouched  (rim change 12.6 (pixels), just inside the rim 0.00, interior 0.00)
+PASS  [avyx1] live: moving the window behind the glass changes what is seen  (change 89.8)
+PASS  [avyx1] live: moving it back restores the view  (after return 0.0)
+PASS  [avyx1] opaque content on the glass stays crisp (same as without the effect)  (pill change 0.0)
+[avyx0] dock-shaped panel: rim change 1.8, interior change 0.0
+[avyx1] dock-shaped panel: rim change 2.8, interior change 0.0
+OVERALL: PASS

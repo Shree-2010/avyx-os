@@ -1,0 +1,3 @@
+warn: main.c:437: 'C' is not a UTF-8 locale, falling back to 'C.UTF-8'
+warn: wayland.c:1734: compositor does not implement the XDG toplevel icon protocol
+warn: terminal.c:2015: slave exited with signal 1 (Hangup)
