@@ -1,0 +1,11 @@
+python in image: chroot/usr/bin/python3 chroot/usr/bin/python3.13 
+Package: libpython3-stdlib
+Package: libpython3.13-minimal
+Package: libpython3.13-stdlib
+Package: python3
+Package: python3-dbus
+Package: python3-gbinder
+Package: python3-gi
+Package: python3-minimal
+Package: python3.13
+Package: python3.13-minimal

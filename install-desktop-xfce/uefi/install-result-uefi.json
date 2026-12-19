@@ -1,0 +1,15 @@
+{
+  "accel": "kvm",
+  "desktop": "xfce",
+  "install_marks": {
+    "install_disk": "AVYX_MARK install_disk /dev/vda",
+    "install_failed": "AVYX_MARK install_failed rc=1",
+    "install_start": "AVYX_MARK install_start user=xfceuser desktop=xfce firmware=uefi"
+  },
+  "install_ok": false,
+  "installed_system_reached_desktop": false,
+  "mode": "uefi",
+  "reason": "guest powered off",
+  "user": "xfceuser",
+  "wall_seconds": 24.6
+}

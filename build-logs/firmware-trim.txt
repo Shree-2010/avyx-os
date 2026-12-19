@@ -1,0 +1,41 @@
+firmware folder before: 358 MB
+removed /usr/lib/firmware/ath11k
+removed /usr/lib/firmware/ath12k
+firmware folder after: 287 MB
+what is left:
+77	/usr/lib/firmware/intel
+22	/usr/lib/firmware/intel-ucode
+19	/usr/lib/firmware/ath10k
+15	/usr/lib/firmware/rtw89
+13	/usr/lib/firmware/i915
+12	/usr/lib/firmware/brcm
+7	/usr/lib/firmware/cypress
+4	/usr/lib/firmware/xe
+4	/usr/lib/firmware/qca
+3	/usr/lib/firmware/ti
+3	/usr/lib/firmware/iwlwifi-9260-th-b0-jf-b0-38.ucode
+3	/usr/lib/firmware/iwlwifi-9000-pu-b0-jf-b0-38.ucode
+3	/usr/lib/firmware/iwlwifi-8265-36.ucode
+3	/usr/lib/firmware/iwlwifi-8000C-36.ucode
+3	/usr/lib/firmware/cxgb4
+2	/usr/lib/firmware/rtlwifi
+2	/usr/lib/firmware/rtl_bt
+2	/usr/lib/firmware/nxp
+2	/usr/lib/firmware/iwlwifi-ty-a0-gf-a0-89.ucode
+2	/usr/lib/firmware/iwlwifi-ty-a0-gf-a0-72.ucode
+2	/usr/lib/firmware/iwlwifi-ty-a0-gf-a0-59.ucode
+2	/usr/lib/firmware/iwlwifi-so-a0-jf-b0-77.ucode
+2	/usr/lib/firmware/iwlwifi-so-a0-jf-b0-72.ucode
+2	/usr/lib/firmware/iwlwifi-so-a0-hr-b0-89.ucode
+2	/usr/lib/firmware/iwlwifi-so-a0-hr-b0-72.ucode
+firmware packages left:
+firmware-atheros 20250410-2
+firmware-brcm80211 20250410-2
+firmware-intel-graphics 20250410-2
+firmware-intel-misc 20250410-2
+firmware-intel-sound 20250410-2
+firmware-iwlwifi 20250410-2
+firmware-linux-free 20241210-2
+firmware-misc-nonfree 20250410-2
+firmware-realtek 20250410-2
+firmware-sof-signed 2025.01-1

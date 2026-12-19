@@ -1,0 +1,6 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+[   16.579970] (sd-umount)[2105]: Failed to unmount /run/shutdown/mounts/715aeac99abba82a: Device or resource busy
+[   16.587645] systemd-shutdown[1]: Could not detach loopback /dev/loop0: Device or resource busy
+[   16.589991] systemd-shutdown[1]: Unable to finalize remaining file systems, loop devices, ignoring.
+[   16.653908] reboot: Power down

@@ -1,0 +1,492 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+AVYX_MARK userspace uptime=29.05
+AVYX_MARK rootfs overlay overlay
+AVYX_MARK cmdline BOOT_IMAGE=/live/vmlinuz-6.12.122+deb13-amd64 boot=live components quiet splash noeject username=avyx hostname=avyx locales=en_US.UTF-8 timezone=Asia/Kolkata keyboard-layouts=us plymouth.ignore-serial-consoles console=ttyS0,115200 console=tty0 slab_nomerge init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off lockdown=integrity findiso=
+AVYX_MARK kernel 6.12.122+deb13-amd64
+AVYX_MARK desktop_choice gnome installed=false
+AVYX_MARK desktop_session de=gnome dm=gdm3 dm_active=active process=gnome-shell found=true user=avyx uptime=29.09
+AVYX_MARK shell_ready uptime=29.09 de=gnome session=Display=1 State=active
+AVYX_MARK gfx_profile 
+AVYX_MARK glass_compositor present=true version=[labwc 0.20.2 (-xwayland -nls +rsvg +libsfdo) wlroots-0.20.3] missing_libs=0
+AVYX_MARK diag_begin glass_compositor
+AVYX_DIAG 	linux-vdso.so.1 (0x0000777a574a0000)
+AVYX_DIAG 	libffi.so.8 => /lib/x86_64-linux-gnu/libffi.so.8 (0x0000777a570e3000)
+AVYX_DIAG 	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000777a56ff3000)
+AVYX_DIAG 	libEGL.so.1 => /lib/x86_64-linux-gnu/libEGL.so.1 (0x0000777a56fdd000)
+AVYX_DIAG 	libgbm.so.1 => /lib/x86_64-linux-gnu/libgbm.so.1 (0x0000777a56fd7000)
+AVYX_DIAG 	libGLESv2.so.2 => /lib/x86_64-linux-gnu/libGLESv2.so.2 (0x0000777a56fc3000)
+AVYX_DIAG 	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x0000777a56f7e000)
+AVYX_DIAG 	libseat.so.1 => /lib/x86_64-linux-gnu/libseat.so.1 (0x0000777a56f6c000)
+AVYX_DIAG 	libdisplay-info.so.2 => /lib/x86_64-linux-gnu/libdisplay-info.so.2 (0x0000777a56f35000)
+AVYX_DIAG 	libliftoff.so.0 => /lib/x86_64-linux-gnu/libliftoff.so.0 (0x0000777a56f2b000)
+AVYX_DIAG 	libinput.so.10 => /lib/x86_64-linux-gnu/libinput.so.10 (0x0000777a56ec9000)
+AVYX_DIAG 	libxml2.so.2 => /lib/x86_64-linux-gnu/libxml2.so.2 (0x0000777a56d0f000)
+AVYX_DIAG 	libglib-2.0.so.0 => /lib/x86_64-linux-gnu/libglib-2.0.so.0 (0x0000777a56bb6000)
+AVYX_DIAG 	libgio-2.0.so.0 => /lib/x86_64-linux-gnu/libgio-2.0.so.0 (0x0000777a569be000)
+AVYX_DIAG 	libgobject-2.0.so.0 => /lib/x86_64-linux-gnu/libgobject-2.0.so.0 (0x0000777a5695b000)
+AVYX_DIAG 	libcairo.so.2 => /lib/x86_64-linux-gnu/libcairo.so.2 (0x0000777a5680d000)
+AVYX_DIAG 	libpangocairo-1.0.so.0 => /lib/x86_64-linux-gnu/libpangocairo-1.0.so.0 (0x0000777a567fc000)
+AVYX_DIAG 	libpango-1.0.so.0 => /lib/x86_64-linux-gnu/libpango-1.0.so.0 (0x0000777a56789000)
+AVYX_DIAG 	libpng16.so.16 => /lib/x86_64-linux-gnu/libpng16.so.16 (0x0000777a56750000)
+AVYX_DIAG 	librsvg-2.so.2 => /lib/x86_64-linux-gnu/librsvg-2.so.2 (0x0000777a56162000)
+AVYX_DIAG 	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000777a55f6e000)
+AVYX_DIAG 	/lib64/ld-linux-x86-64.so.2 (0x0000777a574a2000)
+AVYX_DIAG 	libGLdispatch.so.0 => /lib/x86_64-linux-gnu/libGLdispatch.so.0 (0x0000777a55eb5000)
+AVYX_DIAG 	libdrm.so.2 => /lib/x86_64-linux-gnu/libdrm.so.2 (0x0000777a55e9c000)
+AVYX_DIAG 	libexpat.so.1 => /lib/x86_64-linux-gnu/libexpat.so.1 (0x0000777a55e6e000)
+AVYX_DIAG 	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x0000777a55e62000)
+AVYX_DIAG 	libsystemd.so.0 => /lib/x86_64-linux-gnu/libsystemd.so.0 (0x0000777a55d4c000)
+AVYX_DIAG 	libmtdev.so.1 => /lib/x86_64-linux-gnu/libmtdev.so.1 (0x0000777a55d45000)
+AVYX_DIAG 	libevdev.so.2 => /lib/x86_64-linux-gnu/libevdev.so.2 (0x0000777a55d25000)
+AVYX_DIAG 	libwacom.so.9 => /lib/x86_64-linux-gnu/libwacom.so.9 (0x0000777a55d15000)
+AVYX_DIAG 	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x0000777a55cf5000)
+AVYX_DIAG 	liblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x0000777a55cc4000)
+AVYX_DIAG 	libatomic.so.1 => /lib/x86_64-linux-gnu/libatomic.so.1 (0x0000777a55cba000)
+AVYX_DIAG 	libpcre2-8.so.0 => /lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x0000777a55c09000)
+AVYX_DIAG 	libgmodule-2.0.so.0 => /lib/x86_64-linux-gnu/libgmodule-2.0.so.0 (0x0000777a55c02000)
+AVYX_DIAG 	libmount.so.1 => /lib/x86_64-linux-gnu/libmount.so.1 (0x0000777a55b86000)
+AVYX_DIAG 	libselinux.so.1 => /lib/x86_64-linux-gnu/libselinux.so.1 (0x0000777a55b52000)
+AVYX_DIAG 	libfontconfig.so.1 => /lib/x86_64-linux-gnu/libfontconfig.so.1 (0x0000777a55b04000)
+AVYX_DIAG 	libfreetype.so.6 => /lib/x86_64-linux-gnu/libfreetype.so.6 (0x0000777a55a32000)
+AVYX_DIAG 	libX11.so.6 => /lib/x86_64-linux-gnu/libX11.so.6 (0x0000777a558ea000)
+AVYX_DIAG /usr/share/avyx/labwc:
+AVYX_DIAG total 8
+AVYX_DIAG drwxr-xr-x 2 root root   86 Dec 19 07:13 .
+AVYX_DIAG drwxr-xr-x 6 root root   75 Dec 19 07:13 ..
+AVYX_DIAG -rwxr-xr-x 1 root root  292 Dec 19 07:13 autostart
+AVYX_DIAG -rw-r--r-- 1 root root 3401 Dec 19 07:13 avyx-liquid.frag
+AVYX_DIAG -rw-r--r-- 1 root root  424 Dec 19 07:13 menu.xml
+AVYX_DIAG -rw-r--r-- 1 root root 3445 Dec 19 07:13 rc.xml
+AVYX_DIAG 
+AVYX_DIAG /usr/share/doc/avyx-compositor:
+AVYX_DIAG total 27
+AVYX_DIAG drwxr-xr-x    2 root root   151 Dec 19 07:20 .
+AVYX_DIAG drwxr-xr-x 1211 root root 26123 Dec 19 07:22 ..
+AVYX_DIAG -rw-r--r--    1 root root 18092 Dec 19 07:20 LICENSE.labwc
+AVYX_DIAG -rw-r--r--    1 root root  1301 Dec 19 07:20 LICENSE.libsfdo
+AVYX_DIAG -rw-r--r--    1 root root  1096 Dec 19 07:20 LICENSE.scenefx
+AVYX_DIAG -rw-r--r--    1 root root  1140 Dec 19 07:20 LICENSE.wlroots
+AVYX_DIAG -rw-r--r--    1 root root   660 Dec 19 07:20 runtime-packages.txt
+AVYX_DIAG -rw-r--r--    1 root root  2936 Dec 19 07:20 SOURCE.txt
+AVYX_MARK diag_end glass_compositor
+AVYX_MARK compositor_in_use 
+AVYX_MARK desktop_idle mem_used_mb=917 mem_total_mb=3915 uptime=54.24
+AVYX_MARK diag_begin processes
+AVYX_DIAG 1 1000 avyx seat0 1206 user    tty2 no -
+AVYX_DIAG 2 1000 avyx -     1224 manager -    no -
+AVYX_DIAG 
+AVYX_DIAG     PID USER       RSS COMMAND
+AVYX_DIAG    1403 avyx     332668 gnome-shell
+AVYX_DIAG    1529 avyx     204536 avyx-installer
+AVYX_DIAG    1825 avyx     43188 gnome-control-c
+AVYX_DIAG    1807 avyx     42200 xdg-desktop-por
+AVYX_DIAG    1775 avyx     37640 localsearch-3
+AVYX_DIAG    1492 avyx     29200 gjs
+AVYX_DIAG    1659 avyx     28996 gjs
+AVYX_DIAG    1694 avyx     25760 goa-daemon
+AVYX_DIAG    1835 avyx     22412 xdg-desktop-por
+AVYX_DIAG    1527 avyx     22168 gsd-media-keys
+AVYX_DIAG    1532 avyx     20400 gsd-power
+AVYX_DIAG    1099 root     19832 NetworkManager
+AVYX_DIAG    1787 avyx     19808 xdg-desktop-por
+AVYX_DIAG    1564 avyx     19704 gsd-wacom
+AVYX_MARK diag_end processes
+AVYX_MARK diag_begin labwc_log
+AVYX_DIAG ls: cannot access '/run/user/1000/doc': Permission denied
+AVYX_DIAG total 8
+AVYX_DIAG drwx------ 13 avyx avyx 500 Dec 19 07:38 .
+AVYX_DIAG drwxr-xr-x  3 root root  60 Dec 19 07:38 ..
+AVYX_DIAG srw-rw-rw-  1 avyx avyx   0 Dec 19 07:38 bus
+AVYX_DIAG drwx------  3 avyx avyx  60 Dec 19 07:38 dbus-1
+AVYX_DIAG drwx------  2 avyx avyx  60 Dec 19 07:38 dconf
+AVYX_DIAG d?????????  ? ?    ?      ?            ? doc
+AVYX_DIAG srw-rw-rw-  1 avyx avyx   0 Dec 19 07:38 foot.sock
+AVYX_DIAG drwx------  2 avyx avyx  60 Dec 19 07:38 gcr
+AVYX_DIAG prw-rw-r--  1 avyx avyx   0 Dec 19 07:38 gnome-session-leader-fifo
+AVYX_DIAG drwx------  3 avyx avyx  60 Dec 19 07:38 gnome-shell
+AVYX_DIAG -rw-rw-r--  1 avyx avyx   0 Dec 19 07:38 gnome-shell-disable-extensions
+AVYX_DIAG drwx------  2 avyx avyx 160 Dec 19 07:38 gnupg
+AVYX_DIAG drwx------  2 avyx avyx  40 Dec 19 07:38 gvfs
+AVYX_DIAG drwx------  2 avyx avyx  40 Dec 19 07:38 gvfsd
+AVYX_DIAG -rw-------  1 avyx avyx 310 Dec 19 07:38 ICEauthority
+AVYX_DIAG drwx------  2 avyx avyx 100 Dec 19 07:38 keyring
+AVYX_DIAG -rw-------  1 avyx avyx  96 Dec 19 07:38 .mutter-Xwaylandauth.XY0G03
+AVYX_DIAG srw-rw-rw-  1 avyx avyx   0 Dec 19 07:38 pipewire-0
+AVYX_DIAG -rw-rw----  1 avyx avyx   0 Dec 19 07:38 pipewire-0.lock
+AVYX_DIAG srw-rw-rw-  1 avyx avyx   0 Dec 19 07:38 pipewire-0-manager
+AVYX_DIAG -rw-rw----  1 avyx avyx   0 Dec 19 07:38 pipewire-0-manager.lock
+AVYX_DIAG drwx------  2 avyx avyx  80 Dec 19 07:38 pulse
+AVYX_DIAG drwxr-xr-x  7 avyx avyx 180 Dec 19 07:38 systemd
+AVYX_DIAG srwxrwxr-x  1 avyx avyx   0 Dec 19 07:38 wayland-0
+AVYX_DIAG -rw-rw----  1 avyx avyx   0 Dec 19 07:38 wayland-0.lock
+AVYX_DIAG 
+AVYX_DIAG tail: cannot open '/run/user/1000/labwc.log' for reading: No such file or directory
+AVYX_MARK diag_end labwc_log
+AVYX_MARK diag_begin shell_log
+AVYX_DIAG tail: cannot open '/run/user/1000/avyx-shell.log' for reading: No such file or directory
+AVYX_MARK diag_end shell_log
+AVYX_MARK diag_begin drm
+AVYX_DIAG card0
+AVYX_DIAG card0-Virtual-1
+AVYX_DIAG version
+AVYX_DIAG /sys/bus/pci/drivers/bochs-drm
+AVYX_DIAG [    2.701701] efifb: mode is 1280x800x32, linelength=5120, pages=1
+AVYX_DIAG [    2.701702] efifb: scrolling: redraw
+AVYX_DIAG [    2.701702] efifb: Truecolor: size=8:8:8:8, shift=24:16:8:0
+AVYX_DIAG [    2.710175] fb0: EFI VGA frame buffer device
+AVYX_DIAG [    3.075815] ACPI: bus type drm_connector registered
+AVYX_DIAG [    3.137281] bochs-drm 0000:00:01.0: vgaarb: deactivate vga console
+AVYX_DIAG [    3.137429] [drm] Found bochs VGA, ID 0xb0c5.
+AVYX_DIAG [    3.137430] [drm] Framebuffer size 16384 kB @ 0x80000000, mmio @ 0x810a2000.
+AVYX_DIAG [    3.141894] [drm] Found EDID data blob.
+AVYX_DIAG [    3.142036] [drm] Initialized bochs-drm 1.0.0 for 0000:00:01.0 on minor 0
+AVYX_DIAG [    3.142313] fbcon: bochs-drmdrmfb (fb0) is primary device
+AVYX_DIAG [    3.160841] bochs-drm 0000:00:01.0: [drm] fb0: bochs-drmdrmfb frame buffer device
+AVYX_DIAG [    4.974745] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+AVYX_DIAG [    5.045879] systemd[1]: modprobe@drm.service: Deactivated successfully.
+AVYX_DIAG [    5.046038] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+AVYX_MARK diag_end drm
+AVYX_MARK diag_begin systemd
+AVYX_DIAG Startup finished in 4.421s (kernel) + 24.625s (userspace) = 29.047s 
+AVYX_DIAG graphical.target reached after 24.617s in userspace.
+AVYX_DIAG 20.876s plymouth-quit-wait.service
+AVYX_DIAG  4.464s avyx-apparmor.service
+AVYX_DIAG  1.585s live-config.service
+AVYX_DIAG  1.484s ldconfig.service
+AVYX_DIAG   597ms console-setup.service
+AVYX_DIAG   536ms dev-sr0.device
+AVYX_DIAG   410ms dev-loop0.device
+AVYX_DIAG   296ms user@1000.service
+AVYX_DIAG   259ms accounts-daemon.service
+AVYX_DIAG   251ms NetworkManager.service
+AVYX_DIAG   247ms udisks2.service
+AVYX_DIAG   229ms avyx-firewall.service
+AVYX_DIAG   142ms networking.service
+AVYX_DIAG   133ms zramswap.service
+AVYX_DIAG   131ms polkit.service
+AVYX_MARK diag_end systemd
+AVYX_MARK diag_begin journal_warnings
+AVYX_DIAG Dec 19 07:38:53 avyx gnome-shell[1403]: Overwriting existing binding of keysym 38 with keysym 38 (keycode 11).
+AVYX_DIAG Dec 19 07:38:53 avyx gnome-shell[1403]: Overwriting existing binding of keysym 37 with keysym 37 (keycode 10).
+AVYX_DIAG Dec 19 07:38:53 avyx gnome-shell[1403]: Overwriting existing binding of keysym 38 with keysym 38 (keycode 11).
+AVYX_DIAG Dec 19 07:38:53 avyx gnome-shell[1403]: Overwriting existing binding of keysym 33 with keysym 33 (keycode c).
+AVYX_DIAG Dec 19 07:38:53 avyx gnome-shell[1403]: Overwriting existing binding of keysym 36 with keysym 36 (keycode f).
+AVYX_DIAG Dec 19 07:38:53 avyx gnome-shell[1403]: Overwriting existing binding of keysym 36 with keysym 36 (keycode f).
+AVYX_DIAG Dec 19 07:38:53 avyx gnome-shell[1403]: Overwriting existing binding of keysym 34 with keysym 34 (keycode d).
+AVYX_DIAG Dec 19 07:38:53 avyx gnome-shell[1403]: Overwriting existing binding of keysym 31 with keysym 31 (keycode a).
+AVYX_DIAG Dec 19 07:38:53 avyx gnome-shell[1403]: Overwriting existing binding of keysym 37 with keysym 37 (keycode 10).
+AVYX_DIAG Dec 19 07:38:53 avyx gnome-shell[1403]: Overwriting existing binding of keysym 32 with keysym 32 (keycode b).
+AVYX_DIAG Dec 19 07:38:53 avyx gnome-shell[1403]: Overwriting existing binding of keysym 39 with keysym 39 (keycode 12).
+AVYX_DIAG Dec 19 07:38:53 avyx gnome-shell[1403]: Overwriting existing binding of keysym 31 with keysym 31 (keycode a).
+AVYX_DIAG Dec 19 07:38:53 avyx gnome-shell[1403]: Overwriting existing binding of keysym 35 with keysym 35 (keycode e).
+AVYX_DIAG Dec 19 07:38:53 avyx gnome-shell[1403]: Overwriting existing binding of keysym 35 with keysym 35 (keycode e).
+AVYX_DIAG Dec 19 07:38:53 avyx gnome-shell[1403]: Overwriting existing binding of keysym 34 with keysym 34 (keycode d).
+AVYX_DIAG Dec 19 07:38:53 avyx gsd-media-keys[1527]: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+AVYX_DIAG Dec 19 07:38:53 avyx gsd-power[1532]: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+AVYX_DIAG Dec 19 07:38:53 avyx gsd-keyboard[1523]: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+AVYX_DIAG Dec 19 07:38:53 avyx gsd-wacom[1564]: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+AVYX_DIAG Dec 19 07:38:53 avyx gsd-color[1514]: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+AVYX_DIAG Dec 19 07:38:53 avyx gsd-keyboard[1523]: g_variant_unref: assertion 'value != NULL' failed
+AVYX_DIAG Dec 19 07:38:53 avyx gsd-media-keys[1527]: Failed to grab accelerator for keybinding settings:hibernate
+AVYX_DIAG Dec 19 07:38:53 avyx gsd-media-keys[1527]: Failed to grab accelerator for keybinding settings:playback-repeat
+AVYX_DIAG Dec 19 07:38:53 avyx foot[1774]: wayland: compositor does not implement the XDG toplevel icon protocol
+AVYX_DIAG Dec 19 07:38:54 avyx gnome-shell[1403]: Failed to make thread 'KMS thread' high priority scheduled: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.RealtimeKit1" does not exist
+AVYX_DIAG Dec 19 07:38:54 avyx xdg-desktop-por[1807]: Using GtkSettings:gtk-application-prefer-dark-theme with libadwaita is unsupported. Please use AdwStyleManager:color-scheme instead.
+AVYX_DIAG Dec 19 07:38:55 avyx gnome-control-c[1825]: Using GtkSettings:gtk-application-prefer-dark-theme with libadwaita is unsupported. Please use AdwStyleManager:color-scheme instead.
+AVYX_DIAG Dec 19 07:38:55 avyx xdg-desktop-por[1787]: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+AVYX_DIAG Dec 19 07:38:55 avyx xdg-desktop-por[1787]: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+AVYX_DIAG Dec 19 07:38:55 avyx xdg-desktop-por[1787]: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+AVYX_DIAG Dec 19 07:38:55 avyx xdg-desktop-por[1835]: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+AVYX_DIAG Dec 19 07:38:55 avyx nautilus[1718]: Using GtkSettings:gtk-application-prefer-dark-theme with libadwaita is unsupported. Please use AdwStyleManager:color-scheme instead.
+AVYX_DIAG Dec 19 07:38:56 avyx gnome-shell[1403]: Invalid sequence for VSYNC frame info
+AVYX_DIAG Dec 19 07:39:09 avyx localsearch-3[1775]: Could not get file handle for '/home/avyx': Operation not supported
+AVYX_DIAG Dec 19 07:39:09 avyx localsearch-3[1775]: Could not get file handle for '/home/avyx/Downloads': Operation not supported
+AVYX_DIAG Dec 19 07:39:09 avyx localsearch-3[1775]: Could not get file handle for '/home/avyx/Desktop': Operation not supported
+AVYX_DIAG Dec 19 07:39:09 avyx localsearch-3[1775]: Could not get file handle for '/home/avyx/Documents': Operation not supported
+AVYX_DIAG Dec 19 07:39:09 avyx localsearch-3[1775]: Could not get file handle for '/home/avyx/Music': Operation not supported
+AVYX_DIAG Dec 19 07:39:09 avyx localsearch-3[1775]: Could not get file handle for '/home/avyx/Pictures': Operation not supported
+AVYX_DIAG Dec 19 07:39:09 avyx localsearch-3[1775]: Could not get file handle for '/home/avyx/Videos': Operation not supported
+AVYX_MARK diag_end journal_warnings
+AVYX_MARK diag_begin accounts
+AVYX_DIAG Matching Defaults entries for avyx on localhost:
+AVYX_DIAG     env_reset, mail_badpass, secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin, use_pty, use_pty, timestamp_timeout=5, passwd_tries=3
+AVYX_DIAG 
+AVYX_DIAG User avyx may run the following commands on localhost:
+AVYX_DIAG     (ALL : ALL) ALL
+AVYX_DIAG     (ALL : ALL) NOPASSWD: ALL
+AVYX_DIAG     (ALL) NOPASSWD: ALL
+AVYX_DIAG avyx NP 2026-12-19 0 99999 7 -1
+AVYX_DIAG # UNCONFIGURED FSTAB FOR BASE SYSTEM
+AVYX_DIAG overlay / overlay rw 0 0
+AVYX_DIAG tmpfs /tmp tmpfs nosuid,nodev 0 0
+AVYX_DIAG / overlay overlay rw,noatime,lowerdir=/run/live/rootfs/filesystem.squashfs/,upperdir=/run/live/overlay/rw,workdir=/run/live/overlay/work,redirect_dir=on,uuid=on
+AVYX_DIAG live.conf
+AVYX_MARK diag_end accounts
+AVYX_MARK diag_begin apparmor
+AVYX_DIAG ○ apparmor.service - Load AppArmor profiles
+AVYX_DIAG      Loaded: loaded (/usr/lib/systemd/system/apparmor.service; enabled; preset: enabled)
+AVYX_DIAG      Active: inactive (dead)
+AVYX_DIAG   Condition: start condition unmet at Sat 2026-12-19 07:38:46 IST; 49s ago
+AVYX_DIAG              └─ ConditionPathExists=!/run/live/overlay/work was not met
+AVYX_DIAG        Docs: man:apparmor(7)
+AVYX_DIAG              https://gitlab.com/apparmor/apparmor/wikis/home/
+AVYX_DIAG 
+AVYX_DIAG Dec 19 07:38:46 avyx systemd[1]: apparmor.service - Load AppArmor profiles skipped, unmet condition check ConditionPathExists=!/run/live/overlay/work
+AVYX_DIAG 
+AVYX_DIAG ● avyx-apparmor.service - Load the AppArmor profiles (AVYX)
+AVYX_DIAG      Loaded: loaded (/etc/systemd/system/avyx-apparmor.service; enabled; preset: enabled)
+AVYX_DIAG      Active: active (exited) since Sat 2026-12-19 07:38:53 IST; 42s ago
+AVYX_DIAG  Invocation: ab40304521044f189ed8c1386d9182a2
+AVYX_DIAG        Docs: man:apparmor_parser(8)
+AVYX_DIAG     Process: 1080 ExecStart=/usr/sbin/apparmor_parser --replace --write-cache /etc/apparmor.d (code=exited, status=0/SUCCESS)
+AVYX_DIAG    Main PID: 1080 (code=exited, status=0/SUCCESS)
+AVYX_DIAG    Mem peak: 76.8M
+AVYX_DIAG         CPU: 4.520s
+AVYX_DIAG 
+AVYX_DIAG Dec 19 07:38:48 avyx systemd[1]: Starting avyx-apparmor.service - Load the AppArmor profiles (AVYX)...
+AVYX_DIAG Dec 19 07:38:53 avyx systemd[1]: Finished avyx-apparmor.service - Load the AppArmor profiles (AVYX).
+AVYX_DIAG apparmor module is loaded.
+AVYX_DIAG 144 profiles are loaded.
+AVYX_DIAG 18 profiles are in enforce mode.
+AVYX_DIAG    /usr/bin/lxc-copy
+AVYX_DIAG    /usr/bin/lxc-start
+AVYX_DIAG    /usr/bin/papers
+AVYX_DIAG    /usr/bin/papers-previewer
+AVYX_DIAG    /usr/bin/papers-previewer//sanitized_helper
+AVYX_DIAG    /usr/bin/papers-thumbnailer
+AVYX_DIAG    /usr/bin/papers//sanitized_helper
+AVYX_DIAG    /usr/bin/papers//snap_browsers
+AVYX_DIAG    libreoffice-senddoc
+AVYX_DIAG 135
+AVYX_DIAG features
+AVYX_DIAG policy
+AVYX_DIAG profiles
+AVYX_DIAG raw_data_compression_level_max
+AVYX_DIAG raw_data_compression_level_min
+AVYX_MARK diag_end apparmor
+AVYX_MARK diag_begin login
+AVYX_DIAG ○ getty@tty1.service - Getty on tty1
+AVYX_DIAG      Loaded: loaded (/usr/lib/systemd/system/getty@.service; enabled; preset: enabled)
+AVYX_DIAG     Drop-In: /run/systemd/generator/getty@tty1.service.d
+AVYX_DIAG              └─live-config_autologin.conf
+AVYX_DIAG      Active: inactive (dead)
+AVYX_DIAG        Docs: man:agetty(8)
+AVYX_DIAG              man:systemd-getty-generator(8)
+AVYX_DIAG              https://0pointer.de/blog/projects/serial-console.html
+AVYX_DIAG SESSION  UID USER SEAT  LEADER CLASS   TTY  IDLE SINCE
+AVYX_DIAG       1 1000 avyx seat0 1206   user    tty2 no   -
+AVYX_DIAG       2 1000 avyx -     1224   manager -    no   -
+AVYX_DIAG 
+AVYX_DIAG 2 sessions listed.
+AVYX_DIAG    1076 root     ?        /usr/lib/systemd/systemd-logind
+AVYX_DIAG    1206 root     ?        gdm-session-worker [pam/gdm-autologin]
+AVYX_DIAG    1224 avyx     ?        /usr/lib/systemd/systemd --user
+AVYX_DIAG    1233 avyx     ?        (sd-pam)
+AVYX_DIAG    1258 avyx     ?        /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+AVYX_DIAG    1259 avyx     ?        /usr/bin/pipewire
+AVYX_DIAG    1260 avyx     ?        /usr/bin/pipewire -c filter-chain.conf
+AVYX_DIAG    1261 avyx     ?        /usr/bin/wireplumber
+AVYX_DIAG    1262 avyx     ?        /usr/bin/pipewire-pulse
+AVYX_DIAG    1265 avyx     ?        /usr/bin/gnome-keyring-daemon --foreground --components=pkcs11,secrets --control-directory=/run/user/1000/keyring
+AVYX_DIAG    1275 avyx     ?        /usr/bin/mpris-proxy
+AVYX_DIAG    1286 avyx     tty2     /usr/libexec/gdm-wayland-session /usr/bin/gnome-session
+AVYX_DIAG    1294 avyx     tty2     /usr/libexec/gnome-session-binary
+AVYX_DIAG    1343 avyx     ?        /usr/libexec/gcr-ssh-agent --base-dir /run/user/1000/gcr
+AVYX_DIAG    1344 avyx     ?        /usr/libexec/gnome-session-ctl --monitor
+AVYX_DIAG    1356 avyx     ?        /usr/libexec/gvfsd
+AVYX_DIAG    1367 avyx     ?        /usr/libexec/gnome-session-binary --systemd-service --session=gnome
+AVYX_DIAG    1403 avyx     ?        /usr/bin/gnome-shell
+AVYX_DIAG    1471 avyx     ?        /usr/libexec/xdg-permission-store
+AVYX_DIAG    1489 avyx     ?        /usr/libexec/dconf-service
+AVYX_DIAG    1492 avyx     ?        /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+AVYX_DIAG    1509 avyx     ?        /usr/libexec/gsd-a11y-settings
+AVYX_DIAG    1514 avyx     ?        /usr/libexec/gsd-color
+AVYX_DIAG    1515 avyx     ?        /usr/libexec/gsd-datetime
+AVYX_DIAG    1520 avyx     ?        /usr/libexec/gsd-housekeeping
+AVYX_DIAG    1523 avyx     ?        /usr/libexec/gsd-keyboard
+AVYX_DIAG    1527 avyx     ?        /usr/libexec/gsd-media-keys
+AVYX_DIAG    1529 avyx     ?        avyx-installer
+AVYX_DIAG    1532 avyx     ?        /usr/libexec/gsd-power
+AVYX_DIAG    1535 avyx     ?        /usr/libexec/gsd-disk-utility-notify
+AVYX_DIAG    1548 avyx     ?        /usr/libexec/gsd-print-notifications
+AVYX_DIAG    1549 avyx     ?        /usr/libexec/gsd-rfkill
+AVYX_DIAG    1551 avyx     ?        /usr/libexec/gsd-screensaver-proxy
+AVYX_DIAG    1552 avyx     ?        /usr/libexec/gsd-sharing
+AVYX_DIAG    1555 avyx     ?        /usr/libexec/gsd-smartcard
+AVYX_DIAG    1558 avyx     ?        /usr/libexec/gsd-sound
+AVYX_DIAG    1561 avyx     ?        /usr/libexec/gsd-usb-protection
+AVYX_DIAG    1564 avyx     ?        /usr/libexec/gsd-wacom
+AVYX_DIAG    1599 avyx     ?        /usr/libexec/gvfs-udisks2-volume-monitor
+AVYX_DIAG    1619 avyx     ?        /usr/libexec/gsd-printer
+AVYX_DIAG    1659 avyx     ?        /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.ScreenSaver
+AVYX_DIAG    1678 avyx     ?        /usr/libexec/gvfs-mtp-volume-monitor
+AVYX_DIAG    1684 avyx     ?        /usr/libexec/gvfs-gphoto2-volume-monitor
+AVYX_DIAG    1689 avyx     ?        /usr/libexec/gvfs-goa-volume-monitor
+AVYX_DIAG    1694 avyx     ?        /usr/libexec/goa-daemon
+AVYX_DIAG    1702 avyx     ?        /usr/libexec/goa-identity-service
+AVYX_DIAG    1708 avyx     ?        /usr/libexec/gvfs-afc-volume-monitor
+AVYX_DIAG    1719 avyx     ?        /usr/libexec/gvfsd-trash --spawner :1.17 /org/gtk/gvfs/exec_spaw/0
+AVYX_DIAG    1774 avyx     ?        /usr/bin/foot --server=3
+AVYX_DIAG    1775 avyx     ?        /usr/libexec/localsearch-3
+AVYX_DIAG    1787 avyx     ?        /usr/libexec/xdg-desktop-portal
+AVYX_DIAG    1795 avyx     ?        /usr/libexec/xdg-document-portal
+AVYX_DIAG    1807 avyx     ?        /usr/libexec/xdg-desktop-portal-gnome
+AVYX_DIAG    1825 avyx     ?        /usr/libexec/gnome-control-center-global-shortcuts-provider
+AVYX_DIAG    1835 avyx     ?        /usr/libexec/xdg-desktop-portal-gtk
+AVYX_DIAG    1853 root     ttyS0    /sbin/agetty -o -- \u --noreset --noclear --keep-baud 115200,57600,38400,9600 - vt220
+AVYX_DIAG    1854 root     ?        /usr/bin/avyx-ci boot-marker
+AVYX_MARK diag_end login
+AVYX_MARK security_sysctl pass=22 fail=0
+AVYX_MARK security_cmdline present=7 missing=0
+AVYX_MARK security_firewall input_drop=true forward_drop=true
+AVYX_MARK security_listeners count=0 []
+AVYX_MARK security_accounts users=1 empty_password=1 root_locked=true live=true
+AVYX_MARK security_apparmor enabled=Y profiles=144
+AVYX_MARK security_lockdown none_[integrity]_confidentiality
+AVYX_MARK security_secureboot unknown
+AVYX_MARK security_cpu_vulns unmitigated=2 [mds,spec_store_bypass]
+AVYX_MARK security_disk_encryption none
+AVYX_MARK security_sshd not_running
+AVYX_MARK security_suid count=30
+AVYX_MARK diag_begin security_audit
+AVYX_DIAG sysctl kernel.kptr_restrict                              2  ok
+AVYX_DIAG sysctl kernel.dmesg_restrict                             1  ok
+AVYX_DIAG sysctl kernel.unprivileged_bpf_disabled                  1  ok
+AVYX_DIAG sysctl net.core.bpf_jit_harden                           2  ok
+AVYX_DIAG sysctl kernel.yama.ptrace_scope                          1  ok
+AVYX_DIAG sysctl kernel.kexec_load_disabled                        1  ok
+AVYX_DIAG sysctl kernel.randomize_va_space                         2  ok
+AVYX_DIAG sysctl kernel.perf_event_paranoid                        3  ok
+AVYX_DIAG sysctl kernel.sysrq                                      0  ok
+AVYX_DIAG sysctl fs.protected_symlinks                             1  ok
+AVYX_DIAG sysctl fs.protected_hardlinks                            1  ok
+AVYX_DIAG sysctl fs.protected_fifos                                2  ok
+AVYX_DIAG sysctl fs.protected_regular                              2  ok
+AVYX_DIAG sysctl fs.suid_dumpable                                  0  ok
+AVYX_DIAG sysctl vm.mmap_min_addr                              65536  ok
+AVYX_DIAG sysctl net.ipv4.conf.all.rp_filter                       2  ok
+AVYX_DIAG sysctl net.ipv4.conf.all.accept_redirects                0  ok
+AVYX_DIAG sysctl net.ipv4.conf.all.accept_source_route             0  ok
+AVYX_DIAG sysctl net.ipv4.conf.all.send_redirects                  0  ok
+AVYX_DIAG sysctl net.ipv4.tcp_syncookies                           1  ok
+AVYX_DIAG sysctl net.ipv6.conf.all.accept_redirects                0  ok
+AVYX_DIAG sysctl dev.tty.ldisc_autoload                            0  ok
+AVYX_DIAG kernel command line hardening flags missing: none
+AVYX_DIAG firewall: input policy drop=true, forward policy drop=true
+AVYX_DIAG listening on the network (not loopback): nothing
+AVYX_DIAG accounts: users=["avyx"] empty-password=["avyx"] root-locked=true live-session=true
+AVYX_DIAG AppArmor enabled=Y, profiles loaded=144
+AVYX_DIAG kernel lockdown: none [integrity] confidentiality
+AVYX_DIAG Secure Boot: unknown
+AVYX_DIAG root file system encrypted (LUKS): false
+AVYX_DIAG setuid/setgid: /bin/chage
+AVYX_DIAG setuid/setgid: /bin/crontab
+AVYX_DIAG setuid/setgid: /bin/expiry
+AVYX_DIAG setuid/setgid: /bin/fusermount3
+AVYX_DIAG setuid/setgid: /bin/gpasswd
+AVYX_DIAG setuid/setgid: /bin/mount
+AVYX_DIAG setuid/setgid: /bin/ntfs-3g
+AVYX_DIAG setuid/setgid: /bin/passwd
+AVYX_DIAG setuid/setgid: /bin/pkexec
+AVYX_DIAG setuid/setgid: /bin/su
+AVYX_DIAG setuid/setgid: /bin/sudo
+AVYX_DIAG setuid/setgid: /bin/umount
+AVYX_DIAG setuid/setgid: /opt/brave.com/brave/chrome-sandbox
+AVYX_DIAG setuid/setgid: /sbin/unix_chkpwd
+AVYX_DIAG setuid/setgid: /usr/bin/chage
+AVYX_DIAG setuid/setgid: /usr/bin/crontab
+AVYX_DIAG setuid/setgid: /usr/bin/expiry
+AVYX_DIAG setuid/setgid: /usr/bin/fusermount3
+AVYX_DIAG setuid/setgid: /usr/bin/gpasswd
+AVYX_DIAG setuid/setgid: /usr/bin/mount
+AVYX_DIAG setuid/setgid: /usr/bin/ntfs-3g
+AVYX_DIAG setuid/setgid: /usr/bin/passwd
+AVYX_DIAG setuid/setgid: /usr/bin/pkexec
+AVYX_DIAG setuid/setgid: /usr/bin/su
+AVYX_DIAG setuid/setgid: /usr/bin/sudo
+AVYX_DIAG setuid/setgid: /usr/bin/umount
+AVYX_DIAG setuid/setgid: /usr/lib/dbus-1.0/dbus-daemon-launch-helper
+AVYX_DIAG setuid/setgid: /usr/lib/polkit-1/polkit-agent-helper-1
+AVYX_DIAG setuid/setgid: /usr/libexec/lxc/lxc-user-nic
+AVYX_DIAG setuid/setgid: /usr/sbin/unix_chkpwd
+AVYX_MARK diag_end security_audit
+AVYX_MARK icon_theme svg_files=76 index_theme=true gtk_default=gtk-icon-theme-name=MacTahoe
+AVYX_MARK icon_pack_mactahoe svg_files=55225 apps_svg=7453 index_theme=true inherits=[Inherits=AVYX-Aura,hicolor] light_dark_variants_kept=0 apple_logo_start_here_files=0 icon_cache=true build=[repository https://github.com/vinceliuice/MacTahoe-icon-theme.git commit 839848b9a8a38a92a6936e30c4abe35cc6f2546d files 11824 symlinks 16111 size_kib 71404 not kept: start-here* (the Apple logo), the -light and -dark variants]
+AVYX_MARK password_set as=avyx passwordless_sudo=true chpasswd_ok=true chpasswd_err=[] tee_ok=true stdin_exact=true hash_prefix=[$y$]
+AVYX_MARK compat_build flathub_remote: present (signed repository file from dl.flathub.org, GPG key inside) | flatpak: 1.16.6-1~deb13u4 | wine64: 10.0~repack-6 | wine32: 10.0~repack-6 | waydroid: 1.6.3+ds-3~bpo13+1 (from trixie-backports; the Android image is NOT included, it is downloaded by Waydroid on first set-up)
+AVYX_MARK compat_sizes_kib flatpak=8431 libwine:amd64=742841 libwine:i386=623166 lxc=1619 python3=83 waydroid=474 wine32:i386=804 wine64=739
+AVYX_MARK compat_wine version=[wine-10.0 (Debian 10.0~repack-6)] wine32=[ii  10.0~repack-6]
+AVYX_MARK compat_flatpak version=[Flatpak 1.16.6] flathub_file=true system_remotes=[flathub]
+AVYX_MARK compat_appimage libfuse2=true
+AVYX_MARK compat_waydroid installed=true version=[1.6.3] unit_enabled=[disabled] lxc_units=[disabled disabled] kernel_config=[CONFIG_ANDROID_BINDER_IPC=m] binder_module=[/lib/modules/6.12.122+deb13-amd64/kernel/drivers/android/binder_linux.ko.xz] binder_nodes_after_modprobe=[/dev/binder /dev/hwbinder /dev/vndbinder]
+AVYX_MARK diag_begin compat_build
+AVYX_DIAG flathub_remote: present (signed repository file from dl.flathub.org, GPG key inside)
+AVYX_DIAG flatpak: 1.16.6-1~deb13u4
+AVYX_DIAG wine64: 10.0~repack-6
+AVYX_DIAG wine32: 10.0~repack-6
+AVYX_DIAG waydroid: 1.6.3+ds-3~bpo13+1 (from trixie-backports; the Android image is NOT included, it is downloaded by Waydroid on first set-up)
+AVYX_DIAG size_kib flatpak 8431
+AVYX_DIAG size_kib libwine:amd64 742841
+AVYX_DIAG size_kib libwine:i386 623166
+AVYX_DIAG size_kib lxc 1619
+AVYX_DIAG size_kib python3 83
+AVYX_DIAG size_kib waydroid 474
+AVYX_DIAG size_kib wine32:i386 804
+AVYX_DIAG size_kib wine64 739
+AVYX_MARK diag_end compat_build
+AVYX_MARK compat_wine_run 64bit=ok seconds=8 32bit=wow64_in_one_prefix
+AVYX_MARK diag_begin compat_wine_run
+AVYX_DIAG 64-bit:
+AVYX_DIAG wine: created the configuration directory '/home/avyx/.avyx-ci-wine64'
+AVYX_DIAG 
+AVYX_DIAG Microsoft Windows 10.0.19043
+AVYX_DIAG 
+AVYX_DIAG 32-bit:
+AVYX_DIAG 
+AVYX_DIAG Microsoft Windows 10.0.19043
+AVYX_MARK diag_end compat_wine_run
+AVYX_MARK fw_status enabled=on stealth=on log=off allow= loaded=yes
+AVYX_MARK fw_loaded input_policy_drop=true forward_policy_drop=true
+AVYX_MARK fw_netns result=PASS default_tcp=blocked default_ping=ignored allow_lan_tcp=open removed_tcp=blocked stealth_off_ping=answered stealth_on_ping=ignored firewall_off_tcp=open firewall_on_again_tcp=blocked
+AVYX_MARK diag_begin fw_netns
+AVYX_DIAG result=PASS default_tcp=blocked default_ping=ignored allow_lan_tcp=open removed_tcp=blocked stealth_off_ping=answered stealth_on_ping=ignored firewall_off_tcp=open firewall_on_again_tcp=blocked
+AVYX_MARK diag_end fw_netns
+AVYX_MARK fw_after_test enabled=on stealth=on log=off allow= loaded=yes
+AVYX_MARK enc_vault result=PASS create=ok open=ok user_write=ok listed_while_open=[citest,] close=ok plaintext_in_file=none wrong_password=rejected reopen_and_read=ok
+AVYX_MARK diag_begin enc_vault
+AVYX_DIAG result=PASS create=ok open=ok user_write=ok listed_while_open=[citest,] close=ok plaintext_in_file=none wrong_password=rejected reopen_and_read=ok
+AVYX_MARK diag_end enc_vault
+AVYX_MARK enc_bitlocker cryptsetup=[cryptsetup 2.7.5 flags: UDEV BLKID KEYRING KERNEL_CAPI HW_OPAL] bitlk_support=[4]
+AVYX_MARK enc_veracrypt_build signature: valid, made with the key 5069A233D55A0EEB174A5FC3821ACD02680D16DE | veracrypt: 1.26.31-1~deb13-1 from https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_1.26.31/veracrypt-1.26.31-Debian-13-amd64.deb
+AVYX_MARK enc_veracrypt version=[VeraCrypt 1.26.31] gui_launcher=true
+AVYX_MARK enc_veracrypt_run create=ok mount_write_read=ok plaintext_in_file=none
+AVYX_MARK diag_begin enc_veracrypt_run
+AVYX_DIAG create=ok mount_write_read=ok plaintext_in_file=none
+AVYX_MARK diag_end enc_veracrypt_run
+AVYX_MARK app_settings running=true processes=1
+AVYX_MARK app_store running=true processes=1
+AVYX_MARK app_files running=true processes=1
+AVYX_MARK brave_version Brave Browser 159.1.101.67
+AVYX_MARK diag_begin brave_headless
+AVYX_DIAG --- variant sandboxed: fail in 30.0s
+AVYX_DIAG [4135:4135:1219/074100.039767:WARNING:components/dbus/xdg/portal.cc:166] Failed to register with org.freedesktop.host.portal.Registry
+AVYX_DIAG [4135:4135:1219/074100.070044:INFO:brave/components/ntp_background_images/browser/ntp_background_images_service.cc:270] Registering NTP Sponsored Images component for US with ID gccbbckogglekeggclmmekihdgdpdgoe
+AVYX_DIAG [4135:4135:1219/074102.789992:WARNING:brave/browser/brave_stats/brave_stats_updater_params.cc:114] Couldn't find the time of first run. This should only happen when running tests, but never in production code.
+AVYX_DIAG 
+AVYX_DIAG --- variant no_sandbox_diagnostic: fail in 30.0s
+AVYX_DIAG [4332:4332:1219/074129.229301:WARNING:sandbox/policy/linux/sandbox_linux.cc:406] InitializeSandbox() called with multiple threads in process gpu-process.
+AVYX_DIAG [4293:4293:1219/074129.365192:WARNING:components/dbus/xdg/portal.cc:166] Failed to register with org.freedesktop.host.portal.Registry
+AVYX_DIAG [4293:4293:1219/074129.410037:INFO:brave/components/ntp_background_images/browser/ntp_background_images_service.cc:270] Registering NTP Sponsored Images component for US with ID gccbbckogglekeggclmmekihdgdpdgoe
+AVYX_DIAG [4293:4293:1219/074132.276783:WARNING:brave/browser/brave_stats/brave_stats_updater_params.cc:114] Couldn't find the time of first run. This should only happen when running tests, but never in production code.
+AVYX_DIAG 
+AVYX_MARK diag_end brave_headless
+AVYX_MARK brave_headless FAIL
+AVYX_MARK diag_begin brave_gui
+AVYX_DIAG processes=10
+AVYX_DIAG tail: cannot open '/run/user/1000/avyx-shell.log' for reading: No such file or directory
+AVYX_MARK diag_end brave_gui
+AVYX_MARK brave_gui running=true processes=10 after=25s
+AVYX_MARK mpv_version mpv v0.40.0 Copyright © 2000-2025 mpv/MPlayer/mplayer2 projects
+AVYX_MARK python_packages count=10 [libpython3-stdlib libpython3.13-minimal libpython3.13-stdlib python3 python3-dbus python3-gbinder python3-gi python3-minimal python3.13 python3.13-minimal]
+AVYX_MARK done

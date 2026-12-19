@@ -1,0 +1,86 @@
+[   13.5s] AVYX_MARK install_start user=kdeuser desktop=kde firmware=uefi
+[   13.5s] AVYX_MARK install_disk /dev/vda
+[   15.5s] AVYX_MARK install_log @@ 1 Checking
+[   15.5s] AVYX_MARK install_log @@ 2 Checking the internet connection (KDE Plasma is downloaded during the installation)
+[   15.5s] AVYX_MARK install_log @@ERR KDE Plasma is downloaded during the installation, but the internet cannot be reached. Connect to a network and try again, or choose GNOME or the AVYX desktop (they are on this USB stick and need no internet). Nothing was changed on your disk.
+[   19.5s] AVYX_MARK install_failed rc=1
+[   19.5s] AVYX_MARK install_logfile          "name": "sr0",
+[   19.5s] AVYX_MARK install_logfile          "path": "/dev/sr0",
+[   19.5s] AVYX_MARK install_logfile          "size": 1644167168,
+[   19.5s] AVYX_MARK install_logfile          "model": "QEMU DVD-ROM",
+[   19.5s] AVYX_MARK install_logfile          "vendor": "QEMU    ",
+[   19.5s] AVYX_MARK install_logfile          "type": "rom",
+[   19.5s] AVYX_MARK install_logfile          "rm": true,
+[   19.5s] AVYX_MARK install_logfile          "ro": true,
+[   19.5s] AVYX_MARK install_logfile          "tran": "sata"
+[   19.5s] AVYX_MARK install_logfile       },{
+[   19.5s] AVYX_MARK install_logfile          "name": "vda",
+[   19.5s] AVYX_MARK install_logfile          "path": "/dev/vda",
+[   19.5s] AVYX_MARK install_logfile          "size": 17179869184,
+[   19.5s] AVYX_MARK install_logfile          "model": null,
+[   19.5s] AVYX_MARK install_logfile          "vendor": "0x1af4",
+[   19.5s] AVYX_MARK install_logfile          "type": "disk",
+[   19.5s] AVYX_MARK install_logfile          "rm": false,
+[   19.5s] AVYX_MARK install_logfile          "ro": false,
+[   19.5s] AVYX_MARK install_logfile          "tran": "virtio"
+[   19.5s] AVYX_MARK install_logfile       }
+[   19.5s] AVYX_MARK install_logfile    ]
+[   19.5s] AVYX_MARK install_logfile }
+[   19.5s] AVYX_MARK install_logfile
+[   19.5s] AVYX_MARK install_logfile $ blkid -L AVYX_OS
+[   19.5s] AVYX_MARK install_logfile /dev/sr0
+[   19.5s] AVYX_MARK install_logfile
+[   19.5s] AVYX_MARK install_logfile $ lsblk -ndo PKNAME /dev/sr0
+[   19.5s] AVYX_MARK install_logfile
+[   19.5s] AVYX_MARK install_logfile
+[   19.5s] AVYX_MARK install_logfile $ lsblk -J -b -o NAME,PATH,SIZE,MODEL,VENDOR,TYPE,RM,RO,TRAN
+[   19.5s] AVYX_MARK install_logfile {
+[   19.5s] AVYX_MARK install_logfile    "blockdevices": [
+[   19.5s] AVYX_MARK install_logfile       {
+[   19.5s] AVYX_MARK install_logfile          "name": "loop0",
+[   19.5s] AVYX_MARK install_logfile          "path": "/dev/loop0",
+[   19.5s] AVYX_MARK install_logfile          "size": 1543942144,
+[   19.5s] AVYX_MARK install_logfile          "model": null,
+[   19.5s] AVYX_MARK install_logfile          "vendor": null,
+[   19.5s] AVYX_MARK install_logfile          "type": "loop",
+[   19.5s] AVYX_MARK install_logfile          "rm": false,
+[   19.5s] AVYX_MARK install_logfile          "ro": true,
+[   19.5s] AVYX_MARK install_logfile          "tran": null
+[   19.5s] AVYX_MARK install_logfile       },{
+[   19.5s] AVYX_MARK install_logfile          "name": "sr0",
+[   19.5s] AVYX_MARK install_logfile          "path": "/dev/sr0",
+[   19.5s] AVYX_MARK install_logfile          "size": 1644167168,
+[   19.5s] AVYX_MARK install_logfile          "model": "QEMU DVD-ROM",
+[   19.5s] AVYX_MARK install_logfile          "vendor": "QEMU    ",
+[   19.5s] AVYX_MARK install_logfile          "type": "rom",
+[   19.5s] AVYX_MARK install_logfile          "rm": true,
+[   19.5s] AVYX_MARK install_logfile          "ro": true,
+[   19.5s] AVYX_MARK install_logfile          "tran": "sata"
+[   19.5s] AVYX_MARK install_logfile       },{
+[   19.5s] AVYX_MARK install_logfile          "name": "vda",
+[   19.5s] AVYX_MARK install_logfile          "path": "/dev/vda",
+[   19.5s] AVYX_MARK install_logfile          "size": 17179869184,
+[   19.5s] AVYX_MARK install_logfile          "model": null,
+[   19.5s] AVYX_MARK install_logfile          "vendor": "0x1af4",
+[   19.5s] AVYX_MARK install_logfile          "type": "disk",
+[   19.5s] AVYX_MARK install_logfile          "rm": false,
+[   19.5s] AVYX_MARK install_logfile          "ro": false,
+[   19.5s] AVYX_MARK install_logfile          "tran": "virtio"
+[   19.5s] AVYX_MARK install_logfile       }
+[   19.5s] AVYX_MARK install_logfile    ]
+[   19.5s] AVYX_MARK install_logfile }
+[   19.5s] AVYX_MARK install_logfile
+[   19.5s] AVYX_MARK install_logfile $ blkid -L AVYX_OS
+[   19.5s] AVYX_MARK install_logfile /dev/sr0
+[   19.5s] AVYX_MARK install_logfile
+[   19.5s] AVYX_MARK install_logfile $ lsblk -ndo PKNAME /dev/sr0
+[   19.5s] AVYX_MARK install_logfile
+[   19.5s] AVYX_MARK install_logfile
+[   19.5s] AVYX_MARK install_logfile $ lsblk -nro MOUNTPOINTS /dev/vda
+[   19.5s] AVYX_MARK install_logfile
+[   19.5s] AVYX_MARK install_logfile
+[   19.5s] AVYX_MARK install_logfile $ blockdev --getsize64 /dev/vda
+[   19.5s] AVYX_MARK install_logfile 17179869184
+[   19.5s] AVYX_MARK install_logfile
+[   19.5s] AVYX_MARK install_logfile internet: deb.debian.org does not resolve
+[   19.5s] AVYX_MARK install_logfile FAILED: KDE Plasma is downloaded during the installation, but the internet cannot be reached. Connect to a network and try again, or choose GNOME or the AVYX desktop (they are on this USB stick and need no internet). Nothing was changed on your disk.

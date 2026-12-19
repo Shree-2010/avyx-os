@@ -1,0 +1,88 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+AVYX_MARK install_start user=xfceuser desktop=xfce firmware=uefi
+AVYX_MARK install_disk /dev/vda
+AVYX_MARK install_log @@ 1 Checking
+AVYX_MARK install_log @@ 2 Checking the internet connection (Xfce is downloaded during the installation)
+AVYX_MARK install_log @@ERR Xfce is downloaded during the installation, but the internet cannot be reached. Connect to a network and try again, or choose GNOME or the AVYX desktop (they are on this USB stick and need no internet). Nothing was changed on your disk.
+AVYX_MARK install_failed rc=1
+AVYX_MARK install_logfile          "name": "sr0",
+AVYX_MARK install_logfile          "path": "/dev/sr0",
+AVYX_MARK install_logfile          "size": 1644167168,
+AVYX_MARK install_logfile          "model": "QEMU DVD-ROM",
+AVYX_MARK install_logfile          "vendor": "QEMU    ",
+AVYX_MARK install_logfile          "type": "rom",
+AVYX_MARK install_logfile          "rm": true,
+AVYX_MARK install_logfile          "ro": true,
+AVYX_MARK install_logfile          "tran": "sata"
+AVYX_MARK install_logfile       },{
+AVYX_MARK install_logfile          "name": "vda",
+AVYX_MARK install_logfile          "path": "/dev/vda",
+AVYX_MARK install_logfile          "size": 17179869184,
+AVYX_MARK install_logfile          "model": null,
+AVYX_MARK install_logfile          "vendor": "0x1af4",
+AVYX_MARK install_logfile          "type": "disk",
+AVYX_MARK install_logfile          "rm": false,
+AVYX_MARK install_logfile          "ro": false,
+AVYX_MARK install_logfile          "tran": "virtio"
+AVYX_MARK install_logfile       }
+AVYX_MARK install_logfile    ]
+AVYX_MARK install_logfile }
+AVYX_MARK install_logfile 
+AVYX_MARK install_logfile $ blkid -L AVYX_OS
+AVYX_MARK install_logfile /dev/sr0
+AVYX_MARK install_logfile 
+AVYX_MARK install_logfile $ lsblk -ndo PKNAME /dev/sr0
+AVYX_MARK install_logfile 
+AVYX_MARK install_logfile 
+AVYX_MARK install_logfile $ lsblk -J -b -o NAME,PATH,SIZE,MODEL,VENDOR,TYPE,RM,RO,TRAN
+AVYX_MARK install_logfile {
+AVYX_MARK install_logfile    "blockdevices": [
+AVYX_MARK install_logfile       {
+AVYX_MARK install_logfile          "name": "loop0",
+AVYX_MARK install_logfile          "path": "/dev/loop0",
+AVYX_MARK install_logfile          "size": 1543942144,
+AVYX_MARK install_logfile          "model": null,
+AVYX_MARK install_logfile          "vendor": null,
+AVYX_MARK install_logfile          "type": "loop",
+AVYX_MARK install_logfile          "rm": false,
+AVYX_MARK install_logfile          "ro": true,
+AVYX_MARK install_logfile          "tran": null
+AVYX_MARK install_logfile       },{
+AVYX_MARK install_logfile          "name": "sr0",
+AVYX_MARK install_logfile          "path": "/dev/sr0",
+AVYX_MARK install_logfile          "size": 1644167168,
+AVYX_MARK install_logfile          "model": "QEMU DVD-ROM",
+AVYX_MARK install_logfile          "vendor": "QEMU    ",
+AVYX_MARK install_logfile          "type": "rom",
+AVYX_MARK install_logfile          "rm": true,
+AVYX_MARK install_logfile          "ro": true,
+AVYX_MARK install_logfile          "tran": "sata"
+AVYX_MARK install_logfile       },{
+AVYX_MARK install_logfile          "name": "vda",
+AVYX_MARK install_logfile          "path": "/dev/vda",
+AVYX_MARK install_logfile          "size": 17179869184,
+AVYX_MARK install_logfile          "model": null,
+AVYX_MARK install_logfile          "vendor": "0x1af4",
+AVYX_MARK install_logfile          "type": "disk",
+AVYX_MARK install_logfile          "rm": false,
+AVYX_MARK install_logfile          "ro": false,
+AVYX_MARK install_logfile          "tran": "virtio"
+AVYX_MARK install_logfile       }
+AVYX_MARK install_logfile    ]
+AVYX_MARK install_logfile }
+AVYX_MARK install_logfile 
+AVYX_MARK install_logfile $ blkid -L AVYX_OS
+AVYX_MARK install_logfile /dev/sr0
+AVYX_MARK install_logfile 
+AVYX_MARK install_logfile $ lsblk -ndo PKNAME /dev/sr0
+AVYX_MARK install_logfile 
+AVYX_MARK install_logfile 
+AVYX_MARK install_logfile $ lsblk -nro MOUNTPOINTS /dev/vda
+AVYX_MARK install_logfile 
+AVYX_MARK install_logfile 
+AVYX_MARK install_logfile $ blockdev --getsize64 /dev/vda
+AVYX_MARK install_logfile 17179869184
+AVYX_MARK install_logfile 
+AVYX_MARK install_logfile internet: deb.debian.org does not resolve
+AVYX_MARK install_logfile FAILED: Xfce is downloaded during the installation, but the internet cannot be reached. Connect to a network and try again, or choose GNOME or the AVYX desktop (they are on this USB stick and need no internet). Nothing was changed on your disk.
