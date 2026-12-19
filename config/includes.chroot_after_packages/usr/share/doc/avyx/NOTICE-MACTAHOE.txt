@@ -16,3 +16,20 @@ Trademarks: the pack contains recreations of the application icons of Apple's op
 and others). Those designs are Apple's trademarks and trade dress. AVYX OS is not affiliated with, endorsed by or
 sponsored by Apple Inc. They are included because the owner of the AVYX OS project asked for this pack exactly as its
 author published it; remove the folder /usr/share/icons/MacTahoe to take them out (the desktop then uses AVYX Aura).
+
+MacTahoe desktop themes and WhiteSur cursors
+============================================
+
+The Mac look of GNOME, KDE Plasma and Xfce comes from three more third-party works by vinceliuice and contributors, all under
+the GNU General Public License v3, each taken at one commit from its author's repository and built with the author's own
+installer (MACTAHOE-THEMES-BUILD.txt records the commits and what was built):
+  - MacTahoe-gtk-theme  https://github.com/vinceliuice/MacTahoe-gtk-theme  (GTK 2/3/4, libadwaita, GNOME Shell, Metacity, xfwm4,
+    Plank; licence MACTAHOE-GTK-COPYING)  -> /usr/share/themes/MacTahoe-*, /usr/share/plank/themes, /etc/skel/.config/gtk-4.0
+  - MacTahoe-kde        https://github.com/vinceliuice/MacTahoe-kde         (Plasma look-and-feel, desktop theme, colours,
+    Aurorae window decoration, Kvantum, SDDM; licence MACTAHOE-KDE-LICENSE)
+  - WhiteSur-cursors    https://github.com/vinceliuice/WhiteSur-cursors     (mouse cursors; licence WHITESUR-CURSORS-LICENSE)
+Differences from the authors' installations: the GNOME Shell top-bar button shows an AVYX glyph (the authors' default is a company
+logo and no logo is kept); the authors' wallpapers are not used (AVYX has its own); the Plasma look-and-feel names the icon and
+cursor themes that AVYX ships. These themes imitate the look of Apple's operating system; AVYX OS is not affiliated with,
+endorsed by or sponsored by Apple Inc. The corresponding source of these themes is the commit named in MACTAHOE-THEMES-BUILD.txt
+in the authors' repositories (see SOURCE-OFFER.md).

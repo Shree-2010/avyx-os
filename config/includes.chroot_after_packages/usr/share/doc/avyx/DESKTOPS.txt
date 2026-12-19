@@ -1,7 +1,7 @@
 Desktops in AVYX OS
 ===================
 
-The live session (the USB stick) runs GNOME with the AVYX look: a Dock at the bottom, the MacTahoe icons, the Inter font.
+The live session (the USB stick) runs GNOME with the Mac look (MacTahoe window and shell theme, Dock at the bottom, window buttons on the left, MacTahoe icons, WhiteSur cursors, Inter font). The installed KDE Plasma and Xfce desktops get the same look on their first sign-in.
 
 The installer asks which desktop to install, like the Kali Linux installer does:
 
