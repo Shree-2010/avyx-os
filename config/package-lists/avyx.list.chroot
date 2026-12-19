@@ -168,6 +168,7 @@ papers
 xdg-desktop-portal-gnome
 gnome-shell-extension-dashtodock
 gnome-shell-extension-appindicator
+gnome-shell-extensions
 fonts-cantarell
 
 # --- switching desktops later: `sudo tasksel` (Debian's task selector, as in Kali) ---

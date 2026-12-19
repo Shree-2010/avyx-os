@@ -19,8 +19,9 @@ if [ -n "$doc" ]; then mkdir -p "$doc"; doc="$(cd "$doc" && pwd)"; fi
 
 export DEBIAN_FRONTEND=noninteractive
 if ! command -v sassc >/dev/null 2>&1; then
-  apt-get update -qq && apt-get install -y --no-install-recommends sassc libglib2.0-bin >/dev/null
+  apt-get update -qq && apt-get install -y --no-install-recommends sassc libglib2.0-dev-bin >/dev/null
 fi
+command -v glib-compile-resources >/dev/null || apt-get install -y --no-install-recommends libglib2.0-dev-bin >/dev/null
 command -v sassc >/dev/null || { echo "themes: sassc is missing" >&2; exit 1; }
 
 W="$(mktemp -d)"; chmod 755 "$W"; trap 'rm -rf "$W"' EXIT
@@ -48,8 +49,8 @@ done
 id avyxthemer >/dev/null 2>&1 || useradd -m -s /bin/bash avyxthemer
 mkdir -p "$W/out/themes" "$W/home"
 chown -R avyxthemer:avyxthemer "$W/gtk" "$W/out" "$W/home"
-setpriv --reuid=avyxthemer --regid=avyxthemer --init-groups env HOME="$W/home" \
-  bash -c "cd '$W/gtk' && bash ./install.sh -d '$W/out/themes' -n MacTahoe -c light dark -o normal -t default -s standard -l --shell -i simple" \
+setpriv --reuid=avyxthemer --regid=avyxthemer --init-groups env HOME="$W/home" USER=avyxthemer \
+  bash -c "cd '$W/gtk' && bash ./install.sh -d '$W/out/themes' -n MacTahoe -c light -c dark -o normal -t default -s standard -l --shell -i simple" \
   > "$W/gtk-install.log" 2>&1 || { cat "$W/gtk-install.log"; echo "themes: the GTK theme installer failed" >&2; exit 1; }
 tail -n 5 "$W/gtk-install.log"
 for v in Light Dark; do

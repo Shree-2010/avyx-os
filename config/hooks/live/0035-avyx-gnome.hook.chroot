@@ -17,13 +17,18 @@ picture-options='zoom'
 picture-uri='$W'
 
 [org.gnome.desktop.interface]
+gtk-theme='MacTahoe-Light'
 icon-theme='MacTahoe'
+cursor-theme='WhiteSur-cursors'
+color-scheme='default'
 font-name='Inter 10'
 document-font-name='Inter 10'
 enable-hot-corners=false
 clock-show-weekday=true
+clock-show-date=true
 
 [org.gnome.desktop.wm.preferences]
+theme='MacTahoe-Light'
 button-layout='close,minimize,maximize:'
 titlebar-font='Inter Bold 10'
 
@@ -40,25 +45,39 @@ sleep-inactive-ac-type='nothing'
 [org.gnome.shell]
 favorite-apps=['org.gnome.Nautilus.desktop', 'avyx-store.desktop', 'brave-browser.desktop', 'org.gnome.Settings.desktop', 'org.gnome.Terminal.desktop', 'libreoffice-writer.desktop', 'avyx-installer.desktop']
 OV
-if [ -f $S/org.gnome.shell.extensions.dash-to-dock.gschema.xml ]; then
+# the extensions that give GNOME the Mac look: the Dock, the tray, user themes (the MacTahoe Shell theme) and the AVYX top bar behaviour
+EXT=""
+add_ext() { [ -d "/usr/share/gnome-shell/extensions/$1" ] && EXT="${EXT:+$EXT, }'$1'" || echo "WARN: extension $1 is not installed"; }
+add_ext dash-to-dock@micxgx.gmail.com
+add_ext user-theme@gnome-shell-extensions.gcampax.github.com
+d=$(ls /usr/share/gnome-shell/extensions | grep -i appindicator | head -1 || true)
+[ -n "$d" ] && add_ext "$d"
+EXT="${EXT:+$EXT, }'avyx-mac@avyx.os'"   # shipped by AVYX in /usr/share/gnome-shell/extensions
 cat > $S/91_avyx_dock.gschema.override <<OV
 [org.gnome.shell]
-enabled-extensions=['dash-to-dock@micxgx.gmail.com']
+enabled-extensions=[$EXT]
 disable-user-extensions=false
+
+[org.gnome.shell.extensions.user-theme]
+name='MacTahoe-Light'
 
 [org.gnome.shell.extensions.dash-to-dock]
 dock-position='BOTTOM'
 extend-height=false
-dash-max-icon-size=52
-transparency-mode='DYNAMIC'
+dock-fixed=false
+dash-max-icon-size=56
+transparency-mode='FIXED'
+custom-background-color=true
+background-color='#ffffff'
+background-opacity=0.38
+running-indicator-style='DOTS'
 show-trash=true
+show-mounts=false
 click-action='minimize-or-previews'
+apply-custom-theme=false
+animate-show-apps=true
 OV
-fi
-if [ -f $S/org.gnome.shell.extensions.appindicator.gschema.xml ] || ls /usr/share/gnome-shell/extensions 2>/dev/null | grep -q appindicator; then
-  d=$(ls /usr/share/gnome-shell/extensions | grep -i appindicator | head -1)
-  [ -f $S/91_avyx_dock.gschema.override ] && sed -i "s|enabled-extensions=\[|enabled-extensions=['$d', |" $S/91_avyx_dock.gschema.override || true
-fi
+echo "GNOME extensions enabled by default: $EXT"
 # a bad key must not stop the build: compile without --strict, and say what happened
 glib-compile-schemas $S 2>&1 || echo "WARN: glib-compile-schemas reported a problem"
 

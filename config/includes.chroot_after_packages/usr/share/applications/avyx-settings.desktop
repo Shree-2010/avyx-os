@@ -6,4 +6,5 @@ Exec=avyx-settings
 Icon=preferences-system
 Terminal=false
 Categories=Settings;System;
+StartupWMClass=org.avyx.settings
 Keywords=firewall;encryption;vault;lock;

@@ -6,3 +6,4 @@ Exec=avyx-installer
 Icon=system-software-install
 Terminal=false
 Categories=System;
+StartupWMClass=org.avyx.installer
