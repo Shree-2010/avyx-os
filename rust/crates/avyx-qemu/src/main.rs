@@ -623,7 +623,30 @@ fn notes(a: &HashMap<String, String>) -> Res<bool> {
             }
         }
     }
-    checks.push(("ISO size at most 2 GiB".into(), size > 0 && size <= 2 * 1024 * 1024 * 1024, format!("{:.0} MiB", size as f64 / 1048576.0)));
+    checks.push(("ISO size at most 1.98 GB".into(), size > 0 && size <= 1_980_000_000, format!("{:.3} GB ({:.0} MiB)", size as f64 / 1e9, size as f64 / 1048576.0)));
+    // the desktops the installer offers: each installed to a blank disk (UEFI) and the installed disk booted. GNOME is
+    // the default and is part of the checks above; the others are listed here (Xfce and KDE Plasma are downloaded
+    // from the Debian mirrors during the installation, so they depend on the network of the test machine)
+    let mut desk_rows = String::new();
+    for (de, title) in [("gnome", "GNOME (default, on the ISO)"), ("avyx", "AVYX Desktop (on the ISO)"), ("xfce", "Xfce (downloaded while installing)"), ("kde", "KDE Plasma (downloaded while installing)")] {
+        let dir = if de == "gnome" { "install".to_string() } else { format!("install-desktop-{de}") };
+        match jload(&res.join(format!("{dir}/uefi/install-result-uefi.json"))) {
+            None => desk_rows.push_str(&format!("| {title} | not run | | |\n")),
+            Some(v) => {
+                let ok = v["install_ok"].as_bool().unwrap_or(false);
+                let boot = v["installed_system_reached_desktop"].as_bool().unwrap_or(false);
+                let sess = jload(&res.join(format!("{dir}/uefi/installed-boot/result-uefi.json"))).and_then(|b| mark_val(&b, "desktop_session"));
+                let sess = sess.unwrap_or_else(|| if de == "avyx" { "AVYX desktop (own session)".into() } else { "no desktop_session mark".into() });
+                desk_rows.push_str(&format!(
+                    "| {title} | {} ({:.0} s) | {} | `{}` |\n",
+                    if ok { "installed" } else { "**FAILED**" },
+                    v["wall_seconds"].as_f64().unwrap_or(0.0),
+                    if boot { "yes" } else { "**NO**" },
+                    sess
+                ));
+            }
+        }
+    }
     let verified = checks.iter().all(|c| c.1);
 
     let mut o = String::new();
@@ -638,6 +661,7 @@ fn notes(a: &HashMap<String, String>) -> Res<bool> {
     for (n, ok, d) in &checks {
         o.push_str(&format!("| {n} | {} | {d} |\n", if *ok { "PASS" } else { "**FAIL**" }));
     }
+    o.push_str(&format!("\n## Desktop choices in the installer (UEFI, installed to a blank disk, then booted)\n\n| Desktop | Install | Installed disk reaches the desktop | Session |\n|---|---|---|---|\n{desk_rows}\nThe live session is GNOME. Later the desktop can be changed with `sudo apt update && sudo tasksel`. Xfce and KDE Plasma need an internet connection while installing and are not part of the pass/fail verdict above, because they depend on the network of the machine that ran the test.\n"));
     o.push_str("\n## Measured in the test virtual machine (2 vCPU, 4 GB, no GPU)\n\n| Firmware | Desktop reached | Kernel start to desktop | RAM used at idle | Virtual CPU |\n|---|---|---|---|---|\n");
     o.push_str(&mode_rows);
     o.push_str("\nBoot time counts from the start of the kernel; firmware and boot-menu time are not included. The test machine is not an old Intel i3 laptop.\n");

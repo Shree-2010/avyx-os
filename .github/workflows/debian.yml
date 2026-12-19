@@ -61,11 +61,23 @@ jobs:
 
       - name: Install test (UEFI)
         continue-on-error: true
-        run: /tmp/avyx-qemu-target/release/avyx-qemu install --iso out/AVYX-OS-*.iso --out out/install --mode uefi --user student
+        run: /tmp/avyx-qemu-target/release/avyx-qemu install --iso out/AVYX-OS-*.iso --out out/install --mode uefi --user student --disk-gb 14
 
       - name: Install test (legacy BIOS)
         continue-on-error: true
-        run: /tmp/avyx-qemu-target/release/avyx-qemu install --iso out/AVYX-OS-*.iso --out out/install --mode bios --user avyx2
+        run: /tmp/avyx-qemu-target/release/avyx-qemu install --iso out/AVYX-OS-*.iso --out out/install --mode bios --user avyx2 --disk-gb 14
+
+      - name: Install test, AVYX Desktop chosen (UEFI)
+        continue-on-error: true
+        run: /tmp/avyx-qemu-target/release/avyx-qemu install --iso out/AVYX-OS-*.iso --out out/install-desktop-avyx --mode uefi --user avyxdesk --desktop avyx --disk-gb 14
+
+      - name: Install test, Xfce chosen and downloaded (UEFI)
+        continue-on-error: true
+        run: /tmp/avyx-qemu-target/release/avyx-qemu install --iso out/AVYX-OS-*.iso --out out/install-desktop-xfce --mode uefi --user xfceuser --desktop xfce --disk-gb 16 --install-timeout 3000 --boot-timeout 900
+
+      - name: Install test, KDE Plasma chosen and downloaded (UEFI)
+        continue-on-error: true
+        run: /tmp/avyx-qemu-target/release/avyx-qemu install --iso out/AVYX-OS-*.iso --out out/install-desktop-kde --mode uefi --user kdeuser --desktop kde --disk-gb 16 --install-timeout 3000 --boot-timeout 900
 
       - name: Publish evidence to the ci-debian branch
         if: always()
@@ -76,7 +88,8 @@ jobs:
           ev="$(mktemp -d)"
           cp -r out/test "$ev/test" 2>/dev/null
           cp -r out/install "$ev/install" 2>/dev/null
-          rm -f "$ev"/install/*/*.raw "$ev"/install/*/*.qcow2
+          for d in out/install-desktop-*; do cp -r "$d" "$ev/$(basename "$d")" 2>/dev/null; done
+          rm -f "$ev"/install/*/*.raw "$ev"/install/*/*.qcow2 "$ev"/install-desktop-*/*/*.raw "$ev"/install-desktop-*/*/*.qcow2
           cp out/dropped-packages.txt out/packages.txt out/*.sha256 "$ev/" 2>/dev/null
           cp -r build-logs "$ev/build-logs" 2>/dev/null
           rm -f "$ev/build-logs/lb-build.log"
