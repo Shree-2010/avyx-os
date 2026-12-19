@@ -49,9 +49,9 @@ done
 id avyxthemer >/dev/null 2>&1 || useradd -m -s /bin/bash avyxthemer
 mkdir -p "$W/out/themes" "$W/home"
 chown -R avyxthemer:avyxthemer "$W/gtk" "$W/out" "$W/home"
-setpriv --reuid=avyxthemer --regid=avyxthemer --init-groups env HOME="$W/home" USER=avyxthemer \
+setpriv --reuid=avyxthemer --regid=avyxthemer --init-groups env HOME="$W/home" USER=avyxthemer TERM=xterm \
   bash -c "cd '$W/gtk' && bash ./install.sh -d '$W/out/themes' -n MacTahoe -c light -c dark -o normal -t default -s standard -l --shell -i simple" \
-  > "$W/gtk-install.log" 2>&1 || { cat "$W/gtk-install.log"; echo "themes: the GTK theme installer failed" >&2; exit 1; }
+  > "$W/gtk-install.log" 2>&1 || { tail -n 40 "$W/gtk-install.log" | cat -v; echo "themes: the GTK theme installer failed" >&2; exit 1; }
 tail -n 5 "$W/gtk-install.log"
 for v in Light Dark; do
   [ -f "$W/out/themes/MacTahoe-$v/gtk-3.0/gtk.css" ] && [ -f "$W/out/themes/MacTahoe-$v/gnome-shell/gnome-shell.css" ] \
