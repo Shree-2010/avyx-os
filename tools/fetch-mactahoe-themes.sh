@@ -47,9 +47,11 @@ for d in activities activities-black; do
 done
 # the installer refuses --libadwaita as root, and it writes into $HOME/.config: run it as a throw-away user
 id avyxthemer >/dev/null 2>&1 || useradd -m -s /bin/bash avyxthemer
-mkdir -p "$W/out/themes" "$W/home"
+mkdir -p "$W/out/themes" "$W/home" "$W/bin"
+# the author's scripts stop when `sudo` does not exist (they ask for it before they need it); a stand-in that just runs the command
+if ! command -v sudo >/dev/null 2>&1; then printf '#!/bin/sh\nexec "$@"\n' > "$W/bin/sudo"; chmod 0755 "$W/bin/sudo"; fi
 chown -R avyxthemer:avyxthemer "$W/gtk" "$W/out" "$W/home"
-setpriv --reuid=avyxthemer --regid=avyxthemer --init-groups env HOME="$W/home" USER=avyxthemer TERM=xterm \
+setpriv --reuid=avyxthemer --regid=avyxthemer --init-groups env HOME="$W/home" USER=avyxthemer TERM=xterm PATH="$W/bin:$PATH" \
   bash -c "cd '$W/gtk' && bash ./install.sh -d '$W/out/themes' -n MacTahoe -c light -c dark -o normal -t default -s standard -l --shell -i simple" \
   > "$W/gtk-install.log" 2>&1 || { tail -n 40 "$W/gtk-install.log" | cat -v; echo "themes: the GTK theme installer failed" >&2; exit 1; }
 tail -n 5 "$W/gtk-install.log"
