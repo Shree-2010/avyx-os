@@ -489,6 +489,7 @@ fn autoinstall() {
         }
         if !up {
             m("install_net_wait gave up after 120 s");
+            diag("install_network", &sh("ip -br addr 2>&1; ip route 2>&1; echo; cat /etc/resolv.conf 2>&1; echo; resolvectl status 2>&1 | head -20; echo; nmcli -t general status 2>&1; nmcli -t device 2>&1; echo; ping -c1 -W2 10.0.2.2 2>&1 | tail -2; ping -c1 -W2 1.1.1.1 2>&1 | tail -2; getent hosts deb.debian.org 2>&1"));
         }
     }
     let encrypt = fs::read_to_string("/proc/cmdline").unwrap_or_default().contains("avyx.ci.encrypt=1");
