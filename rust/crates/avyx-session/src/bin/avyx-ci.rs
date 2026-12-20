@@ -80,7 +80,8 @@ fn desktop_names(de: &str) -> (&'static str, &'static str) {
 /// avyx-ctl; in the other desktops it is started directly with that session's display variables).
 fn launch_in_session(user: &str, home: &str, de: &str, avyx_id: &str, argv: &str) {
     let uid = sh(&format!("id -u {user}")).trim().to_string();
-    let env = format!("XDG_RUNTIME_DIR=/run/user/{uid} DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{uid}/bus");
+    let xdg = match de { "gnome" => "GNOME", "kde" => "KDE", "xfce" => "XFCE", _ => "" };
+    let env = format!("XDG_RUNTIME_DIR=/run/user/{uid} DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{uid}/bus XDG_CURRENT_DESKTOP={xdg}");
     if de == "avyx" {
         let _ = sh(&format!("su -s /bin/sh {user} -c \"{env} avyx-ctl open:{avyx_id}\" 2>&1"));
     } else {
@@ -489,6 +490,7 @@ fn autoinstall() {
         }
         if !up {
             m("install_net_wait gave up after 120 s");
+            diag("install_network", &sh("ip -br addr 2>&1; ip route 2>&1; echo; cat /etc/resolv.conf 2>&1; echo; resolvectl status 2>&1 | head -20; echo; nmcli -t general status 2>&1; nmcli -t device 2>&1; echo; ping -c1 -W2 10.0.2.2 2>&1 | tail -2; ping -c1 -W2 1.1.1.1 2>&1 | tail -2; getent hosts deb.debian.org 2>&1"));
         }
     }
     let encrypt = fs::read_to_string("/proc/cmdline").unwrap_or_default().contains("avyx.ci.encrypt=1");

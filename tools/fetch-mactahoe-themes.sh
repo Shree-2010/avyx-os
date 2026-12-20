@@ -6,7 +6,7 @@
 #   Plasma look-and-feel, desktop theme, colours, Aurorae window decoration, Kvantum, SDDM theme <- MacTahoe-kde
 #   mouse cursors                                                    <- WhiteSur-cursors
 # The authors' work is taken as it is, with these exceptions (all of them removals or replacements of branding):
-#   * the GNOME Shell top-bar button uses an AVYX glyph (the author's default is a company logo); no such logo is kept
+#   * the GNOME Shell top-bar button shows the AVYX wordmark (the author's default is a company logo); no such logo is kept
 #   * the authors' wallpapers are not used (AVYX has its own); the SDDM background is replaced by an AVYX wallpaper
 #   usage: fetch-mactahoe-themes.sh ROOT [DOC_DIR]      (ROOT is the tree that is copied into the image, usr/ is created in it)
 set -euo pipefail
@@ -38,15 +38,21 @@ fetch "$KDE_REPO" "$KDE_COMMIT" "$W/kde"
 fetch "$CUR_REPO" "$CUR_COMMIT" "$W/cur"
 
 # ---------------------------------------------------------------- GTK / GNOME Shell / xfwm4 / Plank
-# The shell theme draws one glyph in the top bar. The author's set contains company logos; they are deleted and every
-# variant is replaced by an AVYX glyph (an "A" made of two strokes) before anything is compiled.
+# The shell theme draws one picture at the left end of the top bar. The author's set contains company logos; they are deleted
+# and every variant is replaced by the AVYX wordmark (the owner's logo, cut out by tools/brand/make-brand-assets.py), and the
+# button is made as wide as the wordmark.
+BRAND="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/brand"
+WM_W="$(cat "$BRAND/wordmark-width.txt")"
 for d in activities activities-black; do
   g="$W/gtk/src/assets/gnome-shell/$d"
-  [ "$d" = activities ] && fill="#fff" || fill="#333"
+  [ "$d" = activities ] && v=white || v=dark
   find "$g" -type f -name 'activities-*.svg' -delete
-  printf '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path d="M24 6 42 42H33.2L24 22.4 14.8 42H6z" fill="%s"/></svg>\n' "$fill" > "$g/activities-simple.svg"
-  cp "$g/activities-simple.svg" "$g/activities-apple.svg"   # the author's default name now holds the AVYX glyph too
+  cp "$BRAND/avyx-wordmark-$v.svg" "$g/activities-simple.svg"
+  cp "$BRAND/avyx-wordmark-$v.svg" "$g/activities-apple.svg"   # the author's default name now holds the AVYX wordmark too
 done
+P="$W/gtk/src/sass/gnome-shell/common/_panel.scss"
+perl -0pi -e "s/(%apple_activites \\{.*?)background-size: 24px 24px;\\n  width: 24px;/\${1}background-size: ${WM_W}px 12px;\\n  width: ${WM_W}px;/s" "$P"
+grep -q "background-size: ${WM_W}px 12px;" "$P" || { echo "themes: the top-bar button size could not be set" >&2; exit 1; }
 # the installer refuses --libadwaita as root, and it writes into $HOME/.config: run it as a throw-away user
 id avyxthemer >/dev/null 2>&1 || useradd -m -s /bin/bash avyxthemer
 mkdir -p "$W/out/themes" "$W/home" "$W/bin"
@@ -120,7 +126,7 @@ if [ -n "$doc" ]; then
     echo "kde repository $KDE_REPO commit $KDE_COMMIT"
     echo "cursors repository $CUR_REPO commit $CUR_COMMIT"
     echo "built with sassc $(sassc --version 2>&1 | head -1)"
-    echo "changes: top-bar glyph replaced by an AVYX glyph; the authors' wallpapers are not used; look-and-feel icon/cursor ids point to MacTahoe / WhiteSur-cursors"
+    echo "changes: top-bar logo replaced by the AVYX wordmark; the authors' wallpapers are not used; look-and-feel icon/cursor ids point to MacTahoe / WhiteSur-cursors"
     echo "gtk themes: $(ls "$root/usr/share/themes" | tr '\n' ' ')"
     echo "size_kib themes $(du -sk "$root/usr/share/themes" | cut -f1) plasma $(du -sk "$U/plasma" | cut -f1) kvantum $(du -sk "$U/Kvantum" | cut -f1) aurorae $(du -sk "$U/aurorae" | cut -f1) sddm $(du -sk "$U/sddm" | cut -f1) cursors $(du -sk "$U/icons/WhiteSur-cursors" | cut -f1) skel-gtk4 $(du -sk "$S" | cut -f1)"
   } > "$doc/MACTAHOE-THEMES-BUILD.txt"
