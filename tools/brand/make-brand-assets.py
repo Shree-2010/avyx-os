@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Makes the AVYX logo pictures for the desktop top bars from the owner's artwork (avyx-logo-source.jpg and data/share/avyx/branding/avyx-wordmark.png).
-Writes (next to this file): avyx-wordmark-white.svg, avyx-wordmark-dark.svg (GNOME Shell top bar, 82x12 px, an embedded
+Writes (next to this file): avyx-wordmark-white.svg, avyx-wordmark-dark.svg (GNOME Shell top bar, about 53x8 px, an embedded
 transparent PNG at 3x) and ../../config/includes.chroot_after_packages/usr/share/icons/hicolor/scalable/apps/avyx-logo.svg
 (the first letter of the wordmark on a dark tile, for panels that need a square icon). Needs Pillow; used by hand, the
 results are committed."""
@@ -26,7 +26,7 @@ print("wordmark box", x1, y0 + y1, x2, y0 + y2, "size", word.size)
 # its metallic shading), embedded in an SVG for the GNOME Shell theme; the dark one is for a panel with dark text
 brand = Image.open(os.path.join(here, "..", "..", "data", "share", "avyx", "branding", "avyx-wordmark.png")).convert("RGBA")
 
-def svg(dark, name, target_h=12):
+def svg(dark, name, target_h=8):
     w3 = round(brand.width * target_h * 3 / brand.height)
     im = brand.resize((w3, target_h * 3), Image.LANCZOS)
     if dark:
@@ -44,6 +44,7 @@ def svg(dark, name, target_h=12):
 tw = svg(False, "avyx-wordmark-white.svg")
 svg(True, "avyx-wordmark-dark.svg")
 open(os.path.join(here, "wordmark-width.txt"), "w").write(f"{tw}\n")
+open(os.path.join(here, "wordmark-height.txt"), "w").write("8\n")
 
 # first letter: the right leg of the A and the left stroke of the V overlap in x, so the letters are separated along the
 # diagonal gap between them (measured in the artwork: x = 633 at row 380 and x = 707 at row 460)

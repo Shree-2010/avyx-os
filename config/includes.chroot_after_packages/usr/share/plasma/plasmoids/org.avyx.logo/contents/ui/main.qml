@@ -14,7 +14,7 @@ PlasmoidItem {
 
     // the wordmark is light for a dark bar and dark for a light bar
     readonly property bool lightText: Kirigami.Theme.textColor.hslLightness > 0.5
-    readonly property int markHeight: Math.round(Kirigami.Units.gridUnit * 0.7)
+    readonly property int markHeight: Math.round(Kirigami.Units.gridUnit * 0.5)
     property string appName: "Desktop"
 
     TaskManager.TasksModel {
