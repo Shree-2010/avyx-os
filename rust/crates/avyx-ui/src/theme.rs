@@ -136,7 +136,39 @@ pub fn scaled_css() -> String {
         }
     }
     out.push_str(rest);
-    paint(&out, if is_light() { LIGHT } else { DARK })
+    let light = is_light();
+    let mut pal: Vec<(&str, &str)> = if light { LIGHT } else { DARK }.to_vec();
+    if solid_windows() {
+        // GNOME, KDE Plasma and Xfce have no glass compositor: a see-through window would only show the wallpaper behind it
+        // (with the logo that the wallpaper has in its middle), so the surfaces of a window are solid there.
+        for (name, value) in pal.iter_mut() {
+            let solid = match (*name, light) {
+                ("win", true) => "#f6f6f8",
+                ("win", false) => "#1e1e20",
+                ("side", true) => "#ececf1",
+                ("side", false) => "#262629",
+                ("menu", true) => "#f8f8fa",
+                ("menu", false) => "#2a2a2e",
+                ("card", true) => "#ffffff",
+                ("card", false) => "#2a2a2e",
+                _ => continue,
+            };
+            *value = solid;
+        }
+        return paint(&out, &pal).replace("rgba(28,28,30,0.62)", "#1c1c1e");
+    }
+    paint(&out, &pal)
+}
+
+/// True when the program runs on another desktop than AVYX's own (GNOME, KDE Plasma, Xfce). `AVYX_SOLID=1` / `0` forces it.
+pub fn solid_windows() -> bool {
+    match std::env::var("AVYX_SOLID").as_deref() {
+        Ok("1") => return true,
+        Ok("0") => return false,
+        _ => {}
+    }
+    let d = std::env::var("XDG_CURRENT_DESKTOP").unwrap_or_default().to_lowercase();
+    d.split(':').any(|x| matches!(x, "gnome" | "kde" | "xfce" | "x-cinnamon" | "mate" | "lxqt" | "budgie"))
 }
 
 /// Fills in the colour names (longest first, so that `$fg2` is not read as `$fg` followed by a 2).

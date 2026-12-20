@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cuts the AVYX wordmark out of the owner's logo artwork (avyx-logo-source.jpg) for the desktop top bars.
+"""Makes the AVYX logo pictures for the desktop top bars from the owner's artwork (avyx-logo-source.jpg and data/share/avyx/branding/avyx-wordmark.png).
 Writes (next to this file): avyx-wordmark-white.svg, avyx-wordmark-dark.svg (GNOME Shell top bar, 82x12 px, an embedded
 transparent PNG at 3x) and ../../config/includes.chroot_after_packages/usr/share/icons/hicolor/scalable/apps/avyx-logo.svg
 (the first letter of the wordmark on a dark tile, for panels that need a square icon). Needs Pillow; used by hand, the
@@ -22,17 +22,18 @@ x1, x2, y1, y2 = min(xs), max(xs), min(ys), max(ys)
 word = box.crop((x1, y1, x2 + 1, y2 + 1))
 print("wordmark box", x1, y0 + y1, x2, y0 + y2, "size", word.size)
 
-def mask_png(img, rgb, height):
-    w = round(img.width * height / img.height)
-    im = img.resize((w, height), Image.LANCZOS)
-    a = im.point(lambda v: max(0, min(255, int((v - 12) * 255 / 150))))
-    out = Image.new("RGBA", im.size, rgb + (0,))
-    out.putalpha(a)
-    b = io.BytesIO(); out.save(b, "PNG", optimize=True)
-    return w, base64.b64encode(b.getvalue()).decode()
+# the top-bar wordmark is the AVYX wordmark of the desktop itself (data/share/avyx/branding/avyx-wordmark.png, the owner's logo with
+# its metallic shading), embedded in an SVG for the GNOME Shell theme; the dark one is for a panel with dark text
+brand = Image.open(os.path.join(here, "..", "..", "data", "share", "avyx", "branding", "avyx-wordmark.png")).convert("RGBA")
 
-def svg(rgb, name, target_h=12):
-    w3, data = mask_png(word, rgb, target_h * 3)
+def svg(dark, name, target_h=12):
+    w3 = round(brand.width * target_h * 3 / brand.height)
+    im = brand.resize((w3, target_h * 3), Image.LANCZOS)
+    if dark:
+        a = im.getchannel("A")
+        im = Image.new("RGBA", im.size, (34, 36, 44, 0)); im.putalpha(a)
+    b = io.BytesIO(); im.save(b, "PNG", optimize=True)
+    data = base64.b64encode(b.getvalue()).decode()
     tw = round(w3 / 3)
     s = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{tw}" height="{target_h}" '
          f'viewBox="0 0 {tw} {target_h}"><image width="{tw}" height="{target_h}" preserveAspectRatio="xMidYMid meet" '
@@ -40,8 +41,8 @@ def svg(rgb, name, target_h=12):
     open(os.path.join(here, name), "w").write(s)
     print(name, tw, "x", target_h, len(s), "bytes")
     return tw
-tw = svg((238, 240, 247), "avyx-wordmark-white.svg")
-svg((34, 36, 44), "avyx-wordmark-dark.svg")
+tw = svg(False, "avyx-wordmark-white.svg")
+svg(True, "avyx-wordmark-dark.svg")
 open(os.path.join(here, "wordmark-width.txt"), "w").write(f"{tw}\n")
 
 # first letter: the right leg of the A and the left stroke of the V overlap in x, so the letters are separated along the

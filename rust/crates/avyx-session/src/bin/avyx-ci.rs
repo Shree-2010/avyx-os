@@ -80,7 +80,8 @@ fn desktop_names(de: &str) -> (&'static str, &'static str) {
 /// avyx-ctl; in the other desktops it is started directly with that session's display variables).
 fn launch_in_session(user: &str, home: &str, de: &str, avyx_id: &str, argv: &str) {
     let uid = sh(&format!("id -u {user}")).trim().to_string();
-    let env = format!("XDG_RUNTIME_DIR=/run/user/{uid} DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{uid}/bus");
+    let xdg = match de { "gnome" => "GNOME", "kde" => "KDE", "xfce" => "XFCE", _ => "" };
+    let env = format!("XDG_RUNTIME_DIR=/run/user/{uid} DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{uid}/bus XDG_CURRENT_DESKTOP={xdg}");
     if de == "avyx" {
         let _ = sh(&format!("su -s /bin/sh {user} -c \"{env} avyx-ctl open:{avyx_id}\" 2>&1"));
     } else {
