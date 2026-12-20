@@ -1,11 +1,14 @@
 // AVYX Mac behaviour for GNOME Shell 48. It gives GNOME the top bar, the widgets and the behaviour of the AVYX Desktop:
 //   1. GNOME opens the Overview after sign-in; here the desktop is shown instead.
 //   2. Top bar, left: the AVYX wordmark (the shell theme), then the name of the active app (bold) with its menu, and the
-//      File, Window and Help menus. Every item does something real: it acts on the active app or window.
+//      File, Edit, View, Go, Window and Help menus like the AVYX Desktop (Edit, View and Window only while a window is open).
+//      Every item does something real: it acts on the active app or window (Edit and zoom send the usual keys to it).
 //   3. The clock sits on the right, after the status icons.
 //   4. Desktop widgets: an analogue clock and a month calendar on the right of the desktop.
-//   5. A "Search for App" pill under the top bar (it hides itself when a window is under it); it opens the app search.
+//   5. A "Search or Ask" pill under the top bar (it hides itself when a window is under it): it opens the search of the Overview;
+//      its microphone button mutes and unmutes the microphone.
 import Clutter from 'gi://Clutter';
+import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
@@ -17,8 +20,9 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const CITY = {Calcutta: 'Kolkata', Saigon: 'Ho Chi Minh', Katmandu: 'Kathmandu', Rangoon: 'Yangon', UTC: 'UTC'};
 const MONTHS = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
-const CARD = 'background-color: rgba(246,246,248,0.80); border: 1px solid rgba(255,255,255,0.65); border-radius: 22px; ' +
-             'box-shadow: 0 8px 30px rgba(0,0,0,0.35);';
+const CARD = 'background-color: rgba(250,250,252,0.86); border: 1px solid rgba(255,255,255,0.75); border-radius: 22px; ' +
+             'box-shadow: 0 8px 30px rgba(0,0,0,0.30);';
+const COLUMN = 330;   // width of both widget cards, like the widget column of the AVYX Desktop
 
 function tryDo(what, f) {
     try {
@@ -127,6 +131,44 @@ export default class AvyxMac extends Extension {
             if (!win || !app)
                 item(menu, 'Show All Applications', showApps);
         });
+        const K = Clutter;
+        this._edit = make('edit', 'Edit', false, menu => {
+            item(menu, 'Undo', () => this._keys([K.KEY_Control_L, K.KEY_z]));
+            item(menu, 'Redo', () => this._keys([K.KEY_Control_L, K.KEY_Shift_L, K.KEY_z]));
+            sep(menu);
+            item(menu, 'Cut', () => this._keys([K.KEY_Control_L, K.KEY_x]));
+            item(menu, 'Copy', () => this._keys([K.KEY_Control_L, K.KEY_c]));
+            item(menu, 'Paste', () => this._keys([K.KEY_Control_L, K.KEY_v]));
+            item(menu, 'Select All', () => this._keys([K.KEY_Control_L, K.KEY_a]));
+        });
+        this._view = make('view', 'View', false, menu => {
+            const win = this._focusWindow();
+            if (win)
+                item(menu, win.is_fullscreen() ? 'Exit Full Screen' : 'Enter Full Screen', () => {
+                    if (win.is_fullscreen()) win.unmake_fullscreen(); else win.make_fullscreen();
+                });
+            sep(menu);
+            item(menu, 'Zoom In', () => this._keys([K.KEY_Control_L, K.KEY_plus]));
+            item(menu, 'Zoom Out', () => this._keys([K.KEY_Control_L, K.KEY_minus]));
+            item(menu, 'Actual Size', () => this._keys([K.KEY_Control_L, K.KEY_0]));
+        });
+        this._go = make('go', 'Go', false, menu => {
+            const places = [
+                ['Home', GLib.get_home_dir()],
+                ['Desktop', GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DESKTOP)],
+                ['Documents', GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOCUMENTS)],
+                ['Downloads', GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOWNLOAD)],
+                ['Pictures', GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_PICTURES)],
+                ['Music', GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_MUSIC)],
+                ['Videos', GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_VIDEOS)],
+            ];
+            for (const [name, path] of places) {
+                if (path)
+                    item(menu, name, () => Gio.AppInfo.launch_default_for_uri(Gio.File.new_for_path(path).get_uri(), global.create_app_launch_context(0, -1)));
+            }
+            sep(menu);
+            item(menu, 'Trash', () => Gio.AppInfo.launch_default_for_uri('trash:///', global.create_app_launch_context(0, -1)));
+        });
         this._window = make('window', 'Window', false, menu => {
             const win = this._focusWindow();
             if (!win) {
@@ -142,9 +184,6 @@ export default class AvyxMac extends Extension {
                     try { win.maximize(Meta.MaximizeFlags.BOTH); } catch (_e) { win.maximize(); }
                 }
             });
-            item(menu, win.is_fullscreen() ? 'Exit Full Screen' : 'Enter Full Screen', () => {
-                if (win.is_fullscreen()) win.unmake_fullscreen(); else win.make_fullscreen();
-            });
             sep(menu);
             item(menu, 'Close Window', () => win.delete(global.get_current_time()));
         });
@@ -157,9 +196,31 @@ export default class AvyxMac extends Extension {
         const update = () => {
             const app = this._focusApp();
             this._app.l.text = app ? app.get_name() : 'Desktop';
+            // like the AVYX Desktop: with nothing open the bar reads  Desktop  File  Go  Help
+            const hasWin = !!(app && this._focusWindow());
+            for (const m of [this._edit, this._view, this._window])
+                m.b.visible = m.b.container.visible = hasWin;
         };
         this._connect(this._tracker, 'notify::focus-app', update);
+        this._connect(global.display, 'notify::focus-window', update);
         update();
+    }
+
+    // Sends a key combination to the window that has the focus (what Edit and View > Zoom do). The menu has to close first.
+    _keys(keys) {
+        const id = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 160, () => {
+            tryDo('keys', () => {
+                const backend = global.stage?.context?.get_backend?.() ?? Clutter.get_default_backend();
+                this._vdev ??= backend.get_default_seat().create_virtual_device(Clutter.InputDeviceType.KEYBOARD_DEVICE);
+                const t = GLib.get_monotonic_time();
+                for (const k of keys)
+                    this._vdev.notify_keyval(t, k, Clutter.KeyState.PRESSED);
+                for (const k of [...keys].reverse())
+                    this._vdev.notify_keyval(t + 1000, k, Clutter.KeyState.RELEASED);
+            });
+            return GLib.SOURCE_REMOVE;
+        });
+        this._sources.push(id);
     }
 
     // ------------------------------------------------------------------------------------------ 3. clock on the right
@@ -178,21 +239,21 @@ export default class AvyxMac extends Extension {
     // ------------------------------------------------------------------------------------------ 4. desktop widgets
     _widgets() {
         // ---- analogue clock
-        this._clockCard = new St.BoxLayout({vertical: true, reactive: false, style: `${CARD} padding: 12px 14px;`});
+        this._clockCard = new St.BoxLayout({vertical: true, reactive: false, width: COLUMN, style: `${CARD} padding: 12px 16px 14px 16px;`});
         let zone = 'UTC';
         try { zone = GLib.TimeZone.new_local().get_identifier(); } catch (_e) { /* keep UTC */ }
         let city = zone.split('/').pop().replace(/_/g, ' ');
         city = (CITY[city] ?? city).toUpperCase();
         this._clockCard.add_child(new St.Label({text: city, style: 'font-size: 11px; font-weight: 700; color: rgba(0,0,0,0.55);'}));
-        this._dial = new St.DrawingArea({width: 124, height: 124, x_align: Clutter.ActorAlign.CENTER});
+        this._dial = new St.DrawingArea({width: 112, height: 112, x_align: Clutter.ActorAlign.CENTER});
         this._dial.connect('repaint', area => tryDo('dial', () => this._drawDial(area)));
         this._clockCard.add_child(this._dial);
 
         // ---- month calendar
-        this._calCard = new St.BoxLayout({vertical: true, reactive: false, style: `${CARD} padding: 14px 18px;`});
+        this._calCard = new St.BoxLayout({vertical: true, reactive: false, width: COLUMN, style: `${CARD} padding: 14px 16px 16px 16px;`});
         this._monthLabel = new St.Label({style: 'font-size: 11px; font-weight: 700; color: #ff3b30; padding-bottom: 6px;'});
         this._calCard.add_child(this._monthLabel);
-        this._grid = new St.Widget({layout_manager: new Clutter.GridLayout()});
+        this._grid = new St.Widget({layout_manager: new Clutter.GridLayout(), x_align: Clutter.ActorAlign.CENTER});
         this._calCard.add_child(this._grid);
 
         for (const a of [this._clockCard, this._calCard]) {
@@ -235,7 +296,7 @@ export default class AvyxMac extends Extension {
         const lay = this._grid.layout_manager;
         const cell = (text, col, row, style) => {
             const l = new St.Label({text, x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER,
-                style: `width: 30px; height: 24px; text-align: center; font-size: 12px; ${style}`});
+                style: `width: 40px; height: 26px; text-align: center; font-size: 12px; ${style}`});
             lay.attach(l, col, row, 1, 1);
         };
         ['S', 'M', 'T', 'W', 'T', 'F', 'S'].forEach((d, i) => cell(d, i, 0, 'font-weight: 700; color: rgba(0,0,0,0.45);'));
@@ -247,7 +308,7 @@ export default class AvyxMac extends Extension {
             const today = d === now.get_day_of_month();
             cell(`${d}`, i % 7, 1 + Math.floor(i / 7), today
                 ? 'background-color: #ff3b30; color: #ffffff; border-radius: 12px; font-weight: 700;'
-                : 'color: rgba(0,0,0,0.82);');
+                : (i % 7 === 0 || i % 7 === 6 ? 'color: rgba(0,0,0,0.36);' : 'color: rgba(0,0,0,0.82);'));
         }
     }
 
@@ -260,6 +321,14 @@ export default class AvyxMac extends Extension {
         const min = now.get_minute() + sec / 60;
         const hr = (now.get_hour() % 12) + min / 60;
         cr.setLineCap(1);
+        // face
+        cr.setSourceRGBA(1, 1, 1, 0.92);
+        cr.arc(cx, cy, r, 0, 2 * Math.PI);
+        cr.fill();
+        cr.setSourceRGBA(0.1, 0.1, 0.12, 0.18);
+        cr.setLineWidth(1);
+        cr.arc(cx, cy, r, 0, 2 * Math.PI);
+        cr.stroke();
         // ticks
         for (let i = 0; i < 60; i++) {
             const a = i * Math.PI / 30, big = i % 5 === 0;
@@ -289,8 +358,8 @@ export default class AvyxMac extends Extension {
         };
         hand(hr * Math.PI / 6, r * 0.5, 3.5, [0.1, 0.1, 0.12]);
         hand(min * Math.PI / 30, r * 0.76, 2.5, [0.1, 0.1, 0.12]);
-        hand(sec * Math.PI / 30, r * 0.84, 1.2, [1, 0.23, 0.19]);
-        cr.setSourceRGBA(1, 0.23, 0.19, 1);
+        hand(sec * Math.PI / 30, r * 0.84, 1.3, [1, 0.62, 0.08]);
+        cr.setSourceRGBA(1, 0.62, 0.08, 1);
         cr.arc(cx, cy, 3, 0, 2 * Math.PI);
         cr.fill();
         cr.$dispose();
@@ -298,21 +367,32 @@ export default class AvyxMac extends Extension {
 
     // ------------------------------------------------------------------------------------------ 5. search pill
     _pill() {
-        const box = new St.BoxLayout({style: 'spacing: 8px;'});
-        box.add_child(new St.Icon({icon_name: 'system-search-symbolic', icon_size: 13, style: 'color: rgba(255,255,255,0.85);'}));
-        box.add_child(new St.Label({text: 'Search for App', y_align: Clutter.ActorAlign.CENTER,
-            style: 'font-size: 12px; color: rgba(255,255,255,0.85);'}));
-        this._pillBtn = new St.Button({child: box, reactive: true, can_focus: true, track_hover: true,
-            style: 'background-color: rgba(24,24,28,0.66); border: 1px solid rgba(255,255,255,0.16); border-radius: 99px; ' +
-                   'padding: 5px 22px; box-shadow: 0 6px 20px rgba(0,0,0,0.30);'});
-        this._pillBtn.connect('clicked', () => Main.overview.show());
+        // like the pill of the AVYX Desktop: magnifier, "Search or Ask", and the microphone button
+        const capsule = new St.BoxLayout({width: 250, reactive: false,
+            style: 'background-color: rgba(30,32,38,0.70); border: 1px solid rgba(255,255,255,0.16); border-radius: 99px; ' +
+                   'padding: 3px 6px 3px 18px; box-shadow: 0 6px 20px rgba(0,0,0,0.28);'});
+        const row = new St.BoxLayout({style: 'spacing: 8px;', x_expand: true});
+        row.add_child(new St.Icon({icon_name: 'system-search-symbolic', icon_size: 13, y_align: Clutter.ActorAlign.CENTER,
+            style: 'color: rgba(255,255,255,0.80);'}));
+        row.add_child(new St.Label({text: 'Search or Ask', y_align: Clutter.ActorAlign.CENTER,
+            style: 'font-size: 12px; color: rgba(255,255,255,0.80);'}));
+        const search = new St.Button({child: row, x_expand: true, x_align: Clutter.ActorAlign.FILL, reactive: true, can_focus: true,
+            track_hover: true, style: 'padding: 3px 0;'});
+        search.connect('clicked', () => Main.overview.show());
+        const mic = new St.Button({reactive: true, can_focus: true, track_hover: true, x_align: Clutter.ActorAlign.END,
+            child: new St.Icon({icon_name: 'audio-input-microphone-symbolic', icon_size: 13, style: 'color: rgba(255,255,255,0.80);'}),
+            style: 'padding: 3px 8px; border-radius: 99px;'});
+        mic.connect('clicked', () => tryDo('microphone', () => GLib.spawn_command_line_async('wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle')));
+        capsule.add_child(search);
+        capsule.add_child(mic);
+        this._pillBtn = capsule;
         Main.layoutManager.addChrome(this._pillBtn, {affectsInputRegion: true, trackFullscreen: true});
         this._actors.push(this._pillBtn);
         const place = () => {
             const m = Main.layoutManager.primaryMonitor;
             if (!m) return;
             const [, w] = this._pillBtn.get_preferred_width(-1);
-            this._pillBtn.set_position(Math.round(m.x + (m.width - w) / 2), m.y + Main.panel.height + 8);
+            this._pillBtn.set_position(Math.round(m.x + (m.width - w) / 2), m.y + Main.panel.height + 6);
         };
         const decide = () => {
             place();
@@ -346,7 +426,7 @@ export default class AvyxMac extends Extension {
             tryDo('disconnect', () => o.disconnect(id));
         this._ids = [];
         for (const s of this._sources ?? [])
-            GLib.source_remove(s);
+            tryDo('source', () => GLib.source_remove(s));
         this._sources = [];
         if (this._hadOverview !== null)
             Main.sessionMode.hasOverview = this._hadOverview;
@@ -365,6 +445,7 @@ export default class AvyxMac extends Extension {
         this._clock = null;
         this._clockParent = null;
         this._tracker = null;
+        this._vdev = null;
         this._dial = null;
         this._grid = null;
     }

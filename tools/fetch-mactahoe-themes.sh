@@ -42,7 +42,7 @@ fetch "$CUR_REPO" "$CUR_COMMIT" "$W/cur"
 # and every variant is replaced by the AVYX wordmark (the owner's logo, cut out by tools/brand/make-brand-assets.py), and the
 # button is made as wide as the wordmark.
 BRAND="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/brand"
-WM_W="$(cat "$BRAND/wordmark-width.txt")"
+WM_W="$(cat "$BRAND/wordmark-width.txt")"; WM_H="$(cat "$BRAND/wordmark-height.txt")"
 for d in activities activities-black; do
   g="$W/gtk/src/assets/gnome-shell/$d"
   [ "$d" = activities ] && v=white || v=dark
@@ -51,10 +51,10 @@ for d in activities activities-black; do
   cp "$BRAND/avyx-wordmark-$v.svg" "$g/activities-apple.svg"   # the author's default name now holds the AVYX wordmark too
 done
 P="$W/gtk/src/sass/gnome-shell/common/_panel.scss"
-perl -0pi -e "s/(%apple_activites \\{.*?)background-size: 24px 24px;\\n  width: 24px;/\${1}background-size: ${WM_W}px 12px;\\n  width: ${WM_W}px;/s" "$P"
+perl -0pi -e "s/(%apple_activites \\{.*?)background-size: 24px 24px;\\n  width: 24px;/\${1}background-size: ${WM_W}px ${WM_H}px;\\n  width: ${WM_W}px;/s" "$P"
 # a panel button is as wide as its child plus padding (the button's own CSS width is ignored by the shell), so the child needs the width too
 perl -0pi -e "s/(%apple_activites \\{.*?> \\* \\{\\n    width: )\\\$medium_size;/\${1}${WM_W}px;/s" "$P"
-grep -q "background-size: ${WM_W}px 12px;" "$P" || { echo "themes: the top-bar button size could not be set" >&2; exit 1; }
+grep -q "background-size: ${WM_W}px ${WM_H}px;" "$P" || { echo "themes: the top-bar button size could not be set" >&2; exit 1; }
 # the installer refuses --libadwaita as root, and it writes into $HOME/.config: run it as a throw-away user
 id avyxthemer >/dev/null 2>&1 || useradd -m -s /bin/bash avyxthemer
 mkdir -p "$W/out/themes" "$W/home" "$W/bin"
