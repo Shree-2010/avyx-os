@@ -1,7 +1,10 @@
 {
   "uuid": "avyx-mac@avyx.os",
   "name": "AVYX Mac behaviour",
-  "description": "Mac-style top bar for GNOME: no Overview at sign-in, the name of the active app next to the AVYX button, the clock on the right.",
-  "shell-version": ["48", "49"],
+  "description": "AVYX top bar for GNOME: app name and menus, widgets (clock, calendar), search pill, no Overview at sign-in.",
+  "shell-version": [
+    "48",
+    "49"
+  ],
   "version": 1
 }

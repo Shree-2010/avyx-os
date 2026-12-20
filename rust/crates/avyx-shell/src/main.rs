@@ -47,8 +47,14 @@ fn preload_layer_shell() {
 }
 
 fn main() -> glib::ExitCode {
-    preload_layer_shell();
-    let app = gtk::Application::builder().application_id("org.avyx.Shell").flags(gio::ApplicationFlags::empty()).build();
+    // `avyx-shell --widgets-x11`: only the desktop widgets (clock and calendar), as an ordinary window, for the Xfce desktop
+    // (X11 has no layer-shell). The session script puts the window on the desktop layer with wmctrl.
+    let widgets_only = std::env::args().any(|a| a == "--widgets-x11");
+    if !widgets_only {
+        preload_layer_shell();
+    }
+    let id = if widgets_only { "org.avyx.Widgets" } else { "org.avyx.Shell" };
+    let app = gtk::Application::builder().application_id(id).flags(gio::ApplicationFlags::empty()).build();
     let started = std::cell::Cell::new(false);
     app.connect_activate(move |app| {
         if started.replace(true) {
@@ -56,7 +62,17 @@ fn main() -> glib::ExitCode {
         }
         // keep the process alive: the shell's own windows are layer surfaces that may all be hidden at times
         std::mem::forget(app.hold());
-        shell::start(app);
+        if widgets_only {
+            avyx_ui::theme::init_screen();
+            avyx_ui::theme::apply();
+            std::mem::forget(widgets::Widgets::new(app));
+        } else {
+            shell::start(app);
+        }
     });
+    if widgets_only {
+        // GApplication would reject the option it does not know
+        return app.run_with_args(&["avyx-shell"]);
+    }
     app.run()
 }

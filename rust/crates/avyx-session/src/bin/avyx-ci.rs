@@ -150,6 +150,14 @@ fn boot_marker() {
     diag("drm", &sh("ls /sys/class/drm; for c in /sys/class/drm/card[0-9]; do readlink -f $c/device/driver; done; dmesg | grep -iE 'drm|simpledrm|bochs|fb0|efifb' | tail -15"));
     diag("systemd", &sh("systemd-analyze 2>&1; systemd-analyze blame 2>&1 | head -15; systemctl --failed --no-legend 2>&1"));
     diag("journal_warnings", &sh("journalctl -b -p warning --no-pager 2>&1 | tail -40"));
+    if de == "gnome" {
+        // the AVYX top bar extension (menus, widgets, Search pill): is it enabled, did it throw
+        let uid = sh(&format!("id -u {user}")).trim().to_string();
+        let env = format!("XDG_RUNTIME_DIR=/run/user/{uid} DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{uid}/bus");
+        diag("gnome_extension", &sh(&format!(
+            "su -s /bin/sh {user} -c \"{env} gnome-extensions list --enabled 2>&1; gnome-extensions info avyx-mac@avyx.os 2>&1\"; journalctl -b --no-pager 2>&1 | grep -E 'JS ERROR|avyx-mac|AVYX top bar' | tail -30"
+        )));
+    }
     if de == "kde" || de == "xfce" {
         // a desktop that was downloaded during the installation: the session is up; open two AVYX applications so the
         // screenshot shows that they run there too, then finish (the long checks above all run in the other two desktops)
@@ -168,6 +176,18 @@ fn boot_marker() {
         };
         let got = sh(&format!("su -s /bin/sh {user} -c \"{env} HOME={home} {probe}\" 2>&1")).replace('\n', " | ");
         m(&format!("mac_look de={de} first_run_done={applied} settings=[{}]", got.trim()));
+        // the top bar, widgets and dock: what is running / loaded
+        sleep(Duration::from_secs(10));
+        if de == "xfce" {
+            diag("xfce_bar_widgets_dock", &sh(&format!(
+                "export DISPLAY=:0 XAUTHORITY={home}/.Xauthority; wmctrl -l 2>&1; echo; pgrep -a 'plank|avyx-shell|xfce4-panel|genmon' 2>&1; echo; /usr/libexec/avyx-xfce-activeapp 2>&1; echo; ls -la {home}/.config/xfce4/panel 2>&1; echo; xfconf-query -c xfce4-panel -l 2>&1 | head -40; echo; dpkg -l xfce4-genmon-plugin wmctrl x11-utils 2>&1 | tail -3"
+            )));
+        } else {
+            let uid = sh(&format!("id -u {user}")).trim().to_string();
+            diag("kde_bar_widgets_dock", &sh(&format!(
+                "grep -E 'plugin=|^\\[Containments\\]\\[[0-9]+\\]$' {home}/.config/plasma-org.kde.plasma.desktop-appletsrc 2>&1 | head -60; echo; ls /usr/share/plasma/plasmoids/org.avyx.logo/contents/ui 2>&1; ls /usr/share/plasma/look-and-feel/com.github.vinceliuice.MacTahoe-Light/contents/layouts 2>&1; echo; journalctl _UID={uid} -b --no-pager 2>&1 | grep -iE 'avyx|qml|plasmoid|appletsrc|layout' | tail -30"
+            )));
+        }
         sleep(Duration::from_secs(8));
         for (id, bin) in [("store", "avyx-store"), ("files", "avyx-files")] {
             launch_in_session(&user, &home, &de, id, bin);
@@ -490,7 +510,7 @@ fn autoinstall() {
         }
         if !up {
             m("install_net_wait gave up after 120 s");
-            diag("install_network", &sh("ip -br addr 2>&1; ip route 2>&1; echo; cat /etc/resolv.conf 2>&1; echo; resolvectl status 2>&1 | head -20; echo; nmcli -t general status 2>&1; nmcli -t device 2>&1; echo; ping -c1 -W2 10.0.2.2 2>&1 | tail -2; ping -c1 -W2 1.1.1.1 2>&1 | tail -2; getent hosts deb.debian.org 2>&1"));
+            diag("install_network", &sh("ip -br addr 2>&1; ip route 2>&1; echo; cat /etc/resolv.conf 2>&1; echo; resolvectl status 2>&1 | head -20; echo; nmcli -t general status 2>&1; nmcli -t device 2>&1; echo; ping -c1 -W2 10.0.2.2 2>&1 | tail -2; ping -c1 -W2 1.1.1.1 2>&1 | tail -2; getent hosts deb.debian.org 2>&1; echo; ls -l /etc/resolv.conf 2>&1; systemctl is-active systemd-resolved 2>&1; resolvectl query deb.debian.org 2>&1 | head -5; cat /usr/lib/tmpfiles.d/avyx-resolv.conf 2>&1 | tail -2"));
         }
     }
     let encrypt = fs::read_to_string("/proc/cmdline").unwrap_or_default().contains("avyx.ci.encrypt=1");

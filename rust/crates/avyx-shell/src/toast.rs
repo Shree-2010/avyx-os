@@ -53,14 +53,20 @@ pub trait MarginExt {
 impl MarginExt for gtk::Window {
     fn set_margin_bottom_compat(&self, m: i32) {
         use avyx_ui::layer::LayerShell;
-        self.set_margin(Edge::Bottom, m);
+        if avyx_ui::layer::supported() {
+            self.set_margin(Edge::Bottom, m);
+        }
     }
     fn set_margin_top_compat(&self, m: i32) {
         use avyx_ui::layer::LayerShell;
-        self.set_margin(Edge::Top, m);
+        if avyx_ui::layer::supported() {
+            self.set_margin(Edge::Top, m);
+        }
     }
     fn set_margin_right_compat(&self, m: i32) {
         use avyx_ui::layer::LayerShell;
-        self.set_margin(Edge::Right, m);
+        if avyx_ui::layer::supported() {
+            self.set_margin(Edge::Right, m);
+        }
     }
 }

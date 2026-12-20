@@ -1,0 +1,5 @@
+Command=/usr/libexec/avyx-xfce-activeapp
+UseLabel=0
+Text=
+UpdatePeriod=800
+Font=

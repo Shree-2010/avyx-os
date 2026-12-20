@@ -52,6 +52,8 @@ for d in activities activities-black; do
 done
 P="$W/gtk/src/sass/gnome-shell/common/_panel.scss"
 perl -0pi -e "s/(%apple_activites \\{.*?)background-size: 24px 24px;\\n  width: 24px;/\${1}background-size: ${WM_W}px 12px;\\n  width: ${WM_W}px;/s" "$P"
+# a panel button is as wide as its child plus padding (the button's own CSS width is ignored by the shell), so the child needs the width too
+perl -0pi -e "s/(%apple_activites \\{.*?> \\* \\{\\n    width: )\\\$medium_size;/\${1}${WM_W}px;/s" "$P"
 grep -q "background-size: ${WM_W}px 12px;" "$P" || { echo "themes: the top-bar button size could not be set" >&2; exit 1; }
 # the installer refuses --libadwaita as root, and it writes into $HOME/.config: run it as a throw-away user
 id avyxthemer >/dev/null 2>&1 || useradd -m -s /bin/bash avyxthemer
@@ -92,6 +94,9 @@ for v in Light Dark; do
   # the look-and-feel names the author's own icon/cursor theme ids; AVYX ships the icons as "MacTahoe" and the cursors as "WhiteSur-cursors"
   f="$U/plasma/look-and-feel/com.github.vinceliuice.MacTahoe-$v/contents/defaults"
   sed -i -e 's/^cursorTheme=.*/cursorTheme=WhiteSur-cursors/' -e 's/^Theme=MacTahoe-.*/Theme=MacTahoe/' "$f"
+  # AVYX's own panel layout: top bar (wordmark, application name, menus, tray, clock), dock, desktop widgets
+  mkdir -p "$U/plasma/look-and-feel/com.github.vinceliuice.MacTahoe-$v/contents/layouts"
+  cp "$BRAND/kde-desktop-layout.js" "$U/plasma/look-and-feel/com.github.vinceliuice.MacTahoe-$v/contents/layouts/org.kde.plasma.desktop-layout.js"
   # Aurorae window decoration (1x only)
   A="$U/aurorae/themes/MacTahoe-$v"; mkdir -p "$A"
   cp "$K/aurorae/MacTahoe-$v"/*.svg "$A/"
@@ -126,7 +131,7 @@ if [ -n "$doc" ]; then
     echo "kde repository $KDE_REPO commit $KDE_COMMIT"
     echo "cursors repository $CUR_REPO commit $CUR_COMMIT"
     echo "built with sassc $(sassc --version 2>&1 | head -1)"
-    echo "changes: top-bar logo replaced by the AVYX wordmark; the authors' wallpapers are not used; look-and-feel icon/cursor ids point to MacTahoe / WhiteSur-cursors"
+    echo "changes: top-bar logo replaced by the AVYX wordmark; the Plasma panel layout is AVYX's own (top bar, dock, desktop widgets); the authors' wallpapers are not used; look-and-feel icon/cursor ids point to MacTahoe / WhiteSur-cursors"
     echo "gtk themes: $(ls "$root/usr/share/themes" | tr '\n' ' ')"
     echo "size_kib themes $(du -sk "$root/usr/share/themes" | cut -f1) plasma $(du -sk "$U/plasma" | cut -f1) kvantum $(du -sk "$U/Kvantum" | cut -f1) aurorae $(du -sk "$U/aurorae" | cut -f1) sddm $(du -sk "$U/sddm" | cut -f1) cursors $(du -sk "$U/icons/WhiteSur-cursors" | cut -f1) skel-gtk4 $(du -sk "$S" | cut -f1)"
   } > "$doc/MACTAHOE-THEMES-BUILD.txt"

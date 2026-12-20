@@ -15,6 +15,12 @@ pub fn layer_window(app: &gtk::Application, namespace: &str, layer: Layer, ancho
         }
     }
     win.add_css_class("avyx-layer");
+    if !supported() {
+        // X11 (Xfce) or a compositor without wlr-layer-shell: an ordinary borderless window. Its title is the namespace, so
+        // that the session script can find it and ask the window manager to put it on the desktop (below, on every workspace).
+        win.set_title(Some(namespace));
+        return win;
+    }
     win.init_layer_shell();
     win.set_namespace(namespace);
     win.set_layer(layer);

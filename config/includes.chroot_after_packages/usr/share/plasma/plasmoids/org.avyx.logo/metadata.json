@@ -1,0 +1,15 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "AVYX OS" }],
+        "Category": "Windows and Tasks",
+        "Description": "The AVYX wordmark and the name of the application that is in front, for the top bar",
+        "Icon": "avyx-logo",
+        "Id": "org.avyx.logo",
+        "License": "GPL-3.0-or-later",
+        "Name": "AVYX logo and application name",
+        "Version": "1.0",
+        "Website": "https://github.com/Shree-2010/avyx-os"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
