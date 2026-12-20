@@ -1,0 +1,5 @@
+Command=/usr/libexec/avyx-xfce-wordmark
+UseLabel=0
+Text=
+UpdatePeriod=3600000
+Font=

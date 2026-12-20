@@ -92,6 +92,9 @@ for v in Light Dark; do
   # the look-and-feel names the author's own icon/cursor theme ids; AVYX ships the icons as "MacTahoe" and the cursors as "WhiteSur-cursors"
   f="$U/plasma/look-and-feel/com.github.vinceliuice.MacTahoe-$v/contents/defaults"
   sed -i -e 's/^cursorTheme=.*/cursorTheme=WhiteSur-cursors/' -e 's/^Theme=MacTahoe-.*/Theme=MacTahoe/' "$f"
+  # AVYX's own panel layout: top bar (wordmark, application name, menus, tray, clock), dock, desktop widgets
+  mkdir -p "$U/plasma/look-and-feel/com.github.vinceliuice.MacTahoe-$v/contents/layouts"
+  cp "$BRAND/kde-desktop-layout.js" "$U/plasma/look-and-feel/com.github.vinceliuice.MacTahoe-$v/contents/layouts/org.kde.plasma.desktop-layout.js"
   # Aurorae window decoration (1x only)
   A="$U/aurorae/themes/MacTahoe-$v"; mkdir -p "$A"
   cp "$K/aurorae/MacTahoe-$v"/*.svg "$A/"
@@ -126,7 +129,7 @@ if [ -n "$doc" ]; then
     echo "kde repository $KDE_REPO commit $KDE_COMMIT"
     echo "cursors repository $CUR_REPO commit $CUR_COMMIT"
     echo "built with sassc $(sassc --version 2>&1 | head -1)"
-    echo "changes: top-bar logo replaced by the AVYX wordmark; the authors' wallpapers are not used; look-and-feel icon/cursor ids point to MacTahoe / WhiteSur-cursors"
+    echo "changes: top-bar logo replaced by the AVYX wordmark; the Plasma panel layout is AVYX's own (top bar, dock, desktop widgets); the authors' wallpapers are not used; look-and-feel icon/cursor ids point to MacTahoe / WhiteSur-cursors"
     echo "gtk themes: $(ls "$root/usr/share/themes" | tr '\n' ' ')"
     echo "size_kib themes $(du -sk "$root/usr/share/themes" | cut -f1) plasma $(du -sk "$U/plasma" | cut -f1) kvantum $(du -sk "$U/Kvantum" | cut -f1) aurorae $(du -sk "$U/aurorae" | cut -f1) sddm $(du -sk "$U/sddm" | cut -f1) cursors $(du -sk "$U/icons/WhiteSur-cursors" | cut -f1) skel-gtk4 $(du -sk "$S" | cut -f1)"
   } > "$doc/MACTAHOE-THEMES-BUILD.txt"

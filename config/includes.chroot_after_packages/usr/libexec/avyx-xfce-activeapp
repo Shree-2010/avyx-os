@@ -1,0 +1,22 @@
+#!/bin/sh
+# Xfce top bar (genmon plugin): the name of the application that is in front, in bold; "Desktop" when none is.
+name=Desktop
+id=$(xprop -root _NET_ACTIVE_WINDOW 2>/dev/null | awk '{print $NF}')
+case "$id" in
+  0x0|"") ;;
+  0x*)
+    cls=$(xprop -id "$id" WM_CLASS 2>/dev/null | awk -F'"' 'NF>=4{print $4}')
+    case "$cls" in
+      ""|Xfdesktop|xfdesktop|Xfce4-panel|xfce4-panel|Plank|plank|org.avyx.Widgets|avyx-widgets|Wrapper-2.0|Xfce4-notifyd) ;;
+      Thunar|thunar) name=Files ;;
+      org.avyx.store|Org.avyx.store) name=Store ;;
+      org.avyx.installer|Org.avyx.installer) name=Installer ;;
+      org.avyx.settings|Org.avyx.settings) name=Settings ;;
+      Xfce4-terminal|xfce4-terminal) name=Terminal ;;
+      Brave-browser|brave-browser) name=Brave ;;
+      Xfce4-settings-manager) name=Settings ;;
+      *) name=$(printf '%s' "$cls" | sed -e 's/^org\.[a-z0-9]*\.//I' -e 's/^[a-z]/\U&/' | sed 's/&/\&amp;/g;s/</\&lt;/g') ;;
+    esac
+    ;;
+esac
+echo "<txt><b>$name</b></txt>"

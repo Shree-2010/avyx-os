@@ -1,0 +1,11 @@
+/* AVYX OS, Xfce: the top bar is a dark glass-like bar with white text and the AVYX wordmark (only the panel is changed). */
+.xfce4-panel.background, #XfcePanelWindow {
+  background-color: rgba(16, 18, 26, 0.60);
+  background-image: none;
+  color: #ffffff;
+}
+.xfce4-panel button, .xfce4-panel label, .xfce4-panel image {
+  color: #ffffff;
+  border-radius: 6px;
+}
+.xfce4-panel button:hover { background-color: rgba(255, 255, 255, 0.18); }

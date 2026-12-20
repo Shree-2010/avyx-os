@@ -1,0 +1,4 @@
+#!/bin/sh
+# Xfce top bar (genmon plugin): the AVYX wordmark. Clicking it opens the application menu.
+echo "<img>/usr/share/avyx/branding/avyx-wordmark-bar.png</img>"
+echo "<click>xfce4-popup-whiskermenu</click>"
