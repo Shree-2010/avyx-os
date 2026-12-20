@@ -52,6 +52,8 @@ for d in activities activities-black; do
 done
 P="$W/gtk/src/sass/gnome-shell/common/_panel.scss"
 perl -0pi -e "s/(%apple_activites \\{.*?)background-size: 24px 24px;\\n  width: 24px;/\${1}background-size: ${WM_W}px 12px;\\n  width: ${WM_W}px;/s" "$P"
+# a panel button is as wide as its child plus padding (the button's own CSS width is ignored by the shell), so the child needs the width too
+perl -0pi -e "s/(%apple_activites \\{.*?> \\* \\{\\n    width: )\\\$medium_size;/\${1}${WM_W}px;/s" "$P"
 grep -q "background-size: ${WM_W}px 12px;" "$P" || { echo "themes: the top-bar button size could not be set" >&2; exit 1; }
 # the installer refuses --libadwaita as root, and it writes into $HOME/.config: run it as a throw-away user
 id avyxthemer >/dev/null 2>&1 || useradd -m -s /bin/bash avyxthemer
