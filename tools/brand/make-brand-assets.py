@@ -29,9 +29,9 @@ brand = Image.open(os.path.join(here, "..", "..", "data", "share", "avyx", "bran
 def svg(dark, name, target_h=8):
     w3 = round(brand.width * target_h * 3 / brand.height)
     im = brand.resize((w3, target_h * 3), Image.LANCZOS)
-    if dark:
-        a = im.getchannel("A")
-        im = Image.new("RGBA", im.size, (34, 36, 44, 0)); im.putalpha(a)
+    # flat colour from the artwork's shape, a little bolder so that it stays readable at 8 px
+    a = im.getchannel("A").point(lambda v: min(255, int(v * 1.5)))
+    im = Image.new("RGBA", im.size, (34, 36, 44, 0) if dark else (255, 255, 255, 0)); im.putalpha(a)
     b = io.BytesIO(); im.save(b, "PNG", optimize=True)
     data = base64.b64encode(b.getvalue()).decode()
     tw = round(w3 / 3)
@@ -41,6 +41,13 @@ def svg(dark, name, target_h=8):
     open(os.path.join(here, name), "w").write(s)
     print(name, tw, "x", target_h, len(s), "bytes")
     return tw
+# PNG versions for the other desktops (KDE plasmoid, Xfce top bar), next to the branding files that go to /usr/share/avyx/branding
+bdir = os.path.join(here, "..", "..", "data", "share", "avyx", "branding")
+for tint, nm in (((255, 255, 255), "avyx-wordmark-white.png"), ((34, 36, 44), "avyx-wordmark-dark.png")):
+    al = brand.getchannel("A").point(lambda v: min(255, int(v * 1.5)))
+    t = Image.new("RGBA", brand.size, tint + (0,)); t.putalpha(al); t.save(os.path.join(bdir, nm), optimize=True)
+    if nm.endswith("white.png"):
+        t.resize((53, 8), Image.LANCZOS).save(os.path.join(bdir, "avyx-wordmark-bar.png"), optimize=True)
 tw = svg(False, "avyx-wordmark-white.svg")
 svg(True, "avyx-wordmark-dark.svg")
 open(os.path.join(here, "wordmark-width.txt"), "w").write(f"{tw}\n")
