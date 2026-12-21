@@ -1,5 +1,5 @@
 #!/bin/sh
-# Xfce top bar (genmon plugin): the name of the application that is in front, in bold; "Desktop" when none is.
+# Xfce top bar (genmon plugin): the name of the application that is in front (bold by the plugin's font setting); "Desktop" when none is.
 name=Desktop
 id=$(xprop -root _NET_ACTIVE_WINDOW 2>/dev/null | awk '{print $NF}')
 case "$id" in
@@ -19,4 +19,4 @@ case "$id" in
     esac
     ;;
 esac
-echo "<txt><b>$name</b></txt>"
+echo "<txt>$name</txt>"

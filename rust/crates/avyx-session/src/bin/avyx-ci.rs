@@ -180,7 +180,7 @@ fn boot_marker() {
         sleep(Duration::from_secs(if de == "kde" { 30 } else { 10 }));
         if de == "xfce" {
             diag("xfce_bar_widgets_dock", &sh(&format!(
-                "export DISPLAY=:0 XAUTHORITY={home}/.Xauthority; wmctrl -l 2>&1; echo; pgrep -a 'plank|avyx-shell|xfce4-panel|genmon' 2>&1; echo; /usr/libexec/avyx-xfce-activeapp 2>&1; echo; ls -la {home}/.config/xfce4/panel 2>&1; echo; xfconf-query -c xfce4-panel -l 2>&1 | head -40; echo; dpkg -l xfce4-genmon-plugin wmctrl x11-utils 2>&1 | tail -3"
+                "export DISPLAY=:0 XAUTHORITY={home}/.Xauthority; wmctrl -l 2>&1; echo; pgrep -a 'plank|avyx-shell|xfce4-panel|genmon' 2>&1; echo; /usr/libexec/avyx-xfce-activeapp 2>&1; echo; ls -la {home}/.config/xfce4/panel 2>&1; cat {home}/.config/xfce4/panel/genmon-8.rc 2>&1; tail -25 {home}/.xsession-errors 2>&1 | cut -c1-200; echo; xfconf-query -c xfce4-panel -l 2>&1 | head -40; echo; dpkg -l xfce4-genmon-plugin wmctrl x11-utils 2>&1 | tail -3"
             )));
         } else {
             let uid = sh(&format!("id -u {user}")).trim().to_string();

@@ -49,7 +49,7 @@ PlasmoidItem {
             Layout.alignment: Qt.AlignVCenter
             Layout.preferredHeight: root.markHeight
             Layout.preferredWidth: Math.round(root.markHeight * 420 / 63)
-            source: root.lightText ? "file:///usr/share/avyx/branding/avyx-wordmark.png" : "file:///usr/share/avyx/branding/avyx-wordmark-dark.png"
+            source: root.lightText ? "file:///usr/share/avyx/branding/avyx-wordmark-white.png" : "file:///usr/share/avyx/branding/avyx-wordmark-dark.png"
             sourceSize.height: root.markHeight * 3
             fillMode: Image.PreserveAspectFit
             smooth: true
