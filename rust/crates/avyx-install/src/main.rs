@@ -586,7 +586,11 @@ fn install_desktop_packages(d: &Desk) -> R<()> {
         return Err(format!("The package lists of {} could not be downloaded. Check the internet connection and try again.", d.title));
     }
     say(48.0, &format!("Downloading {} (0%)", d.title));
-    let mut argv: Vec<String> = ["chroot", TARGET, "apt-get", "-y", "--no-install-recommends", "-o", "APT::Status-Fd=1", "-o", "Acquire::Retries=3", "-o", "Acquire::http::Timeout=30", "-o", "Dpkg::Options::=--force-confold", "-o", "Dpkg::Options::=--force-confdef", "install"]
+    // Progress comes on file descriptor 3 (a pipe that this program reads); the output of apt and of the maintainer scripts goes to a
+    // file. Scripts that write to a closed or broken standard output fail ("echo: I/O error", seen with bamfdaemon, a dependency of
+    // the Xfce dock), so standard output must be an ordinary file.
+    let outlog = "/tmp/avyx-apt.out";
+    let mut argv: Vec<String> = ["sh", "-c", "exec \"$@\" 3>&1 >>/tmp/avyx-apt.out", "sh", "chroot", TARGET, "apt-get", "-y", "--no-install-recommends", "-o", "APT::Status-Fd=3", "-o", "Acquire::Retries=3", "-o", "Acquire::http::Timeout=30", "-o", "Dpkg::Options::=--force-confold", "-o", "Dpkg::Options::=--force-confdef", "install"]
         .iter()
         .map(|x| x.to_string())
         .collect();
@@ -594,12 +598,13 @@ fn install_desktop_packages(d: &Desk) -> R<()> {
     log(&format!("$ {}", argv.join(" ")));
     let errlog = "/tmp/avyx-apt.err";
     let errf = OpenOptions::new().create(true).write(true).truncate(true).open(errlog).map_err(|e| e.to_string())?;
+    let _ = fs::write(outlog, "");
     let mut c = Command::new(&argv[0]);
     c.args(&argv[1..]).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::from(errf));
     for (k, v) in env {
         c.env(k, v);
     }
-    let mut child = c.spawn().map_err(|_| "required program is missing: chroot".to_string())?;
+    let mut child = c.spawn().map_err(|_| "required program is missing: sh".to_string())?;
     let (mut last_dl, mut last_pm) = (-1i32, -1i32);
     if let Some(so) = child.stdout.take() {
         // read raw lines: a line that is not valid UTF-8 must not end the loop, or apt's pipe is closed and the maintainer scripts
@@ -634,7 +639,23 @@ fn install_desktop_packages(d: &Desk) -> R<()> {
         }
         let _ = std::io::copy(&mut rd, &mut std::io::sink());
     }
-    let ok = child.wait().map(|s| s.success()).unwrap_or(false);
+    let mut ok = child.wait().map(|s| s.success()).unwrap_or(false);
+    log(&String::from_utf8_lossy(&fs::read(outlog).unwrap_or_default()));
+    if !ok {
+        // one more try: finish configuring what was unpacked and fix what is broken (output is collected, not streamed)
+        log("the installation of the desktop stopped: running dpkg --configure -a and apt-get -f install");
+        let r1 = run_in(&["chroot", TARGET, "dpkg", "--configure", "-a", "--force-confold"], None, &env);
+        let r2 = run_in(&["chroot", TARGET, "apt-get", "-y", "-f", "--no-install-recommends", "-o", "Dpkg::Options::=--force-confold", "-o", "Dpkg::Options::=--force-confdef", "install"], None, &env);
+        ok = r1.map(|o| o.ok).unwrap_or(false) && r2.map(|o| o.ok).unwrap_or(false);
+        if !ok && d.packages.iter().any(|p| p == "plank") {
+            // last resort: a working desktop without the Plank dock is better than none
+            log("still failing: removing the Plank dock and finishing the rest");
+            let _ = run_in(&["chroot", TARGET, "dpkg", "--purge", "--force-all", "plank", "libplank1", "bamfdaemon"], None, &env);
+            let _ = run_in(&["chroot", TARGET, "dpkg", "--configure", "-a", "--force-confold"], None, &env);
+            let r3 = run_in(&["chroot", TARGET, "apt-get", "-y", "-f", "--no-install-recommends", "-o", "Dpkg::Options::=--force-confold", "-o", "Dpkg::Options::=--force-confdef", "install"], None, &env);
+            ok = r3.map(|o| o.ok).unwrap_or(false);
+        }
+    }
     if !ok {
         let err = fs::read_to_string(errlog).unwrap_or_default();
         log(&err);
