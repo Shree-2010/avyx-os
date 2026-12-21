@@ -1,0 +1,13 @@
+#!/bin/sh
+# KDE Plasma: the AVYX desktop widgets (clock with the city, month calendar), the same ones as on the AVYX Desktop. When they are
+# running, the plain Plasma clock and calendar that the layout puts on the desktop are removed so that there is only one of each.
+command -v avyx-shell >/dev/null 2>&1 || exit 0
+sleep 14
+avyx-shell --widgets >/dev/null 2>&1 &
+pid=$!
+sleep 10
+if kill -0 "$pid" 2>/dev/null; then
+  command -v busctl >/dev/null 2>&1 && busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s \
+    'var ds = desktops(); for (var i = 0; i < ds.length; i++) { var ts = ["org.kde.plasma.analogclock", "org.kde.plasma.calendar"]; for (var j = 0; j < ts.length; j++) { var ws = ds[i].widgets(ts[j]); for (var k = 0; k < ws.length; k++) { ws[k].remove(); } } }' >/dev/null 2>&1
+fi
+wait "$pid"

@@ -602,7 +602,19 @@ fn install_desktop_packages(d: &Desk) -> R<()> {
     let mut child = c.spawn().map_err(|_| "required program is missing: chroot".to_string())?;
     let (mut last_dl, mut last_pm) = (-1i32, -1i32);
     if let Some(so) = child.stdout.take() {
-        for line in BufReader::new(so).lines().map_while(|l| l.ok()) {
+        // read raw lines: a line that is not valid UTF-8 must not end the loop, or apt's pipe is closed and the maintainer scripts
+        // that write to it fail ("echo: I/O error", seen with bamfdaemon)
+        let mut rd = BufReader::new(so);
+        let mut raw: Vec<u8> = Vec::new();
+        loop {
+            raw.clear();
+            match rd.read_until(b'\n', &mut raw) {
+                Ok(0) => break,
+                Ok(_) => {}
+                Err(e) if e.kind() == std::io::ErrorKind::Interrupted => continue,
+                Err(_) => break,
+            }
+            let line = String::from_utf8_lossy(&raw).trim_end_matches(|c| c == '\n' || c == '\r').to_string();
             let mut f = line.splitn(4, ':');
             let kind = f.next().unwrap_or("");
             let _name = f.next();
@@ -620,6 +632,7 @@ fn install_desktop_packages(d: &Desk) -> R<()> {
                 log(&line);
             }
         }
+        let _ = std::io::copy(&mut rd, &mut std::io::sink());
     }
     let ok = child.wait().map(|s| s.success()).unwrap_or(false);
     if !ok {

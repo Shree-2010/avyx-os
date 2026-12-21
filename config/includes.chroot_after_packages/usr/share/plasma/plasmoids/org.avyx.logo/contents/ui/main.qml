@@ -27,7 +27,10 @@ PlasmoidItem {
         if (i && i.valid) {
             n = tasks.data(i, TaskManager.AbstractTasksModel.AppName);
         }
-        appName = (n && n.length > 0) ? n : "Desktop";
+        var names = {"avyx-files": "Files", "avyx-store": "Store", "avyx-settings": "Settings", "avyx-installer": "Installer",
+                     "org.avyx.files": "Files", "org.avyx.store": "Store", "org.avyx.settings": "Settings", "org.avyx.installer": "Installer",
+                     "brave-browser": "Brave", "org.kde.dolphin": "Files", "org.kde.konsole": "Terminal"};
+        appName = (n && n.length > 0) ? (names[n] !== undefined ? names[n] : n) : "Desktop";
     }
 
     Connections {

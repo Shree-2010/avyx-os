@@ -47,10 +47,11 @@ fn preload_layer_shell() {
 }
 
 fn main() -> glib::ExitCode {
-    // `avyx-shell --widgets-x11`: only the desktop widgets (clock and calendar), as an ordinary window, for the Xfce desktop
-    // (X11 has no layer-shell). The session script puts the window on the desktop layer with wmctrl.
-    let widgets_only = std::env::args().any(|a| a == "--widgets-x11");
-    if !widgets_only {
+    // `avyx-shell --widgets`: only the desktop widgets (clock and calendar) of the AVYX Desktop, for other desktops. On a Wayland
+    // compositor with layer-shell (KDE Plasma) they are a layer surface; on X11 (Xfce) an ordinary window that the session script
+    // puts on the desktop layer with wmctrl. (`--widgets-x11` is the older name.)
+    let widgets_only = std::env::args().any(|a| a == "--widgets" || a == "--widgets-x11");
+    if !widgets_only || std::env::var_os("WAYLAND_DISPLAY").is_some() {
         preload_layer_shell();
     }
     let id = if widgets_only { "org.avyx.Widgets" } else { "org.avyx.Shell" };

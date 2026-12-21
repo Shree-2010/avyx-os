@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=AVYX desktop widgets
+Comment=Clock and calendar on the desktop
+Exec=/usr/libexec/avyx-kde-widgets
+OnlyShowIn=KDE;
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

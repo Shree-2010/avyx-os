@@ -28,7 +28,7 @@ var launcher = dock.addWidget("org.kde.plasma.kickoff")
 launcher.currentConfigGroup = ["Shortcuts"]
 launcher.writeConfig("global", "Alt+F1")
 launcher.currentConfigGroup = ["General"]
-launcher.writeConfig("icon", "avyx-logo")
+launcher.writeConfig("icon", "/usr/share/icons/hicolor/scalable/apps/avyx-logo.svg")
 
 var tasks = dock.addWidget("org.kde.plasma.icontasks")
 tasks.currentConfigGroup = ["General"]
@@ -42,7 +42,8 @@ tasks.writeConfig("launchers", [
 dock.addWidget("org.kde.plasma.marginsseparator")
 dock.addWidget("org.kde.plasma.trash")
 
-// widgets on the desktop: the analogue clock and the month calendar, at the right
+// widgets on the desktop: the analogue clock and the month calendar, at the right. These are Plasma's own; once the AVYX widgets
+// (avyx-shell --widgets, started by /usr/libexec/avyx-kde-widgets) are running, those take their place and these are removed.
 try {
     var geo = screenGeometry(0)
     var desktops = desktopsForActivity(currentActivity())
