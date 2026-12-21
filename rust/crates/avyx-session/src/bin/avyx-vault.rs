@@ -135,6 +135,34 @@ fn mounted(dev: &str) -> Option<String> {
     })
 }
 
+/// Unmounts a folder. A program that looks at a new disk (a file indexer, a desktop's mount helper) can keep it busy for a
+/// moment, so this tries again for a few seconds and then detaches it lazily.
+fn unmount(dir: &str) {
+    for _ in 0..12 {
+        if run(&["umount", dir], b"").is_ok() || mounted_at(dir).is_none() {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(250));
+    }
+    let _ = run(&["umount", "-l", dir], b"");
+}
+
+fn mounted_at(dir: &str) -> Option<()> {
+    let mounts = std::fs::read_to_string("/proc/mounts").unwrap_or_default();
+    mounts.lines().any(|l| l.split(' ').nth(1).map(|m| m.replace("\\040", " ") == dir).unwrap_or(false)).then_some(())
+}
+
+/// Closes the decrypted device, again for a few seconds if it is still in use, and at last as soon as it is free.
+fn close_mapping(map: &str) {
+    for _ in 0..12 {
+        if run(&["cryptsetup", "close", map], b"").is_ok() {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(250));
+    }
+    let _ = run(&["cryptsetup", "close", "--deferred", map], b"");
+}
+
 fn create(file: &str, size_mb: &str, owner: &str) {
     let u = user(owner);
     let pw = password();
@@ -174,11 +202,11 @@ fn create(file: &str, size_mb: &str, owner: &str) {
         if result.is_ok() {
             let _ = std::os::unix::fs::chown(&tmp, Some(u.uid), Some(u.gid));
             let _ = std::fs::set_permissions(&tmp, std::os::unix::fs::PermissionsExt::from_mode(0o700));
-            let _ = run(&["umount", &tmp], b"");
+            unmount(&tmp);
         }
         let _ = std::fs::remove_dir(&tmp);
     }
-    let _ = run(&["cryptsetup", "close", &map], b"");
+    close_mapping(&map);
     if let Err(e) = result {
         cleanup(e);
     }
@@ -192,8 +220,15 @@ fn open(file: &str, owner: &str) {
     let map = mapper(&name);
     let dev = format!("/dev/mapper/{map}");
     if let Some(m) = mounted(&dev) {
-        println!("{m}");
-        return;
+        if !m.starts_with("/run/avyx-vault-") {
+            println!("{m}");
+            return;
+        }
+        // a leftover of the creation step (its temporary mount could not be released at the time): release it, then open the
+        // vault the normal way
+        unmount(&m);
+        let _ = std::fs::remove_dir(&m);
+        close_mapping(&map);
     }
     let pw = password();
     let f = path.to_string_lossy().to_string();
