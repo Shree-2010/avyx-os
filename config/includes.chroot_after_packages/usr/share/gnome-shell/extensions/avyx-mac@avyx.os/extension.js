@@ -294,10 +294,12 @@ export default class AvyxMac extends Extension {
         const y = now.get_year(), mo = now.get_month();
         this._monthLabel.text = `${MONTHS[mo - 1]} ${y}`;
         const lay = this._grid.layout_manager;
-        const cell = (text, col, row, style) => {
+        const cell = (text, col, row, style, round = false) => {
+            // a fixed 40 x 26 cell; today's number sits in a red circle
             const l = new St.Label({text, x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER,
-                style: `width: 40px; height: 26px; text-align: center; font-size: 12px; ${style}`});
-            lay.attach(l, col, row, 1, 1);
+                style: `${round ? 'width: 26px; height: 26px; border-radius: 13px;' : 'width: 40px; height: 26px;'} text-align: center; font-size: 12px; ${style}`});
+            const box = new St.Bin({width: 40, height: 26, child: l});
+            lay.attach(box, col, row, 1, 1);
         };
         ['S', 'M', 'T', 'W', 'T', 'F', 'S'].forEach((d, i) => cell(d, i, 0, 'font-weight: 700; color: rgba(0,0,0,0.45);'));
         const first = GLib.DateTime.new_local(y, mo, 1, 0, 0, 0);
@@ -307,8 +309,8 @@ export default class AvyxMac extends Extension {
             const i = lead + d - 1;
             const today = d === now.get_day_of_month();
             cell(`${d}`, i % 7, 1 + Math.floor(i / 7), today
-                ? 'background-color: #ff3b30; color: #ffffff; border-radius: 12px; font-weight: 700;'
-                : (i % 7 === 0 || i % 7 === 6 ? 'color: rgba(0,0,0,0.36);' : 'color: rgba(0,0,0,0.82);'));
+                ? 'background-color: #ff3b30; color: #ffffff; font-weight: 700;'
+                : (i % 7 === 0 || i % 7 === 6 ? 'color: rgba(0,0,0,0.36);' : 'color: rgba(0,0,0,0.82);'), today);
         }
     }
 

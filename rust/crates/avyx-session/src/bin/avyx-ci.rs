@@ -177,7 +177,7 @@ fn boot_marker() {
         let got = sh(&format!("su -s /bin/sh {user} -c \"{env} HOME={home} {probe}\" 2>&1")).replace('\n', " | ");
         m(&format!("mac_look de={de} first_run_done={applied} settings=[{}]", got.trim()));
         // the top bar, widgets and dock: what is running / loaded
-        sleep(Duration::from_secs(10));
+        sleep(Duration::from_secs(if de == "kde" { 30 } else { 10 }));
         if de == "xfce" {
             diag("xfce_bar_widgets_dock", &sh(&format!(
                 "export DISPLAY=:0 XAUTHORITY={home}/.Xauthority; wmctrl -l 2>&1; echo; pgrep -a 'plank|avyx-shell|xfce4-panel|genmon' 2>&1; echo; /usr/libexec/avyx-xfce-activeapp 2>&1; echo; ls -la {home}/.config/xfce4/panel 2>&1; echo; xfconf-query -c xfce4-panel -l 2>&1 | head -40; echo; dpkg -l xfce4-genmon-plugin wmctrl x11-utils 2>&1 | tail -3"
@@ -185,7 +185,7 @@ fn boot_marker() {
         } else {
             let uid = sh(&format!("id -u {user}")).trim().to_string();
             diag("kde_bar_widgets_dock", &sh(&format!(
-                "grep -E 'plugin=|^\\[Containments\\]\\[[0-9]+\\]$' {home}/.config/plasma-org.kde.plasma.desktop-appletsrc 2>&1 | head -60; echo; ls /usr/share/plasma/plasmoids/org.avyx.logo/contents/ui 2>&1; ls /usr/share/plasma/look-and-feel/com.github.vinceliuice.MacTahoe-Light/contents/layouts 2>&1; echo; journalctl _UID={uid} -b --no-pager 2>&1 | grep -iE 'avyx|qml|plasmoid|appletsrc|layout' | tail -30"
+                "grep -E 'plugin=|^\\[Containments\\]\\[[0-9]+\\]$' {home}/.config/plasma-org.kde.plasma.desktop-appletsrc 2>&1 | head -60; echo; pgrep -a avyx-shell 2>&1; ls /usr/share/plasma/plasmoids/org.avyx.logo/contents/ui 2>&1; ls /usr/share/plasma/look-and-feel/com.github.vinceliuice.MacTahoe-Light/contents/layouts 2>&1; echo; journalctl _UID={uid} -b --no-pager 2>&1 | grep -iE 'avyx|qml|plasmoid|appletsrc|layout' | tail -30"
             )));
         }
         sleep(Duration::from_secs(8));
