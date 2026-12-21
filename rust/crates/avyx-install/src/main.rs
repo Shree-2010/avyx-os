@@ -647,6 +647,14 @@ fn install_desktop_packages(d: &Desk) -> R<()> {
         let r1 = run_in(&["chroot", TARGET, "dpkg", "--configure", "-a", "--force-confold"], None, &env);
         let r2 = run_in(&["chroot", TARGET, "apt-get", "-y", "-f", "--no-install-recommends", "-o", "Dpkg::Options::=--force-confold", "-o", "Dpkg::Options::=--force-confdef", "install"], None, &env);
         ok = r1.map(|o| o.ok).unwrap_or(false) && r2.map(|o| o.ok).unwrap_or(false);
+        if !ok && d.packages.iter().any(|p| p == "plank") {
+            // last resort: a working desktop without the Plank dock is better than none
+            log("still failing: removing the Plank dock and finishing the rest");
+            let _ = run_in(&["chroot", TARGET, "dpkg", "--purge", "--force-all", "plank", "libplank1", "bamfdaemon"], None, &env);
+            let _ = run_in(&["chroot", TARGET, "dpkg", "--configure", "-a", "--force-confold"], None, &env);
+            let r3 = run_in(&["chroot", TARGET, "apt-get", "-y", "-f", "--no-install-recommends", "-o", "Dpkg::Options::=--force-confold", "-o", "Dpkg::Options::=--force-confdef", "install"], None, &env);
+            ok = r3.map(|o| o.ok).unwrap_or(false);
+        }
     }
     if !ok {
         let err = fs::read_to_string(errlog).unwrap_or_default();
