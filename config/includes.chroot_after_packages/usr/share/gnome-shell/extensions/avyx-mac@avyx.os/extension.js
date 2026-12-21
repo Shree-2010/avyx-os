@@ -32,6 +32,18 @@ function tryDo(what, f) {
     }
 }
 
+// the name shown for an app: the AVYX apps are listed under their plain names, not under their window class
+const NAMES = {
+    'org.avyx.files': 'Files', 'avyx-files': 'Files', 'org.avyx.store': 'Store', 'avyx-store': 'Store',
+    'org.avyx.settings': 'Settings', 'avyx-settings': 'Settings', 'org.avyx.installer': 'Installer', 'avyx-installer': 'Installer',
+    'brave-browser': 'Brave', 'org.gnome.Nautilus': 'Files', 'org.gnome.Console': 'Terminal',
+};
+function appTitle(app) {
+    const id = String(app.get_id?.() ?? '').replace(/\.desktop$/, '');
+    const name = String(app.get_name() ?? '');
+    return NAMES[id] ?? NAMES[name] ?? NAMES[name.toLowerCase()] ?? (name.startsWith('org.avyx.') ? name.slice(9) : name);
+}
+
 export default class AvyxMac extends Extension {
     enable() {
         this._ids = [];        // [object, signal id]
@@ -113,9 +125,9 @@ export default class AvyxMac extends Extension {
             if (app && win) {
                 if (app.can_open_new_window())
                     item(menu, 'New Window', () => app.open_new_window(-1));
-                item(menu, `Hide ${app.get_name()}`, () => app.get_windows().forEach(w => w.minimize()));
+                item(menu, `Hide ${appTitle(app)}`, () => app.get_windows().forEach(w => w.minimize()));
                 sep(menu);
-                item(menu, `Quit ${app.get_name()}`, () => app.request_quit());
+                item(menu, `Quit ${appTitle(app)}`, () => app.request_quit());
             } else {
                 item(menu, 'Show All Applications', showApps);
                 item(menu, 'System Settings', settings);
@@ -195,7 +207,7 @@ export default class AvyxMac extends Extension {
 
         const update = () => {
             const app = this._focusApp();
-            this._app.l.text = app ? app.get_name() : 'Desktop';
+            this._app.l.text = app ? appTitle(app) : 'Desktop';
             // like the AVYX Desktop: with nothing open the bar reads  Desktop  File  Go  Help
             const hasWin = !!(app && this._focusWindow());
             for (const m of [this._edit, this._view, this._window])
