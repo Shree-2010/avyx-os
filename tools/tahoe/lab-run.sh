@@ -23,7 +23,7 @@ fi
 cd /home/tester/tahoe
 echo "== install"
 FLAGS=${INSTALL_FLAGS:---no-apply-theme --no-wallpapers --no-fonts --no-sounds --no-sddm --no-plymouth --no-firefox --no-terminal --no-layout --no-nautilus --no-nautilus-bookmarks --no-portals}
-su tester -c "cd /home/tester/tahoe && export XDG_RUNTIME_DIR=/tmp/xdg-tester && mkdir -p \$XDG_RUNTIME_DIR && chmod 700 \$XDG_RUNTIME_DIR && timeout 3000 sudo -E ./src/scripts/installer_backend.py install $FLAGS" ; echo "install exit: $?"
+su tester -c "cd /home/tester/tahoe && export XDG_RUNTIME_DIR=/tmp/xdg-tester && mkdir -p \$XDG_RUNTIME_DIR && chmod 700 \$XDG_RUNTIME_DIR && timeout 3000 sudo env MTTKDE_NO_CONFIRM=1 MAC_TAHOE_NO_UPDATE_CHECK=true HOME=/home/tester XDG_RUNTIME_DIR=\$XDG_RUNTIME_DIR ./src/scripts/installer_backend.py install --dark $FLAGS" ; echo "install exit: $?"
 echo "== files written (system)"
 find / -xdev \( -path /proc -o -path /sys -o -path /home/tester/tahoe -o -path /var/lib/apt -o -path /var/cache -o -path /var/lib/dpkg -o -path /usr/share/doc -o -path /usr/share/man -o -path /out -o -path /tmp \) -prune -o -type f -newer /tmp/marker -print 2>/dev/null \
   | grep -v -e '^/usr/lib/x86_64-linux-gnu/\(qt6\|libKF6\|libQt6\|libKirigami\)' -e '^/usr/share/\(locale\|icons/hicolor\|applications\|mime\|zoneinfo\)' -e '^/usr/lib/python3' -e '^/usr/include' -e '^/lib/' -e '^/usr/lib/x86_64-linux-gnu/lib' -e '^/var/log' -e '^/etc/ssl' -e '^/usr/lib/\(gcc\|llvm\)' -e '^/usr/libexec/\(gcc\)' -e '^/usr/bin/' -e '^/usr/lib/cmake' -e '^/usr/share/\(cmake\|ECM\|bash-completion\|perl\|gcc\)' > "$OUT/files-system.txt"
