@@ -9,7 +9,7 @@ UPSTREAM_REF=${UPSTREAM_REF:-v0.116.1}
 echo "== start $(date -u +%FT%TZ)"
 apt-get update -qq
 apt-get install -y -qq --no-install-recommends sudo git ca-certificates python3 python3-pil librsvg2-bin xz-utils zstd unzip \
-  kde-plasma-desktop plasma-nm konsole dolphin qt6-style-kvantum qt5-style-kvantum systemsettings kde-spectacle xwayland \
+  kde-plasma-desktop kwin-style-aurorae plasma-nm konsole dolphin qt6-style-kvantum qt5-style-kvantum systemsettings kde-spectacle xwayland \
   mesa-vulkan-drivers libgl1-mesa-dri libegl-mesa0 libgbm1 qmake6 qt6-base-dev qt6-base-private-dev qt6-declarative-dev cmake \
   extra-cmake-modules g++ make pkgconf libglib2.0-bin gsettings-desktop-schemas dconf-gsettings-backend dbus dbus-x11 \
   dbus-user-session libkf6config-bin qdbus-qt6 desktop-file-utils xdg-user-dirs fonts-inter procps psmisc libcap2-bin grim pipewire pipewire-bin wireplumber >/dev/null 2>"$OUT/apt-base.err" || cat "$OUT/apt-base.err"
@@ -40,7 +40,7 @@ shot() { # name: tries Spectacle, then grim; never blocks for long
 pipewire > $OUT/pipewire.log 2>&1 &
 sleep 2; wireplumber > $OUT/wireplumber.log 2>&1 &
 sleep 2
-kwin_wayland --virtual --socket wayland-0 --width 1280 --height 800 --no-lockscreen --xwayland > $OUT/kwin.log 2>&1 &
+KWIN_WAYLAND_NO_PERMISSION_CHECKS=1 kwin_wayland --virtual --socket wayland-0 --width 1280 --height 800 --no-lockscreen --xwayland > $OUT/kwin.log 2>&1 &
 sleep 6
 export WAYLAND_DISPLAY=wayland-0 XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true XDG_SESSION_DESKTOP=KDE
 xdg-user-dirs-update 2>/dev/null
@@ -76,7 +76,12 @@ echo "== plasmashell log"; tail -25 "$OUT/plasmashell.log" | cut -c1-200
 echo "== files written (home)"
 (cd /home/tester && find . -path ./tahoe -prune -o -type f -newer /tmp/marker -print) > "$OUT/files-home.txt"; wc -l "$OUT/files-home.txt"
 find / -xdev \( -path /proc -o -path /sys -o -path /home/tester -o -path /var/lib/apt -o -path /var/cache -o -path /var/lib/dpkg -o -path /usr/share/doc -o -path /usr/share/man -o -path /out -o -path /tmp -o -path /run -o -path /var/log \) -prune -o -type f -newer /tmp/marker -print 2>/dev/null | grep -v -e '^/usr/include' -e '^/usr/lib/python3' -e '^/usr/lib/\(gcc\|llvm\)' -e '^/usr/share/\(cmake\|ECM\|locale\)' > "$OUT/files-system.txt"; wc -l "$OUT/files-system.txt"
-mkdir -p "$OUT/bundle"
+mkdir -p "$OUT/cfg" "$OUT/bundle"
+(cd /home/tester && tar -cf - .config .local/state .local/share/mac-tahoe-liquid-kde .local/share/aurorae .local/share/color-schemes .local/share/kwin .local/share/applications .local/share/desktoptheme .local/share/look-and-feel 2>/dev/null | tar -xf - -C "$OUT/cfg")
+(cd /home/tester/.local/share && find plasma -maxdepth 3 | head -80 > "$OUT/cfg/plasma-tree.txt")
+(cd /home/tester && cat .config/kdeglobals | head -80 > "$OUT/cfg/kdeglobals.txt")
+find "$OUT/cfg" -type f -size +300k -delete
+du -sk "$OUT/cfg"
 (cd /home/tester && tar --exclude=./tahoe --exclude=./.cache --exclude=./session.sh --exclude=.local/share/icons/MacTahoeLiquidKde-Icons-Glass-* --exclude=.local/share/icons/MacTahoeLiquidKde-Icons-Clear-* -cf - . | zstd -q -19 -T0 > "$OUT/bundle/home.tar.zst")
 grep -e '^/usr/' -e '^/etc/' "$OUT/files-system.txt" | grep -v -e '/usr/share/icons/Adwaita' -e '/usr/share/applications/mimeinfo' -e '/usr/lib/x86_64-linux-gnu/gtk-3.0' -e '/usr/share/glib-2.0' | tar -cf - -T - 2>/dev/null | zstd -q -19 -T0 > "$OUT/bundle/system.tar.zst"
 ls -la "$OUT/bundle"
