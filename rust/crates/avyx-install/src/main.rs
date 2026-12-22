@@ -199,6 +199,8 @@ struct Desk {
     dl_mb: u64,
     disk_mb: u64,
     packages: Vec<String>,
+    /// Debian suite the packages come from when it is not the release of the image ("forky" for Plasma 6.7); empty otherwise
+    suite: String,
 }
 
 impl Desk {
@@ -225,6 +227,7 @@ fn desktops() -> Vec<Desk> {
                 dl_mb: f[4].parse().unwrap_or(0),
                 disk_mb: f[5].parse().unwrap_or(0),
                 packages: if f[6] == "-" { vec![] } else { f[6].split_whitespace().map(|x| x.to_string()).collect() },
+                suite: f.get(7).map(|x| x.to_string()).unwrap_or_default(),
             })
         })
         .collect()
@@ -574,6 +577,21 @@ fn install_desktop_packages(d: &Desk) -> R<()> {
             0o644,
         )?;
     }
+    if !d.suite.is_empty() {
+        // Packages from another Debian suite (Plasma 6.7 is in Debian testing, "forky"; Debian 13 has 6.3). The suite is added with a low
+        // pin priority, so nothing else of the system moves to it: only the packages of this desktop and what they need (-t below).
+        log(&format!("adding the Debian suite {} for the packages of {}", d.suite, d.title));
+        write(
+            &format!("/etc/apt/sources.list.d/avyx-{}.sources", d.suite),
+            &format!("Types: deb\nURIs: http://deb.debian.org/debian\nSuites: {}\nComponents: main\nSigned-By: /usr/share/keyrings/debian-archive-keyring.gpg\n", d.suite),
+            0o644,
+        )?;
+        write(
+            &format!("/etc/apt/preferences.d/avyx-{}.pref", d.suite),
+            &format!("Package: *\nPin: release n={}\nPin-Priority: 100\n", d.suite),
+            0o644,
+        )?;
+    }
     let mut updated = false;
     for _ in 0..2 {
         let o = run_in(&["chroot", TARGET, "apt-get", "-o", "Acquire::Retries=3", "-o", "Acquire::http::Timeout=30", "update"], None, &env)?;
@@ -594,6 +612,12 @@ fn install_desktop_packages(d: &Desk) -> R<()> {
         .iter()
         .map(|x| x.to_string())
         .collect();
+    if !d.suite.is_empty() {
+        // after "install" the packages follow; -t must come before the command word
+        let at = argv.iter().position(|x| x == "install").unwrap_or(argv.len());
+        argv.insert(at, d.suite.clone());
+        argv.insert(at, "-t".to_string());
+    }
     argv.extend(d.packages.iter().cloned());
     log(&format!("$ {}", argv.join(" ")));
     let errlog = "/tmp/avyx-apt.err";

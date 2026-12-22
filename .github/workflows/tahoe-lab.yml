@@ -47,7 +47,7 @@ jobs:
         run: |
           mkdir -p "$PWD/lab-out"
           for n in 1 2 3 4; do docker pull debian:forky && break; sleep 15; done
-          docker run --rm -v "$PWD":/work -v "$PWD/lab-out":/out debian:forky bash /work/tools/tahoe/lab-run.sh
+          docker run --rm -v "$PWD":/work -v "$PWD/lab-out":/out debian:forky bash /work/tools/tahoe/session-lab.sh
       - name: Publish the log to the ci-tahoe branch
         if: always()
         env:
