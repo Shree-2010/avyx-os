@@ -12,8 +12,10 @@ apt-get install -y -qq --no-install-recommends sudo git ca-certificates python3 
   kde-plasma-desktop plasma-nm konsole dolphin qt6-style-kvantum qt5-style-kvantum systemsettings kde-spectacle xwayland \
   mesa-vulkan-drivers libgl1-mesa-dri libegl-mesa0 libgbm1 qmake6 qt6-base-dev qt6-base-private-dev qt6-declarative-dev cmake \
   extra-cmake-modules g++ make pkgconf libglib2.0-bin gsettings-desktop-schemas dconf-gsettings-backend dbus dbus-x11 \
-  dbus-user-session libkf6config-bin qdbus-qt6 desktop-file-utils xdg-user-dirs fonts-inter procps psmisc >/dev/null 2>"$OUT/apt-base.err" || cat "$OUT/apt-base.err"
+  dbus-user-session libkf6config-bin qdbus-qt6 desktop-file-utils xdg-user-dirs fonts-inter procps psmisc libcap2-bin >/dev/null 2>"$OUT/apt-base.err" || cat "$OUT/apt-base.err"
 echo "plasma: $(dpkg-query -W -f='${Version}' plasma-workspace)  qt: $(qmake6 --version 2>&1 | tail -1)"
+# kwin_wayland carries a file capability (cap_sys_nice) that a container without that capability refuses to exec
+setcap -r /usr/bin/kwin_wayland 2>&1 | tail -1; getcap /usr/bin/kwin_wayland
 useradd -m -s /bin/bash -u 1000 tester
 echo 'tester ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/tester
 mkdir -p /run/user/1000 && chown tester:tester /run/user/1000 && chmod 700 /run/user/1000
@@ -27,7 +29,7 @@ chmod 777 "$OUT"
 cat > /home/tester/session.sh <<'SESSION'
 #!/bin/bash
 export XDG_RUNTIME_DIR=/run/user/1000
-export LIBGL_ALWAYS_SOFTWARE=1 KWIN_COMPOSE=O2 QT_QPA_PLATFORM=wayland
+export LANG=C.UTF-8 LC_ALL=C.UTF-8 LIBGL_ALWAYS_SOFTWARE=1 KWIN_COMPOSE=O2 QT_QPA_PLATFORM=wayland
 OUT=/out
 echo "== session start"
 kwin_wayland --virtual --socket wayland-0 --width 1280 --height 800 --no-lockscreen --xwayland > $OUT/kwin.log 2>&1 &
