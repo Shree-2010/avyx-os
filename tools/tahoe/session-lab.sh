@@ -37,13 +37,14 @@ shot() { # name: tries Spectacle, then grim; never blocks for long
   [ -s "$OUT/$1.png" ] || { timeout 30 grim "$OUT/$1.png" >> $OUT/spectacle.log 2>&1; echo "grim exit $?"; }
   ls -la "$OUT/$1.png" 2>&1 | cut -c1-120
 }
+pipewire > $OUT/pipewire.log 2>&1 &
+sleep 2; wireplumber > $OUT/wireplumber.log 2>&1 &
+sleep 2
 kwin_wayland --virtual --socket wayland-0 --width 1280 --height 800 --no-lockscreen --xwayland > $OUT/kwin.log 2>&1 &
 sleep 6
 export WAYLAND_DISPLAY=wayland-0 XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true XDG_SESSION_DESKTOP=KDE
 xdg-user-dirs-update 2>/dev/null
 dbus-update-activation-environment --all
-pipewire > $OUT/pipewire.log 2>&1 &
-sleep 1; wireplumber > $OUT/wireplumber.log 2>&1 &
 kded6 > $OUT/kded.log 2>&1 &
 sleep 2
 plasmashell > $OUT/plasmashell.log 2>&1 &
@@ -64,9 +65,19 @@ SESSION
 chmod +x /home/tester/session.sh
 FLAGS=${INSTALL_FLAGS:---no-wallpapers --no-fonts --no-sounds --no-sddm --no-plymouth --no-firefox --no-terminal --no-nautilus --no-nautilus-bookmarks --no-portals}
 su tester -c "export LANG=C.UTF-8 LC_ALL=C.UTF-8 QT_QPA_PLATFORM=wayland LIBGL_ALWAYS_SOFTWARE=1; INSTALL_FLAGS='$FLAGS' timeout 2400 dbus-run-session -- /home/tester/session.sh"
+echo "== aurorae packages"; apt-cache search aurorae | head; dpkg -S org.kde.kwin.aurorae 2>/dev/null | head -3; find /usr/lib -name '*aurorae*' 2>/dev/null | head -5
+echo "== sizes (home)"
+(cd /home/tester && du -sk .config .local/share/* .local/state 2>/dev/null | sort -rn | head -25)
+(cd /home/tester/.local/share/icons 2>/dev/null && du -sk * | sort -rn | head -30)
+(cd /home/tester/.local/share/plasma 2>/dev/null && du -sk * | sort -rn | head)
+echo "== config files"; ls -la /home/tester/.config | head -60
 echo "== kwin log"; tail -20 "$OUT/kwin.log" | cut -c1-200
 echo "== plasmashell log"; tail -25 "$OUT/plasmashell.log" | cut -c1-200
 echo "== files written (home)"
 (cd /home/tester && find . -path ./tahoe -prune -o -type f -newer /tmp/marker -print) > "$OUT/files-home.txt"; wc -l "$OUT/files-home.txt"
 find / -xdev \( -path /proc -o -path /sys -o -path /home/tester -o -path /var/lib/apt -o -path /var/cache -o -path /var/lib/dpkg -o -path /usr/share/doc -o -path /usr/share/man -o -path /out -o -path /tmp -o -path /run -o -path /var/log \) -prune -o -type f -newer /tmp/marker -print 2>/dev/null | grep -v -e '^/usr/include' -e '^/usr/lib/python3' -e '^/usr/lib/\(gcc\|llvm\)' -e '^/usr/share/\(cmake\|ECM\|locale\)' > "$OUT/files-system.txt"; wc -l "$OUT/files-system.txt"
+mkdir -p "$OUT/bundle"
+(cd /home/tester && tar --exclude=./tahoe --exclude=./.cache --exclude=./session.sh --exclude=.local/share/icons/MacTahoeLiquidKde-Icons-Glass-* --exclude=.local/share/icons/MacTahoeLiquidKde-Icons-Clear-* -cf - . | zstd -q -19 -T0 > "$OUT/bundle/home.tar.zst")
+grep -e '^/usr/' -e '^/etc/' "$OUT/files-system.txt" | grep -v -e '/usr/share/icons/Adwaita' -e '/usr/share/applications/mimeinfo' -e '/usr/lib/x86_64-linux-gnu/gtk-3.0' -e '/usr/share/glib-2.0' | tar -cf - -T - 2>/dev/null | zstd -q -19 -T0 > "$OUT/bundle/system.tar.zst"
+ls -la "$OUT/bundle"
 echo "== end $(date -u +%FT%TZ)"
