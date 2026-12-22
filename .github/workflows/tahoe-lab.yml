@@ -11,6 +11,32 @@ on:
 permissions:
   contents: write
 jobs:
+  mix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Plasma from Debian testing on top of Debian 13
+        continue-on-error: true
+        run: |
+          mkdir -p "$PWD/lab-out"
+          for n in 1 2 3 4; do docker pull debian:trixie && break; sleep 15; done
+          docker run --rm -v "$PWD":/work -v "$PWD/lab-out":/out debian:trixie bash /work/tools/tahoe/mix-test.sh
+      - name: Publish the log to the ci-tahoe-mix branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          ev="$(mktemp -d)"
+          cp -r lab-out/. "$ev/" 2>/dev/null
+          find "$ev" -size +2M -delete
+          echo "run ${{ github.run_number }} commit ${{ github.sha }} at $(date -u +%FT%TZ)" > "$ev/RUN.txt"
+          cd "$ev" && git init -q -b ci-tahoe-mix \
+            && git config user.name "avyx-ci" && git config user.email "ci@avyx.invalid" \
+            && git add -A && git commit -q -m "mix run ${{ github.run_number }}" \
+            && git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-tahoe-mix
+          exit 0
   stage:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
