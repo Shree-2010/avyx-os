@@ -9,7 +9,7 @@ UPSTREAM_REF=${UPSTREAM_REF:-v0.116.1}
 echo "== start $(date -u +%FT%TZ)"
 apt-get update -qq
 apt-get install -y -qq --no-install-recommends sudo git ca-certificates python3 python3-pil librsvg2-bin xz-utils zstd unzip \
-  kde-plasma-desktop plasma-nm konsole dolphin qt6-style-kvantum qt5-style-kvantum systemsettings spectacle xwayland \
+  kde-plasma-desktop plasma-nm konsole dolphin qt6-style-kvantum qt5-style-kvantum systemsettings kde-spectacle xwayland \
   mesa-vulkan-drivers libgl1-mesa-dri libegl-mesa0 libgbm1 qmake6 qt6-base-dev qt6-base-private-dev qt6-declarative-dev cmake \
   extra-cmake-modules g++ make pkgconf libglib2.0-bin gsettings-desktop-schemas dconf-gsettings-backend dbus dbus-x11 \
   dbus-user-session libkf6config-bin qdbus-qt6 desktop-file-utils xdg-user-dirs fonts-inter procps psmisc >/dev/null 2>"$OUT/apt-base.err" || cat "$OUT/apt-base.err"
