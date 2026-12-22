@@ -12,7 +12,7 @@ apt-get install -y -qq --no-install-recommends sudo git ca-certificates python3 
   kde-plasma-desktop plasma-nm konsole dolphin qt6-style-kvantum qt5-style-kvantum systemsettings kde-spectacle xwayland \
   mesa-vulkan-drivers libgl1-mesa-dri libegl-mesa0 libgbm1 qmake6 qt6-base-dev qt6-base-private-dev qt6-declarative-dev cmake \
   extra-cmake-modules g++ make pkgconf libglib2.0-bin gsettings-desktop-schemas dconf-gsettings-backend dbus dbus-x11 \
-  dbus-user-session libkf6config-bin qdbus-qt6 desktop-file-utils xdg-user-dirs fonts-inter procps psmisc libcap2-bin >/dev/null 2>"$OUT/apt-base.err" || cat "$OUT/apt-base.err"
+  dbus-user-session libkf6config-bin qdbus-qt6 desktop-file-utils xdg-user-dirs fonts-inter procps psmisc libcap2-bin grim pipewire pipewire-bin wireplumber >/dev/null 2>"$OUT/apt-base.err" || cat "$OUT/apt-base.err"
 echo "plasma: $(dpkg-query -W -f='${Version}' plasma-workspace)  qt: $(qmake6 --version 2>&1 | tail -1)"
 # kwin_wayland carries a file capability (cap_sys_nice) that a container without that capability refuses to exec
 setcap -r /usr/bin/kwin_wayland 2>&1 | tail -1; getcap /usr/bin/kwin_wayland
@@ -32,30 +32,38 @@ export XDG_RUNTIME_DIR=/run/user/1000
 export LANG=C.UTF-8 LC_ALL=C.UTF-8 LIBGL_ALWAYS_SOFTWARE=1 KWIN_COMPOSE=O2 QT_QPA_PLATFORM=wayland
 OUT=/out
 echo "== session start"
+shot() { # name: tries Spectacle, then grim; never blocks for long
+  timeout 60 spectacle -b -n -f -o "$OUT/$1.png" >> $OUT/spectacle.log 2>&1; echo "spectacle exit $?"
+  [ -s "$OUT/$1.png" ] || { timeout 30 grim "$OUT/$1.png" >> $OUT/spectacle.log 2>&1; echo "grim exit $?"; }
+  ls -la "$OUT/$1.png" 2>&1 | cut -c1-120
+}
 kwin_wayland --virtual --socket wayland-0 --width 1280 --height 800 --no-lockscreen --xwayland > $OUT/kwin.log 2>&1 &
 sleep 6
 export WAYLAND_DISPLAY=wayland-0 XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true XDG_SESSION_DESKTOP=KDE
 xdg-user-dirs-update 2>/dev/null
+dbus-update-activation-environment --all
+pipewire > $OUT/pipewire.log 2>&1 &
+sleep 1; wireplumber > $OUT/wireplumber.log 2>&1 &
 kded6 > $OUT/kded.log 2>&1 &
 sleep 2
 plasmashell > $OUT/plasmashell.log 2>&1 &
 sleep 20
 echo "== plasmashell alive: $(pgrep -c plasmashell)  kwin: $(pgrep -c kwin_wayland)"
-spectacle -b -n -f -o $OUT/shot-0-stock.png >> $OUT/spectacle.log 2>&1; ls -la $OUT/shot-0-stock.png
+shot shot-0-stock
 echo "== install"
 cd /home/tester/tahoe
 sudo env MTTKDE_NO_CONFIRM=1 MTTKDE_SKIP_PLASMA_CHECK=1 MAC_TAHOE_NO_UPDATE_CHECK=true HOME=/home/tester XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR \
   DBUS_SESSION_BUS_ADDRESS=$DBUS_SESSION_BUS_ADDRESS WAYLAND_DISPLAY=$WAYLAND_DISPLAY XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=KDE \
   KDE_FULL_SESSION=true XDG_SESSION_DESKTOP=KDE LIBGL_ALWAYS_SOFTWARE=1 \
-  timeout 2400 ./src/scripts/installer_backend.py install --dark ${INSTALL_FLAGS} 
+  timeout 1500 ./src/scripts/installer_backend.py install --dark ${INSTALL_FLAGS} 
 echo "install exit: $?"
 sleep 25
-spectacle -b -n -f -o $OUT/shot-1-installed.png >> $OUT/spectacle.log 2>&1; ls -la $OUT/shot-1-installed.png
+shot shot-1-installed
 pgrep -a "plasmashell|kwin_wayland|kded6" | cut -c1-150
 SESSION
 chmod +x /home/tester/session.sh
 FLAGS=${INSTALL_FLAGS:---no-wallpapers --no-fonts --no-sounds --no-sddm --no-plymouth --no-firefox --no-terminal --no-nautilus --no-nautilus-bookmarks --no-portals}
-su tester -c "INSTALL_FLAGS='$FLAGS' timeout 3000 dbus-run-session -- /home/tester/session.sh"
+su tester -c "export LANG=C.UTF-8 LC_ALL=C.UTF-8 QT_QPA_PLATFORM=wayland LIBGL_ALWAYS_SOFTWARE=1; INSTALL_FLAGS='$FLAGS' timeout 2400 dbus-run-session -- /home/tester/session.sh"
 echo "== kwin log"; tail -20 "$OUT/kwin.log" | cut -c1-200
 echo "== plasmashell log"; tail -25 "$OUT/plasmashell.log" | cut -c1-200
 echo "== files written (home)"
