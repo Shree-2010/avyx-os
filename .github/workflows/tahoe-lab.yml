@@ -1,0 +1,39 @@
+name: tahoe-lab
+# Lab: builds and installs the upstream macOS-Tahoe-style KDE theme (GPL-3.0, macos-tahoe-liquid-kde) in a clean
+# Debian testing (Plasma 6.7) container, headless, and records the result on the ci-tahoe branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: [glass-lab]
+    paths:
+      - "tools/tahoe/**"
+      - ".github/workflows/tahoe-lab.yml"
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run in Debian testing
+        continue-on-error: true
+        run: |
+          mkdir -p "$PWD/lab-out"
+          for n in 1 2 3 4; do docker pull debian:forky && break; sleep 15; done
+          docker run --rm -v "$PWD":/work -v "$PWD/lab-out":/out debian:forky bash /work/tools/tahoe/lab-run.sh
+      - name: Publish the log to the ci-tahoe branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          ev="$(mktemp -d)"
+          cp -r lab-out/. "$ev/" 2>/dev/null
+          find "$ev" -size +2M -delete
+          echo "run ${{ github.run_number }} commit ${{ github.sha }} at $(date -u +%FT%TZ)" > "$ev/RUN.txt"
+          cd "$ev" && git init -q -b ci-tahoe \
+            && git config user.name "avyx-ci" && git config user.email "ci@avyx.invalid" \
+            && git add -A && git commit -q -m "tahoe lab run ${{ github.run_number }}" \
+            && git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-tahoe
+          exit 0
