@@ -91,9 +91,9 @@ chmod +x /home/tester/session.sh
 su tester -c "export LANG=C.UTF-8 LC_ALL=C.UTF-8 QT_QPA_PLATFORM=wayland LIBGL_ALWAYS_SOFTWARE=1; timeout 2200 dbus-run-session -- /home/tester/session.sh" || echo "session script exit $?"
 
 H=/home/tester
-grep -q "install exit: 0" "$LOG" || echo "WARNING: the theme installer did not report exit 0 (see above)"
-[ -d "$H/.local/share/plasma/plasmoids/org.kde.mac.tahoe.liquid.globalmenu" ] || fail "the menu bar widget was not installed"
-[ -s "$H/.config/kdeglobals" ] || fail "no kdeglobals written"
+# the installer's last step ("Restarting Plasma") cannot succeed in a container (it looks for the shell's process by user id), so its exit
+# status is only reported; what counts is what was written and that the layout script ran against the live shell
+grep -q "install exit: 0" "$LOG" || echo "note: the theme installer did not report exit 0 (expected in a container: Restarting Plasma; see above)"
 echo "== sizes (home)"; (cd "$H" && du -sk .config .local/share/* .local/state .local/bin 2>/dev/null | sort -rn | head -16)
 
 # evidence (small files): what the theme and the layout wrote
@@ -101,6 +101,10 @@ mkdir -p "$LOGDIR/cfg"
 (cd "$H" && find .config -type f -size -300k -print0 | xargs -0 -I{} cp --parents {} "$LOGDIR/cfg/" 2>/dev/null)
 cp "$SCRATCH/out/"*log* "$SCRATCH/out/appletsrc-after-layout" "$SCRATCH/out/plasmashellrc-after-layout" "$LOGDIR/" 2>/dev/null || true
 rm -rf "$H/.config/avyx"   # the first-login marker and log of the test above must not travel
+[ -f /usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/applets/org.kde.mac.tahoe.liquid.globalmenu.so ] || fail "the menu bar widget was not built"
+[ -f /usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/applets/org.kde.mac.tahoe.liquid.taskmanager.so ] || fail "the dock widget was not built"
+[ -s "$H/.config/kdeglobals" ] || fail "no kdeglobals written"
+grep -q "Tahoe layout applied" "$SCRATCH/out/kde-firstrun.log" 2>/dev/null || fail "the layout script did not complete against the live shell"
 
 # ---- icon themes: keep the one in use and the ones it inherits from (the pack writes 20+ variants, 440 MB)
 default_icons=$(sed -n '/^\[Icons\]/,/^\[/{s/^Theme=//p}' "$H/.config/kdeglobals" | head -1)
