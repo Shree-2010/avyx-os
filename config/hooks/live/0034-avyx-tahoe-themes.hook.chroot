@@ -1,0 +1,13 @@
+#!/bin/sh
+# The GTK / GNOME Shell / xfwm4 / Plank themes of the Tahoe-style theme pack (staged at image build, see tools/tahoe/stage.sh) are made
+# visible to GNOME and Xfce, so that every desktop has the same look as the KDE one. Without the staged themes nothing changes.
+T=/usr/share/avyx/kde-theme/themes
+[ -d "$T" ] || { echo "no Tahoe GTK themes staged: GNOME and Xfce keep the MacTahoe themes"; exit 0; }
+mkdir -p /usr/share/themes /usr/share/plank/themes
+for v in Light Dark; do
+  [ -d "$T/MacTahoeLiquidKde-$v" ] || continue
+  ln -sfn "$T/MacTahoeLiquidKde-$v" "/usr/share/themes/MacTahoeLiquidKde-$v"
+  [ -d "$T/MacTahoeLiquidKde-$v/plank" ] && ln -sfn "$T/MacTahoeLiquidKde-$v/plank" "/usr/share/plank/themes/MacTahoeLiquidKde-$v"
+  echo "linked MacTahoeLiquidKde-$v"
+done
+exit 0

@@ -7,7 +7,14 @@ mkdir -p "$HOME/.config/avyx"
 if [ ! -e "$M" ]; then
   if command -v gsettings >/dev/null 2>&1; then
     P=net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/
-    gsettings set $P theme 'MacTahoe-Light' 2>/dev/null
+    XT=MacTahoe-Light
+    if [ -d /usr/share/themes/MacTahoeLiquidKde-Light/xfwm4 ]; then
+      # the Tahoe pack's own themes (same look as KDE): window frames, widgets, Plank
+      XT=MacTahoeLiquidKde-Light
+      xfconf-query -c xfwm4 -p /general/theme -n -t string -s "$XT" 2>/dev/null
+      xfconf-query -c xsettings -p /Net/ThemeName -n -t string -s "$XT" 2>/dev/null
+    fi
+    gsettings set $P theme "$XT" 2>/dev/null
     gsettings set $P icon-size 52 2>/dev/null
     gsettings set $P position 'bottom' 2>/dev/null
     gsettings set $P hide-mode 'none' 2>/dev/null

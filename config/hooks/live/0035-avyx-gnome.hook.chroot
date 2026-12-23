@@ -6,6 +6,11 @@ S=/usr/share/glib-2.0/schemas
 W=file:///usr/share/avyx/wallpapers/default.jpg
 D=file:///usr/share/avyx/wallpapers/daylight.jpg
 
+# the theme of GTK, the window frames and the Shell: the Tahoe pack's own (same look as KDE) when it is on the image, else MacTahoe
+GT=MacTahoe-Light
+[ -f /usr/share/themes/MacTahoeLiquidKde-Light/gnome-shell/gnome-shell.css ] && [ -d /usr/share/themes/MacTahoeLiquidKde-Light/gtk-3.0 ] && GT=MacTahoeLiquidKde-Light
+echo "GNOME theme: $GT"
+
 # one override file per schema group: a group whose schema is missing must not break the others
 cat > $S/90_avyx.gschema.override <<OV
 [org.gnome.desktop.background]
@@ -17,7 +22,7 @@ picture-options='zoom'
 picture-uri='$W'
 
 [org.gnome.desktop.interface]
-gtk-theme='MacTahoe-Light'
+gtk-theme='$GT'
 icon-theme='MacTahoe'
 cursor-theme='WhiteSur-cursors'
 color-scheme='default'
@@ -28,7 +33,7 @@ clock-show-weekday=true
 clock-show-date=true
 
 [org.gnome.desktop.wm.preferences]
-theme='MacTahoe-Light'
+theme='$GT'
 button-layout='close,minimize,maximize:'
 titlebar-font='Inter Bold 10'
 
@@ -59,7 +64,7 @@ enabled-extensions=[$EXT]
 disable-user-extensions=false
 
 [org.gnome.shell.extensions.user-theme]
-name='MacTahoe-Light'
+name='$GT'
 
 [org.gnome.shell.extensions.dash-to-dock]
 dock-position='BOTTOM'

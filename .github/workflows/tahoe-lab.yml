@@ -48,7 +48,7 @@ jobs:
         run: |
           mkdir -p "$PWD/lab-out"
           for n in 1 2 3 4; do docker pull debian:forky && break; sleep 15; done
-          docker run --rm --privileged -v "$PWD":/work -w /work -e DEST=/out/kde-theme -e LOGDIR=/out debian:forky bash /work/tools/tahoe/stage.sh
+          docker run --rm --privileged -v "$PWD":/work -v "$PWD/lab-out":/out -w /work -e DEST=/out/kde-theme -e LOGDIR=/out debian:forky bash /work/tools/tahoe/stage.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:

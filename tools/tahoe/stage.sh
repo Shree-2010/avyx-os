@@ -150,6 +150,11 @@ find / -xdev \( -path /proc -o -path /sys -o -path /home -o -path /var -o -path 
 [ -s "$SCRATCH/system-files.txt" ] || fail "no compiled components found"
 tar -cf - -T "$SCRATCH/system-files.txt" 2>/dev/null | xz -9e -T0 > "$DEST.tmp/system.tar.xz"
 cp "$H"/tahoe/src/offline/layouts/*.js "$DEST.tmp/layouts/"
+# the pack's GTK, GNOME Shell, window-frame (xfwm4) and Plank themes as installed for the build user: GNOME and Xfce use them too
+mkdir -p "$DEST.tmp/themes"
+for v in Light Dark; do
+  [ -d "$H/.themes/MacTahoeLiquidKde-$v" ] && cp -a "$H/.themes/MacTahoeLiquidKde-$v" "$DEST.tmp/themes/" || echo "note: GTK theme $v was not installed"
+done
 cp "$H/tahoe/LICENSE" "$DEST.tmp/LICENSE-GPL-3.0.txt"
 cp "$H/tahoe/THIRD_PARTY_NOTICES.md" "$DEST.tmp/THIRD_PARTY_NOTICES.md"
 cp -r "$H/tahoe/LICENSES" "$DEST.tmp/LICENSES"
