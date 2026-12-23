@@ -199,6 +199,8 @@ struct Desk {
     dl_mb: u64,
     disk_mb: u64,
     packages: Vec<String>,
+    /// Debian suite the packages come from when it is not the release of the image ("forky" for Plasma 6.7); empty otherwise
+    suite: String,
 }
 
 impl Desk {
@@ -225,6 +227,7 @@ fn desktops() -> Vec<Desk> {
                 dl_mb: f[4].parse().unwrap_or(0),
                 disk_mb: f[5].parse().unwrap_or(0),
                 packages: if f[6] == "-" { vec![] } else { f[6].split_whitespace().map(|x| x.to_string()).collect() },
+                suite: f.get(7).map(|x| x.to_string()).unwrap_or_default(),
             })
         })
         .collect()
@@ -574,6 +577,21 @@ fn install_desktop_packages(d: &Desk) -> R<()> {
             0o644,
         )?;
     }
+    if !d.suite.is_empty() {
+        // Packages from another Debian suite (Plasma 6.7 is in Debian testing, "forky"; Debian 13 has 6.3). The suite is added with a low
+        // pin priority, so nothing else of the system moves to it: only the packages of this desktop and what they need (-t below).
+        log(&format!("adding the Debian suite {} for the packages of {}", d.suite, d.title));
+        write(
+            &format!("/etc/apt/sources.list.d/avyx-{}.sources", d.suite),
+            &format!("Types: deb\nURIs: http://deb.debian.org/debian\nSuites: {}\nComponents: main\nSigned-By: /usr/share/keyrings/debian-archive-keyring.gpg\n", d.suite),
+            0o644,
+        )?;
+        write(
+            &format!("/etc/apt/preferences.d/avyx-{}.pref", d.suite),
+            &format!("Package: *\nPin: release n={}\nPin-Priority: 100\n", d.suite),
+            0o644,
+        )?;
+    }
     let mut updated = false;
     for _ in 0..2 {
         let o = run_in(&["chroot", TARGET, "apt-get", "-o", "Acquire::Retries=3", "-o", "Acquire::http::Timeout=30", "update"], None, &env)?;
@@ -594,6 +612,12 @@ fn install_desktop_packages(d: &Desk) -> R<()> {
         .iter()
         .map(|x| x.to_string())
         .collect();
+    if !d.suite.is_empty() {
+        // after "install" the packages follow; -t must come before the command word
+        let at = argv.iter().position(|x| x == "install").unwrap_or(argv.len());
+        argv.insert(at, d.suite.clone());
+        argv.insert(at, "-t".to_string());
+    }
     argv.extend(d.packages.iter().cloned());
     log(&format!("$ {}", argv.join(" ")));
     let errlog = "/tmp/avyx-apt.err";
@@ -665,6 +689,51 @@ fn install_desktop_packages(d: &Desk) -> R<()> {
     chroot_soft(&["apt-get", "clean"]);
     say(80.0, &format!("{} is installed", d.title));
     Ok(())
+}
+
+/// The Tahoe-style KDE theme bundle that the image build staged (see tools/tahoe/stage.sh); "status" says "ok" only when it is complete.
+const TAHOE: &str = "/usr/share/avyx/kde-theme";
+
+fn tahoe_ready() -> bool {
+    fs::read_to_string(format!("{TARGET}{TAHOE}/status")).map(|t| t.trim() == "ok").unwrap_or(false)
+        && Path::new(&format!("{TARGET}{TAHOE}/system.tar.xz")).exists()
+        && Path::new(&format!("{TARGET}{TAHOE}/home.tar.xz")).exists()
+}
+
+/// KDE: the compiled parts of the theme (KWin effects, widget plugins, Qt style, QML modules) go into the new system, after the
+/// Plasma packages (they were built against the same Plasma and Qt). Returns whether the bundle was used.
+fn tahoe_system() -> bool {
+    if !tahoe_ready() {
+        log("no Tahoe theme bundle on this image: KDE keeps the MacTahoe look-and-feel of the image");
+        return false;
+    }
+    say(81.0, "Installing the Tahoe-style theme");
+    let archive = format!("{TARGET}{TAHOE}/system.tar.xz");
+    let o = run_soft(&["tar", "-C", TARGET, "-xJf", &archive]);
+    if !o.ok {
+        log("the Tahoe theme's system files could not be unpacked; KDE keeps the MacTahoe look-and-feel of the image");
+    }
+    o.ok
+}
+
+/// KDE: the theme's settings, widgets, icons and cursors go into the new user's home (paths of the build user are rewritten); the
+/// first sign-in then builds the menu bar and the dock with the theme's layout script.
+fn tahoe_home(user: &str) {
+    if !tahoe_ready() || !ident_ok(user, "-_") {
+        return;
+    }
+    let home = format!("/home/{user}");
+    let archive = format!("{TARGET}{TAHOE}/home.tar.xz");
+    let o = run_soft(&["tar", "-C", &format!("{TARGET}{home}"), "-xJf", &archive]);
+    if !o.ok {
+        log("the Tahoe theme's files could not be unpacked into the home directory");
+        return;
+    }
+    chroot_soft(&["sh", "-c", &format!("grep -rIl '/home/tester' '{home}' | xargs -r sed -i 's#/home/tester#{home}#g'")]);
+    let _ = fs::create_dir_all(format!("{TARGET}{home}/.config/avyx"));
+    let _ = fs::write(format!("{TARGET}{home}/.config/avyx/tahoe-staged"), "staged by the AVYX installer\n");
+    chroot_soft(&["chown", "-R", &format!("{user}:{user}"), &home]);
+    log("the Tahoe-style theme is in place for the new user");
 }
 
 /// Which desktop starts, and how the user gets in (automatic sign-in or the sign-in screen).
@@ -776,6 +845,9 @@ fn configure(cfg: &Cfg, esp: &Option<String>, root: &str) -> R<()> {
         return Err(format!("Could not set the password: {}", o.stderr.trim()));
     }
     chroot_soft(&["usermod", "-p", "*", "root"]); // root login stays disabled; use sudo
+    if cfg.desktop.id == "kde" {
+        tahoe_home(user);
+    }
 
     write("/etc/hostname", &format!("{host}\n"), 0o644)?;
     write("/etc/hosts", &format!("127.0.0.1\tlocalhost\n127.0.1.1\t{host}\n::1\t\tlocalhost ip6-localhost ip6-loopback\n"), 0o644)?;
@@ -879,6 +951,9 @@ fn install(cfg_json: &Value) -> R<()> {
         bind_system(&mut mounts, cfg.uefi)?;
         if cfg.desktop.downloaded() {
             install_desktop(&cfg.desktop)?;
+            if cfg.desktop.id == "kde" {
+                tahoe_system();
+            }
         }
         configure(&cfg, &esp, &root)?;
         install_bootloader(&cfg, &esp, &mut mounts)?;

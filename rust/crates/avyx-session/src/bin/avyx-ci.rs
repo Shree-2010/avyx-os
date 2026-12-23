@@ -166,7 +166,7 @@ fn boot_marker() {
         diag("desktop_packages", &sh(&format!("dpkg-query -W -f='${{Package}}\\n' 2>/dev/null | wc -l; systemctl is-enabled {dm}.service 2>&1; ls /usr/share/xsessions /usr/share/wayland-sessions 2>&1")));
         // the Mac look is applied by the first-run script of the desktop; wait for it, then record what was set
         let marker = format!("{home}/.config/avyx/{}-mac-done", de);
-        let applied = wait_for(|| Path::new(&marker).exists(), 150);
+        let applied = wait_for(|| Path::new(&marker).exists(), if de == "kde" { 300 } else { 150 });
         let uid = sh(&format!("id -u {user}")).trim().to_string();
         let env = format!("XDG_RUNTIME_DIR=/run/user/{uid} DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{uid}/bus");
         let probe = if de == "xfce" {
@@ -184,6 +184,9 @@ fn boot_marker() {
             )));
         } else {
             let uid = sh(&format!("id -u {user}")).trim().to_string();
+            diag("kde_tahoe_firstrun", &sh(&format!(
+                "cat {home}/.config/avyx/kde-firstrun.log 2>&1; echo; ls /usr/share/avyx/kde-theme 2>&1; cat /usr/share/avyx/kde-theme/status 2>&1; ls {home}/.config/avyx 2>&1; ls {home}/.local/share/plasma/plasmoids 2>&1 | head -30; ls /usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/applets 2>&1 | grep -i tahoe; ls /usr/lib/x86_64-linux-gnu/qt6/plugins/kwin/effects/plugins 2>&1 | head; grep -E '^\\[Plugins\\]|liquidglass|shapecorners|Enabled' {home}/.config/kwinrc 2>&1 | cut -c1-120 | head -20; dpkg-query -W plasma-workspace kwin-wayland 2>&1"
+            )));
             diag("kde_bar_widgets_dock", &sh(&format!(
                 "grep -E 'plugin=|^\\[Containments\\]\\[[0-9]+\\]$' {home}/.config/plasma-org.kde.plasma.desktop-appletsrc 2>&1 | head -60; echo; pgrep -a avyx-shell 2>&1; ls /usr/share/plasma/plasmoids/org.avyx.logo/contents/ui 2>&1; ls /usr/share/plasma/look-and-feel/com.github.vinceliuice.MacTahoe-Light/contents/layouts 2>&1; echo; journalctl _UID={uid} -b --no-pager 2>&1 | grep -iE 'avyx|qml|plasmoid|appletsrc|layout' | tail -30"
             )));

@@ -1,23 +1,55 @@
 #!/bin/sh
-# KDE Plasma on AVYX OS, first sign-in of a user: applies the MacTahoe look-and-feel (colours, window decoration, Plasma theme,
-# icons, cursor, Kvantum style and the Mac-style top bar and dock) with Plasma's own tool, then the AVYX wallpaper and font.
+# KDE Plasma on AVYX OS, first sign-in of a user.
+# 1) With the Tahoe-style theme bundle (the installer unpacked it into this home: ~/.config/avyx/tahoe-staged): the theme's own
+#    layout script is run against the live Plasma shell, which builds the menu bar (AVYX wordmark, menus, status items, clock)
+#    and the floating dock; then the AVYX wallpaper and the Inter font.
+# 2) Without the bundle (or if the layout cannot be applied): the MacTahoe look-and-feel from the image's theme packs.
 M="$HOME/.config/avyx/kde-mac-done"
 [ -e "$M" ] && exit 0
 mkdir -p "$HOME/.config/avyx"
+LOGF="$HOME/.config/avyx/kde-firstrun.log"
+say() { echo "$(date +%T) $*" >> "$LOGF"; }
+plasma_up() {
+  dbus-send --session --print-reply=literal --dest=org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.NameHasOwner string:org.kde.plasmashell 2>/dev/null | grep -q true \
+    || busctl --user list 2>/dev/null | grep -q org.kde.plasmashell
+}
 i=0
-while [ $i -lt 90 ]; do
-  busctl --user list 2>/dev/null | grep -q org.kde.plasmashell && break
+while [ $i -lt 120 ]; do
+  plasma_up && break
   i=$((i+1)); sleep 1
 done
-sleep 4
-LNF=com.github.vinceliuice.MacTahoe-Light
-if command -v plasma-apply-lookandfeel >/dev/null 2>&1; then
-  plasma-apply-lookandfeel -a "$LNF" --resetLayout >/dev/null 2>&1 || plasma-apply-lookandfeel -a "$LNF" >/dev/null 2>&1
-fi
+say "plasmashell on the bus after ${i}s"
+sleep 5
 F="Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
-if command -v kwriteconfig6 >/dev/null 2>&1; then
+fonts() {
+  command -v kwriteconfig6 >/dev/null 2>&1 || return 0
   for k in font menuFont toolBarFont smallestReadableFont; do kwriteconfig6 --file kdeglobals --group General --key $k "$F"; done
   kwriteconfig6 --file kdeglobals --group WM --key activeFont "Inter,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1"
+}
+LAYOUT=/usr/share/avyx/kde-theme/layouts/mac-tahoe.js
+done_tahoe=0
+if [ -e "$HOME/.config/avyx/tahoe-staged" ] && [ -r "$LAYOUT" ] && command -v dbus-send >/dev/null 2>&1; then
+  try=0
+  while [ $try -lt 4 ] && [ $done_tahoe -eq 0 ]; do
+    try=$((try+1))
+    script="$(cat "$LAYOUT")
+print(\"layout-complete\");"
+    out=$(dbus-send --session --print-reply=literal --reply-timeout=120000 --dest=org.kde.plasmashell /PlasmaShell \
+          org.kde.PlasmaShell.evaluateScript "string:$script" 2>&1)
+    say "layout attempt $try: $(printf '%s' "$out" | tail -c 300)"
+    case "$out" in *layout-complete*) done_tahoe=1;; *) sleep 8;; esac
+  done
+fi
+if [ $done_tahoe -eq 1 ]; then
+  say "Tahoe layout applied"
+  fonts
+else
+  say "Tahoe layout not applied: using the MacTahoe look-and-feel of the image"
+  LNF=com.github.vinceliuice.MacTahoe-Light
+  if command -v plasma-apply-lookandfeel >/dev/null 2>&1; then
+    plasma-apply-lookandfeel -a "$LNF" --resetLayout >/dev/null 2>&1 || plasma-apply-lookandfeel -a "$LNF" >/dev/null 2>&1
+  fi
+  fonts
 fi
 sleep 2
 command -v plasma-apply-wallpaperimage >/dev/null 2>&1 && plasma-apply-wallpaperimage /usr/share/avyx/wallpapers/daylight.jpg >/dev/null 2>&1
