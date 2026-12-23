@@ -31,6 +31,7 @@ jobs:
           ev="$(mktemp -d)"
           cp -r lab-out/. "$ev/" 2>/dev/null
           find "$ev" -size +2M -delete
+          rm -rf "$ev/kde-theme/LICENSES"
           echo "run ${{ github.run_number }} commit ${{ github.sha }} at $(date -u +%FT%TZ)" > "$ev/RUN.txt"
           cd "$ev" && git init -q -b ci-tahoe-mix \
             && git config user.name "avyx-ci" && git config user.email "ci@avyx.invalid" \
@@ -47,12 +48,12 @@ jobs:
         run: |
           mkdir -p "$PWD/lab-out"
           for n in 1 2 3 4; do docker pull debian:forky && break; sleep 15; done
-          docker run --rm -v "$PWD":/work -v "$PWD/lab-out":/out debian:forky bash /work/tools/tahoe/session-lab.sh
+          docker run --rm --privileged -v "$PWD":/work -w /work -e DEST=/out/kde-theme -e LOGDIR=/out debian:forky bash /work/tools/tahoe/stage.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: tahoe-bundle
-          path: lab-out/bundle
+          path: lab-out/kde-theme
           retention-days: 7
           if-no-files-found: ignore
       - name: Publish the log to the ci-tahoe branch
@@ -64,6 +65,7 @@ jobs:
           ev="$(mktemp -d)"
           cp -r lab-out/. "$ev/" 2>/dev/null
           find "$ev" -size +2M -delete
+          rm -rf "$ev/kde-theme/LICENSES"
           echo "run ${{ github.run_number }} commit ${{ github.sha }} at $(date -u +%FT%TZ)" > "$ev/RUN.txt"
           cd "$ev" && git init -q -b ci-tahoe \
             && git config user.name "avyx-ci" && git config user.email "ci@avyx.invalid" \

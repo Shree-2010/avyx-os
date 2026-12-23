@@ -691,6 +691,51 @@ fn install_desktop_packages(d: &Desk) -> R<()> {
     Ok(())
 }
 
+/// The Tahoe-style KDE theme bundle that the image build staged (see tools/tahoe/stage.sh); "status" says "ok" only when it is complete.
+const TAHOE: &str = "/usr/share/avyx/kde-theme";
+
+fn tahoe_ready() -> bool {
+    fs::read_to_string(format!("{TARGET}{TAHOE}/status")).map(|t| t.trim() == "ok").unwrap_or(false)
+        && Path::new(&format!("{TARGET}{TAHOE}/system.tar.xz")).exists()
+        && Path::new(&format!("{TARGET}{TAHOE}/home.tar.xz")).exists()
+}
+
+/// KDE: the compiled parts of the theme (KWin effects, widget plugins, Qt style, QML modules) go into the new system, after the
+/// Plasma packages (they were built against the same Plasma and Qt). Returns whether the bundle was used.
+fn tahoe_system() -> bool {
+    if !tahoe_ready() {
+        log("no Tahoe theme bundle on this image: KDE keeps the MacTahoe look-and-feel of the image");
+        return false;
+    }
+    say(81.0, "Installing the Tahoe-style theme");
+    let archive = format!("{TARGET}{TAHOE}/system.tar.xz");
+    let o = run_soft(&["tar", "-C", TARGET, "-xJf", &archive]);
+    if !o.ok {
+        log("the Tahoe theme's system files could not be unpacked; KDE keeps the MacTahoe look-and-feel of the image");
+    }
+    o.ok
+}
+
+/// KDE: the theme's settings, widgets, icons and cursors go into the new user's home (paths of the build user are rewritten); the
+/// first sign-in then builds the menu bar and the dock with the theme's layout script.
+fn tahoe_home(user: &str) {
+    if !tahoe_ready() || !ident_ok(user, "-_") {
+        return;
+    }
+    let home = format!("/home/{user}");
+    let archive = format!("{TARGET}{TAHOE}/home.tar.xz");
+    let o = run_soft(&["tar", "-C", &format!("{TARGET}{home}"), "-xJf", &archive]);
+    if !o.ok {
+        log("the Tahoe theme's files could not be unpacked into the home directory");
+        return;
+    }
+    chroot_soft(&["sh", "-c", &format!("grep -rIl '/home/tester' '{home}' | xargs -r sed -i 's#/home/tester#{home}#g'")]);
+    let _ = fs::create_dir_all(format!("{TARGET}{home}/.config/avyx"));
+    let _ = fs::write(format!("{TARGET}{home}/.config/avyx/tahoe-staged"), "staged by the AVYX installer\n");
+    chroot_soft(&["chown", "-R", &format!("{user}:{user}"), &home]);
+    log("the Tahoe-style theme is in place for the new user");
+}
+
 /// Which desktop starts, and how the user gets in (automatic sign-in or the sign-in screen).
 fn configure_desktop(cfg: &Cfg) -> R<()> {
     let (user, d) = (&cfg.username, &cfg.desktop);
@@ -800,6 +845,9 @@ fn configure(cfg: &Cfg, esp: &Option<String>, root: &str) -> R<()> {
         return Err(format!("Could not set the password: {}", o.stderr.trim()));
     }
     chroot_soft(&["usermod", "-p", "*", "root"]); // root login stays disabled; use sudo
+    if cfg.desktop.id == "kde" {
+        tahoe_home(user);
+    }
 
     write("/etc/hostname", &format!("{host}\n"), 0o644)?;
     write("/etc/hosts", &format!("127.0.0.1\tlocalhost\n127.0.1.1\t{host}\n::1\t\tlocalhost ip6-localhost ip6-loopback\n"), 0o644)?;
@@ -903,6 +951,9 @@ fn install(cfg_json: &Value) -> R<()> {
         bind_system(&mut mounts, cfg.uefi)?;
         if cfg.desktop.downloaded() {
             install_desktop(&cfg.desktop)?;
+            if cfg.desktop.id == "kde" {
+                tahoe_system();
+            }
         }
         configure(&cfg, &esp, &root)?;
         install_bootloader(&cfg, &esp, &mut mounts)?;

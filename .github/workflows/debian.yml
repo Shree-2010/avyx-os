@@ -32,6 +32,19 @@ jobs:
           sudo docker image prune --all --force >/dev/null || true
           df -h /
 
+      - name: Stage the Tahoe-style KDE theme (Debian testing container, Plasma 6.7)
+        continue-on-error: true
+        timeout-minutes: 60
+        run: |
+          # Builds and installs the upstream theme pack (GPL-3.0, AVYX branding patched in) for a throw-away user in a headless Plasma
+          # session and packs the result for the installer. If anything fails nothing is staged and the image keeps the plain KDE look.
+          mkdir -p build-logs
+          for n in 1 2 3 4 5 6; do docker pull debian:forky && break; echo "docker pull failed ($n), retrying"; sleep 20; done
+          docker run --rm --privileged -v "$PWD":/work -w /work debian:forky bash /work/tools/tahoe/stage.sh
+          cat build-logs/tahoe-status.txt || true
+          ls -la config/includes.chroot_after_packages/usr/share/avyx/kde-theme 2>/dev/null || echo "no theme bundle staged"
+          du -sh config/includes.chroot_after_packages/usr/share/avyx/kde-theme 2>/dev/null || true
+
       - name: Build ISO (Debian 13 container)
         run: |
           mkdir -p out build-logs
