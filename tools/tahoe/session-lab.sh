@@ -33,7 +33,7 @@ export LANG=C.UTF-8 LC_ALL=C.UTF-8 LIBGL_ALWAYS_SOFTWARE=1 KWIN_COMPOSE=O2 QT_QP
 OUT=/out
 echo "== session start"
 shot() { # name: tries Spectacle, then grim; never blocks for long
-  timeout 60 spectacle -b -n -f -o "$OUT/$1.png" >> $OUT/spectacle.log 2>&1; echo "spectacle exit $?"
+  timeout 20 spectacle -b -n -f -o "$OUT/$1.png" >> $OUT/spectacle.log 2>&1; echo "spectacle exit $?"
   [ -s "$OUT/$1.png" ] || { timeout 30 grim "$OUT/$1.png" >> $OUT/spectacle.log 2>&1; echo "grim exit $?"; }
   ls -la "$OUT/$1.png" 2>&1 | cut -c1-120
 }
@@ -81,7 +81,7 @@ mkdir -p "$OUT/cfg" "$OUT/bundle"
 (cd /home/tester/.local/share && find plasma -maxdepth 3 | head -80 > "$OUT/cfg/plasma-tree.txt")
 (cd /home/tester && cat .config/kdeglobals | head -80 > "$OUT/cfg/kdeglobals.txt")
 find "$OUT/cfg" -type f -size +300k -delete
-du -sk "$OUT/cfg"
+chmod -R a+rX "$OUT/cfg"; du -sk "$OUT/cfg"
 (cd /home/tester && tar --exclude=./tahoe --exclude=./.cache --exclude=./session.sh --exclude=.local/share/icons/MacTahoeLiquidKde-Icons-Glass-* --exclude=.local/share/icons/MacTahoeLiquidKde-Icons-Clear-* -cf - . | zstd -q -19 -T0 > "$OUT/bundle/home.tar.zst")
 grep -e '^/usr/' -e '^/etc/' "$OUT/files-system.txt" | grep -v -e '/usr/share/icons/Adwaita' -e '/usr/share/applications/mimeinfo' -e '/usr/lib/x86_64-linux-gnu/gtk-3.0' -e '/usr/share/glib-2.0' | tar -cf - -T - 2>/dev/null | zstd -q -19 -T0 > "$OUT/bundle/system.tar.zst"
 ls -la "$OUT/bundle"
