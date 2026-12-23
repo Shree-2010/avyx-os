@@ -9,9 +9,13 @@ M="$HOME/.config/avyx/kde-mac-done"
 mkdir -p "$HOME/.config/avyx"
 LOGF="$HOME/.config/avyx/kde-firstrun.log"
 say() { echo "$(date +%T) $*" >> "$LOGF"; }
+plasma_up() {
+  dbus-send --session --print-reply=literal --dest=org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.NameHasOwner string:org.kde.plasmashell 2>/dev/null | grep -q true \
+    || busctl --user list 2>/dev/null | grep -q org.kde.plasmashell
+}
 i=0
 while [ $i -lt 120 ]; do
-  busctl --user list 2>/dev/null | grep -q org.kde.plasmashell && break
+  plasma_up && break
   i=$((i+1)); sleep 1
 done
 say "plasmashell on the bus after ${i}s"
