@@ -31,6 +31,7 @@ case "$MODE" in
 esac
 line=$(grep '^kde|' /work/config/desktops.conf); pkgs=$(echo "$line" | cut -d'|' -f7); suite=$(echo "$line" | cut -d'|' -f8)
 [ "$MODE" = A ] && pkgs="$pkgs initramfs-tools initramfs-tools-core"
+[ "$MODE" = G ] && pkgs="libc6 libc-bin"
 echo "mode $MODE, kde packages: $pkgs  suite: $suite"
 apt-get -s --no-install-recommends -t "$suite" install $pkgs > "$OUT/sim.txt" 2>&1
 grep '^Inst ' "$OUT/sim.txt" | grep '\[' > "$OUT/upgrades.txt"; echo "upgrades of installed packages: $(wc -l < "$OUT/upgrades.txt")"; cut -c1-140 "$OUT/upgrades.txt" | head -60
@@ -46,6 +47,14 @@ echo "== verbose rebuild"
 update-initramfs -u -v -k all > "$OUT/verbose.txt" 2>&1; echo "exit $?"
 grep -c "^Adding module" "$OUT/verbose.txt"; grep -n -i "warn\|error\|W:\|E:\|not found\|MODULES\|dep" "$OUT/verbose.txt" | cut -c1-200 | head -20
 grep -n "ahci\|ata_piix\|libata" "$OUT/verbose.txt" | head -3
+echo "== direct checks"
+K=$(ls /lib/modules | head -1)
+modinfo -k "$K" ahci 2>&1 | head -3
+modprobe -S "$K" --show-depends ahci 2>&1 | head -4
+xz -t /lib/modules/$K/kernel/drivers/ata/ahci.ko.xz && echo "xz ok"
+mkdir -p /tmp/dr; /usr/lib/dracut/dracut-install -D /tmp/dr --kerneldir /lib/modules/$K -m ahci 2>&1 | tail -3; find /tmp/dr -name '*.ko*' | head -3
+/usr/lib/dracut/dracut-install -D /tmp/dr --kerneldir /lib/modules/$K -v -s 'ata_scsi_ioctl|scsi_add_host' 2>&1 | head -5; find /tmp/dr -name '*.ko*' | wc -l
+ldd /usr/lib/dracut/dracut-install | head -12
 echo "== trace of mkinitramfs"
 K=$(ls /lib/modules | head -1)
 sh -x /usr/sbin/mkinitramfs -o /tmp/trace.img "$K" > "$OUT/trace.txt" 2>&1; echo "exit $?"
