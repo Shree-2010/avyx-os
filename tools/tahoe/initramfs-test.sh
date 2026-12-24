@@ -12,6 +12,9 @@ apt-get update -qq
 apt-get install -y -qq --no-install-recommends linux-image-amd64 initramfs-tools udev systemd systemd-sysv kmod dbus cpio zstd binutils ca-certificates >/dev/null 2>"$OUT/apt-base.err" || tail -5 "$OUT/apt-base.err"
 update-initramfs -c -k all 2>&1 | tail -3
 dpkg-query -W -f='${Package} ${Version}\n' | sort > "$OUT/pkgs-before.txt"
+K0=$(ls /lib/modules | head -1)
+sh -x /usr/sbin/mkinitramfs -o /tmp/trace-before.img "$K0" > "$OUT/trace-before.txt" 2>&1
+sed -n '/^auto_add_modules/,/^}/p' /usr/share/initramfs-tools/hook-functions > "$OUT/auto_add_modules.sh"
 I=$(ls /boot/initrd.img-* | head -1); echo "initrd: $I"
 lsinitramfs "$I" | sort > "$OUT/initrd-before.txt"; wc -l "$OUT/initrd-before.txt"
 cat > /etc/apt/sources.list.d/avyx-forky.sources <<'SRC'
