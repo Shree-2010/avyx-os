@@ -1,0 +1,21 @@
+#!/bin/sh
+# Names the storage drivers that the initramfs must carry, in /etc/initramfs-tools/modules.
+# Why: when Plasma comes from Debian testing (newer glibc than Debian 13), the generic module selection of initramfs-tools 0.148
+# (dracut-install with symbol matching) silently selects no storage driver, and the installed system then cannot find its root disk.
+# Naming the drivers does not depend on that selection. Only drivers that exist in the kernel are listed. Safe to run twice.
+F=/etc/initramfs-tools/modules
+[ -f "$F" ] && grep -q '^# AVYX storage drivers' "$F" && exit 0
+K=${1:-$(ls /lib/modules 2>/dev/null | sort -V | tail -1)}
+[ -n "$K" ] || exit 0
+mkdir -p /etc/initramfs-tools
+{
+  echo "# AVYX storage drivers (written by the AVYX installer, see /usr/libexec/avyx-initramfs-storage)"
+  for m in ahci libahci ata_piix ata_generic pata_acpi sata_nv sata_sis sata_via sata_sil24 pata_amd pata_via pata_sis pata_it821x \
+           virtio_pci virtio_blk virtio_scsi nvme nvme_core vmd sd_mod sr_mod sg usb_storage uas xhci_pci xhci_hcd ehci_pci ehci_hcd \
+           ohci_pci ohci_hcd uhci_hcd mmc_block sdhci sdhci_pci rtsx_pci_sdmmc rtsx_pci hv_storvsc vmw_pvscsi mptspi mptsas \
+           ext4 crc32c_generic crc32c_intel; do
+    p=$(modinfo -k "$K" -n "$m" 2>/dev/null)
+    case "$p" in /*.ko*) echo "$m";; esac
+  done
+} >> "$F"
+exit 0

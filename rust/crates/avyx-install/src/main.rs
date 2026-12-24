@@ -591,6 +591,14 @@ fn install_desktop_packages(d: &Desk) -> R<()> {
             &format!("Package: *\nPin: release n={}\nPin-Priority: 100\n", d.suite),
             0o644,
         )?;
+        // With the newer glibc of that suite, the generic driver selection of Debian 13's initramfs-tools finds no storage driver at all
+        // (measured in a container: 442 files instead of 1297, no AHCI, no virtio, no NVMe) and the installed system could not find its
+        // disk. So the drivers are named explicitly, before anything is installed (the package triggers rebuild the initramfs too).
+        if chroot_soft(&["/usr/libexec/avyx-initramfs-storage"]) {
+            log("the storage drivers are named for the initramfs");
+        } else {
+            log("could not name the storage drivers for the initramfs");
+        }
     }
     let mut updated = false;
     for _ in 0..2 {
@@ -898,6 +906,12 @@ fn install_bootloader(cfg: &Cfg, esp: &Option<String>, m: &mut Mounts) -> R<()> 
     write("/etc/default/grub", &grub, 0o644)?;
     say(90.0, "Building the initial RAM disk");
     chroot(&["update-initramfs", "-u", "-k", "all"])?;
+    // the installed system must find its disk: check that the initramfs carries a storage driver (or has the root driver built in)
+    let has_storage = chroot_soft(&["sh", "-c", "lsinitramfs /boot/initrd.img-* | grep -q -E '/(ahci|virtio_blk|nvme|sd_mod|ata_piix)\\.ko'"]);
+    log(&format!("initramfs carries storage drivers: {has_storage}"));
+    if !has_storage && !cfg.desktop.suite.is_empty() {
+        return Err("the initial RAM disk of the new system has no storage driver, so the system would not start".to_string());
+    }
     say(93.0, "Installing GRUB");
     if cfg.uefi {
         chroot(&["grub-install", "--target=x86_64-efi", "--efi-directory=/boot/efi", "--bootloader-id=AVYX", "--removable", "--no-nvram"])?;

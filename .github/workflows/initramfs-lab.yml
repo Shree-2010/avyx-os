@@ -1,0 +1,38 @@
+name: initramfs-lab
+# Lab: what does installing KDE from Debian testing change in a Debian 13 base, and is the initramfs built afterwards still complete?
+on:
+  workflow_dispatch:
+  push:
+    branches: [glass-lab]
+    paths:
+      - "tools/tahoe/initramfs-test.sh"
+      - ".github/workflows/initramfs-lab.yml"
+permissions:
+  contents: write
+jobs:
+  init:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install KDE from testing on Debian 13 and inspect the initramfs
+        continue-on-error: true
+        run: |
+          mkdir -p "$PWD/lab-out"
+          for n in 1 2 3 4; do docker pull debian:trixie && break; sleep 15; done
+          for m in H; do docker run --rm -v "$PWD":/work -v "$PWD/lab-out":/out -e OUT=/out -e MODE=$m debian:trixie bash /work/tools/tahoe/initramfs-test.sh; done
+      - name: Publish the log to the ci-initramfs branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          ev="$(mktemp -d)"
+          cp -r lab-out/. "$ev/" 2>/dev/null
+          find "$ev" -size +2M -delete
+          echo "run ${{ github.run_number }} commit ${{ github.sha }} at $(date -u +%FT%TZ)" > "$ev/RUN.txt"
+          cd "$ev" && git init -q -b ci-initramfs \
+            && git config user.name "avyx-ci" && git config user.email "ci@avyx.invalid" \
+            && git add -A && git commit -q -m "initramfs lab run ${{ github.run_number }}" \
+            && git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-initramfs
+          exit 0
