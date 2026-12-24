@@ -6,7 +6,7 @@ S=/usr/share/glib-2.0/schemas
 W=file:///usr/share/avyx/wallpapers/default.jpg
 D=file:///usr/share/avyx/wallpapers/daylight.jpg
 
-# the theme of GTK, the window frames and the Shell: the Tahoe pack's own (same look as KDE) when it is on the image, else MacTahoe
+# the theme of GTK and the window frames (the Shell theme stays MacTahoe: its top-bar button carries the AVYX wordmark, the pack's has workspace dots): the Tahoe pack's own (same look as KDE) when it is on the image, else MacTahoe
 GT=MacTahoe-Light
 [ -f /usr/share/themes/MacTahoeLiquidKde-Light/gnome-shell/gnome-shell.css ] && [ -d /usr/share/themes/MacTahoeLiquidKde-Light/gtk-3.0 ] && GT=MacTahoeLiquidKde-Light
 echo "GNOME theme: $GT"
@@ -64,7 +64,7 @@ enabled-extensions=[$EXT]
 disable-user-extensions=false
 
 [org.gnome.shell.extensions.user-theme]
-name='$GT'
+name='MacTahoe-Light'
 
 [org.gnome.shell.extensions.dash-to-dock]
 dock-position='BOTTOM'
