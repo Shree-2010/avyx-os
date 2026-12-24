@@ -1,0 +1,2265 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  gcc-14-base liblastlog2-2
+Use 'apt autoremove' to remove them.
+The following additional packages will be installed:
+  accountsservice adduser adwaita-icon-theme appmenu-gtk-module-common
+  at-spi2-common baloo6 breeze breeze-cursor-theme breeze-icon-theme
+  breeze-wallpaper bsdutils bubblewrap cpp cpp-16 cpp-16-x86-64-linux-gnu
+  cpp-x86-64-linux-gnu dbus dbus-bin dbus-daemon dbus-session-bus-common
+  dbus-system-bus-common dbus-user-session dconf-gsettings-backend
+  dconf-service dirmngr dmidecode dmsetup dolphin-data drkonqi elfutils
+  fontconfig fontconfig-config fonts-dejavu-core fonts-dejavu-mono
+  frameworkintegration6 gcc-16-base gcc-17-base gdb glycin-loaders
+  glycin-thumbnailers gnupg gnupg-l10n gpg gpg-agent gpgconf gpgsm
+  gsettings-desktop-schemas gtk-update-icon-cache hicolor-icon-theme hwdata
+  isa-support iso-codes kactivitymanagerd kde-baseapps kde-cli-tools
+  kde-cli-tools-data kde-style-breeze kde-style-breeze-data kded6 kdialog
+  keyboard-configuration kglobalacceld kio6 kirigami-addons-data knighttime
+  konsole-kpart kwallet6 kwayland6-data kwin-common kwin-data
+  kwin-style-breeze kwin-wayland layer-shell-qt libabsl20260817
+  libaccounts-glib0 libaccounts-qt6-1 libaccountsservice1 libaom3
+  libappimage1.0abi1t64 libappmenu-gtk3-parser0 libappstream5 libappstreamqt3
+  libarchive13t64 libasm1t64 libasound2-data libasound2t64 libass9 libassuan9
+  libasyncns0 libatasmart4 libatk-bridge2.0-0t64 libatk1.0-0t64 libatomic1
+  libatspi2.0-0t64 libavahi-client3 libavahi-common-data libavahi-common3
+  libavcodec63 libavfilter12 libavformat63 libavutil61 libb2-1
+  libbatterycontrol6 libblkid1 libblockdev-crypto3 libblockdev-fs3
+  libblockdev-loop3 libblockdev-mdraid3 libblockdev-nvme3 libblockdev-part3
+  libblockdev-smart3 libblockdev-swap3 libblockdev-utils3 libblockdev3
+  libbluetooth3 libbluray4 libboost-filesystem1.92.0 libbpf1 libbrotli1
+  libbs2b0 libbytesize-common libbytesize1 libc-bin libc-gconv-modules-extra
+  libc6 libcairo-gobject2 libcairo2 libcanberra0 libcap2 libcap2-bin
+  libcbor0.10 libchromaprint1 libcjson1 libcloudproviders0 libcodec2-1.2
+  libcolord2 libcom-err2 libcryptsetup12 libcups2t64 libcurl4-gnutls
+  libdatrie1 libdav1d7 libdbus-1-3 libdconf1 libde265-0 libdebuginfod-common
+  libdebuginfod1t64 libdecor-0-0 libdeflate0 libdevmapper1.02.1
+  libdisplay-info3 libdmtx0t64 libdolphinvcs6 libdouble-conversion3 libdovi3
+  libdrm-amdgpu1 libdrm-common libdrm-intel1 libdrm-nouveau2 libdrm-radeon1
+  libdrm2 libduktape207 libdvdnav4 libdvdread8t64 libdw1t64 libedit2
+  libeditorconfig0 libegl-mesa0 libegl1 libei1 libeis1 libelf1t64 libepoxy0
+  libevdev2 libexiv2-28 libexiv2-data libext2fs2t64 libfdisk1 libffi8
+  libfftw3-double3 libfftw3-single3 libfido2-1 libflac14 libflite1
+  libfontconfig1 libfontenc1 libfreetype6 libfribidi0 libfuse3-4 libfyaml0
+  libgbm1 libgcc-s1 libgcrypt20 libgdk-pixbuf-2.0-0 libgdk-pixbuf2.0-common
+  libgl1 libgl1-mesa-dri libglib2.0-0t64 libglib2.0-bin libglib2.0-data
+  libglvnd0 libglx-mesa0 libglx0 libglycin-2-0 libgme0 libgnutls30t64 libgomp1
+  libgpg-error0 libgpgme45 libgpgmepp7 libgraphite2-3 libgsm1 libgssapi-krb5-2
+  libgtk-3-0t64 libgtk-3-common libgudev-1.0-0 libharfbuzz-subset0
+  libharfbuzz0b libheif-plugin-dav1d libheif-plugin-libde265 libheif1
+  libhunspell-1.7-0 libhwy1t64 libibus-1.0-5 libice6 libicu78 libidn2-0
+  libimobiledevice-1.0-6 libimobiledevice-glue-1.0-0 libinih1 libinireader0
+  libinput-bin libinput10 libipt2 libisl23 libjbig0 libjpeg62-turbo
+  libjs-underscore libjson-c5 libjxl0.13 libk5crypto3 libkaccounts6-2
+  libkdecorations3-6 libkdecorations3private2 libkexiv2qt6-0 libkeyutils1
+  libkf6archive-data libkf6archive6 libkf6attica6 libkf6auth-data
+  libkf6authcore6 libkf6baloo6 libkf6balooengine6 libkf6baloowidgets6
+  libkf6bookmarks-data libkf6bookmarks6 libkf6bookmarkswidgets6
+  libkf6breezeicons6 libkf6calendarevents6 libkf6codecs-data libkf6codecs6
+  libkf6colorscheme-data libkf6colorscheme6 libkf6completion-data
+  libkf6completion6 libkf6config-bin libkf6config-data libkf6configcore6
+  libkf6configgui6 libkf6configqml6 libkf6configwidgets-data
+  libkf6configwidgets6 libkf6coreaddons-data libkf6coreaddons6 libkf6crash6
+  libkf6dbusaddons-data libkf6dbusaddons6 libkf6declarative-data
+  libkf6doctools6 libkf6filemetadata-bin libkf6filemetadata-data
+  libkf6filemetadata3 libkf6globalaccel-data libkf6globalaccel6
+  libkf6guiaddons-data libkf6guiaddons6 libkf6holidays-data libkf6holidays6
+  libkf6i18n-data libkf6i18n6 libkf6i18nlocaledata6 libkf6i18nqml6
+  libkf6iconthemes-data libkf6iconthemes6 libkf6iconwidgets6 libkf6idletime6
+  libkf6itemmodels6 libkf6itemviews-data libkf6itemviews6
+  libkf6jobwidgets-data libkf6jobwidgets6 libkf6kcmutils-data libkf6kcmutils6
+  libkf6kcmutilscore6 libkf6kcmutilsquick6 libkf6kiocore6
+  libkf6kiofilewidgets6 libkf6kiogui6 libkf6kiowidgets6 libkf6modemmanagerqt6
+  libkf6networkmanagerqt6 libkf6newstuff-data libkf6newstuffcore6
+  libkf6newstuffwidgets6 libkf6notifications-data libkf6notifications6
+  libkf6notifyconfig-data libkf6notifyconfig6 libkf6package-data
+  libkf6package6 libkf6parts-data libkf6parts6 libkf6prison6
+  libkf6prisonscanner6 libkf6pty-data libkf6pty6 libkf6qqc2desktopstyle-data
+  libkf6runner6 libkf6screendpms8 libkf6service-bin libkf6service-data
+  libkf6service6 libkf6solid-data libkf6solid6 libkf6sonnet-data
+  libkf6sonnetcore6 libkf6sonnetui6 libkf6statusnotifieritem-data
+  libkf6statusnotifieritem6 libkf6style6 libkf6su-bin libkf6su-data libkf6su6
+  libkf6svg6 libkf6syndication6 libkf6syntaxhighlighting-data
+  libkf6syntaxhighlighting6 libkf6texteditor-bin libkf6texteditor-data
+  libkf6texteditor6 libkf6textwidgets-data libkf6textwidgets6
+  libkf6unitconversion-data libkf6unitconversion6 libkf6userfeedback-data
+  libkf6userfeedbackcore6 libkf6userfeedbackwidgets6 libkf6wallet-data
+  libkf6wallet6 libkf6walletbackend6 libkf6widgetsaddons-data
+  libkf6widgetsaddons6 libkf6windowsystem-data libkf6windowsystem6
+  libkf6xmlgui-data libkf6xmlgui6 libkfontinst6 libkfontinstui6
+  libkglobalacceld0 libkglobalaccelmodel6 libkirigami-data libkirigami6
+  libkirigamiaddonscomponents6 libkirigamicontrols6 libkirigamidelegates6
+  libkirigamidialogs6 libkirigamiforms6 libkirigamiformsprivatecards6
+  libkirigamiformsprivateflat6 libkirigamiformsprivatetemplates6
+  libkirigamilayouts6 libkirigamilayoutsprivate6 libkirigamiplatform6
+  libkirigamiprimitives6 libkirigamiprivate6 libkirigamitemplates6 libklipper6
+  libklookandfeel6 libkmpris6 libknighttime0 libkpipewire-data libkpipewire6
+  libkpipewiredmabuf6 libkpipewirerecord6 libkrb5-3 libkrb5support0 libksba8
+  libkscreen-data libkscreenlocker6 libksysguard-data libksysguardformatter2
+  libksysguardsensorfaces2 libksysguardsensors2 libksysguardsystemstats2
+  libkwaylandclient6 libkwin6 libkworkspace6-6 liblastlog2-2
+  liblayershellqtinterface6 liblcms2-2 libldap2 liblerc4 liblilv-0-0 libllvm22
+  liblmdb0 liblocale-gettext-perl libltdl7 liblzo2-2 libmd4c0 libminizip1t64
+  libmm-glib0 libmount1 libmp3lame0 libmpc3 libmpfr6 libmpg123-0t64
+  libmtdev1t64 libmysofa1 libncursesw6 libndp0 libnghttp2-14 libnghttp3-9
+  libngtcp2-16 libngtcp2-crypto-gnutls8 libnm0 libnorm1t64
+  libnotificationmanager1 libnpth0t64 libnspr4 libnss3 libnuma1 libnvme1t64
+  liboeffis1 libogg0 libopenconnect5 libopengl0 libopenh264-8 libopenjp2-7
+  libopenmpt0t64 libopus0 libp11-kit0 libpackagekitqt6-2 libpam-systemd
+  libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0 libparted2t64
+  libpciaccess0 libpcre2-16-0 libpcre2-8-0 libpcsclite1 libpgm-5.3-0t64
+  libpipewire-0.3-0t64 libpixman-1-0 libplacebo387
+  libplasma-geolocation-interface6 libplasma5support-data libplasma5support6
+  libplasma7 libplasmaactivities-data libplasmaactivities7
+  libplasmaactivitiesstats1 libplasmaquick7 libplist-2.0-12 libpng16-16t64
+  libpolkit-agent-1-0 libpolkit-gobject-1-0 libpolkit-qt6-1-1
+  libpoppler-qt6-3t64 libpoppler166 libproc2-1 libprocesscore11 libproxy1v5
+  libpskc0t64 libpsl5t64 libpulse0 libpython3-stdlib libpython3.14
+  libpython3.14-minimal libpython3.14-stdlib libqaccessibilityclient-qt6-0
+  libqalculate-data libqalculate23 libqca-qt6-2 libqca-qt6-plugins
+  libqcoro6dbus0t64 libqmobipocket6-3 libqrencode4 libqt5core5t64
+  libqt5dbus5t64 libqt5gui5t64 libqt5network5t64 libqt5svg5 libqt5widgets5t64
+  libqt5x11extras5 libqt6concurrent6 libqt6core5compat6 libqt6core6t64
+  libqt6dbus6 libqt6gui6 libqt6keychain1 libqt6labsplatform6 libqt6location6
+  libqt6multimedia6 libqt6multimediawidgets6 libqt6network6 libqt6opengl6
+  libqt6openglwidgets6 libqt6positioning6 libqt6positioning6-plugins
+  libqt6positioningquick6 libqt6printsupport6 libqt6qml6 libqt6qmlmeta6
+  libqt6qmlmodels6 libqt6qmlworkerscript6 libqt6quick6 libqt6quickcontrols2-6
+  libqt6quickshapes6 libqt6quicktemplates2-6 libqt6quickwidgets6
+  libqt6serialport6 libqt6shadertools6 libqt6sql6 libqt6sql6-sqlite libqt6svg6
+  libqt6texttospeech6 libqt6uitools6 libqt6virtualkeyboard6
+  libqt6waylandclient6 libqt6waylandcompositor6 libqt6webchannel6
+  libqt6webengine6-data libqt6webenginecore6 libqt6webenginecore6-bin
+  libqt6webenginewidgets6 libqt6widgets6 libqt6wlshellintegration6 libqt6xml6
+  libquickcharts1 libquickchartscontrols1 librabbitmq4 librav1e0.8 libre2-11
+  libreadline8t64 librist4 librsvg2-2 librubberband3 libsamplerate0 libsasl2-2
+  libsasl2-modules-db libsdl2-2.0-0 libsdl3-0 libsecret-1-0 libsecret-common
+  libsensors-config libsensors5 libserd-0-0 libsharpyuv0 libshine3
+  libsignon-qt6-1 libsm6 libsmartcols1 libsnappy1v5 libsndfile1 libsodium26
+  libsord-0-0 libsource-highlight-common libsource-highlight4t64 libsoxr0
+  libspa-0.2-modules libspeex1 libsquashfuse0 libsratom-0-0 libsrt1.5-gnutls
+  libssh-4 libssh2-1t64 libstdc++6 libstemmer0d libstoken1t64 libsvtav1enc4
+  libswresample7 libswscale10 libsystemd-shared libsystemd0 libtag2
+  libtaskmanager6 libtasn1-6 libtdb1 libtext-charwidth-perl
+  libtext-wrapi18n-perl libthai-data libthai0 libtheoradec2 libtheoraenc2
+  libtiff6 libtinfo6 libtomcrypt1 libtommath1 libts0t64
+  libtss2-esys-3.0.2-0t64 libtss2-mu-4.0.1-0t64 libtss2-sys1t64
+  libtss2-tcti-cmd0t64 libtss2-tcti-device0t64 libtss2-tcti-libtpms0t64
+  libtss2-tcti-mssim0t64 libtss2-tcti-spi-helper0t64 libtss2-tcti-swtpm0t64
+  libtss2-tctildr0t64 libtwolame0 libudev1 libudfread3 libudisks2-0
+  libunibreak8 libunistring5 libunwind8 libupower-glib3 liburing2
+  libusbmuxd-2.0-7 libuuid1 libva-drm2 libva-x11-2 libva2 libvdpau1
+  libvidstab1.2 libvolume-key1 libvorbis0a libvorbisenc2 libvorbisfile3
+  libvpl2 libvpx12 libvulkan1 libwacom-common libwacom9 libwayland-client0
+  libwayland-cursor0 libwayland-egl1 libwayland-server0 libweather-ion7
+  libwebp7 libwebpdemux2 libwebpmux3 libwebrtc-audio-processing-1-3 libx11-6
+  libx11-data libx11-xcb1 libx264-165 libx265-217 libxau6 libxaw7
+  libxcb-composite0 libxcb-cursor0 libxcb-damage0 libxcb-dpms0 libxcb-dri3-0
+  libxcb-glx0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-present0
+  libxcb-randr0 libxcb-record0 libxcb-render-util0 libxcb-render0 libxcb-res0
+  libxcb-shape0 libxcb-shm0 libxcb-sync1 libxcb-util1 libxcb-xfixes0
+  libxcb-xinerama0 libxcb-xinput0 libxcb-xkb1 libxcb1 libxcomposite1
+  libxcursor1 libxcvt0 libxdamage1 libxdgutilsbasedir1.0.1
+  libxdgutilsdesktopentry1.0.1 libxdmcp6 libxext6 libxfixes3 libxfont2 libxft2
+  libxi6 libxinerama1 libxkbcommon-x11-0 libxkbcommon0 libxkbfile1
+  libxkbregistry0 libxml2-16 libxmlb2 libxmlsec1-10312 libxmlsec1-openssl10312
+  libxmu6 libxmuu1 libxpm4 libxrandr2 libxrender1 libxres1 libxshmfence1
+  libxslt1.1 libxss1 libxt6t64 libxtst6 libxv1 libxvidcore4 libxxf86dga1
+  libxxf86vm1 libz3-4 libzimg2 libzix-0-0 libzmq5 libzvbi-common libzvbi0t64
+  libzxing4 login login.defs logsave media-types mesa-libgallium
+  mobile-broadband-provider-info mount ncurses-base ncurses-bin netbase
+  network-manager ocean-sound-theme ocl-icd-libopencl1 oxygen-sounds parted
+  passwd pci.ids perl-base pinentry-curses plasma-desktop plasma-desktop-data
+  plasma-desktoptheme plasma-integration plasma-version plasma-workspace
+  plasma-workspace-data pnp.ids polkit-kde-agent-1 polkitd procps psmisc
+  python3 python3-minimal python3.14 python3.14-minimal qdbus-qt6
+  qml6-module-org-kde-activities qml6-module-org-kde-baloo
+  qml6-module-org-kde-breeze qml6-module-org-kde-breeze-components
+  qml6-module-org-kde-config qml6-module-org-kde-coreaddons
+  qml6-module-org-kde-desktop qml6-module-org-kde-draganddrop
+  qml6-module-org-kde-graphicaleffects qml6-module-org-kde-guiaddons
+  qml6-module-org-kde-iconthemes qml6-module-org-kde-kcmutils
+  qml6-module-org-kde-kholidays qml6-module-org-kde-ki18n
+  qml6-module-org-kde-kirigami qml6-module-org-kde-kirigamiaddons-components
+  qml6-module-org-kde-kirigamiaddons-datetime
+  qml6-module-org-kde-kirigamiaddons-delegates
+  qml6-module-org-kde-kirigamiaddons-formcard
+  qml6-module-org-kde-kirigamiaddons-private
+  qml6-module-org-kde-kirigamiaddons-treeview
+  qml6-module-org-kde-kquickcontrols qml6-module-org-kde-kquickcontrolsaddons
+  qml6-module-org-kde-ksvg qml6-module-org-kde-ksysguard
+  qml6-module-org-kde-kwindowsystem qml6-module-org-kde-milou
+  qml6-module-org-kde-networkmanager qml6-module-org-kde-newstuff
+  qml6-module-org-kde-notificationmanager qml6-module-org-kde-pipewire
+  qml6-module-org-kde-plasma-clock qml6-module-org-kde-plasma-plasma5support
+  qml6-module-org-kde-plasma-workspace qml6-module-org-kde-prison
+  qml6-module-org-kde-quickcharts qml6-module-org-kde-sonnet
+  qml6-module-org-kde-syntaxhighlighting qml6-module-org-kde-taskmanager
+  qml6-module-org-kde-userfeedback qml6-module-qt-labs-animation
+  qml6-module-qt-labs-platform qml6-module-qt-labs-qmlmodels
+  qml6-module-qt5compat-graphicaleffects qml6-module-qtcore
+  qml6-module-qtlocation qml6-module-qtmultimedia qml6-module-qtpositioning
+  qml6-module-qtqml qml6-module-qtqml-models qml6-module-qtqml-workerscript
+  qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-dialogs
+  qml6-module-qtquick-effects qml6-module-qtquick-layouts
+  qml6-module-qtquick-shapes qml6-module-qtquick-templates
+  qml6-module-qtquick-virtualkeyboard qml6-module-qtquick-window
+  qt-style-kvantum qt-style-kvantum-themes qt6-location-plugins
+  qt6-svg-plugins qt6-wayland qtpaths6 qtpaths6-bin readline-common
+  sensible-utils sgml-base shared-mime-info sound-theme-freedesktop
+  sse3-support sudo systemd systemd-sysv sysvinit-utils ucf udev udisks2
+  upower usb.ids user-session-migration util-linux x11-common x11-utils
+  x11-xkb-utils x11-xserver-utils xauth xkb-data xml-core xserver-common
+  xserver-xorg xserver-xorg-core xserver-xorg-input-all
+  xserver-xorg-input-libinput xserver-xorg-video-all xserver-xorg-video-amdgpu
+  xserver-xorg-video-ati xserver-xorg-video-fbdev xserver-xorg-video-nouveau
+  xserver-xorg-video-radeon xserver-xorg-video-vesa zlib1g
+Suggested packages:
+  gnome-control-center cron ecryptfs-utils perl quota
+  adwaita-icon-theme-legacy cpp-doc gcc-16-locales cpp-16-doc pinentry-gnome3
+  tor kio-admin gdb-doc gdbserver libc-dbg libheif-plugin-x265
+  | libheif-plugin-kvazaar gpg-wks-server parcimonie xloadimage scdaemon
+  tpm2daemon isoquery kde-config-gtk-style-preview kdeconnect lrzsz
+  kwin-addons lrzip alsa-utils libasound2-plugins libcuda1 libnvcuvid1
+  libnvidia-encode1 frei0r-plugins mdadm libbluray-bdj libcanberra-pulse
+  colord cups-common libdvdcss2 exiv2 libfftw3-bin libfftw3-dev fuse3
+  rng-tools low-memory-monitor gnutls-bin krb5-doc krb5-user gvfs
+  libheif-plugin-ffmpegdec libheif-plugin-jpegdec libheif-plugin-jpegenc
+  libheif-plugin-j2kdec libheif-plugin-j2kenc libheif-plugin-kvazaar
+  libheif-plugin-rav1e libheif-plugin-svtenc libusbmuxd-tools libjs-jquery
+  libpam-fprintd libpam-kwallet5 libpam-pkcs11 libpam-sss liblcms2-utils
+  nvme-cli opus-tools packagekit libparted-dev libparted-i18n pcscd pipewire
+  pulseaudio qgnomeplatform-qt5 qt5-image-formats-plugins
+  qt6-qmltooling-plugins librsvg2-bin libayatana-appindicator3-1
+  | libappindicator3-1 xdg-utils libgles1 libgles2 libsndio7.0 lm-sensors
+  serdi sordi libspa-0.2-modules-extra speex libwacom-bin network-manager-ovs
+  network-manager-team nftables | iptables opencl-icd parted-doc pinentry-doc
+  kde-config-flatpak plasma-theme-oxygen network-manager-fortisslvpn
+  network-manager-iodine network-manager-l2tp network-manager-openconnect
+  network-manager-openvpn network-manager-pptp network-manager-ssh
+  network-manager-strongswan network-manager-vpnc python3-doc python3-tk
+  python3-venv python3.14-venv python3.14-doc binfmt-support readline-doc
+  libpam-gnome-keyring sgml-base-doc btrfs-progs f2fs-tools nilfs-tools
+  udftools udisks2-btrfs udisks2-lvm2 xfsprogs mesa-utils nickle cairo-5c
+  xorg-docs-core debhelper xfonts-100dpi | xfonts-75dpi xfonts-scalable
+  firmware-amd-graphics xserver-xorg-video-r128 xserver-xorg-video-mach64
+  firmware-misc-nonfree
+Recommended packages:
+  librsvg2-common dolphin-doc dolphin-plugins ffmpegthumbs
+  kdegraphics-thumbnailers kdenetwork-filesharing kimageformat6-plugins
+  kio-extras qt6-image-formats-plugins python3-psutil python3-sentry-sdk
+  systemd-coredump libheif-plugin-aomenc | libheif-plugin-rav1e
+  | libheif-plugin-svtenc gnupg-utils gpg-wks-client gpgv python3-gi
+  keditbookmarks kfind konqueror kwrite xsettingsd | xsettings-kde
+  kde-inotify-survey kwin-x11 libpam-fprintd webext-plasma-browser-integration
+  libkf6kcmutils-bin switcheroo-control alsa-ucm-conf alsa-topology-conf
+  at-spi2-core e2fsprogs libaacs0 libpam-cap default-libdecor-0-plugin-1
+  | libdecor-0-plugin-1 xdg-user-dirs libgpg-error-l10n ibus-gtk3 libgtk-3-bin
+  libheif-plugin-x265 libheif-plugin-aomenc hunspell-en-us
+  | hunspell-dictionary | myspell-dictionary usbmuxd javascript-common
+  kaccounts-providers libbaloowidgets-bin libkf6dbusaddons-bin catdoc
+  libkf6guiaddons-bin libkf6iconthemes-bin kpackagetool6 media-player-info
+  sonnet6-plugins libkf6texteditor-katepart libkf6userfeedback-doc
+  plasma-workspace-doc krb5-locales kde-config-screenlocker libldap-common
+  modemmanager libgpm2 libpipewire-0.3-common plasma-activities-bin
+  poppler-data publicsuffix qttranslations5-l10n qt5-gtk-platformtheme
+  qtwayland5 qt6-translations-l10n qt6-gtk-platformtheme qt6-qpa-plugins
+  gnome-keyring | kwalletmanager libsasl2-modules tpm-udev mesa-vulkan-drivers
+  | vulkan-icd ppp dnsmasq-base wireless-regdb wpasupplicant
+  network-manager-l10n network-manager-tui bluedevil breeze-gtk-theme
+  fonts-hack fonts-noto fonts-noto-color-emoji ibus-data kde-config-sddm
+  kde-spectacle kgamma khelpcenter kinfocenter kmenuedit kscreen ksshaskpass
+  kwrited libpam-kwallet5 plasma-browser-integration plasma-desktop-doc
+  plasma-discover plasma-disks plasma-firewall plasma-pa plasma-systemmonitor
+  plasma-thunderbolt plasma-vault plasma-welcome powerdevil
+  xdg-desktop-portal-gtk xdg-desktop-portal-kde fonts-noto-core
+  fonts-noto-ui-core kio-fuse ksystemstats linux-sysctl-defaults
+  qt-style-kvantum-l10n sddm-theme-debian-breeze | sddm-theme dosfstools eject
+  ntfs-3g exfatprogs luit xfonts-base xserver-xorg-legacy xcvt
+  xserver-xorg-input-wacom xserver-xorg-video-intel xserver-xorg-video-qxl
+The following NEW packages will be installed:
+  accountsservice adduser adwaita-icon-theme appmenu-gtk-module-common
+  appmenu-gtk3-module at-spi2-common baloo6 breeze breeze-cursor-theme
+  breeze-icon-theme breeze-wallpaper bubblewrap cpp cpp-16
+  cpp-16-x86-64-linux-gnu cpp-x86-64-linux-gnu dbus-user-session
+  dconf-gsettings-backend dconf-service dirmngr dmidecode dmsetup dolphin
+  dolphin-data drkonqi elfutils fontconfig fontconfig-config fonts-dejavu-core
+  fonts-dejavu-mono frameworkintegration6 gcc-16-base gcc-17-base gdb
+  glycin-loaders glycin-thumbnailers gnupg gnupg-l10n gpg gpg-agent gpgconf
+  gpgsm gsettings-desktop-schemas gtk-update-icon-cache hicolor-icon-theme
+  hwdata isa-support iso-codes kactivitymanagerd kde-baseapps kde-cli-tools
+  kde-cli-tools-data kde-config-gtk-style kde-plasma-desktop kde-style-breeze
+  kde-style-breeze-data kded6 kdialog keyboard-configuration kglobalacceld
+  kio6 kirigami-addons-data knighttime konsole konsole-kpart kwallet6
+  kwayland6-data kwin-common kwin-data kwin-style-aurorae kwin-style-breeze
+  kwin-wayland layer-shell-qt libabsl20260817 libaccounts-glib0
+  libaccounts-qt6-1 libaccountsservice1 libaom3 libappimage1.0abi1t64
+  libappmenu-gtk3-parser0 libappstream5 libappstreamqt3 libarchive13t64
+  libasm1t64 libasound2-data libasound2t64 libass9 libassuan9 libasyncns0
+  libatasmart4 libatk-bridge2.0-0t64 libatk1.0-0t64 libatomic1
+  libatspi2.0-0t64 libavahi-client3 libavahi-common-data libavahi-common3
+  libavcodec63 libavfilter12 libavformat63 libavutil61 libb2-1
+  libbatterycontrol6 libblockdev-crypto3 libblockdev-fs3 libblockdev-loop3
+  libblockdev-mdraid3 libblockdev-nvme3 libblockdev-part3 libblockdev-smart3
+  libblockdev-swap3 libblockdev-utils3 libblockdev3 libbluetooth3 libbluray4
+  libboost-filesystem1.92.0 libbpf1 libbrotli1 libbs2b0 libbytesize-common
+  libbytesize1 libc-gconv-modules-extra libcairo-gobject2 libcairo2
+  libcanberra0 libcap2-bin libcbor0.10 libchromaprint1 libcjson1
+  libcloudproviders0 libcodec2-1.2 libcolord2 libcom-err2 libcryptsetup12
+  libcups2t64 libcurl4-gnutls libdatrie1 libdav1d7 libdbusmenu-glib4 libdconf1
+  libde265-0 libdebuginfod-common libdebuginfod1t64 libdecor-0-0 libdeflate0
+  libdevmapper1.02.1 libdisplay-info3 libdmtx0t64 libdolphinvcs6
+  libdouble-conversion3 libdovi3 libdrm-amdgpu1 libdrm-common libdrm-intel1
+  libdrm-nouveau2 libdrm-radeon1 libdrm2 libduktape207 libdvdnav4
+  libdvdread8t64 libdw1t64 libedit2 libeditorconfig0 libegl-mesa0 libegl1
+  libei1 libeis1 libelf1t64 libepoxy0 libevdev2 libexiv2-28 libexiv2-data
+  libext2fs2t64 libfdisk1 libffi8 libfftw3-double3 libfftw3-single3 libfido2-1
+  libflac14 libflite1 libfontconfig1 libfontenc1 libfreetype6 libfribidi0
+  libfuse3-4 libfyaml0 libgbm1 libgcrypt20 libgdk-pixbuf-2.0-0
+  libgdk-pixbuf2.0-common libgl1 libgl1-mesa-dri libglib2.0-0t64
+  libglib2.0-bin libglib2.0-data libglvnd0 libglx-mesa0 libglx0 libglycin-2-0
+  libgme0 libgnutls30t64 libgomp1 libgpg-error0 libgpgme45 libgpgmepp7
+  libgraphite2-3 libgsm1 libgssapi-krb5-2 libgtk-3-0t64 libgtk-3-common
+  libgudev-1.0-0 libharfbuzz-subset0 libharfbuzz0b libheif-plugin-dav1d
+  libheif-plugin-libde265 libheif1 libhunspell-1.7-0 libhwy1t64 libibus-1.0-5
+  libice6 libicu78 libidn2-0 libimobiledevice-1.0-6
+  libimobiledevice-glue-1.0-0 libinih1 libinireader0 libinput-bin libinput10
+  libipt2 libisl23 libjbig0 libjpeg62-turbo libjs-underscore libjson-c5
+  libjxl0.13 libk5crypto3 libkaccounts6-2 libkdecorations3-6
+  libkdecorations3private2 libkexiv2qt6-0 libkeyutils1 libkf6archive-data
+  libkf6archive6 libkf6attica6 libkf6auth-data libkf6authcore6 libkf6baloo6
+  libkf6balooengine6 libkf6baloowidgets6 libkf6bookmarks-data libkf6bookmarks6
+  libkf6bookmarkswidgets6 libkf6breezeicons6 libkf6calendarevents6
+  libkf6codecs-data libkf6codecs6 libkf6colorscheme-data libkf6colorscheme6
+  libkf6completion-data libkf6completion6 libkf6config-bin libkf6config-data
+  libkf6configcore6 libkf6configgui6 libkf6configqml6 libkf6configwidgets-data
+  libkf6configwidgets6 libkf6coreaddons-data libkf6coreaddons6 libkf6crash6
+  libkf6dbusaddons-data libkf6dbusaddons6 libkf6declarative-data
+  libkf6doctools6 libkf6filemetadata-bin libkf6filemetadata-data
+  libkf6filemetadata3 libkf6globalaccel-data libkf6globalaccel6
+  libkf6guiaddons-data libkf6guiaddons6 libkf6holidays-data libkf6holidays6
+  libkf6i18n-data libkf6i18n6 libkf6i18nlocaledata6 libkf6i18nqml6
+  libkf6iconthemes-data libkf6iconthemes6 libkf6iconwidgets6 libkf6idletime6
+  libkf6itemmodels6 libkf6itemviews-data libkf6itemviews6
+  libkf6jobwidgets-data libkf6jobwidgets6 libkf6kcmutils-data libkf6kcmutils6
+  libkf6kcmutilscore6 libkf6kcmutilsquick6 libkf6kiocore6
+  libkf6kiofilewidgets6 libkf6kiogui6 libkf6kiowidgets6 libkf6modemmanagerqt6
+  libkf6networkmanagerqt6 libkf6newstuff-data libkf6newstuffcore6
+  libkf6newstuffwidgets6 libkf6notifications-data libkf6notifications6
+  libkf6notifyconfig-data libkf6notifyconfig6 libkf6package-data
+  libkf6package6 libkf6parts-data libkf6parts6 libkf6prison6
+  libkf6prisonscanner6 libkf6pty-data libkf6pty6 libkf6qqc2desktopstyle-data
+  libkf6runner6 libkf6screendpms8 libkf6service-bin libkf6service-data
+  libkf6service6 libkf6solid-data libkf6solid6 libkf6sonnet-data
+  libkf6sonnetcore6 libkf6sonnetui6 libkf6statusnotifieritem-data
+  libkf6statusnotifieritem6 libkf6style6 libkf6su-bin libkf6su-data libkf6su6
+  libkf6svg6 libkf6syndication6 libkf6syntaxhighlighting-data
+  libkf6syntaxhighlighting6 libkf6texteditor-bin libkf6texteditor-data
+  libkf6texteditor6 libkf6textwidgets-data libkf6textwidgets6
+  libkf6unitconversion-data libkf6unitconversion6 libkf6userfeedback-data
+  libkf6userfeedbackcore6 libkf6userfeedbackwidgets6 libkf6wallet-data
+  libkf6wallet6 libkf6walletbackend6 libkf6widgetsaddons-data
+  libkf6widgetsaddons6 libkf6windowsystem-data libkf6windowsystem6
+  libkf6xmlgui-data libkf6xmlgui6 libkfontinst6 libkfontinstui6
+  libkglobalacceld0 libkglobalaccelmodel6 libkirigami-data libkirigami6
+  libkirigamiaddonscomponents6 libkirigamicontrols6 libkirigamidelegates6
+  libkirigamidialogs6 libkirigamiforms6 libkirigamiformsprivatecards6
+  libkirigamiformsprivateflat6 libkirigamiformsprivatetemplates6
+  libkirigamilayouts6 libkirigamilayoutsprivate6 libkirigamiplatform6
+  libkirigamiprimitives6 libkirigamiprivate6 libkirigamitemplates6 libklipper6
+  libklookandfeel6 libkmpris6 libknighttime0 libkpipewire-data libkpipewire6
+  libkpipewiredmabuf6 libkpipewirerecord6 libkrb5-3 libkrb5support0 libksba8
+  libkscreen-data libkscreenlocker6 libksysguard-data libksysguardformatter2
+  libksysguardsensorfaces2 libksysguardsensors2 libksysguardsystemstats2
+  libkwaylandclient6 libkwin6 libkworkspace6-6 liblayershellqtinterface6
+  liblcms2-2 libldap2 liblerc4 liblilv-0-0 libllvm22 liblmdb0
+  liblocale-gettext-perl libltdl7 liblzo2-2 libmd4c0 libminizip1t64
+  libmm-glib0 libmp3lame0 libmpc3 libmpfr6 libmpg123-0t64 libmtdev1t64
+  libmysofa1 libncursesw6 libndp0 libnghttp2-14 libnghttp3-9 libngtcp2-16
+  libngtcp2-crypto-gnutls8 libnm0 libnorm1t64 libnotificationmanager1
+  libnpth0t64 libnspr4 libnss3 libnuma1 libnvme1t64 liboeffis1 libogg0
+  libopenconnect5 libopengl0 libopenh264-8 libopenjp2-7 libopenmpt0t64
+  libopus0 libp11-kit0 libpackagekitqt6-2 libpam-systemd libpango-1.0-0
+  libpangocairo-1.0-0 libpangoft2-1.0-0 libparted2t64 libpciaccess0
+  libpcre2-16-0 libpcsclite1 libpgm-5.3-0t64 libpipewire-0.3-0t64
+  libpixman-1-0 libplacebo387 libplasma-geolocation-interface6
+  libplasma5support-data libplasma5support6 libplasma7
+  libplasmaactivities-data libplasmaactivities7 libplasmaactivitiesstats1
+  libplasmaquick7 libplist-2.0-12 libpng16-16t64 libpolkit-agent-1-0
+  libpolkit-gobject-1-0 libpolkit-qt6-1-1 libpoppler-qt6-3t64 libpoppler166
+  libproc2-1 libprocesscore11 libproxy1v5 libpskc0t64 libpsl5t64 libpulse0
+  libpython3-stdlib libpython3.14 libpython3.14-minimal libpython3.14-stdlib
+  libqaccessibilityclient-qt6-0 libqalculate-data libqalculate23 libqca-qt6-2
+  libqca-qt6-plugins libqcoro6dbus0t64 libqmobipocket6-3 libqrencode4
+  libqt5core5t64 libqt5dbus5t64 libqt5gui5t64 libqt5network5t64 libqt5svg5
+  libqt5widgets5t64 libqt5x11extras5 libqt6concurrent6 libqt6core5compat6
+  libqt6core6t64 libqt6dbus6 libqt6gui6 libqt6keychain1 libqt6labsplatform6
+  libqt6location6 libqt6multimedia6 libqt6multimediawidgets6 libqt6network6
+  libqt6opengl6 libqt6openglwidgets6 libqt6positioning6
+  libqt6positioning6-plugins libqt6positioningquick6 libqt6printsupport6
+  libqt6qml6 libqt6qmlmeta6 libqt6qmlmodels6 libqt6qmlworkerscript6
+  libqt6quick6 libqt6quickcontrols2-6 libqt6quickshapes6
+  libqt6quicktemplates2-6 libqt6quickwidgets6 libqt6serialport6
+  libqt6shadertools6 libqt6sql6 libqt6sql6-sqlite libqt6svg6
+  libqt6texttospeech6 libqt6uitools6 libqt6virtualkeyboard6
+  libqt6waylandclient6 libqt6waylandcompositor6 libqt6webchannel6
+  libqt6webengine6-data libqt6webenginecore6 libqt6webenginecore6-bin
+  libqt6webenginewidgets6 libqt6widgets6 libqt6wlshellintegration6 libqt6xml6
+  libquickcharts1 libquickchartscontrols1 librabbitmq4 librav1e0.8 libre2-11
+  libreadline8t64 librist4 librsvg2-2 librubberband3 libsamplerate0 libsasl2-2
+  libsasl2-modules-db libsdl2-2.0-0 libsdl3-0 libsecret-1-0 libsecret-common
+  libsensors-config libsensors5 libserd-0-0 libsharpyuv0 libshine3
+  libsignon-qt6-1 libsm6 libsnappy1v5 libsndfile1 libsodium26 libsord-0-0
+  libsource-highlight-common libsource-highlight4t64 libsoxr0
+  libspa-0.2-modules libspeex1 libsquashfuse0 libsratom-0-0 libsrt1.5-gnutls
+  libssh-4 libssh2-1t64 libstemmer0d libstoken1t64 libsvtav1enc4
+  libswresample7 libswscale10 libtag2 libtaskmanager6 libtasn1-6 libtdb1
+  libtext-charwidth-perl libtext-wrapi18n-perl libthai-data libthai0
+  libtheoradec2 libtheoraenc2 libtiff6 libtomcrypt1 libtommath1 libts0t64
+  libtss2-esys-3.0.2-0t64 libtss2-mu-4.0.1-0t64 libtss2-sys1t64
+  libtss2-tcti-cmd0t64 libtss2-tcti-device0t64 libtss2-tcti-libtpms0t64
+  libtss2-tcti-mssim0t64 libtss2-tcti-spi-helper0t64 libtss2-tcti-swtpm0t64
+  libtss2-tctildr0t64 libtwolame0 libudfread3 libudisks2-0 libunibreak8
+  libunistring5 libunwind8 libupower-glib3 liburing2 libusbmuxd-2.0-7
+  libva-drm2 libva-x11-2 libva2 libvdpau1 libvidstab1.2 libvolume-key1
+  libvorbis0a libvorbisenc2 libvorbisfile3 libvpl2 libvpx12 libvulkan1
+  libwacom-common libwacom9 libwayland-client0 libwayland-cursor0
+  libwayland-egl1 libwayland-server0 libweather-ion7 libwebp7 libwebpdemux2
+  libwebpmux3 libwebrtc-audio-processing-1-3 libx11-6 libx11-data libx11-xcb1
+  libx264-165 libx265-217 libxau6 libxaw7 libxcb-composite0 libxcb-cursor0
+  libxcb-damage0 libxcb-dpms0 libxcb-dri3-0 libxcb-glx0 libxcb-icccm4
+  libxcb-image0 libxcb-keysyms1 libxcb-present0 libxcb-randr0 libxcb-record0
+  libxcb-render-util0 libxcb-render0 libxcb-res0 libxcb-shape0 libxcb-shm0
+  libxcb-sync1 libxcb-util1 libxcb-xfixes0 libxcb-xinerama0 libxcb-xinput0
+  libxcb-xkb1 libxcb1 libxcomposite1 libxcursor1 libxcvt0 libxdamage1
+  libxdgutilsbasedir1.0.1 libxdgutilsdesktopentry1.0.1 libxdmcp6 libxext6
+  libxfixes3 libxfont2 libxft2 libxi6 libxinerama1 libxkbcommon-x11-0
+  libxkbcommon0 libxkbfile1 libxkbregistry0 libxml2-16 libxmlb2
+  libxmlsec1-10312 libxmlsec1-openssl10312 libxmu6 libxmuu1 libxpm4 libxrandr2
+  libxrender1 libxres1 libxshmfence1 libxslt1.1 libxss1 libxt6t64 libxtst6
+  libxv1 libxvidcore4 libxxf86dga1 libxxf86vm1 libz3-4 libzimg2 libzix-0-0
+  libzmq5 libzvbi-common libzvbi0t64 libzxing4 media-types mesa-libgallium
+  mobile-broadband-provider-info netbase network-manager ocean-sound-theme
+  ocl-icd-libopencl1 oxygen-sounds parted pci.ids pinentry-curses
+  plasma-desktop plasma-desktop-data plasma-desktoptheme plasma-integration
+  plasma-nm plasma-version plasma-workspace plasma-workspace-data pnp.ids
+  polkit-kde-agent-1 polkitd procps psmisc python3 python3-minimal python3.14
+  python3.14-minimal qdbus-qt6 qml6-module-org-kde-activities
+  qml6-module-org-kde-baloo qml6-module-org-kde-breeze
+  qml6-module-org-kde-breeze-components qml6-module-org-kde-config
+  qml6-module-org-kde-coreaddons qml6-module-org-kde-desktop
+  qml6-module-org-kde-draganddrop qml6-module-org-kde-graphicaleffects
+  qml6-module-org-kde-guiaddons qml6-module-org-kde-iconthemes
+  qml6-module-org-kde-kcmutils qml6-module-org-kde-kholidays
+  qml6-module-org-kde-ki18n qml6-module-org-kde-kirigami
+  qml6-module-org-kde-kirigamiaddons-components
+  qml6-module-org-kde-kirigamiaddons-datetime
+  qml6-module-org-kde-kirigamiaddons-delegates
+  qml6-module-org-kde-kirigamiaddons-formcard
+  qml6-module-org-kde-kirigamiaddons-private
+  qml6-module-org-kde-kirigamiaddons-treeview qml6-module-org-kde-kitemmodels
+  qml6-module-org-kde-kquickcontrols qml6-module-org-kde-kquickcontrolsaddons
+  qml6-module-org-kde-ksvg qml6-module-org-kde-ksysguard
+  qml6-module-org-kde-kwindowsystem qml6-module-org-kde-milou
+  qml6-module-org-kde-networkmanager qml6-module-org-kde-newstuff
+  qml6-module-org-kde-notificationmanager qml6-module-org-kde-pipewire
+  qml6-module-org-kde-plasma-clock qml6-module-org-kde-plasma-plasma5support
+  qml6-module-org-kde-plasma-workspace qml6-module-org-kde-prison
+  qml6-module-org-kde-quickcharts qml6-module-org-kde-sonnet
+  qml6-module-org-kde-syntaxhighlighting qml6-module-org-kde-taskmanager
+  qml6-module-org-kde-userfeedback qml6-module-qt-labs-animation
+  qml6-module-qt-labs-folderlistmodel qml6-module-qt-labs-platform
+  qml6-module-qt-labs-qmlmodels qml6-module-qt5compat-graphicaleffects
+  qml6-module-qtcore qml6-module-qtlocation qml6-module-qtmultimedia
+  qml6-module-qtpositioning qml6-module-qtqml qml6-module-qtqml-models
+  qml6-module-qtqml-workerscript qml6-module-qtquick
+  qml6-module-qtquick-controls qml6-module-qtquick-dialogs
+  qml6-module-qtquick-effects qml6-module-qtquick-layouts
+  qml6-module-qtquick-shapes qml6-module-qtquick-templates
+  qml6-module-qtquick-virtualkeyboard qml6-module-qtquick-window
+  qt-style-kvantum qt-style-kvantum-themes qt5-style-kvantum
+  qt6-location-plugins qt6-style-kvantum qt6-svg-plugins qt6-wayland qtpaths6
+  qtpaths6-bin readline-common sddm sensible-utils sgml-base shared-mime-info
+  sound-theme-freedesktop sse3-support sudo systemsettings ucf udisks2 upower
+  usb.ids user-session-migration x11-common x11-utils x11-xkb-utils
+  x11-xserver-utils xauth xkb-data xml-core xserver-common xserver-xorg
+  xserver-xorg-core xserver-xorg-input-all xserver-xorg-input-libinput
+  xserver-xorg-video-all xserver-xorg-video-amdgpu xserver-xorg-video-ati
+  xserver-xorg-video-fbdev xserver-xorg-video-nouveau
+  xserver-xorg-video-radeon xserver-xorg-video-vesa xwayland
+The following packages will be upgraded:
+  bsdutils dbus dbus-bin dbus-daemon dbus-session-bus-common
+  dbus-system-bus-common libblkid1 libc-bin libc6 libcap2 libdbus-1-3
+  libgcc-s1 liblastlog2-2 libmount1 libpcre2-8-0 libsmartcols1 libstdc++6
+  libsystemd-shared libsystemd0 libtinfo6 libudev1 libuuid1 login login.defs
+  logsave mount ncurses-base ncurses-bin passwd perl-base systemd systemd-sysv
+  sysvinit-utils udev util-linux zlib1g
+36 upgraded, 847 newly installed, 0 to remove and 75 not upgraded.
+Inst libc6 [2.41-12+deb13u6] (2.44-6 Debian:testing [amd64]) [libc-bin:amd64 ]
+Inst libc-gconv-modules-extra (2.44-6 Debian:testing [amd64]) [libc-bin:amd64 ]
+Conf libc-gconv-modules-extra (2.44-6 Debian:testing [amd64]) [libc-bin:amd64 ]
+Inst libc-bin [2.41-12+deb13u6] (2.44-6 Debian:testing [amd64])
+Conf libc6 (2.44-6 Debian:testing [amd64])
+Conf libc-bin (2.44-6 Debian:testing [amd64])
+Inst gcc-17-base (17-20261212-2 Debian:testing [amd64])
+Conf gcc-17-base (17-20261212-2 Debian:testing [amd64])
+Inst libgcc-s1 [14.2.0-19] (17-20261212-2 Debian:testing [amd64])
+Conf libgcc-s1 (17-20261212-2 Debian:testing [amd64])
+Inst libtinfo6 [6.5+20250216-2] (6.6+20260608-2 Debian:testing [amd64])
+Conf libtinfo6 (6.6+20260608-2 Debian:testing [amd64])
+Inst ncurses-bin [6.5+20250216-2] (6.6+20260608-2 Debian:testing [amd64])
+Conf ncurses-bin (6.6+20260608-2 Debian:testing [amd64])
+Inst perl-base [5.40.1-6+deb13u1] (5.44.0-3 Debian:testing [amd64])
+Conf perl-base (5.44.0-3 Debian:testing [amd64])
+Inst libncursesw6 (6.6+20260608-2 Debian:testing [amd64])
+Conf libncursesw6 (6.6+20260608-2 Debian:testing [amd64])
+Inst libsystemd0 [257.13-1~deb13u1] (262.2-1 Debian:testing [amd64]) [systemd:amd64 ]
+Conf libsystemd0 (262.2-1 Debian:testing [amd64]) [systemd:amd64 ]
+Inst systemd-sysv [257.13-1~deb13u1] (262.2-1 Debian:testing [amd64]) [systemd:amd64 ]
+Inst libsystemd-shared [257.13-1~deb13u1] (262.2-1 Debian:testing [amd64]) [systemd:amd64 on libsystemd-shared:amd64] [udev:amd64 systemd:amd64 ]
+Conf libsystemd-shared (262.2-1 Debian:testing [amd64]) [udev:amd64 systemd:amd64 ]
+Inst systemd [257.13-1~deb13u1] (262.2-1 Debian:testing [amd64]) [udev:amd64 ]
+Inst udev [257.13-1~deb13u1] (262.2-1 Debian:testing [amd64]) []
+Inst libudev1 [257.13-1~deb13u1] (262.2-1 Debian:testing [amd64])
+Conf libudev1 (262.2-1 Debian:testing [amd64])
+Inst libblkid1 [2.41.5-0+deb13u1] (2.42.4-1 Debian:testing [amd64]) [util-linux:amd64 on libblkid1:amd64] [mount:amd64 on libblkid1:amd64] [libmount1:amd64 util-linux:amd64 mount:amd64 ]
+Conf libblkid1 (2.42.4-1 Debian:testing [amd64]) [libmount1:amd64 util-linux:amd64 mount:amd64 ]
+Inst libmount1 [2.41.5-0+deb13u1] (2.42.4-1 Debian:testing [amd64]) [util-linux:amd64 on libblkid1:amd64] [util-linux:amd64 on libmount1:amd64] [mount:amd64 on libblkid1:amd64] [mount:amd64 on libmount1:amd64] [util-linux:amd64 mount:amd64 ]
+Conf libmount1 (2.42.4-1 Debian:testing [amd64]) [util-linux:amd64 mount:amd64 ]
+Inst libsmartcols1 [2.41.5-0+deb13u1] (2.42.4-1 Debian:testing [amd64]) [util-linux:amd64 on libblkid1:amd64] [util-linux:amd64 on libmount1:amd64] [util-linux:amd64 on libsmartcols1:amd64] [mount:amd64 on libblkid1:amd64] [mount:amd64 on libmount1:amd64] [mount:amd64 on libsmartcols1:amd64] [util-linux:amd64 mount:amd64 ]
+Conf libsmartcols1 (2.42.4-1 Debian:testing [amd64]) [util-linux:amd64 mount:amd64 ]
+Inst mount [2.41.5-0+deb13u1] (2.42.4-1 Debian:testing [amd64]) [util-linux:amd64 on libblkid1:amd64] [util-linux:amd64 on libmount1:amd64] [util-linux:amd64 on libsmartcols1:amd64] [util-linux:amd64 ]
+Inst libuuid1 [2.41.5-0+deb13u1] (2.42.4-1 Debian:testing [amd64]) [util-linux:amd64 on libblkid1:amd64] [util-linux:amd64 on libmount1:amd64] [util-linux:amd64 on libsmartcols1:amd64] [util-linux:amd64 on libuuid1:amd64] [util-linux:amd64 ]
+Conf libuuid1 (2.42.4-1 Debian:testing [amd64]) [util-linux:amd64 ]
+Inst bsdutils [1:2.41.5-0+deb13u1] (1:2.42.4-1 Debian:testing [amd64]) [util-linux:amd64 on libblkid1:amd64] [util-linux:amd64 on libmount1:amd64] [util-linux:amd64 on libsmartcols1:amd64] [util-linux:amd64 on libuuid1:amd64] [util-linux:amd64 ]
+Conf bsdutils (1:2.42.4-1 Debian:testing [amd64]) [util-linux:amd64 ]
+Inst util-linux [2.41.5-0+deb13u1] (2.42.4-1 Debian:testing [amd64])
+Conf util-linux (2.42.4-1 Debian:testing [amd64])
+Inst libproc2-1 (2:4.0.8-1.1 Debian:testing [amd64])
+Conf libproc2-1 (2:4.0.8-1.1 Debian:testing [amd64])
+Inst sysvinit-utils [3.14-4] (3.18-2.1 Debian:testing [amd64]) []
+Inst procps (2:4.0.8-1.1 Debian:testing [amd64])
+Conf procps (2:4.0.8-1.1 Debian:testing [amd64])
+Inst ncurses-base [6.5+20250216-2] (6.6+20260608-2 Debian:testing [all])
+Conf ncurses-base (6.6+20260608-2 Debian:testing [all])
+Inst login [1:4.16.0-2+really2.41.5-0+deb13u1] (1:4.16.0-2+really2.42.4-1 Debian:testing [amd64])
+Inst liblocale-gettext-perl (1.07-10+b2 Debian:testing [amd64])
+Inst xkb-data (2.48-1 Debian:testing [all])
+Inst keyboard-configuration (1.250 Debian:testing [all])
+Inst libtext-charwidth-perl (0.04-12+b2 Debian:testing [amd64])
+Inst libtext-wrapi18n-perl (0.06-11 Debian:testing [all])
+Inst sensible-utils (0.0.26 Debian:testing [all])
+Inst ucf (3.0056 Debian:testing [all])
+Inst libdebuginfod-common (0.197-2 Debian:testing [all])
+Inst psmisc (23.7-2 Debian:testing, Debian:13.8/stable [amd64])
+Inst plasma-version (6.7.1 Debian:testing [all])
+Inst libkf6config-data (6.32.0-1 Debian:testing [all])
+Inst libatomic1 (17-20261212-2 Debian:testing [amd64])
+Inst libffi8 (3.8.3-2 Debian:testing [amd64])
+Inst libpcre2-8-0 [10.46-1~deb13u3] (10.49-1 Debian:testing [amd64])
+Conf libpcre2-8-0 (10.49-1 Debian:testing [amd64])
+Inst zlib1g [1:1.3.dfsg+really1.3.1-1+deb13u1] (1:1.3.dfsg+really1.3.2-4 Debian:testing [amd64])
+Conf zlib1g (1:1.3.dfsg+really1.3.2-4 Debian:testing [amd64])
+Inst libglib2.0-0t64 (2.90.2-1 Debian:testing [amd64])
+Inst libstdc++6 [14.2.0-19] (17-20261212-2 Debian:testing [amd64])
+Conf libstdc++6 (17-20261212-2 Debian:testing [amd64])
+Inst libxml2-16 (2.15.4+dfsg-1+b1 Debian:testing [amd64])
+Inst shared-mime-info (2.4-5+b3 Debian:testing [amd64])
+Inst libgomp1 (17-20261212-2 Debian:testing [amd64])
+Inst libb2-1 (0.98.1-1.1+b3 Debian:testing [amd64])
+Inst libdouble-conversion3 (3.4.0-1+b1 Debian:testing [amd64])
+Inst libicu78 (78.3-2 Debian:testing [amd64])
+Inst libpcre2-16-0 (10.49-1 Debian:testing [amd64])
+Inst liburing2 (2.15-1 Debian:testing [amd64])
+Inst libqt6core6t64 (6.11.2+dfsg-10 Debian:testing [amd64])
+Inst dbus-system-bus-common [1.16.6-0+deb13u1] (1.16.6-2 Debian:testing [all])
+Inst dbus-session-bus-common [1.16.6-0+deb13u1] (1.16.6-2 Debian:testing [all])
+Inst dbus-daemon [1.16.6-0+deb13u1] (1.16.6-2 Debian:testing [amd64]) [dbus:amd64 ]
+Inst dbus [1.16.6-0+deb13u1] (1.16.6-2 Debian:testing [amd64]) []
+Inst dbus-bin [1.16.6-0+deb13u1] (1.16.6-2 Debian:testing [amd64]) []
+Inst libdbus-1-3 [1.16.6-0+deb13u1] (1.16.6-2 Debian:testing [amd64])
+Inst libqt6dbus6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Inst libkf6configcore6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6coreaddons-data (6.32.0-2 Debian:testing [all])
+Inst libkf6coreaddons6 (6.32.0-2 Debian:testing [amd64])
+Inst libbrotli1 (1.2.1-1 Debian:testing [amd64])
+Inst libpng16-16t64 (1.6.59-1 Debian:testing [amd64])
+Inst libfreetype6 (2.15.0+dfsg-1 Debian:testing [amd64])
+Inst fonts-dejavu-mono (2.37-9 Debian:testing [all])
+Inst fonts-dejavu-core (2.37-9 Debian:testing [all])
+Inst fontconfig-config (2.17.1-5 Debian:testing [amd64])
+Inst libfontconfig1 (2.17.1-5 Debian:testing [amd64])
+Inst fontconfig (2.17.1-5 Debian:testing [amd64])
+Inst libdrm-common (2.4.134-3 Debian:testing [all])
+Inst libdrm2 (2.4.134-3 Debian:testing [amd64])
+Inst libglvnd0 (1.7.0-3+b1 Debian:testing [amd64])
+Inst libdrm-amdgpu1 (2.4.134-3 Debian:testing [amd64])
+Inst pci.ids (0.0~2026.12.06-1 Debian:testing [all])
+Inst libpciaccess0 (0.19-2 Debian:testing [amd64])
+Inst libdrm-intel1 (2.4.134-3 Debian:testing [amd64])
+Inst libelf1t64 (0.197-2 Debian:testing [amd64])
+Inst libedit2 (3.1-20260512-1 Debian:testing [amd64])
+Inst libz3-4 (4.13.3-1.1 Debian:testing [amd64])
+Inst libllvm22 (1:22.1.8-4+b1 Debian:testing [amd64])
+Inst libsensors-config (1:3.6.2-2 Debian:testing, Debian:13.8/stable [all])
+Inst libsensors5 (1:3.6.2-2+b2 Debian:testing [amd64])
+Inst libxau6 (1:1.0.11-1+b2 Debian:testing [amd64])
+Inst libxdmcp6 (1:1.1.5-2+b1 Debian:testing [amd64])
+Inst libxcb1 (1.17.0-2+b2 Debian:testing [amd64])
+Inst libx11-data (2:1.8.14-1 Debian:testing [all])
+Inst libx11-6 (2:1.8.14-1 Debian:testing [amd64])
+Inst libx11-xcb1 (2:1.8.14-1 Debian:testing [amd64])
+Inst libxcb-dri3-0 (1.17.0-2+b2 Debian:testing [amd64])
+Inst libxcb-present0 (1.17.0-2+b2 Debian:testing [amd64])
+Inst libxcb-randr0 (1.17.0-2+b2 Debian:testing [amd64])
+Inst libxcb-sync1 (1.17.0-2+b2 Debian:testing [amd64])
+Inst libxcb-xfixes0 (1.17.0-2+b2 Debian:testing [amd64])
+Inst libxshmfence1 (1.3.3-1+b2 Debian:testing [amd64])
+Inst mesa-libgallium (26.3.2-2 Debian:testing [amd64])
+Inst libgbm1 (26.3.2-2 Debian:testing [amd64])
+Inst libwayland-client0 (1.26.0-1 Debian:testing [amd64])
+Inst libxcb-shm0 (1.17.0-2+b2 Debian:testing [amd64])
+Inst libegl-mesa0 (26.3.2-2 Debian:testing [amd64])
+Inst libegl1 (1.7.0-3+b1 Debian:testing [amd64])
+Inst libvulkan1 (1.4.363.0-1 Debian:testing [amd64])
+Inst libgl1-mesa-dri (26.3.2-2 Debian:testing [amd64])
+Inst libxcb-glx0 (1.17.0-2+b2 Debian:testing [amd64])
+Inst libxext6 (2:1.3.4-1+b4 Debian:testing [amd64])
+Inst libxxf86vm1 (1:1.1.4-2+b1 Debian:testing [amd64])
+Inst libglx-mesa0 (26.3.2-2 Debian:testing [amd64])
+Inst libglx0 (1.7.0-3+b1 Debian:testing [amd64])
+Inst libgraphite2-3 (1.3.15-3 Debian:testing [amd64])
+Inst libharfbuzz0b (14.4.0+ds-1 Debian:testing [amd64])
+Inst x11-common (1:7.7+26 Debian:testing [all])
+Inst libice6 (2:1.1.1-1+b2 Debian:testing [amd64])
+Inst libevdev2 (1.14.0+dfsg-1 Debian:testing [amd64])
+Inst libmtdev1t64 (1.1.7-1+b2 Debian:testing [amd64])
+Inst libgudev-1.0-0 (238-7+b2 Debian:testing [amd64])
+Inst libwacom-common (2.20.0-1 Debian:testing [all])
+Inst libwacom9 (2.20.0-1 Debian:testing [amd64])
+Inst libinput-bin (1.33.1-1 Debian:testing [amd64])
+Inst libinput10 (1.33.1-1 Debian:testing [amd64])
+Inst libjpeg62-turbo (1:3.1.3-4 Debian:testing [amd64])
+Inst libmd4c0 (0.5.3-1 Debian:testing [amd64])
+Inst libopengl0 (1.7.0-3+b1 Debian:testing [amd64])
+Inst libsm6 (2:1.2.6-1+b2 Debian:testing [amd64])
+Inst libts0t64 (1.22-1.1+b2 Debian:testing [amd64])
+Inst libxcb-util1 (0.4.1-1+b2 Debian:testing [amd64])
+Inst libxcb-image0 (0.4.0-2+b3 Debian:testing [amd64])
+Inst libxcb-render0 (1.17.0-2+b2 Debian:testing [amd64])
+Inst libxcb-render-util0 (0.3.10-1+b2 Debian:testing [amd64])
+Inst libxcb-cursor0 (0.1.6-1 Debian:testing [amd64])
+Inst libxcb-icccm4 (0.4.2-1+b2 Debian:testing [amd64])
+Inst libxcb-keysyms1 (0.4.1-1+b2 Debian:testing [amd64])
+Inst libxcb-shape0 (1.17.0-2+b2 Debian:testing [amd64])
+Inst libxcb-xinput0 (1.17.0-2+b2 Debian:testing [amd64])
+Inst libxcb-xkb1 (1.17.0-2+b2 Debian:testing [amd64])
+Inst libxkbcommon0 (1.13.1-1 Debian:testing [amd64])
+Inst libxkbcommon-x11-0 (1.13.1-1 Debian:testing [amd64])
+Inst libqt6gui6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Inst libkf6crash6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6dbusaddons-data (6.32.0-1 Debian:testing [all])
+Inst libkf6dbusaddons6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6i18n-data (6.32.0-1 Debian:testing [all])
+Inst libkrb5support0 (1.22.3-1 Debian:testing [amd64])
+Inst libcom-err2 (1.47.4-1+b3 Debian:testing [amd64])
+Inst libk5crypto3 (1.22.3-1 Debian:testing [amd64])
+Inst libkeyutils1 (1.6.3-6+b2 Debian:testing [amd64])
+Inst libkrb5-3 (1.22.3-1 Debian:testing [amd64])
+Inst libgssapi-krb5-2 (1.22.3-1 Debian:testing [amd64])
+Inst libnghttp3-9 (1.17.0-1 Debian:testing [amd64])
+Inst libngtcp2-16 (1.24.0-1 Debian:testing [amd64])
+Inst libunistring5 (1.4.2-1 Debian:testing [amd64])
+Inst libidn2-0 (2.3.8-5 Debian:testing [amd64])
+Inst libp11-kit0 (0.26.6-2 Debian:testing [amd64])
+Inst libtasn1-6 (4.21.0-2+b1 Debian:testing [amd64])
+Inst libgnutls30t64 (3.8.14-2 Debian:testing [amd64])
+Inst liblmdb0 (0.9.35-1 Debian:testing [amd64])
+Inst libsasl2-modules-db (2.1.28+dfsg1-13 Debian:testing [amd64])
+Inst libsasl2-2 (2.1.28+dfsg1-13 Debian:testing [amd64])
+Inst libldap2 (2.6.14+dfsg-2+b1 Debian:testing [amd64])
+Inst libnghttp2-14 (1.71.0-1 Debian:testing [amd64])
+Inst libngtcp2-crypto-gnutls8 (1.24.0-1 Debian:testing [amd64])
+Inst libpsl5t64 (0.23.3-1 Debian:testing [amd64])
+Inst libssh2-1t64 (1.11.1-6 Debian:testing [amd64])
+Inst libcurl4-gnutls (8.24.0-1 Debian:testing [amd64])
+Inst libduktape207 (2.7.0-2+b3 Debian:testing [amd64])
+Inst libproxy1v5 (0.5.12-3 Debian:testing [amd64])
+Inst libqt6network6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Inst libqt6qml6 (6.11.2+dfsg-5 Debian:testing [amd64])
+Inst libkf6i18n6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6service-data (6.32.0-1 Debian:testing [all])
+Inst libqt6xml6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Inst libkf6service6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6service-bin (6.32.0-1 Debian:testing [amd64])
+Inst libqt6widgets6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Inst kded6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6wallet-data (6.32.0-1 Debian:testing [all])
+Inst libgpg-error0 (1.62-2 Debian:testing [amd64])
+Inst libgcrypt20 (1.12.5-2 Debian:testing [amd64])
+Inst libassuan9 (3.0.2-2+b2 Debian:testing [amd64])
+Inst readline-common (8.3-5 Debian:testing [all])
+Inst libreadline8t64 (8.3-5 Debian:testing [amd64])
+Inst gpgconf (2.4.9-9 Debian:testing [amd64])
+Inst libksba8 (1.9.2-2 Debian:testing [amd64])
+Inst libnpth0t64 (1.8-4 Debian:testing [amd64])
+Inst dirmngr (2.4.9-9 Debian:testing [amd64])
+Inst gnupg-l10n (2.4.9-9 Debian:testing [all])
+Inst gpg (2.4.9-9 Debian:testing [amd64])
+Inst pinentry-curses (1.3.3-3 Debian:testing [amd64])
+Inst gpg-agent (2.4.9-9 Debian:testing [amd64])
+Inst gpgsm (2.4.9-9 Debian:testing [amd64])
+Inst gnupg (2.4.9-9 Debian:testing [all])
+Inst libgpgme45 (2.3.1-1 Debian:testing [amd64])
+Inst libgpgmepp7 (2.2.0-3 Debian:testing [amd64])
+Inst libkf6configgui6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6notifications-data (6.32.0-1 Debian:testing [all])
+Inst sound-theme-freedesktop (0.8-7 Debian:testing [all])
+Inst libasound2-data (1.2.16.1-3 Debian:testing [all])
+Inst libasound2t64 (1.2.16.1-3 Debian:testing [amd64])
+Inst libltdl7 (2.6.2-3 Debian:testing [amd64])
+Inst libtdb1 (2:1.4.15+samba4.25.4+dfsg-1 Debian:testing [amd64])
+Inst libogg0 (1.3.6-2+b1 Debian:testing [amd64])
+Inst libvorbis0a (1.3.7-3+b2 Debian:testing [amd64])
+Inst libvorbisfile3 (1.3.7-3+b2 Debian:testing [amd64])
+Inst libcanberra0 (0.30-20+b1 Debian:testing [amd64])
+Inst libkf6notifications6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6widgetsaddons-data (6.32.0-1 Debian:testing [all])
+Inst libkf6widgetsaddons6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6walletbackend6 (6.32.0-1 Debian:testing [amd64])
+Inst libqt6core5compat6 (6.11.2-7 Debian:testing [amd64])
+Inst libqca-qt6-2 (2.3.12-1 Debian:testing [amd64])
+Inst libqca-qt6-plugins (2.3.12-1 Debian:testing [amd64])
+Inst libkf6colorscheme-data (6.32.0-1 Debian:testing [all])
+Inst libkf6guiaddons-data (6.32.0-1 Debian:testing [all])
+Inst libqt6opengl6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Inst libwayland-cursor0 (1.26.0-1 Debian:testing [amd64])
+Inst libwayland-egl1 (1.26.0-1 Debian:testing [amd64])
+Inst libqt6waylandclient6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Inst libkf6guiaddons6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6colorscheme6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6wallet6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6windowsystem-data (6.32.0-1 Debian:testing [all])
+Inst libxcb-res0 (1.17.0-2+b2 Debian:testing [amd64])
+Inst libxfixes3 (1:6.0.0-2+b5 Debian:testing [amd64])
+Inst libkf6windowsystem6 (6.32.0-1 Debian:testing [amd64])
+Inst libsecret-common (0.21.8.2-2 Debian:testing [all])
+Inst libsecret-1-0 (0.21.8.2-2 Debian:testing [amd64])
+Inst kwallet6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6archive-data (6.32.0-1 Debian:testing [all])
+Inst libkf6archive6 (6.32.0-1 Debian:testing [amd64])
+Inst libxslt1.1 (1.1.45-0.1 Debian:testing [amd64])
+Inst libkf6doctools6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6kiocore6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6bookmarks-data (6.32.0-1 Debian:testing [all])
+Inst libkf6bookmarks6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6bookmarkswidgets6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6completion-data (6.32.0-1 Debian:testing [all])
+Inst libkf6codecs-data (6.32.0-1 Debian:testing [all])
+Inst libkf6codecs6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6completion6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6iconthemes-data (6.32.0-1 Debian:testing [all])
+Inst libqt6svg6 (6.11.2-2 Debian:testing [amd64])
+Inst libkf6breezeicons6 (4:6.32.0-1 Debian:testing [amd64])
+Inst libkf6iconthemes6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6iconwidgets6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6itemviews-data (6.32.0-1 Debian:testing [all])
+Inst libkf6itemviews6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6solid-data (6.32.0-2 Debian:testing [all])
+Inst libplist-2.0-12 (2.8.1-1 Debian:testing [amd64])
+Inst libimobiledevice-glue-1.0-0 (1.3.3-3 Debian:testing [amd64])
+Inst libusbmuxd-2.0-7 (2.1.1-2 Debian:testing [amd64])
+Inst libimobiledevice-1.0-6 (1.4.0+git20261208-1 Debian:testing [amd64])
+Inst libkf6solid6 (6.32.0-2+b1 Debian:testing [amd64])
+Inst libqt6concurrent6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Inst libkf6kiogui6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6jobwidgets-data (6.32.0-1 Debian:testing [all])
+Inst libkf6jobwidgets6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6kiowidgets6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6kiofilewidgets6 (6.32.0-1 Debian:testing [amd64])
+Inst kio6 (6.32.0-1 Debian:testing [amd64])
+Inst libqt6qmlmodels6 (6.11.2+dfsg-5 Debian:testing [amd64])
+Inst libqt6qmlworkerscript6 (6.11.2+dfsg-5 Debian:testing [amd64])
+Inst libqt6qmlmeta6 (6.11.2+dfsg-5 Debian:testing [amd64])
+Inst libqt6quick6 (6.11.2+dfsg-5 Debian:testing [amd64])
+Inst libkf6configqml6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6globalaccel-data (6.32.0-1 Debian:testing [all])
+Inst libkf6globalaccel6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6i18nqml6 (6.32.0-1 Debian:testing [amd64])
+Inst libxss1 (1:1.2.3-1+b4 Debian:testing [amd64])
+Inst libkf6idletime6 (6.32.0-2 Debian:testing [amd64])
+Inst libkf6package-data (6.32.0-1 Debian:testing [all])
+Inst libkf6package6 (6.32.0-1 Debian:testing [amd64])
+Inst libkscreen-data (4:6.7.4-1 Debian:testing [all])
+Inst libxcb-dpms0 (1.17.0-2+b2 Debian:testing [amd64])
+Inst libkf6screendpms8 (4:6.7.4-1+b1 Debian:testing [amd64])
+Inst libkf6xmlgui-data (6.32.0-1 Debian:testing [all])
+Inst libkf6configwidgets-data (6.32.0-1 Debian:testing [all])
+Inst libkf6configwidgets6 (6.32.0-1 Debian:testing [amd64])
+Inst libavahi-common-data (0.8-22 Debian:testing [amd64])
+Inst libavahi-common3 (0.8-22 Debian:testing [amd64])
+Inst libavahi-client3 (0.8-22 Debian:testing [amd64])
+Inst libcups2t64 (2.4.21-2 Debian:testing [amd64])
+Inst libqt6printsupport6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Inst libkf6xmlgui6 (6.32.0-1 Debian:testing [amd64])
+Inst liblayershellqtinterface6 (6.7.4-1+b1 Debian:testing [amd64])
+Inst libkf6svg6 (6.32.0-1 Debian:testing [amd64])
+Inst libplasmaactivities-data (6.7.4-1 Debian:testing [all])
+Inst libplasmaactivities7 (6.7.4-1 Debian:testing [amd64])
+Inst libplasma7 (6.7.4-2 Debian:testing [amd64])
+Inst libplasmaquick7 (6.7.4-2 Debian:testing [amd64])
+Inst libwayland-server0 (1.26.0-1 Debian:testing [amd64])
+Inst libxi6 (2:1.8.4-1 Debian:testing [amd64])
+Conf psmisc (23.7-2 Debian:testing, Debian:13.8/stable [amd64])
+Inst libkscreenlocker6 (6.7.4-1 Debian:testing [amd64])
+Inst libpython3.14-minimal (3.14.11-1 Debian:testing [amd64])
+Inst python3.14-minimal (3.14.11-1 Debian:testing [amd64])
+Conf libpython3.14-minimal (3.14.11-1 Debian:testing [amd64])
+Conf python3.14-minimal (3.14.11-1 Debian:testing [amd64])
+Inst python3-minimal (3.14.8-1 Debian:testing [amd64])
+Inst media-types (14.0.0 Debian:testing [all])
+Inst netbase (6.6 Debian:testing [all])
+Inst libpython3.14-stdlib (3.14.11-1 Debian:testing [amd64])
+Inst python3.14 (3.14.11-1 Debian:testing [amd64])
+Inst libpython3-stdlib (3.14.8-1 Debian:testing [amd64])
+Conf python3-minimal (3.14.8-1 Debian:testing [amd64])
+Inst python3 (3.14.8-1 Debian:testing [amd64])
+Inst isa-support (34 Debian:testing [amd64])
+Conf isa-support (34 Debian:testing [amd64])
+Inst sse3-support (34 Debian:testing [amd64])
+Inst login.defs [1:4.17.5-0+deb13u1] (1:4.20.5-1 Debian:testing [all])
+Conf login.defs (1:4.20.5-1 Debian:testing [all])
+Inst passwd [1:4.17.5-0+deb13u1] (1:4.20.5-1 Debian:testing [amd64])
+Conf passwd (1:4.20.5-1 Debian:testing [amd64])
+Inst adduser (3.161 Debian:testing [all])
+Conf adduser (3.161 Debian:testing [all])
+Inst libcap2 [1:2.75-10+deb13u1+b3] (1:2.78-1+b2 Debian:testing [amd64])
+Conf libcap2 (1:2.78-1+b2 Debian:testing [amd64])
+Inst liblastlog2-2 [2.41.5-0+deb13u1] (2.42.4-1 Debian:testing [amd64])
+Conf liblastlog2-2 (2.42.4-1 Debian:testing [amd64])
+Inst dmidecode (3.7-1 Debian:testing [amd64])
+Inst libpam-systemd (262.2-1 Debian:testing [amd64])
+Inst libaccountsservice1 (26.27.3-2 Debian:testing [amd64])
+Inst libjson-c5 (0.19+ds-1 Debian:testing [amd64])
+Inst libpolkit-gobject-1-0 (128-1 Debian:testing [amd64])
+Inst accountsservice (26.27.3-2 Debian:testing [amd64])
+Inst bubblewrap (0.13.1-1 Debian:testing [amd64])
+Inst libpixman-1-0 (0.46.4-1+b2 Debian:testing [amd64])
+Inst libxrender1 (1:0.9.13-1 Debian:testing [amd64])
+Inst libcairo2 (1.18.6-1 Debian:testing [amd64])
+Inst libsharpyuv0 (1.6.0-0.1 Debian:testing [amd64])
+Inst libde265-0 (1.1.3-1+b1 Debian:testing [amd64])
+Inst libheif-plugin-libde265 (1.23.7-2+b1 Debian:testing [amd64]) []
+Inst libdav1d7 (1.5.5-1 Debian:testing [amd64]) []
+Inst libheif-plugin-dav1d (1.23.7-2+b1 Debian:testing [amd64]) []
+Inst libheif1 (1.23.7-2+b1 Debian:testing [amd64])
+Inst libhwy1t64 (1.3.0-5.2 Debian:testing [amd64])
+Inst liblcms2-2 (2.19.1-1 Debian:testing [amd64])
+Inst libjxl0.13 (0.13.0-1 Debian:testing [amd64])
+Inst libcairo-gobject2 (1.18.6-1 Debian:testing [amd64])
+Inst libfribidi0 (1.0.16-5+b1 Debian:testing [amd64])
+Inst libthai-data (0.1.30-3 Debian:testing [all])
+Inst libdatrie1 (0.2.14-2 Debian:testing [amd64])
+Inst libthai0 (0.1.30-3 Debian:testing [amd64])
+Inst libpango-1.0-0 (1.58.2-1 Debian:testing [amd64])
+Inst libpangoft2-1.0-0 (1.58.2-1 Debian:testing [amd64])
+Inst libpangocairo-1.0-0 (1.58.2-1 Debian:testing [amd64])
+Inst librsvg2-2 (2.63.4+dfsg-4 Debian:testing [amd64]) []
+Inst glycin-loaders (2.2.6+ds-3 Debian:testing [amd64]) []
+Inst libglycin-2-0 (2.2.6+ds-3 Debian:testing [amd64]) []
+Inst glycin-thumbnailers (2.2.6+ds-3 Debian:testing [amd64]) []
+Inst libgdk-pixbuf2.0-common (2.44.8+dfsg-1 Debian:testing [all]) []
+Inst libgdk-pixbuf-2.0-0 (2.44.8+dfsg-1 Debian:testing [amd64])
+Inst gtk-update-icon-cache (4.24.1+ds-1 Debian:testing [amd64])
+Inst hicolor-icon-theme (0.18-2 Debian:testing, Debian:13.8/stable [all])
+Inst adwaita-icon-theme (51.0-1 Debian:testing [all])
+Inst dbus-user-session (1.16.6-2 Debian:testing [amd64])
+Inst libdconf1 (51.0-2 Debian:testing [amd64])
+Inst dconf-service (51.0-2 Debian:testing [amd64])
+Inst dconf-gsettings-backend (51.0-2 Debian:testing [amd64])
+Inst libglib2.0-data (2.90.2-1 Debian:testing [all])
+Inst libglib2.0-bin (2.90.2-1 Debian:testing [amd64])
+Inst appmenu-gtk-module-common (25.04-1 Debian:testing, Debian:13.8/stable [all])
+Inst user-session-migration (0.5.2 Debian:testing [amd64])
+Inst gsettings-desktop-schemas (51.0-2 Debian:testing [all])
+Inst libgtk-3-common (3.24.52-3 Debian:testing [all])
+Inst at-spi2-common (2.62.2-1 Debian:testing [all])
+Inst libatk1.0-0t64 (2.62.2-1 Debian:testing [amd64])
+Inst libxres1 (2:1.2.1-2 Debian:testing [amd64])
+Inst libatspi2.0-0t64 (2.62.2-1 Debian:testing [amd64])
+Inst libatk-bridge2.0-0t64 (2.62.2-1 Debian:testing [amd64])
+Inst libcloudproviders0 (0.4.2-1 Debian:testing [amd64])
+Inst libcolord2 (1.4.8-3 Debian:testing [amd64])
+Inst libepoxy0 (1.5.10-2+b2 Debian:testing [amd64])
+Inst libxcomposite1 (1:0.4.6-1+b2 Debian:testing [amd64])
+Inst libxcursor1 (1:1.2.3-1+b2 Debian:testing [amd64])
+Inst libxdamage1 (1:1.1.7-1+b1 Debian:testing [amd64])
+Inst libxinerama1 (2:1.1.4-3+b5 Debian:testing [amd64])
+Inst libxrandr2 (2:1.5.4-1+b4 Debian:testing [amd64])
+Inst libgtk-3-0t64 (3.24.52-3 Debian:testing [amd64])
+Inst libappmenu-gtk3-parser0 (25.04-1+b2 Debian:testing [amd64])
+Inst appmenu-gtk3-module (25.04-1+b2 Debian:testing [amd64])
+Inst libkf6balooengine6 (6.32.0-2 Debian:testing [amd64])
+Inst libkf6filemetadata-data (6.32.0-2 Debian:testing [all])
+Inst libkf6filemetadata3 (6.32.0-2 Debian:testing [amd64])
+Inst libkf6baloo6 (6.32.0-2 Debian:testing [amd64])
+Inst baloo6 (6.32.0-2 Debian:testing [amd64])
+Inst breeze-cursor-theme (4:6.7.4-1 Debian:testing [all])
+Inst breeze-icon-theme (4:6.32.0-1 Debian:testing [all])
+Inst breeze-wallpaper (4:6.7.4-1 Debian:testing [all])
+Inst kde-style-breeze-data (4:6.7.4-1 Debian:testing [all])
+Inst libkf6style6 (6.32.0-1 Debian:testing [amd64])
+Inst kde-style-breeze (4:6.7.4-1 Debian:testing [amd64])
+Inst libkdecorations3private2 (4:6.7.4-1 Debian:testing [amd64])
+Inst libkdecorations3-6 (4:6.7.4-1 Debian:testing [amd64])
+Inst libkf6kcmutils-data (6.32.0-2 Debian:testing [all])
+Inst libkf6kcmutilscore6 (6.32.0-2 Debian:testing [amd64])
+Inst libkf6kcmutilsquick6 (6.32.0-2 Debian:testing [amd64])
+Inst libqt6quickwidgets6 (6.11.2+dfsg-5 Debian:testing [amd64])
+Inst libkf6kcmutils6 (6.32.0-2 Debian:testing [amd64])
+Inst kwin-style-breeze (4:6.7.4-1 Debian:testing [amd64])
+Inst breeze (4:6.7.4-1 Debian:testing [amd64])
+Inst gcc-16-base (16.2.0-9 Debian:testing [amd64])
+Inst libisl23 (0.28-1 Debian:testing [amd64])
+Inst libmpfr6 (4.2.2-3 Debian:testing [amd64])
+Inst libmpc3 (1.3.1-3 Debian:testing [amd64])
+Inst cpp-16-x86-64-linux-gnu (16.2.0-9 Debian:testing [amd64])
+Inst cpp-16 (16.2.0-9 Debian:testing [amd64])
+Inst cpp-x86-64-linux-gnu (4:16.2.0-2 Debian:testing [amd64])
+Inst cpp (4:16.2.0-2 Debian:testing [amd64])
+Inst libdevmapper1.02.1 (2:1.02.205-2+b2 Debian:testing [amd64]) []
+Inst dmsetup (2:1.02.205-2+b2 Debian:testing [amd64])
+Inst dolphin-data (4:26.08.3-1 Debian:testing [all])
+Inst libdolphinvcs6 (4:26.08.3-1 Debian:testing [amd64])
+Inst libarchive13t64 (3.8.11-1 Debian:testing [amd64])
+Inst libboost-filesystem1.92.0 (1.92.0-4+b1 Debian:testing [amd64])
+Inst libfuse3-4 (3.18.3-1 Debian:testing [amd64])
+Inst liblzo2-2 (2.10-3+b2 Debian:testing [amd64])
+Inst libsquashfuse0 (0.5.2-0.3+b1 Debian:testing [amd64])
+Inst libxdgutilsbasedir1.0.1 (1.0.1-3.2+b1 Debian:testing [amd64])
+Inst libxdgutilsdesktopentry1.0.1 (1.0.1-3.2+b1 Debian:testing [amd64])
+Inst libappimage1.0abi1t64 (1.0.4-5-7+b2 Debian:testing [amd64])
+Inst libaom3 (3.14.1-1 Debian:testing [amd64])
+Inst libva2 (2.24.1-2 Debian:testing [amd64])
+Inst libva-drm2 (2.24.1-2 Debian:testing [amd64])
+Inst libva-x11-2 (2.24.1-2 Debian:testing [amd64])
+Inst libvdpau1 (1.5-4+b1 Debian:testing [amd64])
+Inst libvpl2 (1:2.17.0-1 Debian:testing [amd64])
+Inst ocl-icd-libopencl1 (2.3.4-1+b1 Debian:testing [amd64])
+Inst libavutil61 (7:9.1-3 Debian:testing [amd64])
+Inst libcodec2-1.2 (1.2.0-5 Debian:testing [amd64])
+Inst libgsm1 (1.0.24-1 Debian:testing [amd64])
+Inst libmpg123-0t64 (1.34.1-1 Debian:testing [amd64])
+Inst libmp3lame0 (4.1+dfsg-1 Debian:testing [amd64])
+Inst libopenjp2-7 (2.5.4-1.1 Debian:testing [amd64])
+Inst libopus0 (1.6.1-1+b1 Debian:testing [amd64])
+Inst librav1e0.8 (0.8.1-14 Debian:testing [amd64])
+Inst libshine3 (3.1.1-4 Debian:testing [amd64])
+Inst libsnappy1v5 (1.3.1-4 Debian:testing [amd64])
+Inst libspeex1 (1.2.1-4 Debian:testing [amd64])
+Inst libsvtav1enc4 (4.3.0+dfsg-1 Debian:testing [amd64])
+Inst libsoxr0 (0.1.3-4.1+b1 Debian:testing [amd64])
+Inst libswresample7 (7:9.1-3 Debian:testing [amd64])
+Inst libtheoradec2 (1.2.0+dfsg-6+b2 Debian:testing [amd64])
+Inst libtheoraenc2 (1.2.0+dfsg-6+b2 Debian:testing [amd64])
+Inst libtwolame0 (0.4.0-3 Debian:testing [amd64])
+Inst libvorbisenc2 (1.3.7-3+b2 Debian:testing [amd64])
+Inst libvpx12 (1.17.0-1 Debian:testing [amd64])
+Inst libwebp7 (1.6.0-0.1 Debian:testing [amd64])
+Inst libwebpmux3 (1.6.0-0.1 Debian:testing [amd64])
+Inst libx264-165 (2:0.165.3223+git20250910.0480cb0-1+b1 Debian:testing [amd64])
+Inst libnuma1 (2.0.19-1+b2 Debian:testing [amd64])
+Inst libx265-217 (4.3-3 Debian:testing [amd64])
+Inst libxvidcore4 (2:1.3.7-3+b2 Debian:testing [amd64])
+Inst libzvbi-common (0.2.46-1 Debian:testing [all])
+Inst libzvbi0t64 (0.2.46-1 Debian:testing [amd64])
+Inst libavcodec63 (7:9.1-3 Debian:testing [amd64])
+Inst libudfread3 (1.2.0-4 Debian:testing [amd64])
+Inst libbluray4 (1:1.5.0-3 Debian:testing [amd64])
+Inst libchromaprint1 (1.6.2-1 Debian:testing [amd64])
+Inst libdvdread8t64 (7.1.1-1 Debian:testing [amd64])
+Inst libdvdnav4 (7.0.0-2+b1 Debian:testing [amd64])
+Inst libgme0 (0.6.6-1 Debian:testing [amd64])
+Inst libopenmpt0t64 (0.8.10-1 Debian:testing [amd64])
+Inst librabbitmq4 (0.18.1-1 Debian:testing [amd64])
+Inst libcjson1 (1.7.19-4 Debian:testing [amd64])
+Inst librist4 (0.2.21+dfsg-1 Debian:testing [amd64])
+Inst libsrt1.5-gnutls (1.5.7-1 Debian:testing [amd64])
+Inst libcbor0.10 (0.10.2-2.2 Debian:testing [amd64])
+Inst libfido2-1 (1.17.0-2 Debian:testing [amd64])
+Inst libssh-4 (0.12.2-1 Debian:testing [amd64])
+Inst libnorm1t64 (1.5.9+dfsg-4+b1 Debian:testing [amd64])
+Inst libpgm-5.3-0t64 (5.3.128~dfsg-3 Debian:testing [amd64])
+Inst libsodium26 (1.0.22-2 Debian:testing [amd64])
+Inst libzmq5 (4.3.5-1+b8 Debian:testing [amd64])
+Inst libavformat63 (7:9.1-3 Debian:testing [amd64])
+Inst libinih1 (63-1 Debian:testing [amd64])
+Inst libinireader0 (63-1 Debian:testing [amd64])
+Inst libexiv2-data (0.28.9+dfsg-1 Debian:testing [all])
+Inst libexiv2-28 (0.28.9+dfsg-1 Debian:testing [amd64])
+Inst libharfbuzz-subset0 (14.4.0+ds-1 Debian:testing [amd64])
+Inst libnspr4 (2:4.41-1 Debian:testing [amd64])
+Inst libnss3 (2:3.134-1 Debian:testing [amd64])
+Inst libdeflate0 (1.25-1.1 Debian:testing [amd64])
+Inst libjbig0 (2.1-6.1+b3 Debian:testing [amd64])
+Inst liblerc4 (4.3.1+ds-1 Debian:testing [amd64])
+Inst libtiff6 (4.7.2-1 Debian:testing [amd64])
+Inst libpoppler166 (26.11.0-3 Debian:testing [amd64])
+Inst libpoppler-qt6-3t64 (26.11.0-3 Debian:testing [amd64])
+Inst libqmobipocket6-3 (4:26.04.0-2 Debian:testing [amd64])
+Inst libtag2 (2.3.2-4 Debian:testing [amd64])
+Inst libkf6filemetadata-bin (6.32.0-2 Debian:testing [amd64])
+Inst libkf6baloowidgets6 (4:26.08.3-1 Debian:testing [amd64])
+Inst libkf6newstuff-data (6.32.0-1 Debian:testing [all])
+Inst libkf6attica6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6syndication6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6newstuffcore6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6newstuffwidgets6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6parts-data (6.32.0-1 Debian:testing [all])
+Inst libkf6parts6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6textwidgets-data (6.32.0-1 Debian:testing [all])
+Inst libkf6sonnet-data (6.32.0-2 Debian:testing [all])
+Inst libkf6sonnetcore6 (6.32.0-2 Debian:testing [amd64])
+Inst libkf6sonnetui6 (6.32.0-2 Debian:testing [amd64])
+Inst libfftw3-single3 (3.3.11-1 Debian:testing [amd64])
+Inst libflac14 (1.5.0+ds-5+b1 Debian:testing [amd64])
+Inst libsndfile1 (1.2.2-4+b1 Debian:testing [amd64])
+Inst libwebrtc-audio-processing-1-3 (1.3-3+b3 Debian:testing [amd64])
+Inst libspa-0.2-modules (1.6.12-1+b1 Debian:testing [amd64])
+Inst libpipewire-0.3-0t64 (1.6.12-1+b1 Debian:testing [amd64])
+Inst libasyncns0 (0.8-8 Debian:testing [amd64])
+Inst libpulse0 (17.0+dfsg1-3+b1 Debian:testing [amd64])
+Inst libswscale10 (7:9.1-3 Debian:testing [amd64])
+Inst libqt6multimedia6 (6.11.2-4 Debian:testing [amd64])
+Inst libqt6texttospeech6 (6.11.2-2 Debian:testing [amd64])
+Inst libkf6textwidgets6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6userfeedback-data (6.32.0-1 Debian:testing [all])
+Inst libkf6userfeedbackcore6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6userfeedbackwidgets6 (6.32.0-1 Debian:testing [amd64])
+Inst libpackagekitqt6-2 (1.1.4-1+b1 Debian:testing [amd64])
+Inst libqt6multimediawidgets6 (6.11.2-4 Debian:testing [amd64])
+Inst dolphin (4:26.08.3-1 Debian:testing [amd64])
+Inst libdw1t64 (0.197-2 Debian:testing [amd64])
+Inst libasm1t64 (0.197-2 Debian:testing [amd64])
+Inst libdebuginfod1t64 (0.197-2 Debian:testing [amd64])
+Inst elfutils (0.197-2 Debian:testing [amd64])
+Inst libkirigami-data (6.32.0-1 Debian:testing [all])
+Inst libqt6quicktemplates2-6 (6.11.2+dfsg-5 Debian:testing [amd64])
+Inst libqt6quickcontrols2-6 (6.11.2+dfsg-5 Debian:testing [amd64])
+Inst libkirigamiplatform6 (6.32.0-1 Debian:testing [amd64])
+Inst libkirigami6 (6.32.0-1 Debian:testing [amd64])
+Inst libkirigamidelegates6 (6.32.0-1 Debian:testing [amd64])
+Inst qml6-module-qtqml-models (6.11.2+dfsg-5 Debian:testing [amd64])
+Inst qml6-module-qtqml-workerscript (6.11.2+dfsg-5 Debian:testing [amd64])
+Inst qml6-module-qtqml (6.11.2+dfsg-5 Debian:testing [amd64])
+Inst qml6-module-qtquick (6.11.2+dfsg-5 Debian:testing [amd64])
+Inst qml6-module-qtquick-templates (6.11.2+dfsg-5 Debian:testing [amd64])
+Inst libqt6quickshapes6 (6.11.2+dfsg-5 Debian:testing [amd64])
+Inst qml6-module-qtquick-shapes (6.11.2+dfsg-5 Debian:testing [amd64])
+Inst qml6-module-qtquick-window (6.11.2+dfsg-5 Debian:testing [amd64])
+Inst qml6-module-qtquick-controls (6.11.2+dfsg-5 Debian:testing [amd64])
+Inst qml6-module-qtquick-layouts (6.11.2+dfsg-5 Debian:testing [amd64])
+Inst libkirigamicontrols6 (6.32.0-1 Debian:testing [amd64])
+Inst libkirigamidialogs6 (6.32.0-1 Debian:testing [amd64])
+Inst libkirigamiforms6 (6.32.0-1 Debian:testing [amd64])
+Inst libkirigamiformsprivatecards6 (6.32.0-1 Debian:testing [amd64])
+Inst libkirigamiformsprivateflat6 (6.32.0-1 Debian:testing [amd64])
+Inst libkirigamiformsprivatetemplates6 (6.32.0-1 Debian:testing [amd64])
+Inst libkirigamilayouts6 (6.32.0-1 Debian:testing [amd64])
+Inst libkirigamilayoutsprivate6 (6.32.0-1 Debian:testing [amd64])
+Inst libkirigamiprimitives6 (6.32.0-1 Debian:testing [amd64])
+Inst libkirigamiprivate6 (6.32.0-1 Debian:testing [amd64])
+Inst libkirigamitemplates6 (6.32.0-1 Debian:testing [amd64])
+Inst qml6-module-org-kde-kirigami (6.32.0-1 Debian:testing [amd64])
+Inst qml6-module-qtcore (6.11.2+dfsg-5 Debian:testing [amd64])
+Inst libkf6itemmodels6 (6.32.0-1 Debian:testing [amd64])
+Inst qml6-module-org-kde-kitemmodels (6.32.0-1 Debian:testing [amd64])
+Inst libkf6syntaxhighlighting-data (6.32.0-1 Debian:testing [all])
+Inst libkf6syntaxhighlighting6 (6.32.0-1 Debian:testing [amd64])
+Inst qml6-module-org-kde-syntaxhighlighting (6.32.0-1 Debian:testing [amd64])
+Inst libkf6statusnotifieritem-data (6.32.0-1 Debian:testing [all])
+Inst libkf6statusnotifieritem6 (6.32.0-1 Debian:testing [amd64])
+Inst libpolkit-agent-1-0 (128-1 Debian:testing [amd64])
+Inst libpolkit-qt6-1-1 (0.201.1-1 Debian:testing [amd64])
+Inst drkonqi (6.7.4-1 Debian:testing [amd64])
+Inst libfyaml0 (0.9.4-1 Debian:testing [amd64])
+Inst libstemmer0d (3.2.1-1 Debian:testing [amd64])
+Inst libxmlb2 (0.3.30-1 Debian:testing [amd64])
+Inst libappstream5 (1.2.3-1 Debian:testing [amd64])
+Inst libappstreamqt3 (1.2.3-1 Debian:testing [amd64])
+Inst frameworkintegration6 (6.32.0-1 Debian:testing [amd64])
+Inst libipt2 (2.2-1 Debian:testing [amd64])
+Inst libpython3.14 (3.14.11-1 Debian:testing [amd64])
+Inst libsource-highlight-common (3.1.9-4.3 Debian:testing, Debian:13.8/stable [all])
+Inst libsource-highlight4t64 (3.1.9-4.3+b2 Debian:testing [amd64])
+Inst gdb (18.1-3 Debian:testing [amd64])
+Inst pnp.ids (0.413-1 Debian:testing [all])
+Inst usb.ids (2026.11.25-1 Debian:testing [all])
+Inst hwdata (0.413-1 Debian:testing [all])
+Inst iso-codes (4.20.1-1 Debian:testing [all])
+Inst libqt6sql6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Inst libqt6sql6-sqlite (6.11.2+dfsg-10 Debian:testing [amd64])
+Inst kactivitymanagerd (6.7.4-1 Debian:testing [amd64])
+Inst kdialog (4:26.04.0-1 Debian:testing [amd64])
+Inst kde-baseapps (4:26.04.0+5.174 Debian:testing [amd64])
+Inst kde-cli-tools-data (4:6.7.4-1 Debian:testing [all])
+Inst libkf6su-data (6.32.0-1 Debian:testing [all])
+Inst sudo (1.9.17p2-13 Debian:testing [amd64])
+Inst libkf6pty-data (6.32.0-1 Debian:testing [all])
+Inst libkf6pty6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6su6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6su-bin (6.32.0-1 Debian:testing [amd64])
+Inst kde-cli-tools (4:6.7.4-1+b1 Debian:testing [amd64])
+Inst kde-config-gtk-style (4:6.7.4-1 Debian:testing [amd64])
+Inst layer-shell-qt (6.7.4-1+b1 Debian:testing [amd64])
+Inst ocean-sound-theme (6.7.4-1 Debian:testing [all])
+Inst oxygen-sounds (4:6.7.4-1 Debian:testing [all])
+Inst qml6-module-org-kde-config (6.32.0-1 Debian:testing [amd64])
+Inst qml6-module-org-kde-ksvg (6.32.0-1 Debian:testing [amd64])
+Inst libqt6shadertools6 (6.11.2-2 Debian:testing [amd64])
+Inst qml6-module-qt5compat-graphicaleffects (6.11.2-7 Debian:testing [amd64])
+Inst libxcb-composite0 (1.17.0-2+b2 Debian:testing [amd64])
+Inst libxcb-damage0 (1.17.0-2+b2 Debian:testing [amd64])
+Inst plasma-desktoptheme (6.7.4-2 Debian:testing [amd64])
+Inst qml6-module-org-kde-plasma-clock (4:6.7.4-3 Debian:testing [amd64])
+Inst kirigami-addons-data (1.16.2-1 Debian:testing [all])
+Inst libkirigamiaddonscomponents6 (1.16.2-1 Debian:testing [amd64])
+Inst libkf6qqc2desktopstyle-data (6.32.0-2 Debian:testing [all])
+Inst qml6-module-org-kde-sonnet (6.32.0-2 Debian:testing [amd64])
+Inst qml6-module-org-kde-desktop (6.32.0-2 Debian:testing [amd64])
+Inst qml6-module-org-kde-kirigamiaddons-treeview (1.16.2-1 Debian:testing [amd64])
+Inst qml6-module-org-kde-kirigamiaddons-delegates (1.16.2-1 Debian:testing [amd64])
+Inst qml6-module-org-kde-coreaddons (6.32.0-2 Debian:testing [amd64])
+Inst qml6-module-org-kde-iconthemes (6.32.0-1 Debian:testing [amd64])
+Inst qml6-module-org-kde-ki18n (6.32.0-1 Debian:testing [amd64])
+Inst qml6-module-org-kde-kirigamiaddons-private (1.16.2-1 Debian:testing [amd64])
+Inst qml6-module-org-kde-kirigamiaddons-datetime (1.16.2-1 Debian:testing [amd64]) []
+Inst qml6-module-qt-labs-folderlistmodel (6.11.2+dfsg-5 Debian:testing [amd64]) []
+Inst libqt6labsplatform6 (6.11.2+dfsg-5 Debian:testing [amd64]) []
+Inst qml6-module-qt-labs-platform (6.11.2+dfsg-5 Debian:testing [amd64]) []
+Inst qml6-module-qtquick-dialogs (6.11.2+dfsg-5 Debian:testing [amd64]) []
+Inst qml6-module-org-kde-kirigamiaddons-formcard (1.16.2-1 Debian:testing [amd64]) []
+Inst qml6-module-qt-labs-qmlmodels (6.11.2+dfsg-5 Debian:testing [amd64]) []
+Inst qml6-module-org-kde-kirigamiaddons-components (1.16.2-1 Debian:testing [amd64])
+Inst qml6-module-org-kde-kquickcontrolsaddons (6.32.0-1 Debian:testing [amd64])
+Inst qml6-module-qtmultimedia (6.11.2-4 Debian:testing [amd64])
+Inst libdmtx0t64 (0.7.8-1.1 Debian:testing [amd64])
+Inst libqrencode4 (4.1.1-2+b2 Debian:testing [amd64])
+Inst libzxing4 (3.2.2+ds-1 Debian:testing [amd64])
+Inst libkf6prison6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6prisonscanner6 (6.32.0-1 Debian:testing [amd64])
+Inst qml6-module-org-kde-prison (6.32.0-1 Debian:testing [amd64])
+Inst libkworkspace6-6 (4:6.7.4-3 Debian:testing [amd64])
+Inst libtaskmanager6 (4:6.7.4-3 Debian:testing [amd64])
+Inst qml6-module-org-kde-taskmanager (4:6.7.4-3 Debian:testing [amd64])
+Inst qml6-module-qt-labs-animation (6.11.2+dfsg-5 Debian:testing [amd64])
+Inst libqt6positioning6 (6.11.2-2 Debian:testing [amd64])
+Inst libqt6serialport6 (6.11.2-2 Debian:testing [amd64])
+Inst libqt6positioning6-plugins (6.11.2-2 Debian:testing [amd64])
+Inst libqt6positioningquick6 (6.11.2-2 Debian:testing [amd64])
+Inst qml6-module-qtpositioning (6.11.2-2 Debian:testing [amd64])
+Inst libqt6location6 (6.11.2-2 Debian:testing [amd64])
+Inst qml6-module-qtlocation (6.11.2-2 Debian:testing [amd64])
+Inst qml6-module-qtquick-effects (6.11.2+dfsg-5 Debian:testing [amd64])
+Inst libbatterycontrol6 (4:6.7.4-3 Debian:testing [amd64])
+Inst libkexiv2qt6-0 (26.04.0-1 Debian:testing [amd64])
+Inst libkf6declarative-data (6.32.0-1 Debian:testing [all])
+Inst libkf6calendarevents6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6i18nlocaledata6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6runner6 (6.32.0-1 Debian:testing [amd64])
+Inst kwayland6-data (4:6.7.4-1 Debian:testing [all])
+Inst libkwaylandclient6 (4:6.7.4-1+b1 Debian:testing [amd64])
+Inst libklipper6 (4:6.7.4-3 Debian:testing [amd64])
+Inst libkmpris6 (4:6.7.4-3 Debian:testing [amd64])
+Inst libkf6holidays-data (6.32.0-1 Debian:testing [all])
+Inst libkf6holidays6 (6.32.0-1 Debian:testing [amd64])
+Inst libknighttime0 (6.7.4-1 Debian:testing [amd64])
+Inst libplasmaactivitiesstats1 (6.7.4-1 Debian:testing [amd64])
+Inst qml6-module-org-kde-plasma-workspace (4:6.7.4-3 Debian:testing [amd64])
+Inst libhunspell-1.7-0 (1.7.6-3 Debian:testing [amd64])
+Inst libqt6virtualkeyboard6 (6.11.2+dfsg-2 Debian:testing [amd64])
+Inst qml6-module-qtquick-virtualkeyboard (6.11.2+dfsg-2 Debian:testing [amd64])
+Inst qml6-module-org-kde-breeze-components (4:6.7.4-3 Debian:testing [amd64])
+Inst qml6-module-org-kde-kcmutils (6.32.0-2 Debian:testing [amd64])
+Inst plasma-desktop-data (4:6.7.4-2 Debian:testing [all])
+Inst qml6-module-org-kde-guiaddons (6.32.0-1 Debian:testing [amd64])
+Inst qml6-module-org-kde-breeze (6.7.4-1+b1 Debian:testing [amd64])
+Inst plasma-integration (6.7.4-1+b1 Debian:testing [amd64])
+Inst libxcb-record0 (1.17.0-2+b2 Debian:testing [amd64])
+Inst libkglobalacceld0 (6.7.4-1+b1 Debian:testing [amd64])
+Inst kglobalacceld (6.7.4-1+b1 Debian:testing [amd64])
+Inst knighttime (6.7.4-1 Debian:testing [amd64])
+Inst kwin-data (4:6.7.4-3 Debian:testing [all])
+Inst libeis1 (1.6.0-2 Debian:testing [amd64])
+Inst libkf6auth-data (6.32.0-1 Debian:testing [all])
+Inst libkf6authcore6 (6.32.0-1 Debian:testing [amd64])
+Inst libdisplay-info3 (0.3.0-1+b1 Debian:testing [amd64])
+Inst libxcvt0 (0.1.3-1+b2 Debian:testing [amd64])
+Inst libkwin6 (4:6.7.4-3 Debian:testing [amd64])
+Inst libqt6openglwidgets6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Inst libqt6uitools6 (6.11.2-3 Debian:testing [amd64])
+Inst kwin-common (4:6.7.4-3 Debian:testing [amd64])
+Inst libcap2-bin (1:2.78-1+b2 Debian:testing [amd64])
+Inst libxt6t64 (1:1.2.1-1.3+b2 Debian:testing [amd64])
+Inst libxmu6 (2:1.1.3-4+b1 Debian:testing [amd64])
+Inst libxpm4 (1:3.5.20-1 Debian:testing [amd64])
+Inst libxaw7 (2:1.0.16-1+b2 Debian:testing [amd64])
+Inst libxkbfile1 (1:1.1.0-1+b5 Debian:testing [amd64])
+Inst x11-xkb-utils (7.7+9 Debian:testing, Debian:13.8/stable [amd64])
+Inst xserver-common (2:21.1.26-1 Debian:testing [all])
+Inst libdecor-0-0 (0.2.5-1+b1 Debian:testing [amd64])
+Inst libei1 (1.6.0-2 Debian:testing [amd64])
+Inst libgl1 (1.7.0-3+b1 Debian:testing [amd64])
+Inst liboeffis1 (1.6.0-2 Debian:testing [amd64])
+Inst libfontenc1 (1:1.1.10-1 Debian:testing [amd64])
+Inst libxfont2 (1:2.0.10-1 Debian:testing [amd64])
+Inst xwayland (2:26.1.0-1 Debian:testing [amd64])
+Inst libqaccessibilityclient-qt6-0 (0.6.0-5 Debian:testing [amd64])
+Inst kwin-wayland (4:6.7.4-3 Debian:testing [amd64])
+Inst libkf6config-bin (6.32.0-1 Debian:testing [amd64])
+Inst qtpaths6-bin (6.11.2+dfsg-10 Debian:testing [amd64])
+Inst qtpaths6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Inst plasma-workspace-data (4:6.7.4-3 Debian:testing [all])
+Inst qdbus-qt6 (6.11.2-3 Debian:testing [amd64])
+Inst qt6-location-plugins (6.11.2-2 Debian:testing [amd64])
+Inst libqt6wlshellintegration6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Inst libqt6waylandcompositor6 (6.11.2-2 Debian:testing [amd64])
+Inst qt6-wayland (6.11.2-2 Debian:testing [amd64])
+Inst libudisks2-0 (2.12.1-1 Debian:testing [amd64])
+Inst libblockdev-utils3 (3.6.0-2 Debian:testing [amd64])
+Inst libcryptsetup12 (2:2.8.9-1 Debian:testing [amd64])
+Inst libvolume-key1 (0.3.12-10+b2 Debian:testing [amd64])
+Inst libblockdev-crypto3 (3.6.0-2 Debian:testing [amd64])
+Inst libext2fs2t64 (1.47.4-1+b3 Debian:testing [amd64])
+Inst libblockdev-fs3 (3.6.0-2 Debian:testing [amd64])
+Inst libblockdev-loop3 (3.6.0-2 Debian:testing [amd64])
+Inst libbytesize-common (2.12-3 Debian:testing [all])
+Inst libbytesize1 (2.12-3 Debian:testing [amd64])
+Inst libblockdev-mdraid3 (3.6.0-2 Debian:testing [amd64])
+Inst libnvme1t64 (1.16.2-1+b1 Debian:testing [amd64])
+Inst libblockdev-nvme3 (3.6.0-2 Debian:testing [amd64])
+Inst libfdisk1 (2.42.4-1 Debian:testing [amd64])
+Inst libblockdev-part3 (3.6.0-2 Debian:testing [amd64])
+Inst libblockdev-swap3 (3.6.0-2 Debian:testing [amd64])
+Inst libatasmart4 (0.19-6+b2 Debian:testing [amd64])
+Inst libblockdev-smart3 (3.6.0-2 Debian:testing [amd64])
+Inst libparted2t64 (3.8-3 Debian:testing [amd64])
+Inst parted (3.8-3 Debian:testing [amd64])
+Inst libblockdev3 (3.6.0-2 Debian:testing [amd64])
+Inst udisks2 (2.12.1-1 Debian:testing [amd64])
+Inst libxft2 (2.3.6-1+b5 Debian:testing [amd64])
+Inst libxmuu1 (2:1.1.3-4+b1 Debian:testing [amd64])
+Inst libxtst6 (2:1.2.6-1 Debian:testing [amd64])
+Inst libxv1 (2:1.0.13-1+b1 Debian:testing [amd64])
+Inst libxxf86dga1 (2:1.1.5-1+b4 Debian:testing [amd64])
+Inst x11-utils (7.7+7 Debian:testing, Debian:13.8/stable [amd64])
+Inst x11-xserver-utils (7.7+11 Debian:testing, Debian:13.8/stable [amd64])
+Inst qml6-module-org-kde-activities (6.7.4-1 Debian:testing [amd64])
+Inst qml6-module-org-kde-draganddrop (6.32.0-1 Debian:testing [amd64])
+Inst qml6-module-org-kde-kholidays (6.32.0-1 Debian:testing [amd64])
+Inst qml6-module-org-kde-kquickcontrols (6.32.0-1 Debian:testing [amd64])
+Inst libquickcharts1 (6.32.0-1 Debian:testing [amd64])
+Inst libquickchartscontrols1 (6.32.0-1 Debian:testing [amd64])
+Inst qml6-module-org-kde-quickcharts (6.32.0-1 Debian:testing [amd64])
+Inst libksysguard-data (4:6.7.4-2 Debian:testing [all])
+Inst libksysguardformatter2 (4:6.7.4-2 Debian:testing [amd64])
+Inst libksysguardsystemstats2 (4:6.7.4-2 Debian:testing [amd64])
+Inst libksysguardsensors2 (4:6.7.4-2 Debian:testing [amd64])
+Inst libksysguardsensorfaces2 (4:6.7.4-2 Debian:testing [amd64])
+Inst libprocesscore11 (4:6.7.4-2 Debian:testing [amd64])
+Inst qml6-module-org-kde-ksysguard (4:6.7.4-2 Debian:testing [amd64])
+Inst qml6-module-org-kde-kwindowsystem (6.32.0-1 Debian:testing [amd64])
+Inst qml6-module-org-kde-milou (4:6.7.4-1+b1 Debian:testing [amd64])
+Inst qml6-module-org-kde-newstuff (6.32.0-1 Debian:testing [amd64])
+Inst libnotificationmanager1 (4:6.7.4-3 Debian:testing [amd64])
+Inst qml6-module-org-kde-notificationmanager (4:6.7.4-3 Debian:testing [amd64])
+Inst libkpipewire-data (6.7.4-1 Debian:testing [all])
+Inst libkpipewire6 (6.7.4-1+b1 Debian:testing [amd64])
+Inst libunibreak8 (8.0.1-1 Debian:testing [amd64])
+Inst libass9 (1:0.17.5-1+b1 Debian:testing [amd64])
+Inst libbs2b0 (3.1.0+dfsg-8+b2 Debian:testing [amd64])
+Inst libflite1 (2.2-7+b2 Debian:testing [amd64])
+Inst libserd-0-0 (0.32.10-2 Debian:testing [amd64])
+Inst libzix-0-0 (0.8.2-1 Debian:testing [amd64])
+Inst libsord-0-0 (0.16.22-1 Debian:testing [amd64])
+Inst libsratom-0-0 (0.6.22-1 Debian:testing [amd64])
+Inst liblilv-0-0 (0.28.0-2 Debian:testing [amd64])
+Inst libmysofa1 (1.3.5+dfsg-1 Debian:testing [amd64])
+Inst libdovi3 (3.4.0-3 Debian:testing [amd64])
+Inst libunwind8 (1.8.1-0.4 Debian:testing [amd64])
+Inst libplacebo387 (7.387.0-2 Debian:testing [amd64])
+Inst libfftw3-double3 (3.3.11-1 Debian:testing [amd64])
+Inst libsamplerate0 (0.2.2-4+b3 Debian:testing [amd64])
+Inst librubberband3 (4.0.0+dfsg-4 Debian:testing [amd64])
+Inst libvidstab1.2 (1.1.1-4 Debian:testing [amd64])
+Inst libzimg2 (3.0.6+ds1-2 Debian:testing [amd64])
+Inst libavfilter12 (7:9.1-3 Debian:testing [amd64])
+Inst libkpipewiredmabuf6 (6.7.4-1+b1 Debian:testing [amd64])
+Inst libkpipewirerecord6 (6.7.4-1+b1 Debian:testing [amd64])
+Inst qml6-module-org-kde-pipewire (6.7.4-1+b1 Debian:testing [amd64])
+Inst qml6-module-org-kde-userfeedback (6.32.0-1 Debian:testing [amd64])
+Inst libkf6networkmanagerqt6 (6.32.0-1 Debian:testing [amd64])
+Inst libjs-underscore (1.13.8~dfsg+~1.13.0-1 Debian:testing [all])
+Inst libkf6texteditor-data (6.32.0-1 Debian:testing [all])
+Inst libeditorconfig0 (0.12.10+~0.17.1-3+b1 Debian:testing [amd64])
+Inst libkf6texteditor6 (6.32.0-1 Debian:testing [amd64])
+Inst libkf6texteditor-bin (6.32.0-1 Debian:testing [amd64])
+Inst libkfontinst6 (4:6.7.4-3 Debian:testing [amd64])
+Inst libkfontinstui6 (4:6.7.4-3 Debian:testing [amd64])
+Inst libklookandfeel6 (4:6.7.4-3 Debian:testing [amd64])
+Inst libqalculate-data (5.13.2-2 Debian:testing [all])
+Inst libqalculate23 (5.13.2-2 Debian:testing [amd64])
+Inst plasma-workspace (4:6.7.4-3 Debian:testing [amd64])
+Inst sgml-base (1.31+nmu1 Debian:testing, Debian:13.8/stable [all])
+Inst xml-core (0.21 Debian:testing [all])
+Inst polkitd (128-1 Debian:testing [amd64])
+Inst polkit-kde-agent-1 (4:6.7.4-1 Debian:testing [amd64])
+Inst qt6-svg-plugins (6.11.2-2 Debian:testing [amd64])
+Inst qml6-module-org-kde-baloo (6.32.0-2 Debian:testing [amd64])
+Inst qml6-module-org-kde-graphicaleffects (6.32.0-1 Debian:testing [amd64])
+Inst libplasma5support-data (4:6.7.4-1 Debian:testing [all])
+Inst libkf6unitconversion-data (6.32.0-1 Debian:testing [all])
+Inst libkf6unitconversion6 (6.32.0-1 Debian:testing [amd64])
+Inst libplasma-geolocation-interface6 (4:6.7.4-1+b1 Debian:testing [amd64])
+Inst libweather-ion7 (4:6.7.4-1+b1 Debian:testing [amd64]) []
+Inst libplasma5support6 (4:6.7.4-1+b1 Debian:testing [amd64])
+Inst qml6-module-org-kde-plasma-plasma5support (4:6.7.4-1+b1 Debian:testing [amd64])
+Inst libaccounts-glib0 (1.27-3+b1 Debian:testing [amd64])
+Inst libaccounts-qt6-1 (1.17-4+b2 Debian:testing [amd64])
+Inst libibus-1.0-5 (1.5.35-1 Debian:testing [amd64])
+Inst libsignon-qt6-1 (8.61+git20231015.c8ad982-8+b1 Debian:testing [amd64])
+Inst libkaccounts6-2 (4:26.08.2-1 Debian:testing [amd64])
+Inst libkf6notifyconfig-data (6.32.0-1 Debian:testing [all])
+Inst libkf6notifyconfig6 (6.32.0-1 Debian:testing [amd64])
+Inst libkglobalaccelmodel6 (4:6.7.4-2 Debian:testing [amd64])
+Inst libsdl3-0 (3.4.22+ds2-1 Debian:testing [amd64])
+Inst libsdl2-2.0-0 (2.32.74+ds-1 Debian:testing [amd64])
+Inst libxkbregistry0 (1.13.1-1 Debian:testing [amd64])
+Inst plasma-desktop (4:6.7.4-2 Debian:testing [amd64])
+Inst libupower-glib3 (1.91.6-1 Debian:testing [amd64])
+Inst upower (1.91.6-1 Debian:testing [amd64])
+Inst kde-plasma-desktop (5:174 Debian:testing [amd64])
+Inst konsole-kpart (4:26.08.3-1 Debian:testing [amd64])
+Inst konsole (4:26.08.3-1 Debian:testing [amd64])
+Inst kwin-style-aurorae (6.7.4-1+b1 Debian:testing [amd64])
+Inst libabsl20260817 (20260817.0-1 Debian:testing [amd64])
+Inst libbluetooth3 (5.88-1+b1 Debian:testing [amd64])
+Inst libbpf1 (1:1.8.0-1 Debian:testing [amd64])
+Inst libdbusmenu-glib4 (18.10.20180917~bzr492+repack1-4+b2 Debian:testing [amd64])
+Inst libdrm-nouveau2 (2.4.134-3 Debian:testing [amd64])
+Inst libdrm-radeon1 (2.4.134-3 Debian:testing [amd64])
+Inst libkf6modemmanagerqt6 (6.32.0-1 Debian:testing [amd64])
+Inst libminizip1t64 (1:1.3.dfsg+really1.3.2-4 Debian:testing [amd64])
+Inst libmm-glib0 (1.24.2-2+b1 Debian:testing [amd64])
+Inst libndp0 (1.9-1+b2 Debian:testing [amd64])
+Inst libnm0 (1.58.1-1+b1 Debian:testing [amd64])
+Inst libpcsclite1 (2.5.5-1 Debian:testing [amd64])
+Inst libxmlsec1-10312 (1.3.12-2 Debian:testing [amd64])
+Inst libxmlsec1-openssl10312 (1.3.12-2 Debian:testing [amd64])
+Inst libpskc0t64 (2.6.15-1+b1 Debian:testing [amd64])
+Inst libtommath1 (1.3.0-1+b2 Debian:testing [amd64])
+Inst libtomcrypt1 (1.18.2+dfsg-8.1 Debian:testing [amd64])
+Inst libstoken1t64 (0.93-3 Debian:testing [amd64])
+Inst libtss2-mu-4.0.1-0t64 (4.2.3-1 Debian:testing [amd64])
+Inst libtss2-tcti-cmd0t64 (4.2.3-1 Debian:testing [amd64])
+Inst libtss2-tcti-device0t64 (4.2.3-1 Debian:testing [amd64])
+Inst libtss2-tcti-mssim0t64 (4.2.3-1 Debian:testing [amd64])
+Inst libtss2-tcti-swtpm0t64 (4.2.3-1 Debian:testing [amd64])
+Inst libtss2-sys1t64 (4.2.3-1 Debian:testing [amd64])
+Inst libtss2-esys-3.0.2-0t64 (4.2.3-1 Debian:testing [amd64])
+Inst libtss2-tcti-libtpms0t64 (4.2.3-1 Debian:testing [amd64])
+Inst libtss2-tcti-spi-helper0t64 (4.2.3-1 Debian:testing [amd64])
+Inst libtss2-tctildr0t64 (4.2.3-1 Debian:testing [amd64])
+Inst libopenconnect5 (9.21-5 Debian:testing [amd64])
+Inst libopenh264-8 (2.6.0+dfsg-2+b2 Debian:testing [amd64])
+Inst libqcoro6dbus0t64 (0.13.0-4 Debian:testing [amd64])
+Inst libqt5core5t64 (5.15.19+dfsg-9 Debian:testing [amd64])
+Inst libqt5dbus5t64 (5.15.19+dfsg-9 Debian:testing [amd64])
+Inst libqt5network5t64 (5.15.19+dfsg-9 Debian:testing [amd64])
+Inst libxcb-xinerama0 (1.17.0-2+b2 Debian:testing [amd64])
+Inst libqt5gui5t64 (5.15.19+dfsg-9 Debian:testing [amd64])
+Inst libqt5widgets5t64 (5.15.19+dfsg-9 Debian:testing [amd64])
+Inst libqt5svg5 (5.15.19-3 Debian:testing [amd64])
+Inst libqt5x11extras5 (5.15.19-2 Debian:testing [amd64])
+Inst libqt6keychain1 (0.18.0-1 Debian:testing [amd64])
+Inst libqt6webchannel6 (6.11.2-2 Debian:testing [amd64])
+Inst libqt6webengine6-data (6.140.0+dfsg-1 Debian:testing [all])
+Inst libre2-11 (20251105-2+b1 Debian:testing [amd64])
+Inst libwebpdemux2 (1.6.0-0.1 Debian:testing [amd64])
+Inst libqt6webenginecore6 (6.140.0+dfsg-1+b1 Debian:testing [amd64])
+Inst libqt6webenginecore6-bin (6.140.0+dfsg-1+b1 Debian:testing [amd64])
+Inst libqt6webenginewidgets6 (6.140.0+dfsg-1+b1 Debian:testing [amd64])
+Inst logsave [1.47.2-3+b12] (1.47.4-1+b3 Debian:testing [amd64])
+Inst mobile-broadband-provider-info (20261111-1 Debian:testing [all])
+Inst network-manager (1.58.1-1+b1 Debian:testing [amd64])
+Inst qml6-module-org-kde-networkmanager (6.32.0-1 Debian:testing [amd64])
+Inst plasma-nm (4:6.7.4-2+b1 Debian:testing [amd64])
+Inst qt-style-kvantum-themes (1.1.8-1 Debian:testing [all])
+Inst qt-style-kvantum (1.1.8-1 Debian:testing [amd64])
+Inst qt5-style-kvantum (1.1.8-1 Debian:testing [all])
+Inst qt6-style-kvantum (1.1.8-1 Debian:testing [all])
+Inst xauth (1:1.1.2-1.1 Debian:testing, Debian:13.8/stable [amd64])
+Inst xserver-xorg-core (2:21.1.26-1 Debian:testing [amd64])
+Inst xserver-xorg-video-amdgpu (25.0.0-1 Debian:testing [amd64])
+Inst xserver-xorg-video-radeon (1:22.0.0-1 Debian:testing, Debian:13.8/stable [amd64])
+Inst xserver-xorg-video-ati (1:22.0.0-1 Debian:testing, Debian:13.8/stable [amd64])
+Inst xserver-xorg-video-fbdev (1:0.5.0-2 Debian:testing, Debian:13.8/stable [amd64])
+Inst xserver-xorg-video-nouveau (1:1.0.18-1 Debian:testing, Debian:13.8/stable [amd64])
+Inst xserver-xorg-video-vesa (1:2.6.0-2 Debian:testing, Debian:13.8/stable [amd64])
+Inst xserver-xorg-video-all (1:7.7+26 Debian:testing [amd64])
+Inst xserver-xorg-input-libinput (1.5.0-1 Debian:testing, Debian:13.8/stable [amd64])
+Inst xserver-xorg-input-all (1:7.7+26 Debian:testing [amd64])
+Inst xserver-xorg (1:7.7+26 Debian:testing [amd64])
+Inst sddm (0.21.0+git20260819.da0b64d-1 Debian:testing [amd64])
+Inst systemsettings (4:6.7.4-1+b1 Debian:testing [amd64])
+Conf systemd-sysv (262.2-1 Debian:testing [amd64])
+Conf systemd (262.2-1 Debian:testing [amd64])
+Conf udev (262.2-1 Debian:testing [amd64])
+Conf mount (2.42.4-1 Debian:testing [amd64])
+Conf sysvinit-utils (3.18-2.1 Debian:testing [amd64])
+Conf login (1:4.16.0-2+really2.42.4-1 Debian:testing [amd64])
+Conf liblocale-gettext-perl (1.07-10+b2 Debian:testing [amd64])
+Conf xkb-data (2.48-1 Debian:testing [all])
+Conf keyboard-configuration (1.250 Debian:testing [all])
+Conf libtext-charwidth-perl (0.04-12+b2 Debian:testing [amd64])
+Conf libtext-wrapi18n-perl (0.06-11 Debian:testing [all])
+Conf sensible-utils (0.0.26 Debian:testing [all])
+Conf ucf (3.0056 Debian:testing [all])
+Conf libdebuginfod-common (0.197-2 Debian:testing [all])
+Conf plasma-version (6.7.1 Debian:testing [all])
+Conf libkf6config-data (6.32.0-1 Debian:testing [all])
+Conf libatomic1 (17-20261212-2 Debian:testing [amd64])
+Conf libffi8 (3.8.3-2 Debian:testing [amd64])
+Conf libglib2.0-0t64 (2.90.2-1 Debian:testing [amd64])
+Conf libxml2-16 (2.15.4+dfsg-1+b1 Debian:testing [amd64])
+Conf shared-mime-info (2.4-5+b3 Debian:testing [amd64])
+Conf libgomp1 (17-20261212-2 Debian:testing [amd64])
+Conf libb2-1 (0.98.1-1.1+b3 Debian:testing [amd64])
+Conf libdouble-conversion3 (3.4.0-1+b1 Debian:testing [amd64])
+Conf libicu78 (78.3-2 Debian:testing [amd64])
+Conf libpcre2-16-0 (10.49-1 Debian:testing [amd64])
+Conf liburing2 (2.15-1 Debian:testing [amd64])
+Conf libqt6core6t64 (6.11.2+dfsg-10 Debian:testing [amd64])
+Conf dbus-system-bus-common (1.16.6-2 Debian:testing [all])
+Conf dbus-session-bus-common (1.16.6-2 Debian:testing [all])
+Conf dbus-daemon (1.16.6-2 Debian:testing [amd64])
+Conf dbus (1.16.6-2 Debian:testing [amd64])
+Conf dbus-bin (1.16.6-2 Debian:testing [amd64])
+Conf libdbus-1-3 (1.16.6-2 Debian:testing [amd64])
+Conf libqt6dbus6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Conf libkf6configcore6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6coreaddons-data (6.32.0-2 Debian:testing [all])
+Conf libkf6coreaddons6 (6.32.0-2 Debian:testing [amd64])
+Conf libbrotli1 (1.2.1-1 Debian:testing [amd64])
+Conf libpng16-16t64 (1.6.59-1 Debian:testing [amd64])
+Conf libfreetype6 (2.15.0+dfsg-1 Debian:testing [amd64])
+Conf fonts-dejavu-mono (2.37-9 Debian:testing [all])
+Conf fonts-dejavu-core (2.37-9 Debian:testing [all])
+Conf fontconfig-config (2.17.1-5 Debian:testing [amd64])
+Conf libfontconfig1 (2.17.1-5 Debian:testing [amd64])
+Conf fontconfig (2.17.1-5 Debian:testing [amd64])
+Conf libdrm-common (2.4.134-3 Debian:testing [all])
+Conf libdrm2 (2.4.134-3 Debian:testing [amd64])
+Conf libglvnd0 (1.7.0-3+b1 Debian:testing [amd64])
+Conf libdrm-amdgpu1 (2.4.134-3 Debian:testing [amd64])
+Conf pci.ids (0.0~2026.12.06-1 Debian:testing [all])
+Conf libpciaccess0 (0.19-2 Debian:testing [amd64])
+Conf libdrm-intel1 (2.4.134-3 Debian:testing [amd64])
+Conf libelf1t64 (0.197-2 Debian:testing [amd64])
+Conf libedit2 (3.1-20260512-1 Debian:testing [amd64])
+Conf libz3-4 (4.13.3-1.1 Debian:testing [amd64])
+Conf libllvm22 (1:22.1.8-4+b1 Debian:testing [amd64])
+Conf libsensors-config (1:3.6.2-2 Debian:testing, Debian:13.8/stable [all])
+Conf libsensors5 (1:3.6.2-2+b2 Debian:testing [amd64])
+Conf libxau6 (1:1.0.11-1+b2 Debian:testing [amd64])
+Conf libxdmcp6 (1:1.1.5-2+b1 Debian:testing [amd64])
+Conf libxcb1 (1.17.0-2+b2 Debian:testing [amd64])
+Conf libx11-data (2:1.8.14-1 Debian:testing [all])
+Conf libx11-6 (2:1.8.14-1 Debian:testing [amd64])
+Conf libx11-xcb1 (2:1.8.14-1 Debian:testing [amd64])
+Conf libxcb-dri3-0 (1.17.0-2+b2 Debian:testing [amd64])
+Conf libxcb-present0 (1.17.0-2+b2 Debian:testing [amd64])
+Conf libxcb-randr0 (1.17.0-2+b2 Debian:testing [amd64])
+Conf libxcb-sync1 (1.17.0-2+b2 Debian:testing [amd64])
+Conf libxcb-xfixes0 (1.17.0-2+b2 Debian:testing [amd64])
+Conf libxshmfence1 (1.3.3-1+b2 Debian:testing [amd64])
+Conf mesa-libgallium (26.3.2-2 Debian:testing [amd64])
+Conf libgbm1 (26.3.2-2 Debian:testing [amd64])
+Conf libwayland-client0 (1.26.0-1 Debian:testing [amd64])
+Conf libxcb-shm0 (1.17.0-2+b2 Debian:testing [amd64])
+Conf libegl-mesa0 (26.3.2-2 Debian:testing [amd64])
+Conf libegl1 (1.7.0-3+b1 Debian:testing [amd64])
+Conf libvulkan1 (1.4.363.0-1 Debian:testing [amd64])
+Conf libgl1-mesa-dri (26.3.2-2 Debian:testing [amd64])
+Conf libxcb-glx0 (1.17.0-2+b2 Debian:testing [amd64])
+Conf libxext6 (2:1.3.4-1+b4 Debian:testing [amd64])
+Conf libxxf86vm1 (1:1.1.4-2+b1 Debian:testing [amd64])
+Conf libglx-mesa0 (26.3.2-2 Debian:testing [amd64])
+Conf libglx0 (1.7.0-3+b1 Debian:testing [amd64])
+Conf libgraphite2-3 (1.3.15-3 Debian:testing [amd64])
+Conf libharfbuzz0b (14.4.0+ds-1 Debian:testing [amd64])
+Conf x11-common (1:7.7+26 Debian:testing [all])
+Conf libice6 (2:1.1.1-1+b2 Debian:testing [amd64])
+Conf libevdev2 (1.14.0+dfsg-1 Debian:testing [amd64])
+Conf libmtdev1t64 (1.1.7-1+b2 Debian:testing [amd64])
+Conf libgudev-1.0-0 (238-7+b2 Debian:testing [amd64])
+Conf libwacom-common (2.20.0-1 Debian:testing [all])
+Conf libwacom9 (2.20.0-1 Debian:testing [amd64])
+Conf libinput-bin (1.33.1-1 Debian:testing [amd64])
+Conf libinput10 (1.33.1-1 Debian:testing [amd64])
+Conf libjpeg62-turbo (1:3.1.3-4 Debian:testing [amd64])
+Conf libmd4c0 (0.5.3-1 Debian:testing [amd64])
+Conf libopengl0 (1.7.0-3+b1 Debian:testing [amd64])
+Conf libsm6 (2:1.2.6-1+b2 Debian:testing [amd64])
+Conf libts0t64 (1.22-1.1+b2 Debian:testing [amd64])
+Conf libxcb-util1 (0.4.1-1+b2 Debian:testing [amd64])
+Conf libxcb-image0 (0.4.0-2+b3 Debian:testing [amd64])
+Conf libxcb-render0 (1.17.0-2+b2 Debian:testing [amd64])
+Conf libxcb-render-util0 (0.3.10-1+b2 Debian:testing [amd64])
+Conf libxcb-cursor0 (0.1.6-1 Debian:testing [amd64])
+Conf libxcb-icccm4 (0.4.2-1+b2 Debian:testing [amd64])
+Conf libxcb-keysyms1 (0.4.1-1+b2 Debian:testing [amd64])
+Conf libxcb-shape0 (1.17.0-2+b2 Debian:testing [amd64])
+Conf libxcb-xinput0 (1.17.0-2+b2 Debian:testing [amd64])
+Conf libxcb-xkb1 (1.17.0-2+b2 Debian:testing [amd64])
+Conf libxkbcommon0 (1.13.1-1 Debian:testing [amd64])
+Conf libxkbcommon-x11-0 (1.13.1-1 Debian:testing [amd64])
+Conf libqt6gui6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Conf libkf6crash6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6dbusaddons-data (6.32.0-1 Debian:testing [all])
+Conf libkf6dbusaddons6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6i18n-data (6.32.0-1 Debian:testing [all])
+Conf libkrb5support0 (1.22.3-1 Debian:testing [amd64])
+Conf libcom-err2 (1.47.4-1+b3 Debian:testing [amd64])
+Conf libk5crypto3 (1.22.3-1 Debian:testing [amd64])
+Conf libkeyutils1 (1.6.3-6+b2 Debian:testing [amd64])
+Conf libkrb5-3 (1.22.3-1 Debian:testing [amd64])
+Conf libgssapi-krb5-2 (1.22.3-1 Debian:testing [amd64])
+Conf libnghttp3-9 (1.17.0-1 Debian:testing [amd64])
+Conf libngtcp2-16 (1.24.0-1 Debian:testing [amd64])
+Conf libunistring5 (1.4.2-1 Debian:testing [amd64])
+Conf libidn2-0 (2.3.8-5 Debian:testing [amd64])
+Conf libp11-kit0 (0.26.6-2 Debian:testing [amd64])
+Conf libtasn1-6 (4.21.0-2+b1 Debian:testing [amd64])
+Conf libgnutls30t64 (3.8.14-2 Debian:testing [amd64])
+Conf liblmdb0 (0.9.35-1 Debian:testing [amd64])
+Conf libsasl2-modules-db (2.1.28+dfsg1-13 Debian:testing [amd64])
+Conf libsasl2-2 (2.1.28+dfsg1-13 Debian:testing [amd64])
+Conf libldap2 (2.6.14+dfsg-2+b1 Debian:testing [amd64])
+Conf libnghttp2-14 (1.71.0-1 Debian:testing [amd64])
+Conf libngtcp2-crypto-gnutls8 (1.24.0-1 Debian:testing [amd64])
+Conf libpsl5t64 (0.23.3-1 Debian:testing [amd64])
+Conf libssh2-1t64 (1.11.1-6 Debian:testing [amd64])
+Conf libcurl4-gnutls (8.24.0-1 Debian:testing [amd64])
+Conf libduktape207 (2.7.0-2+b3 Debian:testing [amd64])
+Conf libproxy1v5 (0.5.12-3 Debian:testing [amd64])
+Conf libqt6network6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Conf libqt6qml6 (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf libkf6i18n6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6service-data (6.32.0-1 Debian:testing [all])
+Conf libqt6xml6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Conf libkf6service6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6service-bin (6.32.0-1 Debian:testing [amd64])
+Conf libqt6widgets6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Conf kded6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6wallet-data (6.32.0-1 Debian:testing [all])
+Conf libgpg-error0 (1.62-2 Debian:testing [amd64])
+Conf libgcrypt20 (1.12.5-2 Debian:testing [amd64])
+Conf libassuan9 (3.0.2-2+b2 Debian:testing [amd64])
+Conf readline-common (8.3-5 Debian:testing [all])
+Conf libreadline8t64 (8.3-5 Debian:testing [amd64])
+Conf gpgconf (2.4.9-9 Debian:testing [amd64])
+Conf libksba8 (1.9.2-2 Debian:testing [amd64])
+Conf libnpth0t64 (1.8-4 Debian:testing [amd64])
+Conf dirmngr (2.4.9-9 Debian:testing [amd64])
+Conf gnupg-l10n (2.4.9-9 Debian:testing [all])
+Conf gpg (2.4.9-9 Debian:testing [amd64])
+Conf pinentry-curses (1.3.3-3 Debian:testing [amd64])
+Conf gpg-agent (2.4.9-9 Debian:testing [amd64])
+Conf gpgsm (2.4.9-9 Debian:testing [amd64])
+Conf gnupg (2.4.9-9 Debian:testing [all])
+Conf libgpgme45 (2.3.1-1 Debian:testing [amd64])
+Conf libgpgmepp7 (2.2.0-3 Debian:testing [amd64])
+Conf libkf6configgui6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6notifications-data (6.32.0-1 Debian:testing [all])
+Conf sound-theme-freedesktop (0.8-7 Debian:testing [all])
+Conf libasound2-data (1.2.16.1-3 Debian:testing [all])
+Conf libasound2t64 (1.2.16.1-3 Debian:testing [amd64])
+Conf libltdl7 (2.6.2-3 Debian:testing [amd64])
+Conf libtdb1 (2:1.4.15+samba4.25.4+dfsg-1 Debian:testing [amd64])
+Conf libogg0 (1.3.6-2+b1 Debian:testing [amd64])
+Conf libvorbis0a (1.3.7-3+b2 Debian:testing [amd64])
+Conf libvorbisfile3 (1.3.7-3+b2 Debian:testing [amd64])
+Conf libcanberra0 (0.30-20+b1 Debian:testing [amd64])
+Conf libkf6notifications6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6widgetsaddons-data (6.32.0-1 Debian:testing [all])
+Conf libkf6widgetsaddons6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6walletbackend6 (6.32.0-1 Debian:testing [amd64])
+Conf libqt6core5compat6 (6.11.2-7 Debian:testing [amd64])
+Conf libqca-qt6-2 (2.3.12-1 Debian:testing [amd64])
+Conf libqca-qt6-plugins (2.3.12-1 Debian:testing [amd64])
+Conf libkf6colorscheme-data (6.32.0-1 Debian:testing [all])
+Conf libkf6guiaddons-data (6.32.0-1 Debian:testing [all])
+Conf libqt6opengl6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Conf libwayland-cursor0 (1.26.0-1 Debian:testing [amd64])
+Conf libwayland-egl1 (1.26.0-1 Debian:testing [amd64])
+Conf libqt6waylandclient6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Conf libkf6guiaddons6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6colorscheme6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6wallet6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6windowsystem-data (6.32.0-1 Debian:testing [all])
+Conf libxcb-res0 (1.17.0-2+b2 Debian:testing [amd64])
+Conf libxfixes3 (1:6.0.0-2+b5 Debian:testing [amd64])
+Conf libkf6windowsystem6 (6.32.0-1 Debian:testing [amd64])
+Conf libsecret-common (0.21.8.2-2 Debian:testing [all])
+Conf libsecret-1-0 (0.21.8.2-2 Debian:testing [amd64])
+Conf kwallet6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6archive-data (6.32.0-1 Debian:testing [all])
+Conf libkf6archive6 (6.32.0-1 Debian:testing [amd64])
+Conf libxslt1.1 (1.1.45-0.1 Debian:testing [amd64])
+Conf libkf6doctools6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6kiocore6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6bookmarks-data (6.32.0-1 Debian:testing [all])
+Conf libkf6bookmarks6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6bookmarkswidgets6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6completion-data (6.32.0-1 Debian:testing [all])
+Conf libkf6codecs-data (6.32.0-1 Debian:testing [all])
+Conf libkf6codecs6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6completion6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6iconthemes-data (6.32.0-1 Debian:testing [all])
+Conf libqt6svg6 (6.11.2-2 Debian:testing [amd64])
+Conf libkf6breezeicons6 (4:6.32.0-1 Debian:testing [amd64])
+Conf libkf6iconthemes6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6iconwidgets6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6itemviews-data (6.32.0-1 Debian:testing [all])
+Conf libkf6itemviews6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6solid-data (6.32.0-2 Debian:testing [all])
+Conf libplist-2.0-12 (2.8.1-1 Debian:testing [amd64])
+Conf libimobiledevice-glue-1.0-0 (1.3.3-3 Debian:testing [amd64])
+Conf libusbmuxd-2.0-7 (2.1.1-2 Debian:testing [amd64])
+Conf libimobiledevice-1.0-6 (1.4.0+git20261208-1 Debian:testing [amd64])
+Conf libkf6solid6 (6.32.0-2+b1 Debian:testing [amd64])
+Conf libqt6concurrent6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Conf libkf6kiogui6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6jobwidgets-data (6.32.0-1 Debian:testing [all])
+Conf libkf6jobwidgets6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6kiowidgets6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6kiofilewidgets6 (6.32.0-1 Debian:testing [amd64])
+Conf kio6 (6.32.0-1 Debian:testing [amd64])
+Conf libqt6qmlmodels6 (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf libqt6qmlworkerscript6 (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf libqt6qmlmeta6 (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf libqt6quick6 (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf libkf6configqml6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6globalaccel-data (6.32.0-1 Debian:testing [all])
+Conf libkf6globalaccel6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6i18nqml6 (6.32.0-1 Debian:testing [amd64])
+Conf libxss1 (1:1.2.3-1+b4 Debian:testing [amd64])
+Conf libkf6idletime6 (6.32.0-2 Debian:testing [amd64])
+Conf libkf6package-data (6.32.0-1 Debian:testing [all])
+Conf libkf6package6 (6.32.0-1 Debian:testing [amd64])
+Conf libkscreen-data (4:6.7.4-1 Debian:testing [all])
+Conf libxcb-dpms0 (1.17.0-2+b2 Debian:testing [amd64])
+Conf libkf6screendpms8 (4:6.7.4-1+b1 Debian:testing [amd64])
+Conf libkf6xmlgui-data (6.32.0-1 Debian:testing [all])
+Conf libkf6configwidgets-data (6.32.0-1 Debian:testing [all])
+Conf libkf6configwidgets6 (6.32.0-1 Debian:testing [amd64])
+Conf libavahi-common-data (0.8-22 Debian:testing [amd64])
+Conf libavahi-common3 (0.8-22 Debian:testing [amd64])
+Conf libavahi-client3 (0.8-22 Debian:testing [amd64])
+Conf libcups2t64 (2.4.21-2 Debian:testing [amd64])
+Conf libqt6printsupport6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Conf libkf6xmlgui6 (6.32.0-1 Debian:testing [amd64])
+Conf liblayershellqtinterface6 (6.7.4-1+b1 Debian:testing [amd64])
+Conf libkf6svg6 (6.32.0-1 Debian:testing [amd64])
+Conf libplasmaactivities-data (6.7.4-1 Debian:testing [all])
+Conf libplasmaactivities7 (6.7.4-1 Debian:testing [amd64])
+Conf libplasma7 (6.7.4-2 Debian:testing [amd64])
+Conf libplasmaquick7 (6.7.4-2 Debian:testing [amd64])
+Conf libwayland-server0 (1.26.0-1 Debian:testing [amd64])
+Conf libxi6 (2:1.8.4-1 Debian:testing [amd64])
+Conf libkscreenlocker6 (6.7.4-1 Debian:testing [amd64])
+Conf media-types (14.0.0 Debian:testing [all])
+Conf netbase (6.6 Debian:testing [all])
+Conf libpython3.14-stdlib (3.14.11-1 Debian:testing [amd64])
+Conf python3.14 (3.14.11-1 Debian:testing [amd64])
+Conf libpython3-stdlib (3.14.8-1 Debian:testing [amd64])
+Conf python3 (3.14.8-1 Debian:testing [amd64])
+Conf sse3-support (34 Debian:testing [amd64])
+Conf dmidecode (3.7-1 Debian:testing [amd64])
+Conf libpam-systemd (262.2-1 Debian:testing [amd64])
+Conf libaccountsservice1 (26.27.3-2 Debian:testing [amd64])
+Conf libjson-c5 (0.19+ds-1 Debian:testing [amd64])
+Conf libpolkit-gobject-1-0 (128-1 Debian:testing [amd64])
+Conf accountsservice (26.27.3-2 Debian:testing [amd64])
+Conf bubblewrap (0.13.1-1 Debian:testing [amd64])
+Conf libpixman-1-0 (0.46.4-1+b2 Debian:testing [amd64])
+Conf libxrender1 (1:0.9.13-1 Debian:testing [amd64])
+Conf libcairo2 (1.18.6-1 Debian:testing [amd64])
+Conf libsharpyuv0 (1.6.0-0.1 Debian:testing [amd64])
+Conf libde265-0 (1.1.3-1+b1 Debian:testing [amd64])
+Conf libheif-plugin-libde265 (1.23.7-2+b1 Debian:testing [amd64])
+Conf libdav1d7 (1.5.5-1 Debian:testing [amd64])
+Conf libheif-plugin-dav1d (1.23.7-2+b1 Debian:testing [amd64])
+Conf libheif1 (1.23.7-2+b1 Debian:testing [amd64])
+Conf libhwy1t64 (1.3.0-5.2 Debian:testing [amd64])
+Conf liblcms2-2 (2.19.1-1 Debian:testing [amd64])
+Conf libjxl0.13 (0.13.0-1 Debian:testing [amd64])
+Conf libcairo-gobject2 (1.18.6-1 Debian:testing [amd64])
+Conf libfribidi0 (1.0.16-5+b1 Debian:testing [amd64])
+Conf libthai-data (0.1.30-3 Debian:testing [all])
+Conf libdatrie1 (0.2.14-2 Debian:testing [amd64])
+Conf libthai0 (0.1.30-3 Debian:testing [amd64])
+Conf libpango-1.0-0 (1.58.2-1 Debian:testing [amd64])
+Conf libpangoft2-1.0-0 (1.58.2-1 Debian:testing [amd64])
+Conf libpangocairo-1.0-0 (1.58.2-1 Debian:testing [amd64])
+Conf librsvg2-2 (2.63.4+dfsg-4 Debian:testing [amd64])
+Conf glycin-loaders (2.2.6+ds-3 Debian:testing [amd64])
+Conf libglycin-2-0 (2.2.6+ds-3 Debian:testing [amd64])
+Conf glycin-thumbnailers (2.2.6+ds-3 Debian:testing [amd64])
+Conf libgdk-pixbuf2.0-common (2.44.8+dfsg-1 Debian:testing [all])
+Conf libgdk-pixbuf-2.0-0 (2.44.8+dfsg-1 Debian:testing [amd64])
+Conf gtk-update-icon-cache (4.24.1+ds-1 Debian:testing [amd64])
+Conf hicolor-icon-theme (0.18-2 Debian:testing, Debian:13.8/stable [all])
+Conf adwaita-icon-theme (51.0-1 Debian:testing [all])
+Conf dbus-user-session (1.16.6-2 Debian:testing [amd64])
+Conf libdconf1 (51.0-2 Debian:testing [amd64])
+Conf dconf-service (51.0-2 Debian:testing [amd64])
+Conf dconf-gsettings-backend (51.0-2 Debian:testing [amd64])
+Conf libglib2.0-data (2.90.2-1 Debian:testing [all])
+Conf libglib2.0-bin (2.90.2-1 Debian:testing [amd64])
+Conf appmenu-gtk-module-common (25.04-1 Debian:testing, Debian:13.8/stable [all])
+Conf user-session-migration (0.5.2 Debian:testing [amd64])
+Conf gsettings-desktop-schemas (51.0-2 Debian:testing [all])
+Conf libgtk-3-common (3.24.52-3 Debian:testing [all])
+Conf at-spi2-common (2.62.2-1 Debian:testing [all])
+Conf libatk1.0-0t64 (2.62.2-1 Debian:testing [amd64])
+Conf libxres1 (2:1.2.1-2 Debian:testing [amd64])
+Conf libatspi2.0-0t64 (2.62.2-1 Debian:testing [amd64])
+Conf libatk-bridge2.0-0t64 (2.62.2-1 Debian:testing [amd64])
+Conf libcloudproviders0 (0.4.2-1 Debian:testing [amd64])
+Conf libcolord2 (1.4.8-3 Debian:testing [amd64])
+Conf libepoxy0 (1.5.10-2+b2 Debian:testing [amd64])
+Conf libxcomposite1 (1:0.4.6-1+b2 Debian:testing [amd64])
+Conf libxcursor1 (1:1.2.3-1+b2 Debian:testing [amd64])
+Conf libxdamage1 (1:1.1.7-1+b1 Debian:testing [amd64])
+Conf libxinerama1 (2:1.1.4-3+b5 Debian:testing [amd64])
+Conf libxrandr2 (2:1.5.4-1+b4 Debian:testing [amd64])
+Conf libgtk-3-0t64 (3.24.52-3 Debian:testing [amd64])
+Conf libappmenu-gtk3-parser0 (25.04-1+b2 Debian:testing [amd64])
+Conf appmenu-gtk3-module (25.04-1+b2 Debian:testing [amd64])
+Conf libkf6balooengine6 (6.32.0-2 Debian:testing [amd64])
+Conf libkf6filemetadata-data (6.32.0-2 Debian:testing [all])
+Conf libkf6filemetadata3 (6.32.0-2 Debian:testing [amd64])
+Conf libkf6baloo6 (6.32.0-2 Debian:testing [amd64])
+Conf baloo6 (6.32.0-2 Debian:testing [amd64])
+Conf breeze-cursor-theme (4:6.7.4-1 Debian:testing [all])
+Conf breeze-icon-theme (4:6.32.0-1 Debian:testing [all])
+Conf breeze-wallpaper (4:6.7.4-1 Debian:testing [all])
+Conf kde-style-breeze-data (4:6.7.4-1 Debian:testing [all])
+Conf libkf6style6 (6.32.0-1 Debian:testing [amd64])
+Conf kde-style-breeze (4:6.7.4-1 Debian:testing [amd64])
+Conf libkdecorations3private2 (4:6.7.4-1 Debian:testing [amd64])
+Conf libkdecorations3-6 (4:6.7.4-1 Debian:testing [amd64])
+Conf libkf6kcmutils-data (6.32.0-2 Debian:testing [all])
+Conf libkf6kcmutilscore6 (6.32.0-2 Debian:testing [amd64])
+Conf libkf6kcmutilsquick6 (6.32.0-2 Debian:testing [amd64])
+Conf libqt6quickwidgets6 (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf libkf6kcmutils6 (6.32.0-2 Debian:testing [amd64])
+Conf kwin-style-breeze (4:6.7.4-1 Debian:testing [amd64])
+Conf breeze (4:6.7.4-1 Debian:testing [amd64])
+Conf gcc-16-base (16.2.0-9 Debian:testing [amd64])
+Conf libisl23 (0.28-1 Debian:testing [amd64])
+Conf libmpfr6 (4.2.2-3 Debian:testing [amd64])
+Conf libmpc3 (1.3.1-3 Debian:testing [amd64])
+Conf cpp-16-x86-64-linux-gnu (16.2.0-9 Debian:testing [amd64])
+Conf cpp-16 (16.2.0-9 Debian:testing [amd64])
+Conf cpp-x86-64-linux-gnu (4:16.2.0-2 Debian:testing [amd64])
+Conf cpp (4:16.2.0-2 Debian:testing [amd64])
+Conf libdevmapper1.02.1 (2:1.02.205-2+b2 Debian:testing [amd64])
+Conf dmsetup (2:1.02.205-2+b2 Debian:testing [amd64])
+Conf dolphin-data (4:26.08.3-1 Debian:testing [all])
+Conf libdolphinvcs6 (4:26.08.3-1 Debian:testing [amd64])
+Conf libarchive13t64 (3.8.11-1 Debian:testing [amd64])
+Conf libboost-filesystem1.92.0 (1.92.0-4+b1 Debian:testing [amd64])
+Conf libfuse3-4 (3.18.3-1 Debian:testing [amd64])
+Conf liblzo2-2 (2.10-3+b2 Debian:testing [amd64])
+Conf libsquashfuse0 (0.5.2-0.3+b1 Debian:testing [amd64])
+Conf libxdgutilsbasedir1.0.1 (1.0.1-3.2+b1 Debian:testing [amd64])
+Conf libxdgutilsdesktopentry1.0.1 (1.0.1-3.2+b1 Debian:testing [amd64])
+Conf libappimage1.0abi1t64 (1.0.4-5-7+b2 Debian:testing [amd64])
+Conf libaom3 (3.14.1-1 Debian:testing [amd64])
+Conf libva2 (2.24.1-2 Debian:testing [amd64])
+Conf libva-drm2 (2.24.1-2 Debian:testing [amd64])
+Conf libva-x11-2 (2.24.1-2 Debian:testing [amd64])
+Conf libvdpau1 (1.5-4+b1 Debian:testing [amd64])
+Conf libvpl2 (1:2.17.0-1 Debian:testing [amd64])
+Conf ocl-icd-libopencl1 (2.3.4-1+b1 Debian:testing [amd64])
+Conf libavutil61 (7:9.1-3 Debian:testing [amd64])
+Conf libcodec2-1.2 (1.2.0-5 Debian:testing [amd64])
+Conf libgsm1 (1.0.24-1 Debian:testing [amd64])
+Conf libmpg123-0t64 (1.34.1-1 Debian:testing [amd64])
+Conf libmp3lame0 (4.1+dfsg-1 Debian:testing [amd64])
+Conf libopenjp2-7 (2.5.4-1.1 Debian:testing [amd64])
+Conf libopus0 (1.6.1-1+b1 Debian:testing [amd64])
+Conf librav1e0.8 (0.8.1-14 Debian:testing [amd64])
+Conf libshine3 (3.1.1-4 Debian:testing [amd64])
+Conf libsnappy1v5 (1.3.1-4 Debian:testing [amd64])
+Conf libspeex1 (1.2.1-4 Debian:testing [amd64])
+Conf libsvtav1enc4 (4.3.0+dfsg-1 Debian:testing [amd64])
+Conf libsoxr0 (0.1.3-4.1+b1 Debian:testing [amd64])
+Conf libswresample7 (7:9.1-3 Debian:testing [amd64])
+Conf libtheoradec2 (1.2.0+dfsg-6+b2 Debian:testing [amd64])
+Conf libtheoraenc2 (1.2.0+dfsg-6+b2 Debian:testing [amd64])
+Conf libtwolame0 (0.4.0-3 Debian:testing [amd64])
+Conf libvorbisenc2 (1.3.7-3+b2 Debian:testing [amd64])
+Conf libvpx12 (1.17.0-1 Debian:testing [amd64])
+Conf libwebp7 (1.6.0-0.1 Debian:testing [amd64])
+Conf libwebpmux3 (1.6.0-0.1 Debian:testing [amd64])
+Conf libx264-165 (2:0.165.3223+git20250910.0480cb0-1+b1 Debian:testing [amd64])
+Conf libnuma1 (2.0.19-1+b2 Debian:testing [amd64])
+Conf libx265-217 (4.3-3 Debian:testing [amd64])
+Conf libxvidcore4 (2:1.3.7-3+b2 Debian:testing [amd64])
+Conf libzvbi-common (0.2.46-1 Debian:testing [all])
+Conf libzvbi0t64 (0.2.46-1 Debian:testing [amd64])
+Conf libavcodec63 (7:9.1-3 Debian:testing [amd64])
+Conf libudfread3 (1.2.0-4 Debian:testing [amd64])
+Conf libbluray4 (1:1.5.0-3 Debian:testing [amd64])
+Conf libchromaprint1 (1.6.2-1 Debian:testing [amd64])
+Conf libdvdread8t64 (7.1.1-1 Debian:testing [amd64])
+Conf libdvdnav4 (7.0.0-2+b1 Debian:testing [amd64])
+Conf libgme0 (0.6.6-1 Debian:testing [amd64])
+Conf libopenmpt0t64 (0.8.10-1 Debian:testing [amd64])
+Conf librabbitmq4 (0.18.1-1 Debian:testing [amd64])
+Conf libcjson1 (1.7.19-4 Debian:testing [amd64])
+Conf librist4 (0.2.21+dfsg-1 Debian:testing [amd64])
+Conf libsrt1.5-gnutls (1.5.7-1 Debian:testing [amd64])
+Conf libcbor0.10 (0.10.2-2.2 Debian:testing [amd64])
+Conf libfido2-1 (1.17.0-2 Debian:testing [amd64])
+Conf libssh-4 (0.12.2-1 Debian:testing [amd64])
+Conf libnorm1t64 (1.5.9+dfsg-4+b1 Debian:testing [amd64])
+Conf libpgm-5.3-0t64 (5.3.128~dfsg-3 Debian:testing [amd64])
+Conf libsodium26 (1.0.22-2 Debian:testing [amd64])
+Conf libzmq5 (4.3.5-1+b8 Debian:testing [amd64])
+Conf libavformat63 (7:9.1-3 Debian:testing [amd64])
+Conf libinih1 (63-1 Debian:testing [amd64])
+Conf libinireader0 (63-1 Debian:testing [amd64])
+Conf libexiv2-data (0.28.9+dfsg-1 Debian:testing [all])
+Conf libexiv2-28 (0.28.9+dfsg-1 Debian:testing [amd64])
+Conf libharfbuzz-subset0 (14.4.0+ds-1 Debian:testing [amd64])
+Conf libnspr4 (2:4.41-1 Debian:testing [amd64])
+Conf libnss3 (2:3.134-1 Debian:testing [amd64])
+Conf libdeflate0 (1.25-1.1 Debian:testing [amd64])
+Conf libjbig0 (2.1-6.1+b3 Debian:testing [amd64])
+Conf liblerc4 (4.3.1+ds-1 Debian:testing [amd64])
+Conf libtiff6 (4.7.2-1 Debian:testing [amd64])
+Conf libpoppler166 (26.11.0-3 Debian:testing [amd64])
+Conf libpoppler-qt6-3t64 (26.11.0-3 Debian:testing [amd64])
+Conf libqmobipocket6-3 (4:26.04.0-2 Debian:testing [amd64])
+Conf libtag2 (2.3.2-4 Debian:testing [amd64])
+Conf libkf6filemetadata-bin (6.32.0-2 Debian:testing [amd64])
+Conf libkf6baloowidgets6 (4:26.08.3-1 Debian:testing [amd64])
+Conf libkf6newstuff-data (6.32.0-1 Debian:testing [all])
+Conf libkf6attica6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6syndication6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6newstuffcore6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6newstuffwidgets6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6parts-data (6.32.0-1 Debian:testing [all])
+Conf libkf6parts6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6textwidgets-data (6.32.0-1 Debian:testing [all])
+Conf libkf6sonnet-data (6.32.0-2 Debian:testing [all])
+Conf libkf6sonnetcore6 (6.32.0-2 Debian:testing [amd64])
+Conf libkf6sonnetui6 (6.32.0-2 Debian:testing [amd64])
+Conf libfftw3-single3 (3.3.11-1 Debian:testing [amd64])
+Conf libflac14 (1.5.0+ds-5+b1 Debian:testing [amd64])
+Conf libsndfile1 (1.2.2-4+b1 Debian:testing [amd64])
+Conf libwebrtc-audio-processing-1-3 (1.3-3+b3 Debian:testing [amd64])
+Conf libspa-0.2-modules (1.6.12-1+b1 Debian:testing [amd64])
+Conf libpipewire-0.3-0t64 (1.6.12-1+b1 Debian:testing [amd64])
+Conf libasyncns0 (0.8-8 Debian:testing [amd64])
+Conf libpulse0 (17.0+dfsg1-3+b1 Debian:testing [amd64])
+Conf libswscale10 (7:9.1-3 Debian:testing [amd64])
+Conf libqt6multimedia6 (6.11.2-4 Debian:testing [amd64])
+Conf libqt6texttospeech6 (6.11.2-2 Debian:testing [amd64])
+Conf libkf6textwidgets6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6userfeedback-data (6.32.0-1 Debian:testing [all])
+Conf libkf6userfeedbackcore6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6userfeedbackwidgets6 (6.32.0-1 Debian:testing [amd64])
+Conf libpackagekitqt6-2 (1.1.4-1+b1 Debian:testing [amd64])
+Conf libqt6multimediawidgets6 (6.11.2-4 Debian:testing [amd64])
+Conf dolphin (4:26.08.3-1 Debian:testing [amd64])
+Conf libdw1t64 (0.197-2 Debian:testing [amd64])
+Conf libasm1t64 (0.197-2 Debian:testing [amd64])
+Conf libdebuginfod1t64 (0.197-2 Debian:testing [amd64])
+Conf elfutils (0.197-2 Debian:testing [amd64])
+Conf libkirigami-data (6.32.0-1 Debian:testing [all])
+Conf libqt6quicktemplates2-6 (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf libqt6quickcontrols2-6 (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf libkirigamiplatform6 (6.32.0-1 Debian:testing [amd64])
+Conf libkirigami6 (6.32.0-1 Debian:testing [amd64])
+Conf libkirigamidelegates6 (6.32.0-1 Debian:testing [amd64])
+Conf qml6-module-qtqml-models (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf qml6-module-qtqml-workerscript (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf qml6-module-qtqml (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf qml6-module-qtquick (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf qml6-module-qtquick-templates (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf libqt6quickshapes6 (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf qml6-module-qtquick-shapes (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf qml6-module-qtquick-window (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf qml6-module-qtquick-controls (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf qml6-module-qtquick-layouts (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf libkirigamicontrols6 (6.32.0-1 Debian:testing [amd64])
+Conf libkirigamidialogs6 (6.32.0-1 Debian:testing [amd64])
+Conf libkirigamiforms6 (6.32.0-1 Debian:testing [amd64])
+Conf libkirigamiformsprivatecards6 (6.32.0-1 Debian:testing [amd64])
+Conf libkirigamiformsprivateflat6 (6.32.0-1 Debian:testing [amd64])
+Conf libkirigamiformsprivatetemplates6 (6.32.0-1 Debian:testing [amd64])
+Conf libkirigamilayouts6 (6.32.0-1 Debian:testing [amd64])
+Conf libkirigamilayoutsprivate6 (6.32.0-1 Debian:testing [amd64])
+Conf libkirigamiprimitives6 (6.32.0-1 Debian:testing [amd64])
+Conf libkirigamiprivate6 (6.32.0-1 Debian:testing [amd64])
+Conf libkirigamitemplates6 (6.32.0-1 Debian:testing [amd64])
+Conf qml6-module-org-kde-kirigami (6.32.0-1 Debian:testing [amd64])
+Conf qml6-module-qtcore (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf libkf6itemmodels6 (6.32.0-1 Debian:testing [amd64])
+Conf qml6-module-org-kde-kitemmodels (6.32.0-1 Debian:testing [amd64])
+Conf libkf6syntaxhighlighting-data (6.32.0-1 Debian:testing [all])
+Conf libkf6syntaxhighlighting6 (6.32.0-1 Debian:testing [amd64])
+Conf qml6-module-org-kde-syntaxhighlighting (6.32.0-1 Debian:testing [amd64])
+Conf libkf6statusnotifieritem-data (6.32.0-1 Debian:testing [all])
+Conf libkf6statusnotifieritem6 (6.32.0-1 Debian:testing [amd64])
+Conf libpolkit-agent-1-0 (128-1 Debian:testing [amd64])
+Conf libpolkit-qt6-1-1 (0.201.1-1 Debian:testing [amd64])
+Conf drkonqi (6.7.4-1 Debian:testing [amd64])
+Conf libfyaml0 (0.9.4-1 Debian:testing [amd64])
+Conf libstemmer0d (3.2.1-1 Debian:testing [amd64])
+Conf libxmlb2 (0.3.30-1 Debian:testing [amd64])
+Conf libappstream5 (1.2.3-1 Debian:testing [amd64])
+Conf libappstreamqt3 (1.2.3-1 Debian:testing [amd64])
+Conf frameworkintegration6 (6.32.0-1 Debian:testing [amd64])
+Conf libipt2 (2.2-1 Debian:testing [amd64])
+Conf libpython3.14 (3.14.11-1 Debian:testing [amd64])
+Conf libsource-highlight-common (3.1.9-4.3 Debian:testing, Debian:13.8/stable [all])
+Conf libsource-highlight4t64 (3.1.9-4.3+b2 Debian:testing [amd64])
+Conf gdb (18.1-3 Debian:testing [amd64])
+Conf pnp.ids (0.413-1 Debian:testing [all])
+Conf usb.ids (2026.11.25-1 Debian:testing [all])
+Conf hwdata (0.413-1 Debian:testing [all])
+Conf iso-codes (4.20.1-1 Debian:testing [all])
+Conf libqt6sql6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Conf libqt6sql6-sqlite (6.11.2+dfsg-10 Debian:testing [amd64])
+Conf kactivitymanagerd (6.7.4-1 Debian:testing [amd64])
+Conf kdialog (4:26.04.0-1 Debian:testing [amd64])
+Conf kde-baseapps (4:26.04.0+5.174 Debian:testing [amd64])
+Conf kde-cli-tools-data (4:6.7.4-1 Debian:testing [all])
+Conf libkf6su-data (6.32.0-1 Debian:testing [all])
+Conf sudo (1.9.17p2-13 Debian:testing [amd64])
+Conf libkf6pty-data (6.32.0-1 Debian:testing [all])
+Conf libkf6pty6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6su6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6su-bin (6.32.0-1 Debian:testing [amd64])
+Conf kde-cli-tools (4:6.7.4-1+b1 Debian:testing [amd64])
+Conf kde-config-gtk-style (4:6.7.4-1 Debian:testing [amd64])
+Conf layer-shell-qt (6.7.4-1+b1 Debian:testing [amd64])
+Conf ocean-sound-theme (6.7.4-1 Debian:testing [all])
+Conf oxygen-sounds (4:6.7.4-1 Debian:testing [all])
+Conf qml6-module-org-kde-config (6.32.0-1 Debian:testing [amd64])
+Conf qml6-module-org-kde-ksvg (6.32.0-1 Debian:testing [amd64])
+Conf libqt6shadertools6 (6.11.2-2 Debian:testing [amd64])
+Conf qml6-module-qt5compat-graphicaleffects (6.11.2-7 Debian:testing [amd64])
+Conf libxcb-composite0 (1.17.0-2+b2 Debian:testing [amd64])
+Conf libxcb-damage0 (1.17.0-2+b2 Debian:testing [amd64])
+Conf plasma-desktoptheme (6.7.4-2 Debian:testing [amd64])
+Conf qml6-module-org-kde-plasma-clock (4:6.7.4-3 Debian:testing [amd64])
+Conf kirigami-addons-data (1.16.2-1 Debian:testing [all])
+Conf libkirigamiaddonscomponents6 (1.16.2-1 Debian:testing [amd64])
+Conf libkf6qqc2desktopstyle-data (6.32.0-2 Debian:testing [all])
+Conf qml6-module-org-kde-sonnet (6.32.0-2 Debian:testing [amd64])
+Conf qml6-module-org-kde-desktop (6.32.0-2 Debian:testing [amd64])
+Conf qml6-module-org-kde-kirigamiaddons-treeview (1.16.2-1 Debian:testing [amd64])
+Conf qml6-module-org-kde-kirigamiaddons-delegates (1.16.2-1 Debian:testing [amd64])
+Conf qml6-module-org-kde-coreaddons (6.32.0-2 Debian:testing [amd64])
+Conf qml6-module-org-kde-iconthemes (6.32.0-1 Debian:testing [amd64])
+Conf qml6-module-org-kde-ki18n (6.32.0-1 Debian:testing [amd64])
+Conf qml6-module-org-kde-kirigamiaddons-private (1.16.2-1 Debian:testing [amd64])
+Conf qml6-module-org-kde-kirigamiaddons-datetime (1.16.2-1 Debian:testing [amd64])
+Conf qml6-module-qt-labs-folderlistmodel (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf libqt6labsplatform6 (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf qml6-module-qt-labs-platform (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf qml6-module-qtquick-dialogs (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf qml6-module-org-kde-kirigamiaddons-formcard (1.16.2-1 Debian:testing [amd64])
+Conf qml6-module-qt-labs-qmlmodels (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf qml6-module-org-kde-kirigamiaddons-components (1.16.2-1 Debian:testing [amd64])
+Conf qml6-module-org-kde-kquickcontrolsaddons (6.32.0-1 Debian:testing [amd64])
+Conf qml6-module-qtmultimedia (6.11.2-4 Debian:testing [amd64])
+Conf libdmtx0t64 (0.7.8-1.1 Debian:testing [amd64])
+Conf libqrencode4 (4.1.1-2+b2 Debian:testing [amd64])
+Conf libzxing4 (3.2.2+ds-1 Debian:testing [amd64])
+Conf libkf6prison6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6prisonscanner6 (6.32.0-1 Debian:testing [amd64])
+Conf qml6-module-org-kde-prison (6.32.0-1 Debian:testing [amd64])
+Conf libkworkspace6-6 (4:6.7.4-3 Debian:testing [amd64])
+Conf libtaskmanager6 (4:6.7.4-3 Debian:testing [amd64])
+Conf qml6-module-org-kde-taskmanager (4:6.7.4-3 Debian:testing [amd64])
+Conf qml6-module-qt-labs-animation (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf libqt6positioning6 (6.11.2-2 Debian:testing [amd64])
+Conf libqt6serialport6 (6.11.2-2 Debian:testing [amd64])
+Conf libqt6positioning6-plugins (6.11.2-2 Debian:testing [amd64])
+Conf libqt6positioningquick6 (6.11.2-2 Debian:testing [amd64])
+Conf qml6-module-qtpositioning (6.11.2-2 Debian:testing [amd64])
+Conf libqt6location6 (6.11.2-2 Debian:testing [amd64])
+Conf qml6-module-qtlocation (6.11.2-2 Debian:testing [amd64])
+Conf qml6-module-qtquick-effects (6.11.2+dfsg-5 Debian:testing [amd64])
+Conf libbatterycontrol6 (4:6.7.4-3 Debian:testing [amd64])
+Conf libkexiv2qt6-0 (26.04.0-1 Debian:testing [amd64])
+Conf libkf6declarative-data (6.32.0-1 Debian:testing [all])
+Conf libkf6calendarevents6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6i18nlocaledata6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6runner6 (6.32.0-1 Debian:testing [amd64])
+Conf kwayland6-data (4:6.7.4-1 Debian:testing [all])
+Conf libkwaylandclient6 (4:6.7.4-1+b1 Debian:testing [amd64])
+Conf libklipper6 (4:6.7.4-3 Debian:testing [amd64])
+Conf libkmpris6 (4:6.7.4-3 Debian:testing [amd64])
+Conf libkf6holidays-data (6.32.0-1 Debian:testing [all])
+Conf libkf6holidays6 (6.32.0-1 Debian:testing [amd64])
+Conf libknighttime0 (6.7.4-1 Debian:testing [amd64])
+Conf libplasmaactivitiesstats1 (6.7.4-1 Debian:testing [amd64])
+Conf qml6-module-org-kde-plasma-workspace (4:6.7.4-3 Debian:testing [amd64])
+Conf libhunspell-1.7-0 (1.7.6-3 Debian:testing [amd64])
+Conf libqt6virtualkeyboard6 (6.11.2+dfsg-2 Debian:testing [amd64])
+Conf qml6-module-qtquick-virtualkeyboard (6.11.2+dfsg-2 Debian:testing [amd64])
+Conf qml6-module-org-kde-breeze-components (4:6.7.4-3 Debian:testing [amd64])
+Conf qml6-module-org-kde-kcmutils (6.32.0-2 Debian:testing [amd64])
+Conf plasma-desktop-data (4:6.7.4-2 Debian:testing [all])
+Conf qml6-module-org-kde-guiaddons (6.32.0-1 Debian:testing [amd64])
+Conf qml6-module-org-kde-breeze (6.7.4-1+b1 Debian:testing [amd64])
+Conf plasma-integration (6.7.4-1+b1 Debian:testing [amd64])
+Conf libxcb-record0 (1.17.0-2+b2 Debian:testing [amd64])
+Conf libkglobalacceld0 (6.7.4-1+b1 Debian:testing [amd64])
+Conf kglobalacceld (6.7.4-1+b1 Debian:testing [amd64])
+Conf knighttime (6.7.4-1 Debian:testing [amd64])
+Conf kwin-data (4:6.7.4-3 Debian:testing [all])
+Conf libeis1 (1.6.0-2 Debian:testing [amd64])
+Conf libkf6auth-data (6.32.0-1 Debian:testing [all])
+Conf libkf6authcore6 (6.32.0-1 Debian:testing [amd64])
+Conf libdisplay-info3 (0.3.0-1+b1 Debian:testing [amd64])
+Conf libxcvt0 (0.1.3-1+b2 Debian:testing [amd64])
+Conf libkwin6 (4:6.7.4-3 Debian:testing [amd64])
+Conf libqt6openglwidgets6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Conf libqt6uitools6 (6.11.2-3 Debian:testing [amd64])
+Conf kwin-common (4:6.7.4-3 Debian:testing [amd64])
+Conf libcap2-bin (1:2.78-1+b2 Debian:testing [amd64])
+Conf libxt6t64 (1:1.2.1-1.3+b2 Debian:testing [amd64])
+Conf libxmu6 (2:1.1.3-4+b1 Debian:testing [amd64])
+Conf libxpm4 (1:3.5.20-1 Debian:testing [amd64])
+Conf libxaw7 (2:1.0.16-1+b2 Debian:testing [amd64])
+Conf libxkbfile1 (1:1.1.0-1+b5 Debian:testing [amd64])
+Conf x11-xkb-utils (7.7+9 Debian:testing, Debian:13.8/stable [amd64])
+Conf xserver-common (2:21.1.26-1 Debian:testing [all])
+Conf libdecor-0-0 (0.2.5-1+b1 Debian:testing [amd64])
+Conf libei1 (1.6.0-2 Debian:testing [amd64])
+Conf libgl1 (1.7.0-3+b1 Debian:testing [amd64])
+Conf liboeffis1 (1.6.0-2 Debian:testing [amd64])
+Conf libfontenc1 (1:1.1.10-1 Debian:testing [amd64])
+Conf libxfont2 (1:2.0.10-1 Debian:testing [amd64])
+Conf xwayland (2:26.1.0-1 Debian:testing [amd64])
+Conf libqaccessibilityclient-qt6-0 (0.6.0-5 Debian:testing [amd64])
+Conf kwin-wayland (4:6.7.4-3 Debian:testing [amd64])
+Conf libkf6config-bin (6.32.0-1 Debian:testing [amd64])
+Conf qtpaths6-bin (6.11.2+dfsg-10 Debian:testing [amd64])
+Conf qtpaths6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Conf plasma-workspace-data (4:6.7.4-3 Debian:testing [all])
+Conf qdbus-qt6 (6.11.2-3 Debian:testing [amd64])
+Conf qt6-location-plugins (6.11.2-2 Debian:testing [amd64])
+Conf libqt6wlshellintegration6 (6.11.2+dfsg-10 Debian:testing [amd64])
+Conf libqt6waylandcompositor6 (6.11.2-2 Debian:testing [amd64])
+Conf qt6-wayland (6.11.2-2 Debian:testing [amd64])
+Conf libudisks2-0 (2.12.1-1 Debian:testing [amd64])
+Conf libblockdev-utils3 (3.6.0-2 Debian:testing [amd64])
+Conf libcryptsetup12 (2:2.8.9-1 Debian:testing [amd64])
+Conf libvolume-key1 (0.3.12-10+b2 Debian:testing [amd64])
+Conf libblockdev-crypto3 (3.6.0-2 Debian:testing [amd64])
+Conf libext2fs2t64 (1.47.4-1+b3 Debian:testing [amd64])
+Conf libblockdev-fs3 (3.6.0-2 Debian:testing [amd64])
+Conf libblockdev-loop3 (3.6.0-2 Debian:testing [amd64])
+Conf libbytesize-common (2.12-3 Debian:testing [all])
+Conf libbytesize1 (2.12-3 Debian:testing [amd64])
+Conf libblockdev-mdraid3 (3.6.0-2 Debian:testing [amd64])
+Conf libnvme1t64 (1.16.2-1+b1 Debian:testing [amd64])
+Conf libblockdev-nvme3 (3.6.0-2 Debian:testing [amd64])
+Conf libfdisk1 (2.42.4-1 Debian:testing [amd64])
+Conf libblockdev-part3 (3.6.0-2 Debian:testing [amd64])
+Conf libblockdev-swap3 (3.6.0-2 Debian:testing [amd64])
+Conf libatasmart4 (0.19-6+b2 Debian:testing [amd64])
+Conf libblockdev-smart3 (3.6.0-2 Debian:testing [amd64])
+Conf libparted2t64 (3.8-3 Debian:testing [amd64])
+Conf parted (3.8-3 Debian:testing [amd64])
+Conf libblockdev3 (3.6.0-2 Debian:testing [amd64])
+Conf udisks2 (2.12.1-1 Debian:testing [amd64])
+Conf libxft2 (2.3.6-1+b5 Debian:testing [amd64])
+Conf libxmuu1 (2:1.1.3-4+b1 Debian:testing [amd64])
+Conf libxtst6 (2:1.2.6-1 Debian:testing [amd64])
+Conf libxv1 (2:1.0.13-1+b1 Debian:testing [amd64])
+Conf libxxf86dga1 (2:1.1.5-1+b4 Debian:testing [amd64])
+Conf x11-utils (7.7+7 Debian:testing, Debian:13.8/stable [amd64])
+Conf x11-xserver-utils (7.7+11 Debian:testing, Debian:13.8/stable [amd64])
+Conf qml6-module-org-kde-activities (6.7.4-1 Debian:testing [amd64])
+Conf qml6-module-org-kde-draganddrop (6.32.0-1 Debian:testing [amd64])
+Conf qml6-module-org-kde-kholidays (6.32.0-1 Debian:testing [amd64])
+Conf qml6-module-org-kde-kquickcontrols (6.32.0-1 Debian:testing [amd64])
+Conf libquickcharts1 (6.32.0-1 Debian:testing [amd64])
+Conf libquickchartscontrols1 (6.32.0-1 Debian:testing [amd64])
+Conf qml6-module-org-kde-quickcharts (6.32.0-1 Debian:testing [amd64])
+Conf libksysguard-data (4:6.7.4-2 Debian:testing [all])
+Conf libksysguardformatter2 (4:6.7.4-2 Debian:testing [amd64])
+Conf libksysguardsystemstats2 (4:6.7.4-2 Debian:testing [amd64])
+Conf libksysguardsensors2 (4:6.7.4-2 Debian:testing [amd64])
+Conf libksysguardsensorfaces2 (4:6.7.4-2 Debian:testing [amd64])
+Conf libprocesscore11 (4:6.7.4-2 Debian:testing [amd64])
+Conf qml6-module-org-kde-ksysguard (4:6.7.4-2 Debian:testing [amd64])
+Conf qml6-module-org-kde-kwindowsystem (6.32.0-1 Debian:testing [amd64])
+Conf qml6-module-org-kde-milou (4:6.7.4-1+b1 Debian:testing [amd64])
+Conf qml6-module-org-kde-newstuff (6.32.0-1 Debian:testing [amd64])
+Conf libnotificationmanager1 (4:6.7.4-3 Debian:testing [amd64])
+Conf qml6-module-org-kde-notificationmanager (4:6.7.4-3 Debian:testing [amd64])
+Conf libkpipewire-data (6.7.4-1 Debian:testing [all])
+Conf libkpipewire6 (6.7.4-1+b1 Debian:testing [amd64])
+Conf libunibreak8 (8.0.1-1 Debian:testing [amd64])
+Conf libass9 (1:0.17.5-1+b1 Debian:testing [amd64])
+Conf libbs2b0 (3.1.0+dfsg-8+b2 Debian:testing [amd64])
+Conf libflite1 (2.2-7+b2 Debian:testing [amd64])
+Conf libserd-0-0 (0.32.10-2 Debian:testing [amd64])
+Conf libzix-0-0 (0.8.2-1 Debian:testing [amd64])
+Conf libsord-0-0 (0.16.22-1 Debian:testing [amd64])
+Conf libsratom-0-0 (0.6.22-1 Debian:testing [amd64])
+Conf liblilv-0-0 (0.28.0-2 Debian:testing [amd64])
+Conf libmysofa1 (1.3.5+dfsg-1 Debian:testing [amd64])
+Conf libdovi3 (3.4.0-3 Debian:testing [amd64])
+Conf libunwind8 (1.8.1-0.4 Debian:testing [amd64])
+Conf libplacebo387 (7.387.0-2 Debian:testing [amd64])
+Conf libfftw3-double3 (3.3.11-1 Debian:testing [amd64])
+Conf libsamplerate0 (0.2.2-4+b3 Debian:testing [amd64])
+Conf librubberband3 (4.0.0+dfsg-4 Debian:testing [amd64])
+Conf libvidstab1.2 (1.1.1-4 Debian:testing [amd64])
+Conf libzimg2 (3.0.6+ds1-2 Debian:testing [amd64])
+Conf libavfilter12 (7:9.1-3 Debian:testing [amd64])
+Conf libkpipewiredmabuf6 (6.7.4-1+b1 Debian:testing [amd64])
+Conf libkpipewirerecord6 (6.7.4-1+b1 Debian:testing [amd64])
+Conf qml6-module-org-kde-pipewire (6.7.4-1+b1 Debian:testing [amd64])
+Conf qml6-module-org-kde-userfeedback (6.32.0-1 Debian:testing [amd64])
+Conf libkf6networkmanagerqt6 (6.32.0-1 Debian:testing [amd64])
+Conf libjs-underscore (1.13.8~dfsg+~1.13.0-1 Debian:testing [all])
+Conf libkf6texteditor-data (6.32.0-1 Debian:testing [all])
+Conf libeditorconfig0 (0.12.10+~0.17.1-3+b1 Debian:testing [amd64])
+Conf libkf6texteditor6 (6.32.0-1 Debian:testing [amd64])
+Conf libkf6texteditor-bin (6.32.0-1 Debian:testing [amd64])
+Conf libkfontinst6 (4:6.7.4-3 Debian:testing [amd64])
+Conf libkfontinstui6 (4:6.7.4-3 Debian:testing [amd64])
+Conf libklookandfeel6 (4:6.7.4-3 Debian:testing [amd64])
+Conf libqalculate-data (5.13.2-2 Debian:testing [all])
+Conf libqalculate23 (5.13.2-2 Debian:testing [amd64])
+Conf plasma-workspace (4:6.7.4-3 Debian:testing [amd64])
+Conf sgml-base (1.31+nmu1 Debian:testing, Debian:13.8/stable [all])
+Conf xml-core (0.21 Debian:testing [all])
+Conf polkitd (128-1 Debian:testing [amd64])
+Conf polkit-kde-agent-1 (4:6.7.4-1 Debian:testing [amd64])
+Conf qt6-svg-plugins (6.11.2-2 Debian:testing [amd64])
+Conf qml6-module-org-kde-baloo (6.32.0-2 Debian:testing [amd64])
+Conf qml6-module-org-kde-graphicaleffects (6.32.0-1 Debian:testing [amd64])
+Conf libplasma5support-data (4:6.7.4-1 Debian:testing [all])
+Conf libkf6unitconversion-data (6.32.0-1 Debian:testing [all])
+Conf libkf6unitconversion6 (6.32.0-1 Debian:testing [amd64])
+Conf libplasma-geolocation-interface6 (4:6.7.4-1+b1 Debian:testing [amd64])
+Conf libweather-ion7 (4:6.7.4-1+b1 Debian:testing [amd64])
+Conf libplasma5support6 (4:6.7.4-1+b1 Debian:testing [amd64])
+Conf qml6-module-org-kde-plasma-plasma5support (4:6.7.4-1+b1 Debian:testing [amd64])
+Conf libaccounts-glib0 (1.27-3+b1 Debian:testing [amd64])
+Conf libaccounts-qt6-1 (1.17-4+b2 Debian:testing [amd64])
+Conf libibus-1.0-5 (1.5.35-1 Debian:testing [amd64])
+Conf libsignon-qt6-1 (8.61+git20231015.c8ad982-8+b1 Debian:testing [amd64])
+Conf libkaccounts6-2 (4:26.08.2-1 Debian:testing [amd64])
+Conf libkf6notifyconfig-data (6.32.0-1 Debian:testing [all])
+Conf libkf6notifyconfig6 (6.32.0-1 Debian:testing [amd64])
+Conf libkglobalaccelmodel6 (4:6.7.4-2 Debian:testing [amd64])
+Conf libsdl3-0 (3.4.22+ds2-1 Debian:testing [amd64])
+Conf libsdl2-2.0-0 (2.32.74+ds-1 Debian:testing [amd64])
+Conf libxkbregistry0 (1.13.1-1 Debian:testing [amd64])
+Conf plasma-desktop (4:6.7.4-2 Debian:testing [amd64])
+Conf libupower-glib3 (1.91.6-1 Debian:testing [amd64])
+Conf upower (1.91.6-1 Debian:testing [amd64])
+Conf kde-plasma-desktop (5:174 Debian:testing [amd64])
+Conf konsole-kpart (4:26.08.3-1 Debian:testing [amd64])
+Conf konsole (4:26.08.3-1 Debian:testing [amd64])
+Conf kwin-style-aurorae (6.7.4-1+b1 Debian:testing [amd64])
+Conf libabsl20260817 (20260817.0-1 Debian:testing [amd64])
+Conf libbluetooth3 (5.88-1+b1 Debian:testing [amd64])
+Conf libbpf1 (1:1.8.0-1 Debian:testing [amd64])
+Conf libdbusmenu-glib4 (18.10.20180917~bzr492+repack1-4+b2 Debian:testing [amd64])
+Conf libdrm-nouveau2 (2.4.134-3 Debian:testing [amd64])
+Conf libdrm-radeon1 (2.4.134-3 Debian:testing [amd64])
+Conf libkf6modemmanagerqt6 (6.32.0-1 Debian:testing [amd64])
+Conf libminizip1t64 (1:1.3.dfsg+really1.3.2-4 Debian:testing [amd64])
+Conf libmm-glib0 (1.24.2-2+b1 Debian:testing [amd64])
+Conf libndp0 (1.9-1+b2 Debian:testing [amd64])
+Conf libnm0 (1.58.1-1+b1 Debian:testing [amd64])
+Conf libpcsclite1 (2.5.5-1 Debian:testing [amd64])
+Conf libxmlsec1-10312 (1.3.12-2 Debian:testing [amd64])
+Conf libxmlsec1-openssl10312 (1.3.12-2 Debian:testing [amd64])
+Conf libpskc0t64 (2.6.15-1+b1 Debian:testing [amd64])
+Conf libtommath1 (1.3.0-1+b2 Debian:testing [amd64])
+Conf libtomcrypt1 (1.18.2+dfsg-8.1 Debian:testing [amd64])
+Conf libstoken1t64 (0.93-3 Debian:testing [amd64])
+Conf libtss2-mu-4.0.1-0t64 (4.2.3-1 Debian:testing [amd64])
+Conf libtss2-tcti-cmd0t64 (4.2.3-1 Debian:testing [amd64])
+Conf libtss2-tcti-device0t64 (4.2.3-1 Debian:testing [amd64])
+Conf libtss2-tcti-mssim0t64 (4.2.3-1 Debian:testing [amd64])
+Conf libtss2-tcti-swtpm0t64 (4.2.3-1 Debian:testing [amd64])
+Conf libtss2-sys1t64 (4.2.3-1 Debian:testing [amd64])
+Conf libtss2-esys-3.0.2-0t64 (4.2.3-1 Debian:testing [amd64])
+Conf libtss2-tcti-libtpms0t64 (4.2.3-1 Debian:testing [amd64])
+Conf libtss2-tcti-spi-helper0t64 (4.2.3-1 Debian:testing [amd64])
+Conf libtss2-tctildr0t64 (4.2.3-1 Debian:testing [amd64])
+Conf libopenconnect5 (9.21-5 Debian:testing [amd64])
+Conf libopenh264-8 (2.6.0+dfsg-2+b2 Debian:testing [amd64])
+Conf libqcoro6dbus0t64 (0.13.0-4 Debian:testing [amd64])
+Conf libqt5core5t64 (5.15.19+dfsg-9 Debian:testing [amd64])
+Conf libqt5dbus5t64 (5.15.19+dfsg-9 Debian:testing [amd64])
+Conf libqt5network5t64 (5.15.19+dfsg-9 Debian:testing [amd64])
+Conf libxcb-xinerama0 (1.17.0-2+b2 Debian:testing [amd64])
+Conf libqt5gui5t64 (5.15.19+dfsg-9 Debian:testing [amd64])
+Conf libqt5widgets5t64 (5.15.19+dfsg-9 Debian:testing [amd64])
+Conf libqt5svg5 (5.15.19-3 Debian:testing [amd64])
+Conf libqt5x11extras5 (5.15.19-2 Debian:testing [amd64])
+Conf libqt6keychain1 (0.18.0-1 Debian:testing [amd64])
+Conf libqt6webchannel6 (6.11.2-2 Debian:testing [amd64])
+Conf libqt6webengine6-data (6.140.0+dfsg-1 Debian:testing [all])
+Conf libre2-11 (20251105-2+b1 Debian:testing [amd64])
+Conf libwebpdemux2 (1.6.0-0.1 Debian:testing [amd64])
+Conf libqt6webenginecore6 (6.140.0+dfsg-1+b1 Debian:testing [amd64])
+Conf libqt6webenginecore6-bin (6.140.0+dfsg-1+b1 Debian:testing [amd64])
+Conf libqt6webenginewidgets6 (6.140.0+dfsg-1+b1 Debian:testing [amd64])
+Conf logsave (1.47.4-1+b3 Debian:testing [amd64])
+Conf mobile-broadband-provider-info (20261111-1 Debian:testing [all])
+Conf network-manager (1.58.1-1+b1 Debian:testing [amd64])
+Conf qml6-module-org-kde-networkmanager (6.32.0-1 Debian:testing [amd64])
+Conf plasma-nm (4:6.7.4-2+b1 Debian:testing [amd64])
+Conf qt-style-kvantum-themes (1.1.8-1 Debian:testing [all])
+Conf qt-style-kvantum (1.1.8-1 Debian:testing [amd64])
+Conf qt5-style-kvantum (1.1.8-1 Debian:testing [all])
+Conf qt6-style-kvantum (1.1.8-1 Debian:testing [all])
+Conf xauth (1:1.1.2-1.1 Debian:testing, Debian:13.8/stable [amd64])
+Conf xserver-xorg-core (2:21.1.26-1 Debian:testing [amd64])
+Conf xserver-xorg-video-amdgpu (25.0.0-1 Debian:testing [amd64])
+Conf xserver-xorg-video-radeon (1:22.0.0-1 Debian:testing, Debian:13.8/stable [amd64])
+Conf xserver-xorg-video-ati (1:22.0.0-1 Debian:testing, Debian:13.8/stable [amd64])
+Conf xserver-xorg-video-fbdev (1:0.5.0-2 Debian:testing, Debian:13.8/stable [amd64])
+Conf xserver-xorg-video-nouveau (1:1.0.18-1 Debian:testing, Debian:13.8/stable [amd64])
+Conf xserver-xorg-video-vesa (1:2.6.0-2 Debian:testing, Debian:13.8/stable [amd64])
+Conf xserver-xorg-video-all (1:7.7+26 Debian:testing [amd64])
+Conf xserver-xorg-input-libinput (1.5.0-1 Debian:testing, Debian:13.8/stable [amd64])
+Conf xserver-xorg-input-all (1:7.7+26 Debian:testing [amd64])
+Conf xserver-xorg (1:7.7+26 Debian:testing [amd64])
+Conf sddm (0.21.0+git20260819.da0b64d-1 Debian:testing [amd64])
+Conf systemsettings (4:6.7.4-1+b1 Debian:testing [amd64])

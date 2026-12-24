@@ -1,0 +1,371 @@
+Available versions: 6.12.122+deb13-amd64
+Execute: /usr/sbin/update-initramfs -u -k "6.12.122+deb13-amd64" -b /boot -v
+Keeping /boot/initrd.img-6.12.122+deb13-amd64.dpkg-bak
+update-initramfs: Generating /boot/initrd.img-6.12.122+deb13-amd64
+Copying module directory kernel/drivers/usb/host
+(excluding hwa-hc.ko sl811_cs.ko sl811-hcd.ko u132-hcd.ko whci-hcd.ko)
+Copying module directory kernel/drivers/hid
+(excluding hid-*ff.ko hid-a4tech.ko hid-cypress.ko hid-dr.ko hid-elecom.ko hid-gyration.ko hid-icade.ko hid-kensington.ko hid-kye.ko hid-lcpower.ko hid-magicmouse.ko hid-ntrig.ko hid-petalynx.ko hid-picolcd.ko hid-pl.ko hid-ps3remote.ko hid-quanta.ko hid-roccat-ko*.ko hid-roccat-pyra.ko hid-saitek.ko hid-sensor-hub.ko hid-sony.ko hid-speedlink.ko hid-tivo.ko hid-twinhan.ko hid-uclogic.ko hid-wacom.ko hid-waltop.ko hid-wiimote.ko hid-zydacron.ko)
+Adding binary-link /usr/sbin/modprobe
+Adding binary /usr/bin/kmod
+Adding binary /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+Adding binary /usr/lib/x86_64-linux-gnu/libc.so.6
+Adding binary-link /usr/lib/x86_64-linux-gnu/libz.so.1
+Adding binary /usr/lib/x86_64-linux-gnu/libz.so.1.3.2
+Adding binary-link /usr/lib/x86_64-linux-gnu/libzstd.so.1
+Adding binary /usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7
+Adding binary-link /usr/lib64/ld-linux-x86-64.so.2
+Adding binary /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+Adding binary-link /usr/sbin/rmmod
+Adding config /usr/lib/modprobe.d/aliases.conf
+Adding config /usr/lib/modprobe.d/fbdev-blacklist.conf
+Adding config /usr/lib/modprobe.d/systemd.conf
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/amd-sfh-hid'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/amd-sfh-hid/amd_sfh.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/amd-sfh-hid/amd_sfh.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid.ko.xz'
+dracut-install: Failed to find module 'analogix-anx6345'
+dracut-install: Failed to find module 'anx7625'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/btrfs'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/btrfs/btrfs.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/btrfs/btrfs.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/lib'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/lib/libcrc32c.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/lib/libcrc32c.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/arch'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/arch/x86'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/arch/x86/crypto'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/arch/x86/crypto/crc32c-intel.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/arch/x86/crypto/crc32c-intel.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/crypto'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/crypto/crc32c_generic.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/crypto/crc32c_generic.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/lib/raid6'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/lib/raid6/raid6_pq.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/lib/raid6/raid6_pq.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/crypto/xor.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/crypto/xor.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/crypto/blake2b_generic.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/crypto/blake2b_generic.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/usb'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/usb/cdc_eem.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/usb/cdc_eem.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/common'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/common/usb-common.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/common/usb-common.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/core'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/core/usbcore.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/core/usbcore.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/mii.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/mii.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/usb/usbnet.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/usb/usbnet.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/usb/ch9200.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/usb/ch9200.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/cxgbi'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/cxgbi/cxgb3i'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/cxgbi/cxgb3i/cxgb3i.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/cxgbi/cxgb3i/cxgb3i.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/scsi_common.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/scsi_common.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/scsi_mod.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/scsi_mod.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/scsi_transport_iscsi.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/scsi_transport_iscsi.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/libiscsi.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/libiscsi.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/libiscsi_tcp.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/libiscsi_tcp.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/ethernet'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/ethernet/chelsio'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/ethernet/chelsio/libcxgb'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/ethernet/chelsio/libcxgb/libcxgb.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/ethernet/chelsio/libcxgb/libcxgb.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/cxgbi/libcxgbi.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/cxgbi/libcxgbi.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/mdio.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/mdio.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/ethernet/chelsio/cxgb3'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/ethernet/chelsio/cxgb3/cxgb3.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/ethernet/chelsio/cxgb3/cxgb3.ko.xz'
+dracut-install: Missing firmware cxgb3/ael2020_twx_edc.bin for kernel module cxgb3
+dracut-install: Missing firmware cxgb3/ael2005_twx_edc.bin for kernel module cxgb3
+dracut-install: Missing firmware cxgb3/ael2005_opt_edc.bin for kernel module cxgb3
+dracut-install: Missing firmware cxgb3/t3c_psram-1.1.0.bin for kernel module cxgb3
+dracut-install: Missing firmware cxgb3/t3b_psram-1.1.0.bin for kernel module cxgb3
+dracut-install: Missing firmware cxgb3/t3fw-7.12.0.bin for kernel module cxgb3
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/cxgbi/cxgb4i'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/cxgbi/cxgb4i/cxgb4i.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/cxgbi/cxgb4i/cxgb4i.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/net'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/net/tls'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/net/tls/tls.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/net/tls/tls.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/ethernet/chelsio/cxgb4'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/ethernet/chelsio/cxgb4/cxgb4.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/ethernet/chelsio/cxgb4/cxgb4.ko.xz'
+dracut-install: Missing firmware cxgb4/t6fw.bin for kernel module cxgb4
+dracut-install: Missing firmware cxgb4/t5fw.bin for kernel module cxgb4
+dracut-install: Missing firmware cxgb4/t4fw.bin for kernel module cxgb4
+dracut-install: Failed to find module 'dasd_diag_mod'
+dracut-install: Failed to find module 'dasd_eckd_mod'
+dracut-install: Failed to find module 'dasd_fba_mod'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/host'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/host/ehci-hcd.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/host/ehci-hcd.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/host/ehci-pci.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/host/ehci-pci.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/ext4'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/ext4/ext4.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/ext4/ext4.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/jbd2'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/jbd2/jbd2.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/jbd2/jbd2.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/mbcache.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/mbcache.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/lib/crc16.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/lib/crc16.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/f2fs'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/f2fs/f2fs.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/f2fs/f2fs.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/lib/lz4'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/lib/lz4/lz4_compress.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/lib/lz4/lz4_compress.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/lib/lz4/lz4hc_compress.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/lib/lz4/lz4hc_compress.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/arch/x86/crypto/crc32-pclmul.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/arch/x86/crypto/crc32-pclmul.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/crypto/crc32_generic.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/crypto/crc32_generic.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/firewire'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/firewire/firewire-ohci.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/firewire/firewire-ohci.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/lib/crc-itu-t.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/lib/crc-itu-t.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/firewire/firewire-core.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/firewire/firewire-core.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/firewire/firewire-sbp2.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/firewire/firewire-sbp2.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-accutouch.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-accutouch.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-alps.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-alps.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-apple.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-apple.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-appleir.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-appleir.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-asus.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-asus.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/platform'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/platform/x86'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/platform/x86/wmi.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/platform/x86/wmi.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/acpi'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/acpi/video.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/acpi/video.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/net/rfkill'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/net/rfkill/rfkill.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/net/rfkill/rfkill.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/acpi/battery.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/acpi/battery.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/usbhid'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/usbhid/usbhid.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/usbhid/usbhid.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/acpi/platform_profile.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/acpi/platform_profile.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/input'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/input/sparse-keymap.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/input/sparse-keymap.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/platform/x86/asus-wmi.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/platform/x86/asus-wmi.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-aureal.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-aureal.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-belkin.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-belkin.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-cherry.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-cherry.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-chicony.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-chicony.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-cmedia.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-cmedia.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-corsair.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-corsair.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-cougar.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-cougar.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-cp2112.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-cp2112.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-creative-sb0540.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-creative-sb0540.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-elan.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-elan.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-elo.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-elo.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-ezkey.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-ezkey.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-ft260.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-ft260.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-gembird.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-gembird.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-generic.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-generic.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-gfrm.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-gfrm.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-glorious.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-glorious.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-google-hammer.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-google-hammer.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-vivaldi-common.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-vivaldi-common.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-gt683r.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-gt683r.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-holtek-kbd.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-holtek-kbd.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-holtek-mouse.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-holtek-mouse.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-hyperv.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-hyperv.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hv'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hv/hv_vmbus.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hv/hv_vmbus.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-ite.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-ite.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-jabra.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-jabra.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-keytouch.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-keytouch.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-led.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-led.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-lenovo.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-lenovo.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-lg-g15.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-lg-g15.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-logitech.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-logitech.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/input/ff-memless.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/input/ff-memless.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-logitech-dj.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-logitech-dj.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-logitech-hidpp.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-logitech-hidpp.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-macally.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-macally.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-maltron.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-maltron.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-mcp2221.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-mcp2221.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/iio'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/iio/industrialio.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/iio/industrialio.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-mf.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-mf.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-microsoft.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-microsoft.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-monterey.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-monterey.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-multitouch.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-multitouch.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-nintendo.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-nintendo.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-nti.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-nti.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-ortek.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-ortek.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-penmount.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-penmount.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-plantronics.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-plantronics.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-playstation.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-playstation.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/leds'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/leds/led-class-multicolor.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/leds/led-class-multicolor.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-primax.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-primax.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-prodikeys.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-prodikeys.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/sound'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/sound/soundcore.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/sound/soundcore.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/sound/core'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/sound/core/snd.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/sound/core/snd.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/sound/core/snd-seq-device.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/sound/core/snd-seq-device.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/sound/core/snd-rawmidi.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/sound/core/snd-rawmidi.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-redragon.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-redragon.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-retrode.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-retrode.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-rmi.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-rmi.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/input/rmi4'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/input/rmi4/rmi_core.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/input/rmi4/rmi_core.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-roccat.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-roccat.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-roccat-arvo.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-roccat-arvo.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-roccat-common.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-roccat-common.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-roccat-isku.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-roccat-isku.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-roccat-lua.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-roccat-lua.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-roccat-ryos.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-roccat-ryos.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-roccat-savu.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-roccat-savu.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-samsung.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-samsung.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-semitek.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-semitek.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-sensor-custom.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-sensor-custom.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-sensor-hub.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-sensor-hub.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-sjoy.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-sjoy.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-steam.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-steam.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-steelseries.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-steelseries.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-sunplus.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-sunplus.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-thrustmaster.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-thrustmaster.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-topseed.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-topseed.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-u2fzero.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-u2fzero.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-udraw-ps3.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-udraw-ps3.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-viewsonic.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-viewsonic.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-vivaldi.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-vivaldi.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-xinmo.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid-xinmo.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/i2c-hid'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/i2c-hid/i2c-hid.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/i2c-hid/i2c-hid.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/gpu'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/gpu/drm'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/gpu/drm/drm.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/gpu/drm/drm.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/i2c-hid/i2c-hid-acpi.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/i2c-hid/i2c-hid-acpi.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/i2c-hid/i2c-hid-acpi-prp0001.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/i2c-hid/i2c-hid-acpi-prp0001.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/i2c-hid/i2c-hid-of.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/i2c-hid/i2c-hid-of.ko.xz'
+dracut-install: Failed to find module 'imx-dcss'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/intel-ish-hid'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/intel-ish-hid/intel-ish-ipc.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/intel-ish-hid/intel-ish-ipc.ko.xz'
+dracut-install: Missing firmware intel/ish/ish_*.bin for kernel module intel_ish_ipc
+dracut-install: Missing firmware intel/ish/ish_lnlm.bin for kernel module intel_ish_ipc
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/intel-ish-hid/intel-ishtp.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/intel-ish-hid/intel-ishtp.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/intel-ish-hid/intel-ishtp-hid.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/intel-ish-hid/intel-ishtp-hid.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/ipvlan'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/ipvlan/ipvlan.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/ipvlan/ipvlan.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/isofs'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/isofs/isofs.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/isofs/isofs.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/cdrom'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/cdrom/cdrom.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/cdrom/cdrom.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/jfs'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/jfs/jfs.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/jfs/jfs.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/nls'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/nls/nls_ucs2_utils.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/nls/nls_ucs2_utils.ko.xz'
+dracut-install: Failed to find module 'mediatek-drm'
+dracut-install: Failed to find module 'msm'
+dracut-install: Failed to find module 'mux-mmio'
+dracut-install: Failed to find module 'mxsfb'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/netconsole.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/netconsole.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/configfs'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/configfs/configfs.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/configfs/configfs.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/nfs'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/nfs/nfs.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/nfs/nfs.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/netfs'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/netfs/netfs.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/netfs/netfs.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/net/sunrpc'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/net/sunrpc/sunrpc.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/net/sunrpc/sunrpc.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/nfs_common'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/nfs_common/grace.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/nfs_common/grace.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/lockd'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/lockd/lockd.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/lockd/lockd.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/nfs/nfsv2.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/nfs/nfsv2.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/nfs/nfsv3.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/nfs/nfsv3.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/nfs_common/nfs_acl.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/nfs_common/nfs_acl.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/nfs/nfsv4.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/nfs/nfsv4.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/net/dns_resolver'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/net/dns_resolver/dns_resolver.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/net/dns_resolver/dns_resolver.ko.xz'
+dracut-install: Failed to find module 'nwl-dsi'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/host/ohci-hcd.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/host/ohci-hcd.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/host/ohci-pci.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/host/ohci-pci.ko.xz'
+dracut-install: Failed to find module 'onboard_usb_dev'
+dracut-install: Failed to find module 'onboard_usb_hub'
+dracut-install: Failed to find module 'panel-edp'
+dracut-install: Failed to find module 'panel-simple'
+dracut-install: Failed to find module 'parade_ps8640'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/input/mouse'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/input/mouse/psmouse.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/input/mouse/psmouse.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/pwm'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/pwm/pwm-cros-ec.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/pwm/pwm-cros-ec.ko.xz'
+dracut-install: Failed to find module 'pwm-mtk-disp'
+dracut-install: Failed to find module 'pwm-rockchip'
+dracut-install: Failed to find module 'pwm-sun4i'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/video'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/video/backlight'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/video/backlight/pwm_bl.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/video/backlight/pwm_bl.ko.xz'
+dracut-install: Failed to find module 'pwm_imx27'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/usb/r8153_ecm.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/usb/r8153_ecm.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/phy'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/phy/libphy.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/phy/libphy.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/usb/cdc_ether.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/usb/cdc_ether.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/usb/r8152.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/net/usb/r8152.ko.xz'
+dracut-install: Missing firmware rtl_nic/rtl8156b-2.fw for kernel module r8152
+dracut-install: Missing firmware rtl_nic/rtl8156a-2.fw for kernel module r8152
+dracut-install: Missing firmware rtl_nic/rtl8153c-1.fw for kernel module r8152
+dracut-install: Missing firmware rtl_nic/rtl8153b-2.fw for kernel module r8152
+dracut-install: Missing firmware rtl_nic/rtl8153a-4.fw for kernel module r8152
+dracut-install: Missing firmware rtl_nic/rtl8153a-3.fw for kernel module r8152
+dracut-install: Missing firmware rtl_nic/rtl8153a-2.fw for kernel module r8152
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/reiserfs'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/reiserfs/reiserfs.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/reiserfs/reiserfs.ko.xz'
+dracut-install: Failed to find module 'rockchipdrm'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/device_handler'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/device_handler/scsi_dh_alua.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/device_handler/scsi_dh_alua.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/device_handler/scsi_dh_emc.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/device_handler/scsi_dh_emc.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/device_handler/scsi_dh_rdac.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/device_handler/scsi_dh_rdac.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/scsi_transport_srp.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/scsi_transport_srp.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/squashfs'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/squashfs/squashfs.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/squashfs/squashfs.ko.xz'
+dracut-install: Failed to find module 'sun4i-drm'
+dracut-install: Failed to find module 'sun8i-mixer'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/surface-hid'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/surface-hid/surface_hid.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/surface-hid/surface_hid.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/platform/surface'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/platform/surface/aggregator'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/platform/surface/aggregator/surface_aggregator.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/platform/surface/aggregator/surface_aggregator.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/surface-hid/surface_hid_core.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/surface-hid/surface_hid_core.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/surface-hid/surface_kbd.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/surface-hid/surface_kbd.ko.xz'
+dracut-install: Failed to find module 'ti-sn65dsi86'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/udf'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/udf/udf.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/udf/udf.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/host/uhci-hcd.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/host/uhci-hcd.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/uhid.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/uhid.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/virtio'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/virtio/virtio_mmio.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/virtio/virtio_mmio.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/pci'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/pci/controller'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/pci/controller/vmd.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/pci/controller/vmd.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/wacom.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/wacom.ko.xz'
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/xfs'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/xfs/xfs.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/xfs/xfs.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/host/xhci-hcd.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/host/xhci-hcd.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/host/xhci-pci.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/host/xhci-pci.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/host/xhci-pci-renesas.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/host/xhci-pci-renesas.ko.xz'
+dracut-install: Missing firmware renesas_usb_fw.mem for kernel module xhci_pci_renesas
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/host/xhci-plat-hcd.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/usb/host/xhci-plat-hcd.ko.xz'
+Calling hook fsck
+Calling hook keymap
+Calling hook klibc-utils
+Calling hook kmod
+Calling hook resume
+I: Configuration sets RESUME=
+I: Checking swap device /dev/zram0
+I: Rejecting /dev/zram0 since it is zram
+Calling hook thermal
+Calling hook udev
+Adding binary-link /usr/lib/systemd/systemd-udevd
+Adding binary /usr/bin/udevadm
+Adding binary /usr/lib/x86_64-linux-gnu/libm.so.6
+Adding binary /usr/lib/x86_64-linux-gnu/systemd/libsystemd-shared-262.so
+Adding binary-link /usr/lib/x86_64-linux-gnu/libkmod.so.2
+Adding binary /usr/lib/x86_64-linux-gnu/libkmod.so.2.5.1
+Adding binary /usr/lib/udev/ata_id
+Adding binary /usr/lib/udev/scsi_id
+Adding binary /usr/sbin/blkid
+Adding binary-link /usr/lib/x86_64-linux-gnu/libblkid.so.1
+Adding binary /usr/lib/x86_64-linux-gnu/libblkid.so.1.1.0
+Calling hook dmsetup
+Adding binary /usr/sbin/dmsetup
+Adding binary /usr/lib/x86_64-linux-gnu/libdevmapper.so.1.02.1
+Adding binary /usr/lib/x86_64-linux-gnu/libselinux.so.1
+Adding binary-link /usr/lib/x86_64-linux-gnu/libudev.so.1
+Adding binary /usr/lib/x86_64-linux-gnu/libudev.so.1.7.15
+Adding binary-link /usr/lib/x86_64-linux-gnu/libpcre2-8.so.0
+Adding binary /usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.16.1
+/usr/share/initramfs-tools/scripts/init-top/ORDER ignored: not executable
+/usr/share/initramfs-tools/scripts/local-premount/ORDER ignored: not executable
+/usr/share/initramfs-tools/scripts/init-bottom/ORDER ignored: not executable
+dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/md'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/md/dm-mod.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/md/dm-mod.ko.xz'
+dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/acpi/fan.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/acpi/fan.ko.xz'
+Building cpio /boot/initrd.img-6.12.122+deb13-amd64.new initramfs

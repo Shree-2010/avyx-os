@@ -1,0 +1,281 @@
+== start 2026-12-24T05:17:39Z
+update-initramfs: Generating /boot/initrd.img-6.12.122+deb13-amd64
+initrd: /boot/initrd.img-6.12.122+deb13-amd64
+1297 /out/H/initrd-before.txt
+mode H, kde packages: kde-plasma-desktop kwin-style-aurorae sddm plasma-nm konsole dolphin qt6-style-kvantum qt5-style-kvantum systemsettings xwayland appmenu-gtk3-module libdbusmenu-glib4 kde-config-gtk-style qml6-module-org-kde-kitemmodels qml6-module-qt-labs-folderlistmodel  suite: forky
+upgrades of installed packages: 883
+Inst libc6 [2.41-12+deb13u6] (2.44-6 Debian:testing [amd64]) [libc-bin:amd64 ]
+Inst libc-gconv-modules-extra (2.44-6 Debian:testing [amd64]) [libc-bin:amd64 ]
+Inst libc-bin [2.41-12+deb13u6] (2.44-6 Debian:testing [amd64])
+Inst gcc-17-base (17-20261212-2 Debian:testing [amd64])
+Inst libgcc-s1 [14.2.0-19] (17-20261212-2 Debian:testing [amd64])
+Inst libtinfo6 [6.5+20250216-2] (6.6+20260608-2 Debian:testing [amd64])
+Inst ncurses-bin [6.5+20250216-2] (6.6+20260608-2 Debian:testing [amd64])
+Inst perl-base [5.40.1-6+deb13u1] (5.44.0-3 Debian:testing [amd64])
+Inst libncursesw6 (6.6+20260608-2 Debian:testing [amd64])
+Inst libsystemd0 [257.13-1~deb13u1] (262.2-1 Debian:testing [amd64]) [systemd:amd64 ]
+Inst systemd-sysv [257.13-1~deb13u1] (262.2-1 Debian:testing [amd64]) [systemd:amd64 ]
+Inst libsystemd-shared [257.13-1~deb13u1] (262.2-1 Debian:testing [amd64]) [systemd:amd64 on libsystemd-shared:amd64] [udev:amd64 systemd:am
+Inst systemd [257.13-1~deb13u1] (262.2-1 Debian:testing [amd64]) [udev:amd64 ]
+Inst udev [257.13-1~deb13u1] (262.2-1 Debian:testing [amd64]) []
+Inst libudev1 [257.13-1~deb13u1] (262.2-1 Debian:testing [amd64])
+Inst libblkid1 [2.41.5-0+deb13u1] (2.42.4-1 Debian:testing [amd64]) [util-linux:amd64 on libblkid1:amd64] [mount:amd64 on libblkid1:amd64] [
+Inst libmount1 [2.41.5-0+deb13u1] (2.42.4-1 Debian:testing [amd64]) [util-linux:amd64 on libblkid1:amd64] [util-linux:amd64 on libmount1:amd
+Inst libsmartcols1 [2.41.5-0+deb13u1] (2.42.4-1 Debian:testing [amd64]) [util-linux:amd64 on libblkid1:amd64] [util-linux:amd64 on libmount1
+Inst mount [2.41.5-0+deb13u1] (2.42.4-1 Debian:testing [amd64]) [util-linux:amd64 on libblkid1:amd64] [util-linux:amd64 on libmount1:amd64] 
+Inst libuuid1 [2.41.5-0+deb13u1] (2.42.4-1 Debian:testing [amd64]) [util-linux:amd64 on libblkid1:amd64] [util-linux:amd64 on libmount1:amd6
+Inst bsdutils [1:2.41.5-0+deb13u1] (1:2.42.4-1 Debian:testing [amd64]) [util-linux:amd64 on libblkid1:amd64] [util-linux:amd64 on libmount1:
+Inst util-linux [2.41.5-0+deb13u1] (2.42.4-1 Debian:testing [amd64])
+Inst libproc2-1 (2:4.0.8-1.1 Debian:testing [amd64])
+Inst sysvinit-utils [3.14-4] (3.18-2.1 Debian:testing [amd64]) []
+Inst procps (2:4.0.8-1.1 Debian:testing [amd64])
+Inst ncurses-base [6.5+20250216-2] (6.6+20260608-2 Debian:testing [all])
+Inst login [1:4.16.0-2+really2.41.5-0+deb13u1] (1:4.16.0-2+really2.42.4-1 Debian:testing [amd64])
+Inst liblocale-gettext-perl (1.07-10+b2 Debian:testing [amd64])
+Inst xkb-data (2.48-1 Debian:testing [all])
+Inst keyboard-configuration (1.250 Debian:testing [all])
+Inst libtext-charwidth-perl (0.04-12+b2 Debian:testing [amd64])
+Inst libtext-wrapi18n-perl (0.06-11 Debian:testing [all])
+Inst sensible-utils (0.0.26 Debian:testing [all])
+Inst ucf (3.0056 Debian:testing [all])
+Inst libdebuginfod-common (0.197-2 Debian:testing [all])
+Inst psmisc (23.7-2 Debian:testing, Debian:13.8/stable [amd64])
+Inst plasma-version (6.7.1 Debian:testing [all])
+Inst libkf6config-data (6.32.0-1 Debian:testing [all])
+Inst libatomic1 (17-20261212-2 Debian:testing [amd64])
+Inst libffi8 (3.8.3-2 Debian:testing [amd64])
+Inst libpcre2-8-0 [10.46-1~deb13u3] (10.49-1 Debian:testing [amd64])
+Inst zlib1g [1:1.3.dfsg+really1.3.1-1+deb13u1] (1:1.3.dfsg+really1.3.2-4 Debian:testing [amd64])
+Inst libglib2.0-0t64 (2.90.2-1 Debian:testing [amd64])
+Inst libstdc++6 [14.2.0-19] (17-20261212-2 Debian:testing [amd64])
+Inst libxml2-16 (2.15.4+dfsg-1+b1 Debian:testing [amd64])
+Inst shared-mime-info (2.4-5+b3 Debian:testing [amd64])
+Inst libgomp1 (17-20261212-2 Debian:testing [amd64])
+Inst libb2-1 (0.98.1-1.1+b3 Debian:testing [amd64])
+Inst libdouble-conversion3 (3.4.0-1+b1 Debian:testing [amd64])
+Inst libicu78 (78.3-2 Debian:testing [amd64])
+Inst libpcre2-16-0 (10.49-1 Debian:testing [amd64])
+Inst liburing2 (2.15-1 Debian:testing [amd64])
+Inst libqt6core6t64 (6.11.2+dfsg-10 Debian:testing [amd64])
+Inst dbus-system-bus-common [1.16.6-0+deb13u1] (1.16.6-2 Debian:testing [all])
+Inst dbus-session-bus-common [1.16.6-0+deb13u1] (1.16.6-2 Debian:testing [all])
+Inst dbus-daemon [1.16.6-0+deb13u1] (1.16.6-2 Debian:testing [amd64]) [dbus:amd64 ]
+Inst dbus [1.16.6-0+deb13u1] (1.16.6-2 Debian:testing [amd64]) []
+Inst dbus-bin [1.16.6-0+deb13u1] (1.16.6-2 Debian:testing [amd64]) []
+Inst libdbus-1-3 [1.16.6-0+deb13u1] (1.16.6-2 Debian:testing [amd64])
+Inst libqt6dbus6 (6.11.2+dfsg-10 Debian:testing [amd64])
+install exit 0
+Setting up polkit-kde-agent-1 (4:6.7.4-1) ...
+Setting up plasma-desktop (4:6.7.4-2) ...
+Setting up kde-plasma-desktop (5:174) ...
+== changed versions of packages that were there before
+36
+dbus 1.16.6-0+deb13u1 -> 1.16.6-2
+dbus-bin 1.16.6-0+deb13u1 -> 1.16.6-2
+dbus-daemon 1.16.6-0+deb13u1 -> 1.16.6-2
+dbus-session-bus-common 1.16.6-0+deb13u1 -> 1.16.6-2
+dbus-system-bus-common 1.16.6-0+deb13u1 -> 1.16.6-2
+libc6 2.41-12+deb13u6 -> 2.44-6
+libsystemd-shared 257.13-1~deb13u1 -> 262.2-1
+libsystemd0 257.13-1~deb13u1 -> 262.2-1
+libudev1 257.13-1~deb13u1 -> 262.2-1
+systemd 257.13-1~deb13u1 -> 262.2-1
+systemd-sysv 257.13-1~deb13u1 -> 262.2-1
+udev 257.13-1~deb13u1 -> 262.2-1
+== initramfs config after the install
+MODULES=most
+BUSYBOX=auto
+KEYMAP=n
+COMPRESS=zstd
+DEVICE=
+NFSROOT=auto
+RUNSIZE=10%
+FSTYPE=auto
+/etc/initramfs-tools/conf.d:
+total 8
+drwxr-xr-x 2 root root 4096 May  7  2026 .
+drwxr-xr-x 5 root root 4096 Dec 24 05:17 ..
+
+/usr/share/initramfs-tools/conf-hooks.d:
+total 8
+drwxr-xr-x 2 root root 4096 May  7  2026 .
+drwxr-xr-x 7 root root 4096 Dec 24 05:17 ..
+== verbose rebuild
+exit 0
+0
+2:Execute: /usr/sbin/update-initramfs -u -k "6.12.122+deb13-amd64" -b /boot -v
+23:dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel'
+24:dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers'
+25:dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid'
+26:dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/amd-sfh-hid'
+27:dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/amd-sfh-hid/amd_sfh.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/amd-sfh-hid/amd_
+28:dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/drivers/hid/hid.ko.xz'
+31:dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs'
+32:dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/btrfs'
+33:dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/fs/btrfs/btrfs.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/fs/btrfs/btrfs.ko.xz'
+34:dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/lib'
+35:dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/lib/libcrc32c.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/lib/libcrc32c.ko.xz'
+36:dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/arch'
+37:dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/arch/x86'
+38:dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/arch/x86/crypto'
+39:dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/arch/x86/crypto/crc32c-intel.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/arch/x86/crypto/crc32c-intel.ko
+40:dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/crypto'
+41:dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/crypto/crc32c_generic.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/crypto/crc32c_generic.ko.xz'
+42:dracut-install: mkdir '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/lib/raid6'
+43:dracut-install: cp '/lib/modules/6.12.122+deb13-amd64/kernel/lib/raid6/raid6_pq.ko.xz' '/var/tmp/mkinitramfs_uRcA75/lib/modules/6.12.122+deb13-amd64/kernel/lib/raid6/raid6_pq.ko.xz'
+== AVYX fix: name the storage drivers
+ahci libahci ata_piix ata_generic sata_nv sata_sis sata_via sata_sil24 pata_amd pata_via pata_sis pata_it821x virtio_blk virtio_scsi nvme nvme_core vmd sd_mod sr_mod sg usb_storage uas xhci_pci xhci_hcd ehci_pci ehci_hcd ohci_pci ohci_hcd uhci_hcd mmc_block sdhci sdhci_pci rtsx_pci_sdmmc rtsx_pci hv_storvsc vmw_pvscsi mptspi mptsas ext4 crc32c_generic crc32c_intel 
+update-initramfs: Generating /boot/initrd.img-6.12.122+deb13-amd64
+files: 485
+ahci: 1
+ata_piix: 1
+virtio_blk: 1
+virtio_pci: 0
+nvme: 1
+sd_mod: 1
+sr_mod: 1
+usb-storage: 1
+xhci_pci: 0
+ext4: 1
+13
+== direct checks
+filename:       /lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/ahci.ko.xz
+version:        3.0
+license:        GPL
+insmod /lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/scsi_common.ko.xz 
+insmod /lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/scsi_mod.ko.xz 
+insmod /lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/libata.ko.xz 
+insmod /lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/libahci.ko.xz 
+/work/tools/tahoe/initramfs-test.sh: line 62: xz: command not found
+/tmp/dr/usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/libahci.ko.xz
+/tmp/dr/usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/libata.ko.xz
+/tmp/dr/usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/ahci.ko.xz
+dracut-install: No SOURCE argument given
+Usage: dracut-install -D DESTROOTDIR [-r SYSROOTDIR] [OPTION]... -a SOURCE...
+or: dracut-install -D DESTROOTDIR [-r SYSROOTDIR] [OPTION]... SOURCE DEST
+or: dracut-install -D DESTROOTDIR [-r SYSROOTDIR] [OPTION]... -m KERNELMODULE [KERNELMODULE …]
+
+5
+	linux-vdso.so.1 (0x00007ff1354ac000)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007ff135280000)
+	libkmod.so.2 => /usr/lib/x86_64-linux-gnu/libkmod.so.2 (0x00007ff135264000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007ff1354ae000)
+	libcrypto.so.3 => /usr/lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007ff134c26000)
+	libz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007ff134c06000)
+	libzstd.so.1 => /usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x00007ff134b3c000)
+== trace of mkinitramfs
+exit 0
+21:+ MODULES=most
+64:+ MODULES=most
+65:+ MODULESDIR=/lib/modules/6.12.122+deb13-amd64
+67:+ [ ! -e /lib/modules/6.12.122+deb13-amd64/modules.dep ]
+73:+ __MODULES_TO_ADD=
+89:+ __MODULES_TO_ADD=/var/tmp/modules_hJ5UU8
+92:+ export MODULESDIR
+99:+ export MODULES
+105:+ export __MODULES_TO_ADD
+379:+ auto_add_modules
+395:+ copy_modules_dir kernel/drivers/usb/host hwa-hc.ko sl811_cs.ko sl811-hcd.ko u132-hcd.ko whci-hcd.ko
+462:+ copy_modules_dir kernel/drivers/hid hid-*ff.ko hid-a4tech.ko hid-cypress.ko hid-dr.ko hid-elecom.ko hid-gyration.ko hid-icade.ko hid-kensington.ko hid-kye.ko hid-lcpower.ko hid-magicmouse.ko hid-ntrig.ko hid-petaly
+3182:+ depmod -a -b /var/tmp/mkinitramfs_okQfOq 6.12.122+deb13-amd64
+3859:+ echo ./usr/lib/modules/6.12.122+deb13-amd64/modules.dep
+3913:+ echo ./usr/lib/modules/6.12.122+deb13-amd64/modules.dep.bin
+== is it kmod/libc? try the testing versions of kmod and the initramfs tools
+exit 0
+Processing triggers for initramfs-tools (0.151) ...
+update-initramfs: Generating /boot/initrd.img-6.12.122+deb13-amd64
+initramfs-tools 0.151
+klibc-utils 2.0.14-1+b2
+kmod 34.4-1
+libkmod2 34.4-1
+update-initramfs: Generating /boot/initrd.img-6.12.122+deb13-amd64
+ata drivers in the initramfs now: 13   files: 488
+== forcing MODULES=most
+update-initramfs: Generating /boot/initrd.img-6.12.122+deb13-amd64
+13
+== initramfs after
+update-initramfs: Generating /boot/initrd.img-6.12.122+deb13-amd64
+488 /out/H/initrd-after.txt
+-- only before:
+usr/lib/klibc-cbxFsLVJ9bt_YYfJZGrxjofFc_w.so
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/acard-ahci.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_ali.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_artop.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_atiixp.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_atp867x.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_cmd64x.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_efar.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_hpt366.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_hpt37x.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_it8213.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_jmicron.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_legacy.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_marvell.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_mpiix.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_netcell.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_ninja32.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_ns87410.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_ns87415.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_oldpiix.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_pcmcia.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_pdc2027x.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_pdc202xx_old.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_piccolo.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_rdc.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_rz1000.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_sch.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_serverworks.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_sil680.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pata_triflex.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/pdc_adma.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/sata_mv.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/sata_promise.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/sata_qstor.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/sata_sil.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/sata_svw.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/sata_sx4.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/sata_uli.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/sata_vsc.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/base
+-- only after:
+conf/modules
+scripts/init-top/simple-framebuffer
+usr/lib/klibc-9vLHAZcNKxq3B_Xm2VgObIOCxrU.so
+usr/lib/modules/6.12.122+deb13-amd64/kernel/arch/x86/crypto/sha256-ssse3.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/crypto/xxhash_generic.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/md
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/md/dm-mod.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/sg.ko.xz
+usr/lib/udev/rules.d/55-dm.rules
+usr/lib/udev/rules.d/60-persistent-storage-dm.rules
+usr/lib/udev/rules.d/95-dm-notify.rules
+usr/lib/x86_64-linux-gnu/libdevmapper.so.1.02.1
+usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.16.1
+usr/lib/x86_64-linux-gnu/libudev.so.1
+usr/lib/x86_64-linux-gnu/libudev.so.1.7.15
+usr/lib/x86_64-linux-gnu/libz.so.1.3.2
+usr/lib/x86_64-linux-gnu/systemd/libsystemd-shared-262.so
+usr/sbin/dmsetup
+-- storage drivers in the new initramfs:
+13
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/ahci.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/ata/libahci.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/block/virtio_blk.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/nvme/host/nvme.ko.xz
+usr/lib/modules/6.12.122+deb13-amd64/kernel/drivers/scsi/sd_mod.ko.xz
+files before/after: 1297 / 488
+== unpack and check the binaries
+/tmp/irfs/lib/systemd:
+total 12
+drwxr-xr-x 3 root root 4096 Dec 24 05:19 .
+drwxr-xr-x 7 root root 4096 Dec 24 05:19 ..
+drwxr-xr-x 2 root root 4096 Dec 24 05:19 network
+lrwxrwxrwx 1 root root   17 Dec 24 05:19 systemd-udevd -> ../../bin/udevadm
+
+/tmp/irfs/usr/lib/systemd:
+total 12
+drwxr-xr-x 3 root root 4096 Dec 24 05:19 .
+drwxr-xr-x 7 root root 4096 Dec 24 05:19 ..
+drwxr-xr-x 2 root root 4096 Dec 24 05:19 network
+lrwxrwxrwx 1 root root   17 Dec 24 05:19 systemd-udevd -> ../../bin/udevadm
+== end 2026-12-24T05:19:50Z
