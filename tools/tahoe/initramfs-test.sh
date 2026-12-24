@@ -43,6 +43,15 @@ echo "== verbose rebuild"
 update-initramfs -u -v -k all > "$OUT/verbose.txt" 2>&1; echo "exit $?"
 grep -c "^Adding module" "$OUT/verbose.txt"; grep -n -i "warn\|error\|W:\|E:\|not found\|MODULES\|dep" "$OUT/verbose.txt" | cut -c1-200 | head -20
 grep -n "ahci\|ata_piix\|libata" "$OUT/verbose.txt" | head -3
+echo "== trace of mkinitramfs"
+K=$(ls /lib/modules | head -1)
+sh -x /usr/sbin/mkinitramfs -o /tmp/trace.img "$K" > "$OUT/trace.txt" 2>&1; echo "exit $?"
+grep -n "auto_add_modules\|copy_modules_dir\|MODULES\|modules.dep\|depmod" "$OUT/trace.txt" | cut -c1-220 | head -40
+echo "== is it kmod/libc? try the testing versions of kmod and the initramfs tools"
+apt-get -y --no-install-recommends -t "$suite" install kmod libkmod2 initramfs-tools initramfs-tools-core initramfs-tools-bin klibc-utils > "$OUT/install-kmod.txt" 2>&1; echo "exit $?"; tail -2 "$OUT/install-kmod.txt" | cut -c1-160
+dpkg-query -W -f='${Package} ${Version}\n' kmod libkmod2 initramfs-tools klibc-utils
+update-initramfs -u -k all 2>&1 | tail -2
+echo "ata drivers in the initramfs now: $(lsinitramfs /boot/initrd.img-* | grep -c 'drivers/ata/')   files: $(lsinitramfs /boot/initrd.img-* | wc -l)"
 echo "== forcing MODULES=most"
 MODULES=most update-initramfs -u -k all 2>&1 | tail -2
 lsinitramfs /boot/initrd.img-* | grep -c "drivers/ata/"
