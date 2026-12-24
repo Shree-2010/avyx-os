@@ -47,6 +47,14 @@ echo "== verbose rebuild"
 update-initramfs -u -v -k all > "$OUT/verbose.txt" 2>&1; echo "exit $?"
 grep -c "^Adding module" "$OUT/verbose.txt"; grep -n -i "warn\|error\|W:\|E:\|not found\|MODULES\|dep" "$OUT/verbose.txt" | cut -c1-200 | head -20
 grep -n "ahci\|ata_piix\|libata" "$OUT/verbose.txt" | head -3
+if [ "$MODE" = H ]; then
+  echo "== AVYX fix: name the storage drivers"
+  sh /work/config/includes.chroot_after_packages/usr/libexec/avyx-initramfs-storage; grep -v '^#' /etc/initramfs-tools/modules | tr '\n' ' '; echo
+  update-initramfs -u -k all 2>&1 | tail -3
+  L=$(lsinitramfs /boot/initrd.img-* ); echo "files: $(echo "$L" | wc -l)"
+  for m in ahci ata_piix virtio_blk virtio_pci nvme sd_mod sr_mod usb-storage xhci_pci ext4; do echo "$m: $(echo "$L" | grep -c "/${m}.ko")"; done
+  echo "$L" | grep -c "drivers/ata/"
+fi
 echo "== direct checks"
 K=$(ls /lib/modules | head -1)
 modinfo -k "$K" ahci 2>&1 | head -3
