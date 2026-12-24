@@ -20,7 +20,7 @@ jobs:
         run: |
           mkdir -p "$PWD/lab-out"
           for n in 1 2 3 4; do docker pull debian:trixie && break; sleep 15; done
-          docker run --rm -v "$PWD":/work -v "$PWD/lab-out":/out -e OUT=/out debian:trixie bash /work/tools/tahoe/initramfs-test.sh
+          for m in A B; do docker run --rm -v "$PWD":/work -v "$PWD/lab-out":/out -e OUT=/out -e MODE=$m debian:trixie bash /work/tools/tahoe/initramfs-test.sh; done
       - name: Publish the log to the ci-initramfs branch
         if: always()
         env:

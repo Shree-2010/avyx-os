@@ -1,7 +1,8 @@
 #!/bin/bash
 # Runs in a debian:trixie container: what does installing KDE from Debian testing (config/desktops.conf, as the AVYX installer does)
 # change in the base system, and does the initramfs that is built afterwards still contain what is needed to find the root disk?
-OUT=${OUT:-/out}
+MODE=${MODE:-plain}   # plain | A (also take initramfs-tools from testing) | B (keep systemd and udev on Debian 13)
+OUT=${OUT:-/out}/$MODE
 mkdir -p "$OUT"
 exec > >(tee "$OUT/initramfs.log") 2>&1
 export DEBIAN_FRONTEND=noninteractive
@@ -22,8 +23,12 @@ Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 SRC
 printf 'Package: *\nPin: release n=forky\nPin-Priority: 100\n' > /etc/apt/preferences.d/avyx-forky.pref
 apt-get update -qq
+case "$MODE" in
+  B) printf 'Package: systemd systemd-* libsystemd* libudev1 udev libnss-systemd libpam-systemd\nPin: release n=forky\nPin-Priority: -1\n' > /etc/apt/preferences.d/avyx-hold-systemd.pref;;
+esac
 line=$(grep '^kde|' /work/config/desktops.conf); pkgs=$(echo "$line" | cut -d'|' -f7); suite=$(echo "$line" | cut -d'|' -f8)
-echo "kde packages: $pkgs  suite: $suite"
+[ "$MODE" = A ] && pkgs="$pkgs initramfs-tools initramfs-tools-core"
+echo "mode $MODE, kde packages: $pkgs  suite: $suite"
 apt-get -s --no-install-recommends -t "$suite" install $pkgs > "$OUT/sim.txt" 2>&1
 grep '^Inst ' "$OUT/sim.txt" | grep '\[' > "$OUT/upgrades.txt"; echo "upgrades of installed packages: $(wc -l < "$OUT/upgrades.txt")"; cut -c1-140 "$OUT/upgrades.txt" | head -60
 apt-get -y --no-install-recommends -t "$suite" install $pkgs > "$OUT/install.txt" 2>&1; echo "install exit $?"; tail -3 "$OUT/install.txt" | cut -c1-200
@@ -37,7 +42,8 @@ I=$(ls /boot/initrd.img-* | head -1)
 lsinitramfs "$I" | sort > "$OUT/initrd-after.txt"; wc -l "$OUT/initrd-after.txt"
 echo "-- only before:"; comm -23 "$OUT/initrd-before.txt" "$OUT/initrd-after.txt" | head -40
 echo "-- only after:"; comm -13 "$OUT/initrd-before.txt" "$OUT/initrd-after.txt" | head -40
-echo "-- storage drivers:"; grep -E "ahci|sd_mod|virtio_blk|libata|nvme" "$OUT/initrd-after.txt" | head
+echo "-- storage drivers in the new initramfs:"; grep -cE "drivers/ata/|ahci" "$OUT/initrd-after.txt"; grep -E "ahci.ko|virtio_blk|sd_mod|nvme.ko" "$OUT/initrd-after.txt" | head
+echo "files before/after: $(wc -l < "$OUT/initrd-before.txt") / $(wc -l < "$OUT/initrd-after.txt")"
 echo "== unpack and check the binaries"
 rm -rf /tmp/irfs && mkdir /tmp/irfs && unmkinitramfs "$I" /tmp/irfs 2>&1 | tail -2
 R=/tmp/irfs; [ -d /tmp/irfs/main ] && R=/tmp/irfs/main
