@@ -36,6 +36,16 @@ dpkg-query -W -f='${Package} ${Version}\n' | sort > "$OUT/pkgs-after.txt"
 echo "== changed versions of packages that were there before"
 join <(sort "$OUT/pkgs-before.txt") <(sort "$OUT/pkgs-after.txt") | awk '$2!=$3 {print $1" "$2" -> "$3}' > "$OUT/changed.txt"; wc -l < "$OUT/changed.txt"
 grep -E "^(udev|systemd|libsystemd|libudev|initramfs|kmod|libkmod|linux-image|libc6|cpio|zstd|dbus)" "$OUT/changed.txt"
+echo "== initramfs config after the install"
+grep -v '^#' /etc/initramfs-tools/initramfs.conf | grep -v '^$'; ls -la /etc/initramfs-tools/conf.d /usr/share/initramfs-tools/conf-hooks.d 2>&1 | head -20
+for f in /etc/initramfs-tools/conf.d/* /usr/share/initramfs-tools/conf-hooks.d/*; do [ -f "$f" ] && { echo "-- $f"; grep -v '^#' "$f" | head -10; }; done
+echo "== verbose rebuild"
+update-initramfs -u -v -k all > "$OUT/verbose.txt" 2>&1; echo "exit $?"
+grep -c "^Adding module" "$OUT/verbose.txt"; grep -n -i "warn\|error\|W:\|E:\|not found\|MODULES\|dep" "$OUT/verbose.txt" | cut -c1-200 | head -20
+grep -n "ahci\|ata_piix\|libata" "$OUT/verbose.txt" | head -3
+echo "== forcing MODULES=most"
+MODULES=most update-initramfs -u -k all 2>&1 | tail -2
+lsinitramfs /boot/initrd.img-* | grep -c "drivers/ata/"
 echo "== initramfs after"
 update-initramfs -u -k all 2>&1 | tail -8
 I=$(ls /boot/initrd.img-* | head -1)
