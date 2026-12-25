@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=MacTahoe appearance sync
+Exec="/home/tester/.local/bin/mac-tahoe-theme-switch" watch-system
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2
+NoDisplay=true

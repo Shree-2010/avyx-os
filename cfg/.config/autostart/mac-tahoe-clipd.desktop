@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Clipboard history service
+Comment=Records clipboard text and images for the Meta+V popup
+Exec="/home/tester/.local/bin/mac-tahoe-clipd"
+Icon=edit-paste
+NoDisplay=true
+X-KDE-autostart-after=panel

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Liquid KDE Update Notifications
+Exec="/home/tester/.local/bin/mac-tahoe-settings" --watch-updates
+OnlyShowIn=KDE;
+NoDisplay=true
+X-Mactahoe-Owned=true
