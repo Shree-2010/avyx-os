@@ -8,3 +8,4 @@ Terminal=false
 Categories=System;FileManager;
 MimeType=inode/directory;
 NotShowIn=GNOME;KDE;XFCE;
+StartupWMClass=org.avyx.files

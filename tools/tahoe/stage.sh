@@ -175,6 +175,9 @@ rm -rf "$H/.config/dconf" "$H/.local/share/kactivitymanagerd" "$H/.local/share/b
 # the pack's own state directory stays (its tools read it); Plasma's session state does not
 find "$H/.local/state" -maxdepth 1 -type f -delete 2>/dev/null
 rm -rf "$H/.local/state/UserFeedback.org.kde.plasmashell" "$H/.local/state/mac-tahoe-liquid-kde/crash_logs"
+# the pack puts a shortcut to its diagnostic log on the desktop when a shell restart fails (it does in this container): not on every user's desktop
+rm -f "$H/Desktop/crash_logs"
+[ -L "$H/Desktop/crash_logs" ] && fail "the crash_logs shortcut is still on the desktop"
 
 mkdir -p "$DEST.tmp/layouts"
 (cd "$H" && tar --exclude=./tahoe --exclude=./.cache --exclude=./session.sh --exclude=./.bash_logout --exclude=./.bashrc --exclude=./.profile \

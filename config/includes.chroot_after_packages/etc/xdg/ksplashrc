@@ -1,0 +1,4 @@
+# No Plasma splash screen (it shows the KDE logo): the AVYX boot screen is followed directly by the desktop.
+[KSplash]
+Engine=none
+Theme=None
