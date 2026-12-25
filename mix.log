@@ -1,0 +1,50 @@
+== start 2026-12-25T21:08:35Z
+Get:1 http://deb.debian.org/debian forky InRelease [151 kB]
+Hit:2 http://deb.debian.org/debian trixie InRelease
+Hit:3 http://deb.debian.org/debian trixie-updates InRelease
+Hit:4 http://deb.debian.org/debian-security trixie-security InRelease
+Get:5 http://deb.debian.org/debian forky/main amd64 Packages [10.3 MB]
+Fetched 10.5 MB in 1s (10.6 MB/s)
+Reading package lists...
+plasma-desktop:
+  Installed: (none)
+  Candidate: 4:6.3.6-1
+  Version table:
+     4:6.7.4-2 100
+        100 http://deb.debian.org/debian forky/main amd64 Packages
+     4:6.3.6-1 500
+        500 http://deb.debian.org/debian trixie/main amd64 Packages
+== simulate
+sim exit 0
+865
+Conf qt-style-kvantum-themes (1.1.9-1 Debian:testing [all])
+Conf qt-style-kvantum (1.1.9-1 Debian:testing [amd64])
+Conf qt6-style-kvantum (1.1.9-1 Debian:testing [all])
+Conf sddm (0.21.0+git20260819.da0b64d-1 Debian:testing [amd64])
+Conf systemsettings (4:6.7.4-1+b1 Debian:testing [amd64])
+Inst libc6 [2.41-12+deb13u6] (2.44-6 Debian:testing [amd64]) [libc-bin:amd64 ]
+Inst libstdc++6 [14.2.0-19] (17-20261212-2 Debian:testing [amd64])
+Inst qml6-module-org-kde-plasma-workspace (4:6.7.4-3 Debian:testing [amd64])
+Inst kwin-wayland (4:6.7.4-3 Debian:testing [amd64])
+Inst plasma-workspace (4:6.7.4-3 Debian:testing [amd64])
+== real install
+install exit 0
+Creating group 'polkitd' with GID 988.
+Creating user 'polkitd' (User for polkitd) with UID 988 and GID 988.
+invoke-rc.d: could not determine current runlevel
+invoke-rc.d: policy-rc.d denied execution of reload.
+Created symlink '/etc/systemd/system/sockets.target.wants/polkit-agent-helper.socket' → '/usr/lib/systemd/system/polkit-agent-helper.socket'.
+Setting up polkit-kde-agent-1 (4:6.7.4-1) ...
+Setting up plasma-desktop (4:6.7.4-2) ...
+Setting up kde-plasma-desktop (5:174) ...
+
+real	1m36.102s
+user	0m39.113s
+sys	0m30.278s
+2.0G	/usr
+72K	/var/cache/apt/archives
+kwin-wayland 4:6.7.4-3
+plasma-desktop 4:6.7.4-2
+plasma-workspace 4:6.7.4-3
+systemsettings 4:6.7.4-1+b1
+== end 2026-12-25T21:10:27Z
