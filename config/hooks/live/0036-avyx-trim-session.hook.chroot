@@ -1,0 +1,14 @@
+#!/bin/sh
+# Session services that an old laptop does not need running all day: the file indexer of GNOME (AVYX has its own search; files are
+# still found by the file manager). Masked for every user; the names of both generations of the indexer are listed, a name that
+# does not exist here is harmless.
+set -e
+mkdir -p /etc/systemd/user
+for u in localsearch-3.service localsearch-control-3.service localsearch-extractor-3.service \
+         tracker-miner-fs-3.service tracker-miner-fs-control-3.service tracker-extract-3.service; do
+  ln -sf /dev/null "/etc/systemd/user/$u"
+done
+for a in localsearch-3 localsearch-control-3 tracker-miner-fs-3 tracker-miner-fs-control-3 tracker-extract-3; do
+  rm -f "/etc/xdg/autostart/$a.desktop"
+done
+echo "trimmed: file indexer masked"
