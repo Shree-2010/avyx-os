@@ -48,6 +48,12 @@ cat "$SCRATCH/upstream-commit.txt"
 bash "$WORK/tools/tahoe/avyxify.sh" /home/tester/tahoe || fail "avyxify"
 chown -R tester:tester /home/tester/tahoe
 mkdir -p "$SCRATCH/out"; chmod 777 "$SCRATCH/out"
+# Panel Colorizer: the hidden helper widget that makes the menu bar's own background transparent. The pack installs it in its layout step,
+# which only runs after a restart of the shell (not possible in a container). Without the package Plasma draws an "unavailable widget"
+# placeholder with the KDE logo at the left of the bar, so it is put in place here, before the shell starts.
+CZ=luisbocanegra.panel.colorizer
+su tester -c "mkdir -p /home/tester/.local/share/plasma/plasmoids && rm -rf /home/tester/.local/share/plasma/plasmoids/$CZ && cp -a /home/tester/tahoe/src/offline/plasmoids/$CZ /home/tester/.local/share/plasma/plasmoids/$CZ" \
+  || fail "installing the Panel Colorizer"
 
 cat > /home/tester/session.sh <<SESSION
 #!/bin/bash
@@ -78,10 +84,12 @@ sleep 8
 echo "== first-login layout (the same script the installed system runs)"
 sudo mkdir -p /usr/share/avyx/kde-theme/layouts && sudo cp /home/tester/tahoe/src/offline/layouts/*.js /usr/share/avyx/kde-theme/layouts/
 mkdir -p /home/tester/.config/avyx && touch /home/tester/.config/avyx/tahoe-staged
-timeout 600 sh $WORK/config/includes.chroot_after_packages/usr/libexec/avyx-kde-firstrun
+AVYX_FIRSTRUN_NO_RESTART=1 timeout 600 sh $WORK/config/includes.chroot_after_packages/usr/libexec/avyx-kde-firstrun
 echo "firstrun exit: \$?"
 cat /home/tester/.config/avyx/kde-firstrun.log
 sleep 6
+echo "== Panel Colorizer check"
+bash $WORK/tools/tahoe/colorizer-check.sh \$OUT
 cp /home/tester/.config/avyx/kde-firstrun.log \$OUT/ 2>/dev/null
 cp /home/tester/.config/plasma-org.kde.plasma.desktop-appletsrc \$OUT/appletsrc-after-layout 2>/dev/null
 cp /home/tester/.config/plasmashellrc \$OUT/plasmashellrc-after-layout 2>/dev/null
@@ -100,6 +108,7 @@ echo "== sizes (home)"; (cd "$H" && du -sk .config .local/share/* .local/state .
 mkdir -p "$LOGDIR/cfg"
 (cd "$H" && find .config -type f -size -300k -print0 | xargs -0 -I{} cp --parents {} "$LOGDIR/cfg/" 2>/dev/null)
 cp "$SCRATCH/out/"*log* "$SCRATCH/out/appletsrc-after-layout" "$SCRATCH/out/plasmashellrc-after-layout" "$LOGDIR/" 2>/dev/null || true
+cp "$SCRATCH/out/colorizer-check.txt" "$LOGDIR/" 2>/dev/null || true
 rm -rf "$H/.config/avyx"   # the first-login marker and log of the test above must not travel
 [ -f /usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/applets/org.kde.mac.tahoe.liquid.globalmenu.so ] || fail "the menu bar widget was not built"
 [ -f /usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/applets/org.kde.mac.tahoe.liquid.taskmanager.so ] || fail "the dock widget was not built"
@@ -133,6 +142,28 @@ for b in $keep; do
   find "$H/.local/share/icons/$b" \( -iname 'start-here*' -o -iname 'distributor-logo*' -o -iname '*apple.*' -o -iname 'apple-*' \) -print -delete 2>/dev/null
 done | sed 's#^/home/tester/##' > "$SCRATCH/removed-logos.txt"
 echo "removed logo icons: $(wc -l < "$SCRATCH/removed-logos.txt")"
+# Whatever asks for the "start here" logo (a widget, a menu) gets the AVYX mark: without these files the lookup would fall through to the
+# KDE logo of the Breeze theme that the pack's themes inherit from.
+MARK="$WORK/config/includes.chroot_after_packages/usr/share/icons/hicolor/scalable/apps/avyx-logo.svg"
+[ -s "$MARK" ] || fail "the AVYX mark icon is missing"
+for b in $keep; do
+  base="$H/.local/share/icons/$b"
+  for d in apps/scalable places/scalable; do
+    [ -d "$base/$d" ] || continue
+    for n in start-here start-here-symbolic start-here-kde start-here-kde-symbolic start-here-kde-plasma start-here-kde-plasma-symbolic plasma; do
+      cp "$MARK" "$base/$d/$n.svg"
+    done
+  done
+  # the AVYX file manager (the default one of the image) takes the Finder-style face of the pack, as Dolphin does
+  [ -e "$base/apps/scalable/file-manager.svg" ] && ln -sf file-manager.svg "$base/apps/scalable/avyx-files.svg"
+done
+chown -R tester:tester "$H/.local/share/icons" 2>/dev/null || true
+{
+  for b in $keep; do echo "dangling links in $b: $(find "$H/.local/share/icons/$b" -xtype l 2>/dev/null | wc -l)"; done
+  for n in system-file-manager org.kde.dolphin file-manager avyx-files start-here start-here-kde-plasma plasma softwarecenter systemsettings network-wired-symbolic; do
+    for b in $keep; do printf '%s %s: ' "$b" "$n"; find -L "$H/.local/share/icons/$b" -name "$n.svg" -type f 2>/dev/null | head -2 | sed "s#$H/.local/share/icons/##" | tr '\n' ' '; echo; done
+  done
+} > "$LOGDIR/icons-check.txt"
 
 # ---- what must not travel: caches, the update checker, the display- and session-specific state
 rm -f "$H/.config/autostart/mac-tahoe-update-notifications.desktop"
@@ -154,6 +185,52 @@ find / -xdev \( -path /proc -o -path /sys -o -path /home -o -path /var -o -path 
 [ -s "$SCRATCH/system-files.txt" ] || fail "no compiled components found"
 tar -cf - -T "$SCRATCH/system-files.txt" 2>/dev/null | xz -9e -T0 > "$DEST.tmp/system.tar.xz"
 cp "$H"/tahoe/src/offline/layouts/*.js "$DEST.tmp/layouts/"
+# ---- runtime packages: the libraries that the compiled parts link against and the QML modules that the widgets import, as Debian
+# packages. The installer adds the ones that its KDE package set does not bring (it looks at what the new system lacks).
+RT="$SCRATCH/runtime-packages.txt"
+{
+  { cat "$SCRATCH/system-files.txt"; find "$H/.local/bin" "$H/.local/lib" -type f 2>/dev/null; } | while read -r f; do
+    [ -f "$f" ] && [ "$(head -c4 "$f" 2>/dev/null | tail -c3)" = "ELF" ] || continue
+    ldd "$f" 2>/dev/null | awk '$2=="=>" && $3 ~ /^\// {print $3}'
+  done | sort -u | while read -r lib; do
+    p=$(dpkg -S "$lib" 2>/dev/null | head -1 | cut -d: -f1)
+    [ -n "$p" ] || p=$(dpkg -S "$(readlink -f "$lib")" 2>/dev/null | head -1 | cut -d: -f1)
+    [ -n "$p" ] && echo "$p"
+  done
+  python3 -I - "$H/tahoe/src/offline" "$LOGDIR/plasmashell.log" <<'PY'
+import pathlib, re, subprocess, sys
+root, log = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+qml = [pathlib.Path("/usr/lib/x86_64-linux-gnu/qt6/qml"), pathlib.Path("/usr/lib/qt6/qml")]
+mods = set()
+for p in root.rglob("*.qml"):
+    try:
+        txt = p.read_text(errors="ignore")
+    except Exception:
+        continue
+    mods.update(m.group(1) for m in re.finditer(r"^\s*import\s+([A-Za-z_][\w.]*)", txt, re.M))
+pk = set()
+for mod in sorted(mods):
+    rel = pathlib.Path(*mod.split("."))
+    for q in qml:
+        if (q / rel / "qmldir").exists():
+            r = subprocess.run(["dpkg", "-S", str(q / rel / "qmldir")], capture_output=True, text=True)
+            if r.returncode == 0:
+                pk.add(r.stdout.split(":")[0].strip())
+            break
+# modules that the shell reported as "not installed" (packages named after Debian's convention, if they exist)
+if log.exists():
+    for m in set(re.findall(r'module \\?"([\w.]+)\\?" is not installed', log.read_text(errors="ignore"))):
+        pk.add("qml6-module-" + m.lower().replace(".", "-").replace("_", "-"))
+print("\n".join(sorted(pk)))
+PY
+} | sort -u | grep -v -E -- '-dev$|-dbg$|-doc$|^python3|^cmake|^g\+\+|^gcc|^make$' > "$RT.all"
+while read -r p; do
+  c=$(apt-cache policy "$p" 2>/dev/null | awk '/Candidate:/ {print $2; exit}')
+  [ -n "$c" ] && [ "$c" != "(none)" ] && echo "$p"
+done < "$RT.all" > "$RT"
+echo "runtime packages: $(wc -l < "$RT")"
+cp "$RT" "$DEST.tmp/runtime-packages.txt"
+cp "$RT" "$LOGDIR/runtime-packages.txt" 2>/dev/null || true
 # the pack's GTK, GNOME Shell, window-frame (xfwm4) and Plank themes as installed for the build user: GNOME and Xfce use them too
 mkdir -p "$DEST.tmp/themes"
 for v in Light Dark; do

@@ -46,6 +46,27 @@ assert old2 in s, "logo image block not found"
 s = s.replace(old2, new2, 1)
 gm.write_text(s)
 
+# 1b. The layout adds the Panel Colorizer (a hidden helper widget that makes the menu bar's own background transparent) first in the
+#     bar. When its package is missing Plasma draws an "unavailable widget" placeholder in its place: a 30 px box with the KDE logo that
+#     pushes the AVYX wordmark to the right. The helper is therefore added only when its package is known to the shell ...
+lay = t / "src/offline/layouts/mac-tahoe.js"
+s = lay.read_text()
+old = """    var colorizer = !repairing || knownWidgetTypes.includes("luisbocanegra.panel.colorizer")
+        ? bar.addWidget("luisbocanegra.panel.colorizer") : null;"""
+new = """    // AVYX: added only when its package is installed (a missing package leaves a placeholder with the KDE logo at the left of the bar)
+    var colorizer = knownWidgetTypes.includes("luisbocanegra.panel.colorizer")
+        ? bar.addWidget("luisbocanegra.panel.colorizer") : null;"""
+assert old in s, "colorizer block of the layout not found"
+lay.write_text(s.replace(old, new, 1))
+
+#     ... and it stays hidden whatever its version check says (a failed check would show its own error icon in the bar).
+cz = t / "src/offline/plasmoids/luisbocanegra.panel.colorizer/contents/ui/main.qml"
+s = cz.read_text()
+old = "Plasmoid.status = (editMode || !hideWidget || !runningLatest) ? PlasmaCore.Types.ActiveStatus : PlasmaCore.Types.HiddenStatus;"
+new = "Plasmoid.status = (editMode || !hideWidget) ? PlasmaCore.Types.ActiveStatus : PlasmaCore.Types.HiddenStatus; // AVYX: no version check"
+assert old in s, "colorizer status line not found"
+cz.write_text(s.replace(old, new, 1))
+
 # 2. Fonts: Apple's SF fonts are not shipped; AVYX uses Inter and the system monospace font.
 n = 0
 for p in list((t / "src/scripts").rglob("*")) + list((t / "src/offline").rglob("*")):

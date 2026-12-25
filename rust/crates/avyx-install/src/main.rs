@@ -694,6 +694,9 @@ fn install_desktop_packages(d: &Desk) -> R<()> {
         let last = err.lines().rev().find(|l| l.starts_with("E:")).unwrap_or("").to_string();
         return Err(format!("Installing {} failed. {}", d.title, last));
     }
+    if d.id == "kde" {
+        tahoe_runtime(&d.suite);
+    }
     chroot_soft(&["apt-get", "clean"]);
     say(80.0, &format!("{} is installed", d.title));
     Ok(())
@@ -722,6 +725,43 @@ fn tahoe_system() -> bool {
         log("the Tahoe theme's system files could not be unpacked; KDE keeps the MacTahoe look-and-feel of the image");
     }
     o.ok
+}
+
+/// KDE: the compiled parts and the widgets of the theme need libraries and QML modules that the KDE package set does not bring. The image
+/// build lists them (tools/tahoe/stage.sh, runtime-packages.txt). Only what is missing in the new system is installed, from the suite of
+/// Plasma; a failure is logged and does not stop the installation (the base system is complete without them).
+fn tahoe_runtime(suite: &str) {
+    if !tahoe_ready() || !Path::new(&format!("{TARGET}{TAHOE}/runtime-packages.txt")).exists() {
+        return;
+    }
+    let script = format!(
+        "while read -r p; do [ -n \"$p\" ] || continue; [ \"$(dpkg-query -W -f='${{db:Status-Status}}' \"$p\" 2>/dev/null)\" = installed ] || echo \"$p\"; done < {TAHOE}/runtime-packages.txt"
+    );
+    let o = match chroot(&["sh", "-c", &script]) {
+        Ok(o) => o,
+        Err(_) => return,
+    };
+    let missing: Vec<&str> = o.stdout.lines().map(|l| l.trim()).filter(|l| ident_ok(l, "+-.")).collect();
+    if missing.is_empty() {
+        log("the Tahoe theme's runtime packages are all present");
+        return;
+    }
+    log(&format!("the Tahoe theme needs {} more packages: {}", missing.len(), missing.join(" ")));
+    let mut argv: Vec<&str> = vec![
+        "apt-get", "-y", "--no-install-recommends", "-o", "Dpkg::Options::=--force-confold", "-o", "Dpkg::Options::=--force-confdef", "-o",
+        "Acquire::Retries=3", "-o", "Acquire::http::Timeout=30",
+    ];
+    if !suite.is_empty() {
+        argv.push("-t");
+        argv.push(suite);
+    }
+    argv.push("install");
+    argv.extend(missing.iter().copied());
+    if chroot_soft(&argv) {
+        log("the Tahoe theme's runtime packages are installed");
+    } else {
+        log("the Tahoe theme's runtime packages could not all be installed (continuing)");
+    }
 }
 
 /// KDE: the theme's settings, widgets, icons and cursors go into the new user's home (paths of the build user are rewritten); the

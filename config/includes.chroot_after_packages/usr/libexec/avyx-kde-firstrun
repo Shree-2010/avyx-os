@@ -2,8 +2,11 @@
 # KDE Plasma on AVYX OS, first sign-in of a user.
 # 1) With the Tahoe-style theme bundle (the installer unpacked it into this home: ~/.config/avyx/tahoe-staged): the theme's own
 #    layout script is run against the live Plasma shell, which builds the menu bar (AVYX wordmark, menus, status items, clock)
-#    and the floating dock; then the AVYX wallpaper and the Inter font.
+#    and the floating dock. Then what the theme's installer does after its layout step: the panels' glass settings (translucent
+#    panels, applets-only floating menu bar) are written to plasmashellrc, the shell is restarted so that its views read them, and
+#    the glass effect is loaded (only on a real GPU). Then the AVYX wallpaper and the Inter font.
 # 2) Without the bundle (or if the layout cannot be applied): the MacTahoe look-and-feel from the image's theme packs.
+# AVYX_FIRSTRUN_NO_RESTART=1 skips the shell restart and the effect (the image build runs this script in a container for its test).
 M="$HOME/.config/avyx/kde-mac-done"
 [ -e "$M" ] && exit 0
 mkdir -p "$HOME/.config/avyx"
@@ -26,6 +29,90 @@ fonts() {
   for k in font menuFont toolBarFont smallestReadableFont; do kwriteconfig6 --file kdeglobals --group General --key $k "$F"; done
   kwriteconfig6 --file kdeglobals --group WM --key activeFont "Inter,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1"
 }
+
+# The panels of the theme (menu bar and dock) as saved by Plasma: translucent, and the menu bar with applets-only floating
+panels_glass() {
+  AP="$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
+  command -v kwriteconfig6 >/dev/null 2>&1 || return 0
+  j=0
+  while [ $j -lt 30 ] && ! grep -q '^plugin=org.kde.mac.tahoe.liquid.globalmenu' "$AP" 2>/dev/null; do j=$((j+1)); sleep 1; done
+  sleep 3
+  ids=$(awk '
+    /^\[Containments\]\[[0-9]+\]\[Applets\]\[[0-9]+\]$/ { s=$0; gsub(/[^0-9]+/, " ", s); split(s, a, " "); cid=a[1]; inapp=1; next }
+    /^\[/ { inapp=0 }
+    inapp && /^plugin=org\.kde\.mac\.tahoe\.liquid\.(globalmenu|icontasks)$/ { print cid }
+  ' "$AP" 2>/dev/null | sort -u)
+  for id in $ids; do
+    G="Panel $id"
+    kwriteconfig6 --file plasmashellrc --group PlasmaViews --group "$G" --key panelOpacity 2
+    if [ "$(kreadconfig6 --file plasmashellrc --group PlasmaViews --group "$G" --key floating --default 1)" = 0 ]; then
+      kwriteconfig6 --file plasmashellrc --group PlasmaViews --group "$G" --key floatingApplets 1
+      say "panel $id (menu bar): translucent, applets floating"
+    else
+      say "panel $id (dock): translucent"
+    fi
+  done
+  [ -n "$ids" ] || say "no panel of the theme found in the saved layout"
+}
+
+restart_shell() {
+  [ -n "$AVYX_FIRSTRUN_NO_RESTART" ] && { say "shell restart skipped"; return 0; }
+  me=$(id -u)
+  before=$(pgrep -u "$me" -x plasmashell | head -1)
+  sleep 6   # new panels need a moment to save their state
+  if systemctl --user is-active --quiet plasma-plasmashell.service 2>/dev/null; then
+    systemctl --user restart plasma-plasmashell.service >/dev/null 2>&1
+  elif command -v kquitapp6 >/dev/null 2>&1; then
+    kquitapp6 plasmashell >/dev/null 2>&1
+    k=0; while [ $k -lt 12 ] && pgrep -u "$me" -x plasmashell >/dev/null; do k=$((k+1)); sleep 1; done
+    (setsid plasmashell >/dev/null 2>&1 &)
+  fi
+  k=0; now=""
+  while [ $k -lt 60 ]; do
+    now=$(pgrep -u "$me" -x plasmashell | head -1)
+    [ -n "$now" ] && [ "$now" != "$before" ] && plasma_up && break
+    k=$((k+1)); sleep 1
+  done
+  say "plasmashell restarted: pid ${before:-none} -> ${now:-none} after ${k}s"
+  sleep 4
+}
+
+# The glass effect of the theme (a KWin effect) is switched on only on a real GPU. It is loaded first without touching the
+# settings; it is kept (and written to kwinrc, so that it is there at the next sign-in) only if KWin is still running a few
+# seconds later and reports the effect as loaded. A crash while loading therefore cannot repeat at every sign-in.
+glass_effect() {
+  [ -n "$AVYX_FIRSTRUN_NO_RESTART" ] && return 0
+  command -v kwriteconfig6 >/dev/null 2>&1 || return 0
+  drv=""
+  for c in /sys/class/drm/card[0-9]*/device/driver; do
+    [ -e "$c" ] && drv="$drv $(basename "$(readlink -f "$c")")"
+  done
+  say "graphics drivers:${drv:- none}"
+  case " $drv " in
+    *" i915 "*|*" xe "*|*" amdgpu "*|*" radeon "*|*" nouveau "*|*" nvidia "*) ;;
+    *) say "glass effect left off (no real GPU found)"; return 0;;
+  esac
+  me=$(id -u)
+  kpid=$(pgrep -u "$me" -x kwin_wayland | head -1)
+  dbus-send --session --dest=org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect string:liquidglass >/dev/null 2>&1
+  sleep 5
+  alive=0
+  [ -n "$kpid" ] && kill -0 "$kpid" 2>/dev/null && alive=1
+  loaded=0
+  if dbus-send --session --print-reply=literal --dest=org.kde.KWin /Effects org.kde.kwin.Effects.isEffectLoaded string:liquidglass 2>/dev/null | grep -q true \
+     || dbus-send --session --print-reply=literal --dest=org.kde.KWin /Effects org.freedesktop.DBus.Properties.Get string:org.kde.kwin.Effects string:loadedEffects 2>/dev/null | grep -q liquidglass; then
+    loaded=1
+  fi
+  if [ $alive -eq 1 ] && [ $loaded -eq 1 ]; then
+    kwriteconfig6 --file kwinrc --group Plugins --key liquidglassEnabled true
+    say "glass effect loaded and kept"
+  else
+    say "glass effect not kept (kwin alive=$alive, loaded=$loaded)"
+    dbus-send --session --dest=org.kde.KWin /Effects org.kde.kwin.Effects.unloadEffect string:liquidglass >/dev/null 2>&1
+    kwriteconfig6 --file kwinrc --group Plugins --key liquidglassEnabled false
+  fi
+}
+
 LAYOUT=/usr/share/avyx/kde-theme/layouts/mac-tahoe.js
 done_tahoe=0
 if [ -e "$HOME/.config/avyx/tahoe-staged" ] && [ -r "$LAYOUT" ] && command -v dbus-send >/dev/null 2>&1; then
@@ -43,6 +130,9 @@ fi
 if [ $done_tahoe -eq 1 ]; then
   say "Tahoe layout applied"
   fonts
+  panels_glass
+  restart_shell
+  glass_effect
 else
   say "Tahoe layout not applied: using the MacTahoe look-and-feel of the image"
   LNF=com.github.vinceliuice.MacTahoe-Light

@@ -70,6 +70,10 @@ cat build-logs/compositor-status.txt
 mkdir -p "$OUT/usr/share" "$OUT/usr/share/icons"
 cp -a data/share/avyx "$OUT/usr/share/"
 rm -rf "$OUT/usr/share/icons/AVYX-Aura"; cp -a data/icons/AVYX-Aura "$OUT/usr/share/icons/"
+# The AVYX application icons are also the last fallback of every other icon theme (hicolor): the icon theme of the KDE pack knows none of the
+# AVYX apps, which made the dock show a "?" for the file manager and a generic Wayland icon for running AVYX apps.
+mkdir -p "$OUT/usr/share/icons/hicolor/scalable/apps"
+cp -a data/icons/AVYX-Aura/scalable/apps/avyx-*.svg "$OUT/usr/share/icons/hicolor/scalable/apps/"
 # the MacTahoe icon theme (the author's repository at a pinned commit, the author's installer) is part of the image
 bash tools/fetch-mactahoe.sh "$OUT/usr/share/icons" "$OUT/usr/share/doc/avyx" 2>&1 | tee build-logs/mactahoe.log
 cp "$OUT/usr/share/doc/avyx/MACTAHOE-BUILD.txt" build-logs/mactahoe-build.txt
