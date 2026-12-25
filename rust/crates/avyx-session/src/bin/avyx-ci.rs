@@ -201,6 +201,13 @@ fn boot_marker() {
             sleep(Duration::from_secs(6));
             m(&format!("app_{id} running={up} processes={}", sh(&format!("pgrep -cx {bin}")).trim()));
         }
+        if de == "kde" {
+            // the file manager of the Tahoe-style theme (the "Finder" of its dock): the screenshot shows it in front, and the dock icon with its running dot
+            launch_in_session(&user, &home, &de, "dolphin", "dolphin");
+            let up = wait_for(|| sh("pgrep -x dolphin | head -1").trim().parse::<u32>().is_ok(), 40);
+            sleep(Duration::from_secs(8));
+            m(&format!("app_dolphin running={up} processes={}", sh("pgrep -cx dolphin").trim()));
+        }
         sleep(Duration::from_secs(10));
         m("done");
         return;

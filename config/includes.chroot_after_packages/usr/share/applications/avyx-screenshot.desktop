@@ -7,3 +7,4 @@ Icon=avyx-camera
 Terminal=false
 Categories=Utility;
 NotShowIn=GNOME;KDE;XFCE;
+StartupWMClass=org.avyx.screenshot

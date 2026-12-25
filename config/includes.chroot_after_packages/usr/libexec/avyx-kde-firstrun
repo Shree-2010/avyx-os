@@ -23,6 +23,17 @@ while [ $i -lt 120 ]; do
 done
 say "plasmashell on the bus after ${i}s"
 sleep 5
+WALL=/usr/share/avyx/wallpapers/daylight.jpg
+wallpaper() {
+  command -v plasma-apply-wallpaperimage >/dev/null 2>&1 && [ -r "$WALL" ] && plasma-apply-wallpaperimage "$WALL" >/dev/null 2>&1
+}
+# the theme leaves a shortcut to its diagnostic log on the desktop when it records a shell restart: not wanted there
+no_log_shortcut() {
+  l="$HOME/Desktop/crash_logs"
+  [ -L "$l" ] && case "$(readlink "$l")" in "$HOME"/.local/state/mac-tahoe-liquid-kde/*) rm -f "$l";; esac
+}
+# the AVYX wallpaper from the first moment (the shell starts with its own default until this runs)
+wallpaper
 F="Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
 fonts() {
   command -v kwriteconfig6 >/dev/null 2>&1 || return 0
@@ -130,9 +141,11 @@ fi
 if [ $done_tahoe -eq 1 ]; then
   say "Tahoe layout applied"
   fonts
+  wallpaper
   panels_glass
   restart_shell
   glass_effect
+  no_log_shortcut
 else
   say "Tahoe layout not applied: using the MacTahoe look-and-feel of the image"
   LNF=com.github.vinceliuice.MacTahoe-Light
@@ -142,6 +155,7 @@ else
   fonts
 fi
 sleep 2
-command -v plasma-apply-wallpaperimage >/dev/null 2>&1 && plasma-apply-wallpaperimage /usr/share/avyx/wallpapers/daylight.jpg >/dev/null 2>&1
+wallpaper
+no_log_shortcut
 touch "$M"
 exit 0

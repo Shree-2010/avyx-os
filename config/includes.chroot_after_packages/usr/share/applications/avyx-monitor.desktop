@@ -7,3 +7,4 @@ Icon=avyx-system-monitor
 Terminal=false
 Categories=System;Monitor;
 NotShowIn=GNOME;KDE;XFCE;
+StartupWMClass=org.avyx.monitor

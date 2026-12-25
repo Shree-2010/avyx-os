@@ -1,0 +1,4 @@
+# KDE Plasma session only (the other desktops keep etc/xdg/mimeapps.list): folders open in Dolphin, the file manager of the Tahoe-style
+# theme (its "Finder" in the dock, with the application menus in the menu bar); the other AVYX applications stay the defaults.
+[Default Applications]
+inode/directory=org.kde.dolphin.desktop

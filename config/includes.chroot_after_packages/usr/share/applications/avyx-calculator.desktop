@@ -7,3 +7,4 @@ Icon=avyx-calculator
 Terminal=false
 Categories=Utility;Calculator;
 NotShowIn=GNOME;KDE;XFCE;
+StartupWMClass=org.avyx.calculator
