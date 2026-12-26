@@ -23,7 +23,7 @@ if [ ! -e "$M" ]; then
     gsettings set $P dock-items "['thunar.dockitem','store.dockitem','browser.dockitem','terminal.dockitem','writer.dockitem','settings.dockitem']" 2>/dev/null
   fi
   (
-    W=/usr/share/avyx/wallpapers/daylight.jpg
+    W=/usr/share/avyx/wallpapers/default.jpg
     sleep 6
     for out in $(xrandr --query 2>/dev/null | awk '/ connected/{print $1}'); do
       for s in last-image; do xfconf-query -c xfce4-desktop -p "/backdrop/screen0/monitor$out/workspace0/$s" -n -t string -s "$W" 2>/dev/null; done

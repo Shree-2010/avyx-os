@@ -4,7 +4,7 @@
 set -e
 S=/usr/share/glib-2.0/schemas
 W=file:///usr/share/avyx/wallpapers/default.jpg
-D=file:///usr/share/avyx/wallpapers/daylight.jpg
+D=file:///usr/share/avyx/wallpapers/default.jpg
 
 # the theme of GTK and the window frames (the Shell theme stays MacTahoe: its top-bar button carries the AVYX wordmark, the pack's has workspace dots): the Tahoe pack's own (same look as KDE) when it is on the image, else MacTahoe
 GT=MacTahoe-Light

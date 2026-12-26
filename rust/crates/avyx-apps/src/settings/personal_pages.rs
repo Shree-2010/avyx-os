@@ -63,14 +63,42 @@ fn appearance_picker() -> gtk::Widget {
     row.upcast()
 }
 
+/// The name shown for a wallpaper file (the tooltip of its picture in Settings).
+fn wallpaper_title(p: &std::path::Path) -> String {
+    let stem = p.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default();
+    match stem.as_str() {
+        "avyx" => "AVYX".to_string(),
+        "waterfall" => "Waterfall".to_string(),
+        "golden-hour" => "Golden Hour".to_string(),
+        "daylight-hills" => "Daylight".to_string(),
+        other => other
+            .split(['-', '_'])
+            .map(|w| {
+                let mut c = w.chars();
+                match c.next() {
+                    Some(f) => f.to_uppercase().collect::<String>() + c.as_str(),
+                    None => String::new(),
+                }
+            })
+            .collect::<Vec<_>>()
+            .join(" "),
+    }
+}
+
 pub fn wallpaper(ctx: &Rc<Ctx>) -> gtk::Widget {
     let p = ui::page("Wallpaper & Appearance");
     p.append(&ui::head("Appearance"));
     p.append(&appearance_picker());
     p.append(&ui::head("Wallpaper"));
-    let mut files: Vec<PathBuf> = std::fs::read_dir(data_dir().join("wallpapers")).map(|rd| rd.flatten().map(|e| e.path()).filter(|p| is_picture(p)).collect()).unwrap_or_default();
-    files.sort();
-    let current = wallpaper_path();
+    let dir = data_dir().join("wallpapers");
+    // the real files only: `default.jpg` is a link to the wallpaper the image was built with, listing it would show that picture twice
+    let mut files: Vec<PathBuf> = std::fs::read_dir(&dir)
+        .map(|rd| rd.flatten().filter(|e| !e.file_type().map(|t| t.is_symlink()).unwrap_or(false)).map(|e| e.path()).filter(|p| is_picture(p)).collect())
+        .unwrap_or_default();
+    // the default first, then the others by name
+    let default_real = std::fs::canonicalize(dir.join("default.jpg")).ok();
+    files.sort_by_key(|p| (std::fs::canonicalize(p).ok() != default_real, p.clone()));
+    let current = wallpaper_path().and_then(|p| std::fs::canonicalize(p).ok());
     let flow = gtk::FlowBox::new();
     flow.set_selection_mode(gtk::SelectionMode::None);
     flow.set_max_children_per_line(4);
@@ -97,7 +125,8 @@ pub fn wallpaper(ctx: &Rc<Ctx>) -> gtk::Widget {
     for f in &files {
         let b = gtk::Button::new();
         b.add_css_class("wall-pick");
-        if Some(f) == current.as_ref() {
+        b.set_tooltip_text(Some(&wallpaper_title(f)));
+        if std::fs::canonicalize(f).ok() == current {
             b.add_css_class("sel");
         }
         // decoded at thumbnail size, so many wallpapers do not cost much memory

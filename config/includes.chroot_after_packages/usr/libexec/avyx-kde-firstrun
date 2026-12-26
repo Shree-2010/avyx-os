@@ -22,7 +22,7 @@ while [ $i -lt 120 ]; do
   i=$((i+1)); sleep 1
 done
 say "plasmashell on the bus after ${i}s"
-WALL=/usr/share/avyx/wallpapers/daylight.jpg
+WALL=/usr/share/avyx/wallpapers/default.jpg
 wallpaper() {
   command -v plasma-apply-wallpaperimage >/dev/null 2>&1 && [ -r "$WALL" ] && plasma-apply-wallpaperimage "$WALL" >/dev/null 2>&1
 }

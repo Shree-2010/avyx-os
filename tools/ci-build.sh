@@ -69,6 +69,9 @@ cat build-logs/compositor-status.txt
 # ---------------------------------------------------------------- data
 mkdir -p "$OUT/usr/share" "$OUT/usr/share/icons"
 cp -a data/share/avyx "$OUT/usr/share/"
+# wallpapers: the default (Waterfall when the KDE staging step provided it, else the AVYX artwork) and the entries that make every wallpaper
+# selectable in the GNOME, KDE and Xfce pickers. Runs before the theme fetch below, which copies the default into the SDDM theme.
+bash tools/register-wallpapers.sh "$OUT" 2>&1 | tee build-logs/wallpapers.txt
 rm -rf "$OUT/usr/share/icons/AVYX-Aura"; cp -a data/icons/AVYX-Aura "$OUT/usr/share/icons/"
 # The AVYX application icons are also the last fallback of every other icon theme (hicolor): the icon theme of the KDE pack knows none of the
 # AVYX apps, which made the dock show a "?" for the file manager and a generic Wayland icon for running AVYX apps.

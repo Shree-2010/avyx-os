@@ -37,6 +37,112 @@ echo "plasma: $(dpkg-query -W -f='${Version}' plasma-workspace)  kwin: $(dpkg-qu
   echo "libqt6core6t64 $(dpkg-query -W -f='${Version}' libqt6core6t64 2>/dev/null)"
 } > "$SCRATCH/built-against.txt"
 
+# ---------------------------------------------------------------- the wallpaper of the KDE desktop (Waterfall)
+# KDE's own wallpaper (free licence), shipped for every desktop: the picture the owner chose from the first KDE screenshots. The staging
+# container has the wallpaper set of this Plasma version, so the picture is found by comparing every wallpaper with the owner's screenshot
+# (tools/assets/waterfall-reference.jpg) instead of guessing its name. The scores are evidence ($LOGDIR/wallpaper-match.txt). It never fails
+# the stage: without the picture the image keeps the AVYX artwork as the default.
+stage_wallpaper() {
+  local OUTW="$WORK/config/includes.chroot_after_packages/usr/share/avyx/wallpapers"
+  local DOC="$WORK/config/includes.chroot_after_packages/usr/share/doc/avyx"
+  mkdir -p "$OUTW" "$DOC"
+  apt-get install -y -qq --no-install-recommends plasma-workspace-wallpapers >/dev/null 2>"$SCRATCH/apt-wall.err" \
+    || { echo "wallpaper: the package plasma-workspace-wallpapers could not be installed"; cat "$SCRATCH/apt-wall.err"; echo "package not installable" > "$LOGDIR/wallpaper-match.txt"; return 0; }
+  PKGVER="$(dpkg-query -W -f='${Version}' plasma-workspace-wallpapers 2>/dev/null)" python3 -I - "$OUTW" "$DOC" "$WORK/tools/assets/waterfall-reference.jpg" "$LOGDIR/wallpaper-match.txt" <<'PY' || echo "wallpaper: the matching step failed"
+import glob, json, os, re, sys
+from PIL import Image
+OUTW, DOC, REF, REPORT = sys.argv[1:5]
+ROOT = "/usr/share/wallpapers"
+ref = Image.open(REF).convert("RGB")
+RW, RH = ref.size
+# the parts of the reference that show the interface (menu bar, widgets, dock, desktop icon, pointer) and not the wallpaper
+MASKS = [(0, 0, RW, 22), (545, 0, RW, 215), (200, 400, 520, RH), (0, 0, 66, 90), (345, 212, 380, 246)]
+SW, SH = 72, 45
+PTS = [(x, y) for y in range(SH) for x in range(SW)
+       if not any(a <= (x + .5) * RW / SW < c and b <= (y + .5) * RH / SH < d for a, b, c, d in MASKS)]
+def small(im):
+    im = im.convert("RGB")
+    w, h = im.size
+    k = max(RW / w, RH / h)  # cover the screen like a desktop does, then take the middle
+    im = im.resize((max(RW, round(w * k)), max(RH, round(h * k))), Image.BILINEAR)
+    l, t = (im.width - RW) // 2, (im.height - RH) // 2
+    return im.crop((l, t, l + RW, t + RH)).resize((SW, SH), Image.BOX)
+def vec(im):
+    px = im.load()
+    return [c for x, y in PTS for c in px[x, y]]
+def corr(a, b):
+    n = len(a); ma = sum(a) / n; mb = sum(b) / n
+    sab = sum((x - ma) * (y - mb) for x, y in zip(a, b)); saa = sum((x - ma) ** 2 for x in a); sbb = sum((y - mb) ** 2 for y in b)
+    return sab / (saa * sbb) ** .5 if saa and sbb else 0.0
+rv = vec(small(ref))
+def pick(files):
+    ok = []
+    for f in files:
+        if not f.lower().endswith((".png", ".jpg", ".jpeg", ".webp")): continue
+        m = re.search(r"(\d{3,5})x(\d{3,5})", os.path.basename(f))
+        if m: ok.append((int(m.group(1)) * int(m.group(2)), int(m.group(1)), f))
+        else: ok.append((0, 0, f))
+    if not ok: return None
+    ok.sort()
+    big = [o for o in ok if o[1] >= 1600]
+    return (big or ok)[0][2], ok[-1][2]  # (a file big enough to compare, the biggest one to ship)
+rows = []
+for d in sorted(os.listdir(ROOT)):
+    p = os.path.join(ROOT, d)
+    if os.path.isdir(p):
+        r = pick(glob.glob(os.path.join(p, "contents", "images", "*")))
+    else:
+        r = pick([p]); r = (r[0], r[0]) if r else None
+    if not r: continue
+    try:
+        c = corr(rv, vec(small(Image.open(r[0]))))
+    except Exception as e:
+        print("wallpaper: could not read", r[0], e); continue
+    rows.append((c, d, r[1]))
+rows.sort(reverse=True)
+with open(REPORT, "w") as fh:
+    fh.write("similarity of every wallpaper of this Plasma version to the owner's screenshot (1.00 = same picture)\n")
+    for c, d, f in rows[:12]: fh.write("%.3f  %s  %s\n" % (c, d, f))
+for c, d, f in rows[:5]: print("wallpaper match %.3f %s" % (c, d))
+if not rows or rows[0][0] < 0.80:
+    print("wallpaper: no wallpaper of this Plasma version matches the screenshot well enough, none is added"); sys.exit(0)
+c, d, f = rows[0]
+meta = {}
+mp = os.path.join(ROOT, d, "metadata.json")
+if os.path.isfile(mp):
+    try: meta = json.load(open(mp)).get("KPlugin", {})
+    except Exception: meta = {}
+name = meta.get("Name") or d
+authors = ", ".join(a.get("Name", "") for a in meta.get("Authors", []) if a.get("Name")) or "see the copyright file"
+lic = meta.get("License") or ""
+cr = "/usr/share/doc/plasma-workspace-wallpapers/copyright"
+if not lic and os.path.isfile(cr):  # the Debian copyright file lists the licence per directory
+    for stanza in open(cr, errors="replace").read().split("\n\n"):
+        if re.search(r"^Files:.*/%s(/|\b)" % re.escape(d), stanza, re.M):
+            m = re.search(r"^License:\s*(\S.*)$", stanza, re.M)
+            if m: lic = m.group(1).strip(); break
+if not re.search(r"CC|GPL|LGPL|public domain|MIT|BSD", lic, re.I):
+    print("wallpaper: the licence of '%s' is '%s', not a free one that is known here, so it is not added" % (d, lic)); sys.exit(0)
+im = Image.open(f).convert("RGB")
+if im.width > 2560:
+    im = im.resize((2560, round(im.height * 2560 / im.width)), Image.LANCZOS)
+im.save(os.path.join(OUTW, "waterfall.jpg"), quality=90, optimize=True, progressive=True)
+open(os.path.join(DOC, "waterfall.licence"), "w").write(lic)
+with open(os.path.join(DOC, "NOTICE-WALLPAPERS.txt"), "w") as fh:
+    fh.write("AVYX OS wallpapers\n==================\n\n")
+    fh.write("waterfall.jpg   \"%s\" (%s): a wallpaper of KDE Plasma, from the Debian package plasma-workspace-wallpapers %s.\n" % (name, d, os.environ.get("PKGVER", "")))
+    fh.write("                 Author(s): %s\n                 Licence: %s\n" % (authors, lic))
+    fh.write("                 Changes: converted to JPEG, at most 2560 pixels wide.\n")
+    fh.write("                 The package's copyright file is /usr/share/doc/avyx/wallpapers-copyright.\n\n")
+    fh.write("avyx.jpg         the AVYX artwork given by the owner of AVYX OS.\n")
+    fh.write("golden-hour.jpg, daylight-hills.jpg   original AVYX artwork drawn by tools/gen_wallpaper.py and tools/gen_wallpaper_day.py of this repository.\n")
+if os.path.isfile(cr):
+    import shutil; shutil.copyfile(cr, os.path.join(DOC, "wallpapers-copyright"))
+print("wallpaper: added '%s' (%s), similarity %.3f, licence %s" % (name, d, c, lic))
+PY
+}
+stage_wallpaper
+
 setcap -r /usr/bin/kwin_wayland 2>&1 | tail -1 || true
 useradd -m -s /bin/bash -u 1000 tester
 echo 'tester ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/tester

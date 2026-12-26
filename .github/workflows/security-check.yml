@@ -1,0 +1,31 @@
+name: security-check
+# Looks for secrets (private keys, API keys, tokens, passwords in URLs) in every commit that is pushed, in the files of the
+# repository and, on the release branch, in the whole history. A finding fails the run. The finding shows the file, the line
+# and the first four characters only. The same scanner checks the image contents in the ISO build (tools/ci-build.sh).
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  secrets:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Files of this commit
+        run: tools/secret-scan.sh tree . --exclude-dir target --exclude-dir .git
+      - name: Lines added by the pushed commits
+        run: |
+          before="${{ github.event.before }}"
+          sha="${{ github.sha }}"
+          if [ -n "$before" ] && [ "$before" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$before^{commit}" 2>/dev/null; then
+            tools/secret-scan.sh diff "$before..$sha"
+          else
+            tools/secret-scan.sh diff -1 "$sha"
+          fi
+      - name: The whole history of every branch (release branch and manual runs)
+        if: github.ref == 'refs/heads/debian' || github.event_name == 'workflow_dispatch'
+        run: tools/secret-scan.sh history

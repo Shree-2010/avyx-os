@@ -77,13 +77,7 @@ pub fn wallpaper_path() -> Option<PathBuf> {
             return Some(p);
         }
     }
-    // no wallpaper chosen: the dusk scene in the dark appearance, the daylight scene in the light one
-    if crate::appearance::resolve() == crate::appearance::Appearance::Light {
-        let p = data_dir().join("wallpapers/daylight.jpg");
-        if p.exists() {
-            return Some(p);
-        }
-    }
+    // no wallpaper chosen: the image's default (a link to the wallpaper chosen when the image was built), the same in both appearances
     let p = data_dir().join("wallpapers/default.jpg");
     p.exists().then_some(p)
 }
