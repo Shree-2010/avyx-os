@@ -1,0 +1,377 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00013 " from PciRoot(0x0)/Pci(0x4,0x0)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00013 " from PciRoot(0x0)/Pci(0x4,0x0)/Sata(0x0,0xFFFF,0x0)
+AVYX_MARK userspace uptime=8.74
+AVYX_MARK rootfs ext4 /dev/sda2
+AVYX_MARK cmdline BOOT_IMAGE=/boot/vmlinuz-6.12.122+deb13-amd64 root=UUID=3c98b4cf-64b1-4bfc-969a-5d4574a35242 ro quiet splash loglevel=3 slab_nomerge init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off lockdown=integrity console=ttyS0,115200
+AVYX_MARK kernel 6.12.122+deb13-amd64
+AVYX_MARK desktop_choice kde installed=true
+AVYX_MARK desktop_session de=kde dm=sddm dm_active=active process=plasmashell found=true user=kdeuser uptime=11.92
+AVYX_MARK shell_ready uptime=11.93 de=kde session=Display=1 State=active
+AVYX_MARK gfx_profile 
+AVYX_MARK glass_compositor present=true version=[labwc 0.20.2 (-xwayland -nls +rsvg +libsfdo) wlroots-0.20.3] missing_libs=0
+AVYX_MARK diag_begin glass_compositor
+AVYX_DIAG 	linux-vdso.so.1 (0x0000721759416000)
+AVYX_DIAG 	libffi.so.8 => /usr/lib/x86_64-linux-gnu/libffi.so.8 (0x00007217593dc000)
+AVYX_DIAG 	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x0000721758ee5000)
+AVYX_DIAG 	libEGL.so.1 => /usr/lib/x86_64-linux-gnu/libEGL.so.1 (0x00007217593c6000)
+AVYX_DIAG 	libgbm.so.1 => /usr/lib/x86_64-linux-gnu/libgbm.so.1 (0x00007217593c0000)
+AVYX_DIAG 	libGLESv2.so.2 => /usr/lib/x86_64-linux-gnu/libGLESv2.so.2 (0x00007217593ae000)
+AVYX_DIAG 	libudev.so.1 => /usr/lib/x86_64-linux-gnu/libudev.so.1 (0x0000721758e97000)
+AVYX_DIAG 	libseat.so.1 => /usr/lib/x86_64-linux-gnu/libseat.so.1 (0x000072175939a000)
+AVYX_DIAG 	libdisplay-info.so.2 => /usr/lib/x86_64-linux-gnu/libdisplay-info.so.2 (0x0000721758e60000)
+AVYX_DIAG 	libliftoff.so.0 => /usr/lib/x86_64-linux-gnu/libliftoff.so.0 (0x0000721758e56000)
+AVYX_DIAG 	libinput.so.10 => /usr/lib/x86_64-linux-gnu/libinput.so.10 (0x0000721758de1000)
+AVYX_DIAG 	libxml2.so.2 => /usr/lib/x86_64-linux-gnu/libxml2.so.2 (0x0000721758c29000)
+AVYX_DIAG 	libglib-2.0.so.0 => /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0 (0x0000721758ac1000)
+AVYX_DIAG 	libgio-2.0.so.0 => /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0 (0x0000721758800000)
+AVYX_DIAG 	libgobject-2.0.so.0 => /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0 (0x0000721758a5a000)
+AVYX_DIAG 	libcairo.so.2 => /usr/lib/x86_64-linux-gnu/libcairo.so.2 (0x00007217586a5000)
+AVYX_DIAG 	libpangocairo-1.0.so.0 => /usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0 (0x0000721758a47000)
+AVYX_DIAG 	libpango-1.0.so.0 => /usr/lib/x86_64-linux-gnu/libpango-1.0.so.0 (0x000072175862e000)
+AVYX_DIAG 	libpng16.so.16 => /usr/lib/x86_64-linux-gnu/libpng16.so.16 (0x00007217585f1000)
+AVYX_DIAG 	librsvg-2.so.2 => /usr/lib/x86_64-linux-gnu/librsvg-2.so.2 (0x0000721758000000)
+AVYX_DIAG 	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x0000721757e00000)
+AVYX_DIAG 	/lib64/ld-linux-x86-64.so.2 (0x0000721759418000)
+AVYX_DIAG 	libGLdispatch.so.0 => /usr/lib/x86_64-linux-gnu/libGLdispatch.so.0 (0x0000721757d47000)
+AVYX_DIAG 	libdrm.so.2 => /usr/lib/x86_64-linux-gnu/libdrm.so.2 (0x0000721758a30000)
+AVYX_DIAG 	libexpat.so.1 => /usr/lib/x86_64-linux-gnu/libexpat.so.1 (0x0000721757d12000)
+AVYX_DIAG 	libsystemd.so.0 => /usr/lib/x86_64-linux-gnu/libsystemd.so.0 (0x0000721757bd1000)
+AVYX_DIAG 	libmtdev.so.1 => /usr/lib/x86_64-linux-gnu/libmtdev.so.1 (0x0000721758a29000)
+AVYX_DIAG 	libevdev.so.2 => /usr/lib/x86_64-linux-gnu/libevdev.so.2 (0x0000721757bb3000)
+AVYX_DIAG 	libwacom.so.9 => /usr/lib/x86_64-linux-gnu/libwacom.so.9 (0x0000721758a18000)
+AVYX_DIAG 	libz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1 (0x0000721757b93000)
+AVYX_DIAG 	liblzma.so.5 => /usr/lib/x86_64-linux-gnu/liblzma.so.5 (0x0000721757b5f000)
+AVYX_DIAG 	libatomic.so.1 => /usr/lib/x86_64-linux-gnu/libatomic.so.1 (0x0000721757b54000)
+AVYX_DIAG 	libpcre2-8.so.0 => /usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x0000721757aa1000)
+AVYX_DIAG 	libgmodule-2.0.so.0 => /usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0 (0x0000721758a0f000)
+AVYX_DIAG 	libmount.so.1 => /usr/lib/x86_64-linux-gnu/libmount.so.1 (0x0000721757a1a000)
+AVYX_DIAG 	libselinux.so.1 => /usr/lib/x86_64-linux-gnu/libselinux.so.1 (0x00007217579e5000)
+AVYX_DIAG 	libfontconfig.so.1 => /usr/lib/x86_64-linux-gnu/libfontconfig.so.1 (0x0000721757995000)
+AVYX_DIAG 	libfreetype.so.6 => /usr/lib/x86_64-linux-gnu/libfreetype.so.6 (0x00007217578b0000)
+AVYX_DIAG 	libX11.so.6 => /usr/lib/x86_64-linux-gnu/libX11.so.6 (0x000072175775d000)
+AVYX_DIAG 	libXext.so.6 => /usr/lib/x86_64-linux-gnu/libXext.so.6 (0x0000721757748000)
+AVYX_DIAG /usr/share/avyx/labwc:
+AVYX_DIAG total 24
+AVYX_DIAG drwxr-xr-x 2 root root 4096 Dec 26 10:15 .
+AVYX_DIAG drwxr-xr-x 7 root root 4096 Dec 26 10:15 ..
+AVYX_DIAG -rwxr-xr-x 1 root root  292 Dec 26 10:15 autostart
+AVYX_DIAG -rw-r--r-- 1 root root 3401 Dec 26 10:15 avyx-liquid.frag
+AVYX_DIAG -rw-r--r-- 1 root root  424 Dec 26 10:15 menu.xml
+AVYX_DIAG -rw-r--r-- 1 root root 3445 Dec 26 10:15 rc.xml
+AVYX_DIAG 
+AVYX_DIAG /usr/share/doc/avyx-compositor:
+AVYX_DIAG total 116
+AVYX_DIAG drwxr-xr-x    2 root root  4096 Dec 26 10:33 .
+AVYX_DIAG drwxr-xr-x 1767 root root 69632 Dec 26 11:19 ..
+AVYX_DIAG -rw-r--r--    1 root root 18092 Dec 26 10:33 LICENSE.labwc
+AVYX_DIAG -rw-r--r--    1 root root  1301 Dec 26 10:33 LICENSE.libsfdo
+AVYX_DIAG -rw-r--r--    1 root root  1096 Dec 26 10:33 LICENSE.scenefx
+AVYX_DIAG -rw-r--r--    1 root root  1140 Dec 26 10:33 LICENSE.wlroots
+AVYX_DIAG -rw-r--r--    1 root root   660 Dec 26 10:33 runtime-packages.txt
+AVYX_DIAG -rw-r--r--    1 root root  2936 Dec 26 10:33 SOURCE.txt
+AVYX_MARK diag_end glass_compositor
+AVYX_MARK compositor_in_use 
+AVYX_MARK desktop_idle mem_used_mb=1227 mem_total_mb=3915 uptime=37.12
+AVYX_MARK diag_begin processes
+AVYX_DIAG 1 1000 kdeuser seat0 1200 user    tty2 no -
+AVYX_DIAG 2 1000 kdeuser -     1214 manager -    no -
+AVYX_DIAG 
+AVYX_DIAG     PID USER       RSS COMMAND
+AVYX_DIAG    1867 kdeuser  490304 plasmashell
+AVYX_DIAG    1299 kdeuser  275552 kwin_wayland
+AVYX_DIAG    1837 kdeuser  243056 avyx-shell
+AVYX_DIAG    1397 kdeuser  81148 kded6
+AVYX_DIAG    1624 kdeuser  65192 ksecretd
+AVYX_DIAG    1437 kdeuser  64360 polkit-kde-auth
+AVYX_DIAG    1436 kdeuser  63672 kaccess
+AVYX_DIAG    1369 kdeuser  62876 Xwayland
+AVYX_DIAG    1439 kdeuser  60316 org_kde_powerde
+AVYX_DIAG    1398 kdeuser  56160 ksmserver
+AVYX_DIAG    1558 kdeuser  52676 mac-tahoe-clipd
+AVYX_DIAG    1238 kdeuser  44520 startplasma-way
+AVYX_DIAG    1427 kdeuser  43252 kactivitymanage
+AVYX_DIAG    1589 kdeuser  38972 python3
+AVYX_MARK diag_end processes
+AVYX_MARK diag_begin labwc_log
+AVYX_DIAG ls: cannot access '/run/user/1000/doc': Permission denied
+AVYX_DIAG total 12
+AVYX_DIAG drwx------ 13 kdeuser kdeuser 560 Dec 26 11:20 .
+AVYX_DIAG drwxr-xr-x  3 root    root     60 Dec 26 11:20 ..
+AVYX_DIAG srw-rw-rw-  1 kdeuser kdeuser   0 Dec 26 11:20 bus
+AVYX_DIAG drwx------  3 kdeuser kdeuser  60 Dec 26 11:20 dbus-1
+AVYX_DIAG drwx------  2 kdeuser kdeuser  60 Dec 26 11:20 dconf
+AVYX_DIAG d?????????  ? ?       ?         ?            ? doc
+AVYX_DIAG srw-------  1 kdeuser kdeuser   0 Dec 26 11:20 drkonqi-coredump-launcher
+AVYX_DIAG srw-rw-rw-  1 kdeuser kdeuser   0 Dec 26 11:20 foot.sock
+AVYX_DIAG drwx------  2 kdeuser kdeuser  60 Dec 26 11:20 gcr
+AVYX_DIAG drwx------  2 kdeuser kdeuser 160 Dec 26 11:20 gnupg
+AVYX_DIAG drwx------  2 kdeuser kdeuser  40 Dec 26 11:20 gvfs
+AVYX_DIAG drwx------  2 kdeuser kdeuser  40 Dec 26 11:20 gvfsd
+AVYX_DIAG -rw-------  1 kdeuser kdeuser 322 Dec 26 11:20 iceauth_bscFYE
+AVYX_DIAG drwx------  2 kdeuser kdeuser  80 Dec 26 11:20 keyring
+AVYX_DIAG -rw-rw-r--  1 kdeuser kdeuser  73 Dec 26 11:20 KSMserver__0
+AVYX_DIAG -rw-------  1 kdeuser kdeuser   0 Dec 26 11:20 kwin-xwayland-eis-socket.1299.lock
+AVYX_DIAG -rw-------  1 kdeuser kdeuser   0 Dec 26 11:20 mac-tahoe-appearance-watch.lock
+AVYX_DIAG -rw-rw-r--  1 kdeuser kdeuser   0 Dec 26 11:20 mac-tahoe-liquid-kde-theme-apply.lock
+AVYX_DIAG srw-rw-rw-  1 kdeuser kdeuser   0 Dec 26 11:20 pipewire-0
+AVYX_DIAG -rw-rw----  1 kdeuser kdeuser   0 Dec 26 11:20 pipewire-0.lock
+AVYX_DIAG srw-rw-rw-  1 kdeuser kdeuser   0 Dec 26 11:20 pipewire-0-manager
+AVYX_DIAG -rw-rw----  1 kdeuser kdeuser   0 Dec 26 11:20 pipewire-0-manager.lock
+AVYX_DIAG drwx------  2 kdeuser kdeuser  80 Dec 26 11:20 pulse
+AVYX_DIAG drwxr-xr-x  7 kdeuser kdeuser 240 Dec 26 11:20 systemd
+AVYX_DIAG drwxr-xr-x  3 kdeuser kdeuser  60 Dec 26 11:20 varlink
+AVYX_DIAG srwxrwxr-x  1 kdeuser kdeuser   0 Dec 26 11:20 wayland-0
+AVYX_DIAG -rw-rw----  1 kdeuser kdeuser   0 Dec 26 11:20 wayland-0.lock
+AVYX_DIAG -rw-------  1 kdeuser kdeuser  97 Dec 26 11:20 xauth_ZakLkV
+AVYX_DIAG 
+AVYX_DIAG tail: cannot open '/run/user/1000/labwc.log' for reading: No such file or directory
+AVYX_MARK diag_end labwc_log
+AVYX_MARK diag_begin shell_log
+AVYX_DIAG tail: cannot open '/run/user/1000/avyx-shell.log' for reading: No such file or directory
+AVYX_MARK diag_end shell_log
+AVYX_MARK diag_begin drm
+AVYX_DIAG card0
+AVYX_DIAG card0-Virtual-1
+AVYX_DIAG version
+AVYX_DIAG /sys/bus/pci/drivers/bochs-drm
+AVYX_DIAG [    0.690046] efifb: probing for efifb
+AVYX_DIAG [    0.690061] efifb: framebuffer at 0x80000000, using 4000k, total 4000k
+AVYX_DIAG [    0.690062] efifb: mode is 1280x800x32, linelength=5120, pages=1
+AVYX_DIAG [    0.690063] efifb: scrolling: redraw
+AVYX_DIAG [    0.690063] efifb: Truecolor: size=8:8:8:8, shift=24:16:8:0
+AVYX_DIAG [    0.699928] fb0: EFI VGA frame buffer device
+AVYX_DIAG [    0.981224] ACPI: bus type drm_connector registered
+AVYX_DIAG [    1.049041] bochs-drm 0000:00:01.0: vgaarb: deactivate vga console
+AVYX_DIAG [    1.049152] [drm] Found bochs VGA, ID 0xb0c5.
+AVYX_DIAG [    1.049153] [drm] Framebuffer size 16384 kB @ 0x80000000, mmio @ 0x810a3000.
+AVYX_DIAG [    1.052677] [drm] Found EDID data blob.
+AVYX_DIAG [    1.052758] [drm] Initialized bochs-drm 1.0.0 for 0000:00:01.0 on minor 0
+AVYX_DIAG [    1.052964] fbcon: bochs-drmdrmfb (fb0) is primary device
+AVYX_DIAG [    1.112198] bochs-drm 0000:00:01.0: [drm] fb0: bochs-drmdrmfb frame buffer device
+AVYX_DIAG [    3.979889] systemd[1]: modprobe@drm.service - Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+AVYX_MARK diag_end drm
+AVYX_MARK diag_begin systemd
+AVYX_DIAG Startup finished in 2.601s (kernel) + 6.128s (userspace) = 8.730s 
+AVYX_DIAG graphical.target reached after 6.125s in userspace.
+AVYX_DIAG 3.004s apparmor.service
+AVYX_DIAG  764ms ldconfig.service
+AVYX_DIAG  680ms console-setup.service
+AVYX_DIAG  535ms avyx-apparmor.service
+AVYX_DIAG  489ms dev-sda2.device
+AVYX_DIAG  404ms user@1000.service
+AVYX_DIAG  337ms accounts-daemon.service
+AVYX_DIAG  289ms udisks2.service
+AVYX_DIAG  264ms avyx-firewall.service
+AVYX_DIAG  197ms NetworkManager.service
+AVYX_DIAG  186ms plymouth-quit-wait.service
+AVYX_DIAG  184ms networking.service
+AVYX_DIAG  175ms plymouth-quit.service
+AVYX_DIAG  173ms systemd-modules-load.service
+AVYX_DIAG  149ms zramswap.service
+AVYX_MARK diag_end systemd
+AVYX_MARK diag_begin journal_warnings
+AVYX_DIAG Dec 26 11:20:05 avyx-ci wireplumber[1240]: default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+AVYX_DIAG Dec 26 11:20:05 avyx-ci wireplumber[1240]: spa.bluez5: BlueZ system service is not available
+AVYX_DIAG Dec 26 11:20:05 avyx-ci kernel: IPv4: martian source 255.255.255.255 from 10.0.2.2, on dev enp0s2
+AVYX_DIAG Dec 26 11:20:05 avyx-ci kernel: ll header: 00000000: ff ff ff ff ff ff 52 55 0a 00 02 02 08 00
+AVYX_DIAG Dec 26 11:20:05 avyx-ci kernel: IPv4: martian source 255.255.255.255 from 10.0.2.2, on dev enp0s2
+AVYX_DIAG Dec 26 11:20:05 avyx-ci kernel: ll header: 00000000: ff ff ff ff ff ff 52 55 0a 00 02 02 08 00
+AVYX_DIAG Dec 26 11:20:05 avyx-ci /usr/libexec/xdg-desktop-portal[1311]: Choosing gtk.portal for org.freedesktop.impl.portal.Lockdown as a last-resort fallback
+AVYX_DIAG Dec 26 11:20:07 avyx-ci org_kde_powerdevil[1439]: [  1439] Watching for DPMS state changes unimplemented
+AVYX_DIAG Dec 26 11:20:07 avyx-ci org_kde_powerdevil[1439]: [  1439][  0.062572] (ddca_get_display_refs         ) Called with include_invalid_displays=false
+AVYX_DIAG Dec 26 11:20:07 avyx-ci org_kde_powerdevil[1439]: [  1439][  0.062574] (ddca_get_display_refs         ) Returning DDCA_Display_Ref list:
+AVYX_DIAG Dec 26 11:20:07 avyx-ci org.kde.powerdevil.discretegpuhelper[1493]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+AVYX_DIAG                                                                     Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+AVYX_DIAG                                                                     If this causes problems, reconfigure your locale. See the locale(1) manual
+AVYX_DIAG                                                                     for more information.
+AVYX_DIAG Dec 26 11:20:07 avyx-ci org.kde.powerdevil.chargethresholdhelper[1502]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+AVYX_DIAG                                                                         Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+AVYX_DIAG                                                                         If this causes problems, reconfigure your locale. See the locale(1) manual
+AVYX_DIAG                                                                         for more information.
+AVYX_DIAG Dec 26 11:20:07 avyx-ci org.kde.powerdevil.backlighthelper[1516]: org.kde.powerdevil: no kernel backlight interface found
+AVYX_DIAG Dec 26 11:20:07 avyx-ci org.kde.powerdevil.backlighthelper[1516]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+AVYX_DIAG                                                                   Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+AVYX_DIAG                                                                   If this causes problems, reconfigure your locale. See the locale(1) manual
+AVYX_DIAG                                                                   for more information.
+AVYX_DIAG Dec 26 11:20:08 avyx-ci foot[1572]: wayland: compositor does not implement the XDG toplevel icon protocol
+AVYX_DIAG Dec 26 11:20:08 avyx-ci xdg-desktop-portal-gtk[1575]: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+AVYX_DIAG Dec 26 11:20:08 avyx-ci /usr/libexec/xdg-desktop-portal[1311]: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+AVYX_DIAG Dec 26 11:20:08 avyx-ci /usr/libexec/xdg-desktop-portal[1311]: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+AVYX_DIAG Dec 26 11:20:08 avyx-ci /usr/libexec/xdg-desktop-portal[1311]: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+AVYX_DIAG Dec 26 11:20:08 avyx-ci /usr/libexec/xdg-desktop-portal[1311]: Choosing gtk.portal for org.freedesktop.impl.portal.FileChooser as a last-resort fallback
+AVYX_DIAG Dec 26 11:20:08 avyx-ci /usr/libexec/xdg-desktop-portal[1311]: Choosing gtk.portal for org.freedesktop.impl.portal.AppChooser as a last-resort fallback
+AVYX_DIAG Dec 26 11:20:08 avyx-ci /usr/libexec/xdg-desktop-portal[1311]: Choosing gtk.portal for org.freedesktop.impl.portal.Print as a last-resort fallback
+AVYX_DIAG Dec 26 11:20:08 avyx-ci /usr/libexec/xdg-desktop-portal[1311]: Choosing gtk.portal for org.freedesktop.impl.portal.Inhibit as a last-resort fallback
+AVYX_DIAG Dec 26 11:20:08 avyx-ci /usr/libexec/xdg-desktop-portal[1311]: Choosing gtk.portal for org.freedesktop.impl.portal.Access as a last-resort fallback
+AVYX_DIAG Dec 26 11:20:08 avyx-ci /usr/libexec/xdg-desktop-portal[1311]: Choosing gtk.portal for org.freedesktop.impl.portal.Account as a last-resort fallback
+AVYX_DIAG Dec 26 11:20:08 avyx-ci /usr/libexec/xdg-desktop-portal[1311]: Choosing gtk.portal for org.freedesktop.impl.portal.Email as a last-resort fallback
+AVYX_DIAG Dec 26 11:20:08 avyx-ci /usr/libexec/xdg-desktop-portal[1311]: Choosing gtk.portal for org.freedesktop.impl.portal.DynamicLauncher as a last-resort fallback
+AVYX_DIAG Dec 26 11:20:08 avyx-ci org.freedesktop.impl.portal.desktop.kwallet[1624]: qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+AVYX_DIAG Dec 26 11:20:14 avyx-ci accounts-daemon[959]: Unable to open /etc/tcb: No such file or directory
+AVYX_DIAG Dec 26 11:20:14 avyx-ci accounts-daemon[959]: couldn't list homed users: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.home1 was not provided by any .service files
+AVYX_DIAG Dec 26 11:20:26 avyx-ci kernel: lockdown_is_locked_down: 5 callbacks suppressed
+AVYX_MARK diag_end journal_warnings
+AVYX_MARK desktop_files de=kde default_dm=[/usr/bin/sddm] graphical_target=[graphical.target]
+AVYX_MARK diag_begin desktop_packages
+AVYX_DIAG 1967
+AVYX_DIAG enabled
+AVYX_DIAG /usr/share/wayland-sessions:
+AVYX_DIAG avyx.desktop
+AVYX_DIAG gnome.desktop
+AVYX_DIAG labwc.desktop
+AVYX_DIAG plasma.desktop
+AVYX_DIAG 
+AVYX_DIAG /usr/share/xsessions:
+AVYX_DIAG plasmax11.desktop
+AVYX_MARK diag_end desktop_packages
+AVYX_MARK mac_look de=kde first_run_done=true settings=[org.kde.mac-tahoe-liquid-kde.light | MacTahoeLight | MacTahoeLiquidKde-Icons | MacTahoeLiquidKdeLight | __aurorae__svg__MacTahoeLiquidKde-Light | MacTahoeLiquidKde |]
+AVYX_MARK diag_begin kde_tahoe_firstrun
+AVYX_DIAG 11:20:08 plasmashell on the bus after 0s
+AVYX_DIAG 11:20:16 layout attempt 1:    layout-complete
+AVYX_DIAG 11:20:16 Tahoe layout applied
+AVYX_DIAG 11:20:20 panel 31 (menu bar): translucent, applets floating
+AVYX_DIAG 11:20:20 panel 54 (dock): translucent
+AVYX_DIAG 11:20:26 plasmashell restarted: pid 1404 -> 1867 after 0s
+AVYX_DIAG 11:20:30 graphics drivers: bochs-drm
+AVYX_DIAG 11:20:30 glass effect left off (no real GPU found)
+AVYX_DIAG 
+AVYX_DIAG avyxify.sh
+AVYX_DIAG built-against.txt
+AVYX_DIAG files-home.txt
+AVYX_DIAG files-system.txt
+AVYX_DIAG home.tar.xz
+AVYX_DIAG layouts
+AVYX_DIAG LICENSE-GPL-3.0.txt
+AVYX_DIAG LICENSES
+AVYX_DIAG NOTICE-TAHOE.txt
+AVYX_DIAG removed-logos.txt
+AVYX_DIAG runtime-packages.txt
+AVYX_DIAG staged-at.txt
+AVYX_DIAG status
+AVYX_DIAG system.tar.xz
+AVYX_DIAG themes
+AVYX_DIAG THIRD_PARTY_NOTICES.md
+AVYX_DIAG upstream-commit.txt
+AVYX_DIAG ok
+AVYX_DIAG kde-firstrun.log
+AVYX_DIAG kde-mac-done
+AVYX_DIAG tahoe-staged
+AVYX_DIAG luisbocanegra.panel.colorizer
+AVYX_DIAG org.kde.mac.tahoe.liquid.icontasks
+AVYX_DIAG org.kde.mac-tahoe-liquid-kde.acrylicglass
+AVYX_DIAG org.kde.mac-tahoe-liquid-kde.battery
+AVYX_DIAG org.kde.mac-tahoe-liquid-kde.bluetooth
+AVYX_DIAG org.kde.mac-tahoe-liquid-kde.controlcenter
+AVYX_DIAG org.kde.mac-tahoe-liquid-kde.dockseparator
+AVYX_DIAG org.kde.mac-tahoe-liquid-kde.downloads
+AVYX_DIAG org.kde.mac-tahoe-liquid-kde.launcher
+AVYX_DIAG org.kde.mac-tahoe-liquid-kde.notifications
+AVYX_DIAG org.kde.mac-tahoe-liquid-kde.trashcan
+AVYX_DIAG org.kde.mac-tahoe-liquid-kde.wifi
+AVYX_DIAG org.kde.mac.tahoe.liquid.taskmanager
+AVYX_DIAG org.kde.mac.tahoe.liquid.globalmenu.so
+AVYX_DIAG org.kde.mac.tahoe.liquid.taskmanager.so
+AVYX_DIAG [Effect-liquidglass]
+AVYX_DIAG [Plugins]
+AVYX_DIAG kwin4_effect_shapecornersEnabled=true
+AVYX_DIAG liquidglassEnabled=false
+AVYX_DIAG mttkde_controlcenter_transitionEnabled=true
+AVYX_DIAG kwin-wayland	4:6.7.4-3
+AVYX_DIAG plasma-workspace	4:6.7.4-3
+AVYX_MARK diag_end kde_tahoe_firstrun
+AVYX_MARK diag_begin kde_applet_errors
+AVYX_DIAG Dec 26 11:20:16 avyx-ci plasmashell[1404]: file:///home/kdeuser/.local/share/plasma/plasmoids/org.kde.mac-tahoe-liquid-kde.controlcenter/contents/ui/PanelCalendar.qml:55: TypeError: Cannot read property 'clockValid' of null
+AVYX_DIAG Dec 26 11:20:16 avyx-ci plasmashell[1404]: file:///home/kdeuser/.local/share/plasma/plasmoids/org.kde.mac-tahoe-liquid-kde.controlcenter/contents/ui/PanelCalendar.qml:55: TypeError: Cannot read property 'clockValid' of null
+AVYX_DIAG Dec 26 11:20:16 avyx-ci plasmashell[1404]: qrc:/qt/qml/plasma/applet/org/kde/plasma/notifications/main.qml:48: ReferenceError: effectiveStatus is not defined (exception occurred during delayed function evaluation)
+AVYX_DIAG Dec 26 11:20:16 avyx-ci plasmashell[1404]: qrc:/qt/qml/plasma/applet/org/kde/mac/tahoe/liquid/taskmanager/DockWorkArea.qml:26: TypeError: Cannot read property 'visibilityMode' of null (exception occurred during delayed function evaluation)
+AVYX_DIAG 
+AVYX_DIAG hideWidget=true
+AVYX_DIAG launchers=preferred://filemanager,applications:org.kde.mac-tahoe-liquid-kde.apps.desktop,applications:brave-browser.desktop,applications:thunderbird.desktop,applications:org.gnome.Loupe.desktop,applications:vlc.desktop,applications:systemsettings.desktop
+AVYX_DIAG macOSDockIcons=false
+AVYX_DIAG 
+AVYX_DIAG luisbocanegra.panel.colorizer
+AVYX_DIAG 
+AVYX_DIAG libsodium26 1.0.22-2
+AVYX_DIAG plasma-pa 4:6.7.4-1+b1
+AVYX_DIAG powerdevil 4:6.7.4-2
+AVYX_DIAG qml6-module-org-kde-bluezqt 6.32.0-2
+AVYX_DIAG inode/directory=avyx-files.desktop
+AVYX_DIAG grep: /home/kdeuser/.config/mimeapps.list: No such file or directory
+AVYX_DIAG /home/kdeuser/.local/share/icons/MacTahoeLiquidKde-Icons/apps/scalable/avyx-files.svg
+AVYX_DIAG /usr/share/icons/hicolor/scalable/apps/avyx-files.svg
+AVYX_DIAG /usr/share/avyx/kde-theme/runtime-packages.txt
+AVYX_DIAG 225
+AVYX_MARK diag_end kde_applet_errors
+AVYX_MARK diag_begin kde_bar_widgets_dock
+AVYX_DIAG [Containments][1]
+AVYX_DIAG plugin=org.kde.plasma.folder
+AVYX_DIAG wallpaperplugin=org.kde.image
+AVYX_DIAG [Containments][31]
+AVYX_DIAG plugin=org.kde.panel
+AVYX_DIAG wallpaperplugin=org.kde.image
+AVYX_DIAG plugin=luisbocanegra.panel.colorizer
+AVYX_DIAG plugin=org.kde.mac.tahoe.liquid.globalmenu
+AVYX_DIAG plugin=org.kde.plasma.panelspacer
+AVYX_DIAG plugin=org.kde.plasma.systemtray
+AVYX_DIAG wallpaperplugin=org.kde.image
+AVYX_DIAG plugin=org.kde.plasma.clipboard
+AVYX_DIAG plugin=org.kde.plasma.keyboardlayout
+AVYX_DIAG plugin=org.kde.plasma.cameraindicator
+AVYX_DIAG plugin=org.kde.plasma.devicenotifier
+AVYX_DIAG plugin=org.kde.plasma.manage-inputmethod
+AVYX_DIAG plugin=org.kde.plasma.networkmanagement
+AVYX_DIAG plugin=org.kde.plasma.battery
+AVYX_DIAG plugin=org.kde.mac-tahoe-liquid-kde.acrylicglass
+AVYX_DIAG plugin=org.kde.mac-tahoe-liquid-kde.notifications
+AVYX_DIAG plugin=org.kde.mac-tahoe-liquid-kde.bluetooth
+AVYX_DIAG plugin=org.kde.mac-tahoe-liquid-kde.wifi
+AVYX_DIAG plugin=org.kde.mac-tahoe-liquid-kde.battery
+AVYX_DIAG plugin=org.kde.mac-tahoe-liquid-kde.controlcenter
+AVYX_DIAG plugin=org.kde.plasma.marginsseparator
+AVYX_DIAG plugin=org.kde.plasma.panelspacer
+AVYX_DIAG plugin=org.kde.plasma.digitalclock
+AVYX_DIAG plugin=org.kde.plasma.panelspacer
+AVYX_DIAG [Containments][54]
+AVYX_DIAG plugin=org.kde.panel
+AVYX_DIAG wallpaperplugin=org.kde.image
+AVYX_DIAG plugin=org.kde.mac-tahoe-liquid-kde.launcher
+AVYX_DIAG plugin=org.kde.mac.tahoe.liquid.icontasks
+AVYX_DIAG plugin=org.kde.mac-tahoe-liquid-kde.dockseparator
+AVYX_DIAG plugin=org.kde.mac-tahoe-liquid-kde.downloads
+AVYX_DIAG plugin=org.kde.mac-tahoe-liquid-kde.trashcan
+AVYX_DIAG 
+AVYX_DIAG 1837 /usr/bin/avyx-shell --widgets
+AVYX_DIAG main.qml
+AVYX_DIAG org.kde.plasma.desktop-layout.js
+AVYX_DIAG 
+AVYX_DIAG Dec 26 11:20:16 avyx-ci plasmashell[1404]: qrc:/qt/qml/plasma/applet/org/kde/mac/tahoe/liquid/taskmanager/DockWorkArea.qml:26: TypeError: Cannot read property 'visibilityMode' of null (exception occurred during delayed function evaluation)
+AVYX_DIAG Dec 26 11:20:17 avyx-ci plasmashell[1404]: QProcess: Destroyed while process ("/usr/bin/python3") is still running.
+AVYX_DIAG Dec 26 11:20:17 avyx-ci plasmashell[1404]: QProcess: Destroyed while process ("/home/kdeuser/.local/share/plasma/plasmoids/luisbocanegra.panel.colorizer/contents/ui/tools/gdbus_get_signal.sh") is still running.
+AVYX_DIAG Dec 26 11:20:17 avyx-ci plasmashell[1404]: QProcess: Destroyed while process ("/bin/sh") is still running.
+AVYX_DIAG Dec 26 11:20:17 avyx-ci plasmashell[1404]: QProcess: Destroyed while process ("/home/kdeuser/.local/share/plasma/plasmoids/luisbocanegra.panel.colorizer/contents/ui/tools/gdbus_get_signal.sh") is still running.
+AVYX_DIAG Dec 26 11:20:17 avyx-ci plasmashell[1404]: QProcess: Destroyed while process ("/bin/sh") is still running.
+AVYX_DIAG Dec 26 11:20:26 avyx-ci systemd[1214]: Stopping plasma-plasmashell.service - KDE Plasma Workspace...
+AVYX_DIAG Dec 26 11:20:26 avyx-ci plasmashell[1404]: qml: python3 '/home/kdeuser/.local/share/plasma/plasmoids/luisbocanegra.panel.colorizer/contents/ui/tools/service.py' 31 32 15 1
+AVYX_DIAG Dec 26 11:20:26 avyx-ci plasmashell[1404]: QProcess: Destroyed while process ("/bin/sh") is still running.
+AVYX_DIAG Dec 26 11:20:26 avyx-ci plasmashell[1404]: QProcess: Destroyed while process ("/bin/sh") is still running.
+AVYX_DIAG Dec 26 11:20:26 avyx-ci systemd[1214]: Stopped plasma-plasmashell.service - KDE Plasma Workspace.
+AVYX_DIAG Dec 26 11:20:26 avyx-ci systemd[1214]: plasma-plasmashell.service: Consumed 6.281s CPU time over 19.735s wall clock time, 523M memory peak.
+AVYX_DIAG Dec 26 11:20:26 avyx-ci systemd[1214]: Starting plasma-plasmashell.service - KDE Plasma Workspace...
+AVYX_DIAG Dec 26 11:20:26 avyx-ci systemd[1214]: Started plasma-plasmashell.service - KDE Plasma Workspace.
+AVYX_DIAG Dec 26 11:20:26 avyx-ci plasmashell[1867]: kf.coreaddons: The plugin "/usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/applets/org.kde.mac.tahoe.liquid.taskmanager.so" explicitly states an 'Id' in the embedded metadata. This value should be removed, the resulting pluginId will not be affected by it
+AVYX_DIAG Dec 26 11:20:26 avyx-ci plasmashell[1867]: kf.coreaddons: The plugin "/usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/applets/org.kde.mac.tahoe.liquid.globalmenu.so" explicitly states an 'Id' in the embedded metadata. This value should be removed, the resulting pluginId will not be affected by it
+AVYX_DIAG Dec 26 11:20:26 avyx-ci plasmashell[1867]: kf.coreaddons: The plugin "plasma/applets/org.kde.mac.tahoe.liquid.globalmenu" explicitly states an 'Id' in the embedded metadata. This value should be removed, the resulting pluginId will not be affected by it
+AVYX_DIAG Dec 26 11:20:26 avyx-ci plasmashell[1867]: kf.coreaddons: The plugin "/usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/applets/org.kde.mac.tahoe.liquid.taskmanager.so" explicitly states an 'Id' in the embedded metadata. This value should be removed, the resulting pluginId will not be affected by it
+AVYX_DIAG Dec 26 11:20:27 avyx-ci plasmashell[1867]: kf.coreaddons: The plugin "/usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/applets/org.kde.mac.tahoe.liquid.globalmenu.so" explicitly states an 'Id' in the embedded metadata. This value should be removed, the resulting pluginId will not be affected by it
+AVYX_DIAG Dec 26 11:20:27 avyx-ci plasmashell[1867]: kf.coreaddons: The plugin "plasma/applets/org.kde.mac.tahoe.liquid.taskmanager" explicitly states an 'Id' in the embedded metadata. This value should be removed, the resulting pluginId will not be affected by it
+AVYX_DIAG Dec 26 11:20:27 avyx-ci plasmashell[1867]: qt.qml.propertyCache.append: Member visible of the object PlasmaQuick::Dialog overrides a member of the base object. Consider renaming it or adding final or override specifier
+AVYX_DIAG Dec 26 11:20:28 avyx-ci plasmashell[1867]: qt.qml.propertyCache.append: Member enabled of the object DBusServiceModel_QMLTYPE_179 overrides a member of the base object. Consider renaming it or adding final or override specifier
+AVYX_DIAG Dec 26 11:20:28 avyx-ci plasmashell[1867]: qt.qml.propertyCache.append: Member enabled of the object DBusSignalMonitor_QMLTYPE_188 overrides a member of the base object. Consider renaming it or adding final or override specifier
+AVYX_DIAG Dec 26 11:20:28 avyx-ci plasmashell[1867]: qml: QML Plugin org.kde.plasma.panelcolorizer not found. Custom blur background will not work.
+AVYX_DIAG Dec 26 11:20:30 avyx-ci plasmashell[1867]: Connecting to deprecated signal QDBusConnectionInterface::serviceOwnerChanged(QString,QString,QString)
+AVYX_DIAG Dec 26 11:20:30 avyx-ci plasmashell[1867]: qt.svg.draw:
+AVYX_MARK diag_end kde_bar_widgets_dock
+AVYX_MARK app_store running=true processes=1
+AVYX_MARK app_files running=true processes=1
+AVYX_MARK app_dolphin running=true processes=1
+AVYX_MARK done

@@ -1,0 +1,127 @@
+{
+  "accel": "kvm",
+  "cpu_model": "SandyBridge",
+  "gfx_profile": "AVYX_MARK gfx_profile",
+  "graphics": "QEMU std VGA, no 3D (software rendering in the guest)",
+  "idle_ram_used_mb": 1227,
+  "marks": {
+    "app_dolphin": {
+      "line": "AVYX_MARK app_dolphin running=true processes=1",
+      "wall_s": 103.5
+    },
+    "app_files": {
+      "line": "AVYX_MARK app_files running=true processes=1",
+      "wall_s": 95.0
+    },
+    "app_store": {
+      "line": "AVYX_MARK app_store running=true processes=1",
+      "wall_s": 89.0
+    },
+    "cmdline": {
+      "line": "AVYX_MARK cmdline BOOT_IMAGE=/boot/vmlinuz-6.12.122+deb13-amd64 root=UUID=3c98b4cf-64b1-4bfc-969a-5d4574a35242 ro quiet splash loglevel=3 slab_nomerge init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off lockdown=integrity console=ttyS0,115200",
+      "wall_s": 14.9
+    },
+    "compositor_in_use": {
+      "line": "AVYX_MARK compositor_in_use",
+      "wall_s": 18.4
+    },
+    "desktop_choice": {
+      "line": "AVYX_MARK desktop_choice kde installed=true",
+      "wall_s": 14.9
+    },
+    "desktop_files": {
+      "line": "AVYX_MARK desktop_files de=kde default_dm=[/usr/bin/sddm] graphical_target=[graphical.target]",
+      "wall_s": 43.9
+    },
+    "desktop_idle": {
+      "line": "AVYX_MARK desktop_idle mem_used_mb=1227 mem_total_mb=3915 uptime=37.12",
+      "wall_s": 43.4
+    },
+    "desktop_session": {
+      "line": "AVYX_MARK desktop_session de=kde dm=sddm dm_active=active process=plasmashell found=true user=kdeuser uptime=11.92",
+      "wall_s": 17.9
+    },
+    "diag_begin": {
+      "line": "AVYX_MARK diag_begin glass_compositor",
+      "wall_s": 17.9
+    },
+    "diag_end": {
+      "line": "AVYX_MARK diag_end glass_compositor",
+      "wall_s": 18.4
+    },
+    "done": {
+      "line": "AVYX_MARK done",
+      "wall_s": 113.6
+    },
+    "gfx_profile": {
+      "line": "AVYX_MARK gfx_profile",
+      "wall_s": 17.9
+    },
+    "glass_compositor": {
+      "line": "AVYX_MARK glass_compositor present=true version=[labwc 0.20.2 (-xwayland -nls +rsvg +libsfdo) wlroots-0.20.3] missing_libs=0",
+      "wall_s": 17.9
+    },
+    "kernel": {
+      "line": "AVYX_MARK kernel 6.12.122+deb13-amd64",
+      "wall_s": 14.9
+    },
+    "mac_look": {
+      "line": "AVYX_MARK mac_look de=kde first_run_done=true settings=[org.kde.mac-tahoe-liquid-kde.light | MacTahoeLight | MacTahoeLiquidKde-Icons | MacTahoeLiquidKdeLight | __aurorae__svg__MacTahoeLiquidKde-Light | MacTahoeLiquidKde |]",
+      "wall_s": 44.4
+    },
+    "rootfs": {
+      "line": "AVYX_MARK rootfs ext4 /dev/sda2",
+      "wall_s": 14.9
+    },
+    "shell_ready": {
+      "line": "AVYX_MARK shell_ready uptime=11.93 de=kde session=Display=1 State=active",
+      "wall_s": 17.9
+    },
+    "userspace": {
+      "line": "AVYX_MARK userspace uptime=8.74",
+      "wall_s": 14.9
+    }
+  },
+  "mode": "uefi",
+  "ram_mb": 4096,
+  "reached_desktop": true,
+  "reached_userspace": true,
+  "reason_stopped": "marker done",
+  "screenshots": [
+    "uefi-0001s.png",
+    "uefi-0002s.png",
+    "uefi-0003s.png",
+    "uefi-0005s.png",
+    "uefi-0007s.png",
+    "uefi-0008s.png",
+    "uefi-0016s.png",
+    "uefi-0019s.png",
+    "uefi-0022s.png",
+    "uefi-0025s.png",
+    "uefi-0028s.png",
+    "uefi-0031s.png",
+    "uefi-0035s.png",
+    "uefi-0038s.png",
+    "uefi-0041s.png",
+    "uefi-0044s.png",
+    "uefi-0047s.png",
+    "uefi-0050s.png",
+    "uefi-0053s.png",
+    "uefi-0056s.png",
+    "uefi-0060s.png",
+    "uefi-0063s.png",
+    "uefi-0066s.png",
+    "uefi-0069s.png",
+    "uefi-0072s.png",
+    "uefi-0075s.png",
+    "uefi-0078s.png",
+    "uefi-0082s.png",
+    "uefi-0085s.png",
+    "uefi-0088s.png",
+    "uefi-0103s.png",
+    "uefi-0118s.png",
+    "uefi-0121s.png"
+  ],
+  "vcpus": 2,
+  "wall_seconds_total": 122.3
+}

@@ -1,0 +1,7 @@
+kf.solid.backends.udisks2: Failed to fetch all devices "org.freedesktop.DBus.Error.Disconnected" "Not connected to D-Bus server"
+kf.solid.backends.udisks2: Failed to fetch all devices "org.freedesktop.DBus.Error.Disconnected" "Not connected to D-Bus server"
+System timezone has been changed, new timezone is "Etc/UTC"
+Could not load a session backend. Session management operations such as shutdown will not be operational. This is a setup issue.
+kf.modemmanagerqt: Failed enumerating MM objects: "org.freedesktop.DBus.Error.Disconnected" 
+ "Not connected to D-Bus server"
+qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name org.freedesktop.portal.Desktop was not provided by any .service files")

@@ -1,0 +1,274 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00013 " from PciRoot(0x0)/Pci(0x4,0x0)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00013 " from PciRoot(0x0)/Pci(0x4,0x0)/Sata(0x0,0xFFFF,0x0)
+AVYX_MARK userspace uptime=7.58
+AVYX_MARK rootfs ext4 /dev/sda2
+AVYX_MARK cmdline BOOT_IMAGE=/boot/vmlinuz-6.12.122+deb13-amd64 root=UUID=8524c3ac-81ba-4568-892a-1150716f5b3c ro quiet splash loglevel=3 slab_nomerge init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off lockdown=integrity console=ttyS0,115200
+AVYX_MARK kernel 6.12.122+deb13-amd64
+AVYX_MARK desktop_choice xfce installed=true
+AVYX_MARK desktop_session de=xfce dm=lightdm dm_active=active process=xfce4-session found=true user=xfceuser uptime=8.63
+AVYX_MARK shell_ready uptime=8.64 de=xfce session=Display=1 State=active
+AVYX_MARK gfx_profile 
+AVYX_MARK glass_compositor present=true version=[labwc 0.20.2 (-xwayland -nls +rsvg +libsfdo) wlroots-0.20.3] missing_libs=0
+AVYX_MARK diag_begin glass_compositor
+AVYX_DIAG 	linux-vdso.so.1 (0x00007e22a43cd000)
+AVYX_DIAG 	libffi.so.8 => /lib/x86_64-linux-gnu/libffi.so.8 (0x00007e22a43a3000)
+AVYX_DIAG 	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007e22a3f10000)
+AVYX_DIAG 	libEGL.so.1 => /lib/x86_64-linux-gnu/libEGL.so.1 (0x00007e22a3efa000)
+AVYX_DIAG 	libgbm.so.1 => /lib/x86_64-linux-gnu/libgbm.so.1 (0x00007e22a439d000)
+AVYX_DIAG 	libGLESv2.so.2 => /lib/x86_64-linux-gnu/libGLESv2.so.2 (0x00007e22a3ee8000)
+AVYX_DIAG 	libudev.so.1 => /lib/x86_64-linux-gnu/libudev.so.1 (0x00007e22a3ea3000)
+AVYX_DIAG 	libseat.so.1 => /lib/x86_64-linux-gnu/libseat.so.1 (0x00007e22a3e91000)
+AVYX_DIAG 	libdisplay-info.so.2 => /lib/x86_64-linux-gnu/libdisplay-info.so.2 (0x00007e22a3e5a000)
+AVYX_DIAG 	libliftoff.so.0 => /lib/x86_64-linux-gnu/libliftoff.so.0 (0x00007e22a3e50000)
+AVYX_DIAG 	libinput.so.10 => /lib/x86_64-linux-gnu/libinput.so.10 (0x00007e22a3dee000)
+AVYX_DIAG 	libxml2.so.2 => /lib/x86_64-linux-gnu/libxml2.so.2 (0x00007e22a3c36000)
+AVYX_DIAG 	libglib-2.0.so.0 => /lib/x86_64-linux-gnu/libglib-2.0.so.0 (0x00007e22a3add000)
+AVYX_DIAG 	libgio-2.0.so.0 => /lib/x86_64-linux-gnu/libgio-2.0.so.0 (0x00007e22a38e5000)
+AVYX_DIAG 	libgobject-2.0.so.0 => /lib/x86_64-linux-gnu/libgobject-2.0.so.0 (0x00007e22a3882000)
+AVYX_DIAG 	libcairo.so.2 => /lib/x86_64-linux-gnu/libcairo.so.2 (0x00007e22a3734000)
+AVYX_DIAG 	libpangocairo-1.0.so.0 => /lib/x86_64-linux-gnu/libpangocairo-1.0.so.0 (0x00007e22a3723000)
+AVYX_DIAG 	libpango-1.0.so.0 => /lib/x86_64-linux-gnu/libpango-1.0.so.0 (0x00007e22a36b2000)
+AVYX_DIAG 	libpng16.so.16 => /lib/x86_64-linux-gnu/libpng16.so.16 (0x00007e22a3679000)
+AVYX_DIAG 	librsvg-2.so.2 => /lib/x86_64-linux-gnu/librsvg-2.so.2 (0x00007e22a3000000)
+AVYX_DIAG 	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007e22a2e0c000)
+AVYX_DIAG 	/lib64/ld-linux-x86-64.so.2 (0x00007e22a43cf000)
+AVYX_DIAG 	libGLdispatch.so.0 => /lib/x86_64-linux-gnu/libGLdispatch.so.0 (0x00007e22a2d53000)
+AVYX_DIAG 	libdrm.so.2 => /lib/x86_64-linux-gnu/libdrm.so.2 (0x00007e22a3662000)
+AVYX_DIAG 	libexpat.so.1 => /lib/x86_64-linux-gnu/libexpat.so.1 (0x00007e22a3634000)
+AVYX_DIAG 	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007e22a3628000)
+AVYX_DIAG 	libsystemd.so.0 => /lib/x86_64-linux-gnu/libsystemd.so.0 (0x00007e22a2c3d000)
+AVYX_DIAG 	libmtdev.so.1 => /lib/x86_64-linux-gnu/libmtdev.so.1 (0x00007e22a3621000)
+AVYX_DIAG 	libevdev.so.2 => /lib/x86_64-linux-gnu/libevdev.so.2 (0x00007e22a3601000)
+AVYX_DIAG 	libwacom.so.9 => /lib/x86_64-linux-gnu/libwacom.so.9 (0x00007e22a35f1000)
+AVYX_DIAG 	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007e22a2c1d000)
+AVYX_DIAG 	liblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x00007e22a2bec000)
+AVYX_DIAG 	libatomic.so.1 => /lib/x86_64-linux-gnu/libatomic.so.1 (0x00007e22a2be2000)
+AVYX_DIAG 	libpcre2-8.so.0 => /lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x00007e22a2b33000)
+AVYX_DIAG 	libgmodule-2.0.so.0 => /lib/x86_64-linux-gnu/libgmodule-2.0.so.0 (0x00007e22a2b2c000)
+AVYX_DIAG 	libmount.so.1 => /lib/x86_64-linux-gnu/libmount.so.1 (0x00007e22a2ab0000)
+AVYX_DIAG 	libselinux.so.1 => /lib/x86_64-linux-gnu/libselinux.so.1 (0x00007e22a2a7c000)
+AVYX_DIAG 	libfontconfig.so.1 => /lib/x86_64-linux-gnu/libfontconfig.so.1 (0x00007e22a2a2e000)
+AVYX_DIAG 	libfreetype.so.6 => /lib/x86_64-linux-gnu/libfreetype.so.6 (0x00007e22a295c000)
+AVYX_DIAG 	libX11.so.6 => /lib/x86_64-linux-gnu/libX11.so.6 (0x00007e22a2814000)
+AVYX_DIAG /usr/share/avyx/labwc:
+AVYX_DIAG total 24
+AVYX_DIAG drwxr-xr-x 2 root root 4096 Dec 26 10:15 .
+AVYX_DIAG drwxr-xr-x 7 root root 4096 Dec 26 10:15 ..
+AVYX_DIAG -rwxr-xr-x 1 root root  292 Dec 26 10:15 autostart
+AVYX_DIAG -rw-r--r-- 1 root root 3401 Dec 26 10:15 avyx-liquid.frag
+AVYX_DIAG -rw-r--r-- 1 root root  424 Dec 26 10:15 menu.xml
+AVYX_DIAG -rw-r--r-- 1 root root 3445 Dec 26 10:15 rc.xml
+AVYX_DIAG 
+AVYX_DIAG /usr/share/doc/avyx-compositor:
+AVYX_DIAG total 100
+AVYX_DIAG drwxr-xr-x    2 root root  4096 Dec 26 10:33 .
+AVYX_DIAG drwxr-xr-x 1358 root root 53248 Dec 26 11:14 ..
+AVYX_DIAG -rw-r--r--    1 root root 18092 Dec 26 10:33 LICENSE.labwc
+AVYX_DIAG -rw-r--r--    1 root root  1301 Dec 26 10:33 LICENSE.libsfdo
+AVYX_DIAG -rw-r--r--    1 root root  1096 Dec 26 10:33 LICENSE.scenefx
+AVYX_DIAG -rw-r--r--    1 root root  1140 Dec 26 10:33 LICENSE.wlroots
+AVYX_DIAG -rw-r--r--    1 root root   660 Dec 26 10:33 runtime-packages.txt
+AVYX_DIAG -rw-r--r--    1 root root  2936 Dec 26 10:33 SOURCE.txt
+AVYX_MARK diag_end glass_compositor
+AVYX_MARK compositor_in_use 
+AVYX_MARK desktop_idle mem_used_mb=838 mem_total_mb=3915 uptime=33.80
+AVYX_MARK diag_begin processes
+AVYX_DIAG 1 1000 xfceuser seat0 1164 user    - no -
+AVYX_DIAG 2 1000 xfceuser -     1173 manager - no -
+AVYX_DIAG 
+AVYX_DIAG     PID USER       RSS COMMAND
+AVYX_DIAG    1596 xfceuser 181112 avyx-shell
+AVYX_DIAG    1296 xfceuser 131508 xfwm4
+AVYX_DIAG    1142 root     118556 Xorg
+AVYX_DIAG    1201 xfceuser 81660 xfce4-session
+AVYX_DIAG    1356 xfceuser 58820 xfdesktop
+AVYX_DIAG    1362 xfceuser 47232 wrapper-2.0
+AVYX_DIAG    1395 xfceuser 46220 nm-applet
+AVYX_DIAG    1373 xfceuser 43260 wrapper-2.0
+AVYX_DIAG    1374 xfceuser 42196 wrapper-2.0
+AVYX_DIAG    1391 xfceuser 41684 plank
+AVYX_DIAG    1345 xfceuser 34012 xfce4-panel
+AVYX_DIAG    1360 xfceuser 32864 wrapper-2.0
+AVYX_DIAG    1361 xfceuser 32348 wrapper-2.0
+AVYX_DIAG    1336 xfceuser 30528 xfsettingsd
+AVYX_MARK diag_end processes
+AVYX_MARK diag_begin labwc_log
+AVYX_DIAG total 4
+AVYX_DIAG drwx------ 11 xfceuser xfceuser 340 Dec 26 11:15 .
+AVYX_DIAG drwxr-xr-x  3 root     root      60 Dec 26 11:15 ..
+AVYX_DIAG srw-rw-rw-  1 xfceuser xfceuser   0 Dec 26 11:15 bus
+AVYX_DIAG drwx------  3 xfceuser xfceuser  60 Dec 26 11:15 dbus-1
+AVYX_DIAG drwx------  2 xfceuser xfceuser  60 Dec 26 11:15 dconf
+AVYX_DIAG drwx------  2 xfceuser xfceuser  60 Dec 26 11:15 gcr
+AVYX_DIAG drwx------  2 xfceuser xfceuser 160 Dec 26 11:15 gnupg
+AVYX_DIAG drwx------  2 xfceuser xfceuser  40 Dec 26 11:15 gvfs
+AVYX_DIAG drwx------  2 xfceuser xfceuser  40 Dec 26 11:15 gvfsd
+AVYX_DIAG -rw-------  1 xfceuser xfceuser 322 Dec 26 11:15 ICEauthority
+AVYX_DIAG drwx------  2 xfceuser xfceuser  60 Dec 26 11:15 keyring
+AVYX_DIAG srw-rw-rw-  1 xfceuser xfceuser   0 Dec 26 11:15 pipewire-0
+AVYX_DIAG -rw-rw----  1 xfceuser xfceuser   0 Dec 26 11:15 pipewire-0.lock
+AVYX_DIAG srw-rw-rw-  1 xfceuser xfceuser   0 Dec 26 11:15 pipewire-0-manager
+AVYX_DIAG -rw-rw----  1 xfceuser xfceuser   0 Dec 26 11:15 pipewire-0-manager.lock
+AVYX_DIAG drwx------  2 xfceuser xfceuser  80 Dec 26 11:15 pulse
+AVYX_DIAG drwxr-xr-x  6 xfceuser xfceuser 160 Dec 26 11:15 systemd
+AVYX_DIAG 
+AVYX_DIAG tail: cannot open '/run/user/1000/labwc.log' for reading: No such file or directory
+AVYX_MARK diag_end labwc_log
+AVYX_MARK diag_begin shell_log
+AVYX_DIAG tail: cannot open '/run/user/1000/avyx-shell.log' for reading: No such file or directory
+AVYX_MARK diag_end shell_log
+AVYX_MARK diag_begin drm
+AVYX_DIAG card0
+AVYX_DIAG card0-Virtual-1
+AVYX_DIAG version
+AVYX_DIAG /sys/bus/pci/drivers/bochs-drm
+AVYX_DIAG [    0.634603] efifb: mode is 1280x800x32, linelength=5120, pages=1
+AVYX_DIAG [    0.634604] efifb: scrolling: redraw
+AVYX_DIAG [    0.634604] efifb: Truecolor: size=8:8:8:8, shift=24:16:8:0
+AVYX_DIAG [    0.644778] fb0: EFI VGA frame buffer device
+AVYX_DIAG [    0.922594] ACPI: bus type drm_connector registered
+AVYX_DIAG [    0.975508] bochs-drm 0000:00:01.0: vgaarb: deactivate vga console
+AVYX_DIAG [    0.975630] [drm] Found bochs VGA, ID 0xb0c5.
+AVYX_DIAG [    0.975631] [drm] Framebuffer size 16384 kB @ 0x80000000, mmio @ 0x810a3000.
+AVYX_DIAG [    0.983812] [drm] Found EDID data blob.
+AVYX_DIAG [    0.984070] [drm] Initialized bochs-drm 1.0.0 for 0000:00:01.0 on minor 0
+AVYX_DIAG [    1.005312] fbcon: bochs-drmdrmfb (fb0) is primary device
+AVYX_DIAG [    1.098299] bochs-drm 0000:00:01.0: [drm] fb0: bochs-drmdrmfb frame buffer device
+AVYX_DIAG [    2.811068] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+AVYX_DIAG [    2.845706] systemd[1]: modprobe@drm.service: Deactivated successfully.
+AVYX_DIAG [    2.846062] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+AVYX_MARK diag_end drm
+AVYX_MARK diag_begin systemd
+AVYX_DIAG Startup finished in 2.420s (kernel) + 5.235s (userspace) = 7.656s 
+AVYX_DIAG graphical.target reached after 5.151s in userspace.
+AVYX_DIAG 2.947s apparmor.service
+AVYX_DIAG  840ms console-setup.service
+AVYX_DIAG  627ms ldconfig.service
+AVYX_DIAG  544ms dev-sda2.device
+AVYX_DIAG  522ms avyx-apparmor.service
+AVYX_DIAG  272ms accounts-daemon.service
+AVYX_DIAG  272ms avyx-firewall.service
+AVYX_DIAG  259ms NetworkManager.service
+AVYX_DIAG  207ms udisks2.service
+AVYX_DIAG  207ms networking.service
+AVYX_DIAG  198ms grub-common.service
+AVYX_DIAG  196ms lightdm.service
+AVYX_DIAG  185ms plymouth-quit-wait.service
+AVYX_DIAG  165ms systemd-modules-load.service
+AVYX_DIAG  161ms zramswap.service
+AVYX_MARK diag_end systemd
+AVYX_MARK diag_begin journal_warnings
+AVYX_DIAG Dec 26 11:15:07 avyx-ci kernel: pinctrl core: failed to create debugfs directory
+AVYX_DIAG Dec 26 11:15:07 avyx-ci kernel: amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+AVYX_DIAG Dec 26 11:15:07 avyx-ci kernel: ata1.00: Model 'QEMU HARDDISK', rev '2.5+', applying quirks: bridgeok
+AVYX_DIAG Dec 26 11:15:07 avyx-ci kernel: ata1.00: LPM support broken, forcing max_power
+AVYX_DIAG Dec 26 11:15:07 avyx-ci kernel: ata1.00: LPM support broken, forcing max_power
+AVYX_DIAG Dec 26 11:15:07 avyx-ci systemd-udevd[456]: /usr/lib/udev/rules.d/90-alsa-restore.rules:18 GOTO="alsa_restore_std" has no matching label, ignoring.
+AVYX_DIAG Dec 26 11:15:07 avyx-ci systemd-udevd[456]: /usr/lib/udev/rules.d/90-alsa-restore.rules:18 The line has no effect any more, dropping.
+AVYX_DIAG Dec 26 11:15:07 avyx-ci systemd-udevd[456]: /usr/lib/udev/rules.d/90-alsa-restore.rules:22 GOTO="alsa_restore_std" has no matching label, ignoring.
+AVYX_DIAG Dec 26 11:15:07 avyx-ci systemd-udevd[456]: /usr/lib/udev/rules.d/90-alsa-restore.rules:22 The line has no effect any more, dropping.
+AVYX_DIAG Dec 26 11:15:10 avyx-ci kernel: kauditd_printk_skb: 111 callbacks suppressed
+AVYX_DIAG Dec 26 11:15:12 avyx-ci udisksd[926]: Error probing device: Error sending ATA command IDENTIFY DEVICE to '/dev/sda': Unexpected sense data returned:
+AVYX_DIAG                                       0000: f0 00 0b 00  58 00 01 0a  00 00 00 00  00 00 00 00    ....X...........
+AVYX_DIAG                                       0010: 00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00    ................
+AVYX_DIAG                                        (g-io-error-quark, 0)
+AVYX_DIAG Dec 26 11:15:13 avyx-ci kernel: IPv4: martian source 255.255.255.255 from 10.0.2.2, on dev enp0s2
+AVYX_DIAG Dec 26 11:15:13 avyx-ci kernel: ll header: 00000000: ff ff ff ff ff ff 52 55 0a 00 02 02 08 00
+AVYX_DIAG Dec 26 11:15:13 avyx-ci kernel: IPv4: martian source 255.255.255.255 from 10.0.2.2, on dev enp0s2
+AVYX_DIAG Dec 26 11:15:13 avyx-ci kernel: ll header: 00000000: ff ff ff ff ff ff 52 55 0a 00 02 02 08 00
+AVYX_DIAG Dec 26 11:15:13 avyx-ci pipewire-pulse[1200]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+AVYX_DIAG Dec 26 11:15:13 avyx-ci pipewire-pulse[1200]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+AVYX_DIAG Dec 26 11:15:13 avyx-ci pipewire-pulse[1200]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+AVYX_DIAG Dec 26 11:15:13 avyx-ci pipewire-pulse[1200]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+AVYX_DIAG Dec 26 11:15:13 avyx-ci pipewire-pulse[1200]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+AVYX_DIAG Dec 26 11:15:13 avyx-ci pipewire-pulse[1200]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+AVYX_DIAG Dec 26 11:15:13 avyx-ci pipewire[1196]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+AVYX_DIAG Dec 26 11:15:13 avyx-ci pipewire[1196]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+AVYX_DIAG Dec 26 11:15:13 avyx-ci pipewire[1196]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+AVYX_DIAG Dec 26 11:15:13 avyx-ci pipewire[1196]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+AVYX_DIAG Dec 26 11:15:13 avyx-ci pipewire[1196]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+AVYX_DIAG Dec 26 11:15:13 avyx-ci pipewire[1196]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+AVYX_DIAG Dec 26 11:15:13 avyx-ci wireplumber[1199]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+AVYX_DIAG Dec 26 11:15:13 avyx-ci wireplumber[1199]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+AVYX_DIAG Dec 26 11:15:13 avyx-ci wireplumber[1199]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+AVYX_DIAG Dec 26 11:15:13 avyx-ci wireplumber[1199]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+AVYX_DIAG Dec 26 11:15:13 avyx-ci wireplumber[1199]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+AVYX_DIAG Dec 26 11:15:13 avyx-ci wireplumber[1199]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+AVYX_DIAG Dec 26 11:15:13 avyx-ci wireplumber[1199]: default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+AVYX_DIAG Dec 26 11:15:13 avyx-ci wireplumber[1199]: spa.bluez5: BlueZ system service is not available
+AVYX_DIAG Dec 26 11:15:14 avyx-ci xfce4-notifyd[1394]: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+AVYX_DIAG Dec 26 11:15:15 avyx-ci bamfdaemon[1570]: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+AVYX_MARK diag_end journal_warnings
+AVYX_MARK desktop_files de=xfce default_dm=[/usr/sbin/lightdm] graphical_target=[graphical.target]
+AVYX_MARK diag_begin desktop_packages
+AVYX_DIAG 1555
+AVYX_DIAG enabled
+AVYX_DIAG /usr/share/wayland-sessions:
+AVYX_DIAG avyx.desktop
+AVYX_DIAG gnome.desktop
+AVYX_DIAG gnome-wayland.desktop
+AVYX_DIAG labwc.desktop
+AVYX_DIAG xfce-wayland.desktop
+AVYX_DIAG 
+AVYX_DIAG /usr/share/xsessions:
+AVYX_DIAG lightdm-xsession.desktop
+AVYX_DIAG xfce.desktop
+AVYX_MARK diag_end desktop_packages
+AVYX_MARK mac_look de=xfce first_run_done=true settings=[MacTahoeLiquidKde-Light | MacTahoeLiquidKde-Light | MacTahoe | 1391 plank |]
+AVYX_MARK diag_begin xfce_bar_widgets_dock
+AVYX_DIAG 0x00c00003 -1 avyx-ci xfce4-panel
+AVYX_DIAG 0x00e00040 -1 avyx-ci Desktop
+AVYX_DIAG 0x02400003 -1 avyx-ci plank
+AVYX_DIAG 0x02800004  0 avyx-ci avyx-widgets
+AVYX_DIAG 
+AVYX_DIAG 1345 xfce4-panel
+AVYX_DIAG 1391 plank
+AVYX_DIAG 1596 avyx-shell --widgets-x11
+AVYX_DIAG 
+AVYX_DIAG <txt>Desktop</txt>
+AVYX_DIAG 
+AVYX_DIAG total 16
+AVYX_DIAG drwxr-xr-x 2 xfceuser xfceuser 4096 Dec 26 11:15 .
+AVYX_DIAG drwxr-xr-x 6 xfceuser xfceuser 4096 Dec 26 11:15 ..
+AVYX_DIAG -rw-r--r-- 1 xfceuser xfceuser   84 Dec 26 10:15 genmon-7.rc
+AVYX_DIAG -rw-r--r-- 1 xfceuser xfceuser   94 Dec 26 10:15 genmon-8.rc
+AVYX_DIAG Command=/usr/libexec/avyx-xfce-activeapp
+AVYX_DIAG UseLabel=0
+AVYX_DIAG Text=
+AVYX_DIAG UpdatePeriod=1000
+AVYX_DIAG Font=Sans Bold 10
+AVYX_DIAG (wrapper-2.0:1373): dbind-WARNING **: 11:15:14.471: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .servic
+AVYX_DIAG ** Message: 11:15:14.472: Unable to migrate old setting /backdrop/screen0/monitor1/last-single-image; monitor 1 is not currently attached
+AVYX_DIAG ** Message: 11:15:14.473: Unable to migrate old setting /backdrop/screen0/monitor1/color2; monitor 1 is not currently attached
+AVYX_DIAG ** Message: 11:15:14.474: Unable to migrate old setting /backdrop/screen0/monitor1/brightness; monitor 1 is not currently attached
+AVYX_DIAG ** Message: 11:15:14.474: Unable to migrate /backdrop/screen0/monitor0/color1 to RGBA as it contains invalid data
+AVYX_DIAG ** Message: 11:15:14.477: Unable to migrate old setting /backdrop/screen0/monitor1/last-image; monitor 1 is not currently attached
+AVYX_DIAG ** Message: 11:15:14.479: Unable to migrate old setting /backdrop/screen0/monitor1/image-path; monitor 1 is not currently attached
+AVYX_DIAG ** Message: 11:15:14.480: Unable to migrate old setting /backdrop/screen0/monitor1/image-show; monitor 1 is not currently attached
+AVYX_DIAG ** Message: 11:15:14.480: Unable to migrate old setting /backdrop/screen0/monitor1/color1; monitor 1 is not currently attached
+AVYX_DIAG ** Message: 11:15:14.480: Unable to migrate old setting /backdrop/screen0/monitor1/color-style; monitor 1 is not currently attached
+AVYX_DIAG ** Message: 11:15:14.481: Unable to migrate /backdrop/screen0/monitor0/color2 to RGBA as it contains invalid data
+AVYX_DIAG 
+AVYX_DIAG (wrapper-2.0:1374): dbind-WARNING **: 11:15:14.482: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .servic
+AVYX_DIAG 
+AVYX_DIAG (xfce4-power-manager:1384): dbind-WARNING **: 11:15:14.555: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any
+AVYX_DIAG 
+AVYX_DIAG (xfsettingsd:1393): dbind-WARNING **: 11:15:14.555: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .servic
+AVYX_DIAG 
+AVYX_DIAG (nm-applet:1395): dbind-WARNING **: 11:15:14.739: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service 
+AVYX_DIAG 
+AVYX_DIAG (wrapper-2.0:1360): Gtk-WARNING **: 11:15:14.744: Theme parsing error: <data>:1:21: Expected a string.
+AVYX_DIAG 
+AVYX_DIAG ** (xfdesktop:1356): WARNING **: 11:15:14.774: Thumbnailer failed calling GetFlavors
+AVYX_DIAG 
+AVYX_DIAG (wrapper-2.0:1374): xfce4-power-manager-plugin-WARNING **: 11:15:15.209: Xfce4-power-manager: The panel plugin is present, so the tray icon gets disabled.
+AVYX_DIAG 
+AVYX_DIAG Failed to init libxfconf: Failed to execute child process “dbus-launch” (No such file or directory).
+AVYX_DIAG 
+AVYX_DIAG ii  wmctrl                    1.07+git20240228.1105759-1 amd64        control an EWMH/NetWM compatible X Window Manager
+AVYX_DIAG ii  x11-utils                 7.7+7                      amd64        X11 utilities
+AVYX_DIAG ii  xfce4-genmon-plugin:amd64 4.1.1-1+b3                 amd64        Generic Monitor for the Xfce4 panel
+AVYX_MARK diag_end xfce_bar_widgets_dock
+AVYX_MARK app_store running=true processes=1
+AVYX_MARK app_files running=true processes=1
+AVYX_MARK done

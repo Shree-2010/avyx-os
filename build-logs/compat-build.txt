@@ -1,0 +1,13 @@
+flathub_remote: present (signed repository file from dl.flathub.org, GPG key inside)
+flatpak: 1.16.6-1~deb13u4
+wine64: 10.0~repack-6
+wine32: 10.0~repack-6
+waydroid: 1.6.3+ds-3~bpo13+1 (from trixie-backports; the Android image is NOT included, it is downloaded by Waydroid on first set-up)
+size_kib flatpak 8431
+size_kib libwine:amd64 742841
+size_kib libwine:i386 623166
+size_kib lxc 1619
+size_kib python3 83
+size_kib waydroid 474
+size_kib wine32:i386 804
+size_kib wine64 739

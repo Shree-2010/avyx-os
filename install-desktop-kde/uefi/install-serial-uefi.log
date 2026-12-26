@@ -1,0 +1,9 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+AVYX OS avyx ttyS0
+
+avyx login: [!p]104[?7h[6n[32766;32766H[6n[  193.552778] (sd-umount)[24086]: Failed to unmount /run/shutdown/mounts/fc8045cacee461db: Device or resource busy
+[  193.564530] systemd-shutdown[1]: Could not detach loopback /dev/loop0: Device or resource busy
+[  193.567280] systemd-shutdown[1]: Unable to finalize remaining file systems, loop devices, ignoring.
+[  193.630938] reboot: Power down

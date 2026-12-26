@@ -1,0 +1,7 @@
+gtk repository https://github.com/vinceliuice/MacTahoe-gtk-theme.git commit 1e45e19f510edb8cde18fa84d6cd5319f60b086b
+kde repository https://github.com/vinceliuice/MacTahoe-kde.git commit cbf6a1f71b591d143184855d62f6272ce533e7c3
+cursors repository https://github.com/vinceliuice/WhiteSur-cursors.git commit e190baf618ed95ee217d2fd45589bd309b37672b
+built with sassc sassc: [NA]
+changes: top-bar logo replaced by the AVYX wordmark; the Plasma panel layout is AVYX's own (top bar, dock, desktop widgets); the authors' wallpapers are not used; look-and-feel icon/cursor ids point to MacTahoe / WhiteSur-cursors
+gtk themes: AVYX AVYX-Dark MacTahoe-Dark MacTahoe-Dark-hdpi MacTahoe-Dark-xhdpi MacTahoe-Light MacTahoe-Light-hdpi MacTahoe-Light-xhdpi 
+size_kib themes 10292 plasma 3740 kvantum 560 aurorae 344 sddm 284 cursors 4840 skel-gtk4 1448

@@ -1,0 +1,4 @@
+wine folders before: x86_64 717 MB, i386 601 MB
+stripped: 751 64-bit and 811 32-bit Windows-format files
+strip tools removed again
+wine folders after: x86_64 258 MB, i386 240 MB
