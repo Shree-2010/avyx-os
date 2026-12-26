@@ -1,0 +1,140 @@
+PASS  both sessions produced a screenshot  ()
+PASS  the dock differs with the glass material  (dock region change 2.16)
+PASS  the top bar differs with the glass material  (2173 pixels differ by more than 3 (mean 0.25))
+PASS  the rest of the screen is unchanged  (wallpaper region change 0.00)
+INFO  launcher: pixels changed by the glass material 5762 (mean change 0.22)
+PASS  [launcher] the glass material changes the picture (rim of the surface)  (5762 pixels differ by more than 6)
+INFO  panel: pixels changed by the glass material 7229 (mean change 0.35)
+PASS  [panel] the glass material changes the picture (rim of the surface)  (7229 pixels differ by more than 6)
+INFO  notify: pixels changed by the glass material 7583 (mean change 0.35)
+PASS  [notify] the glass material changes the picture (rim of the surface)  (7583 pixels differ by more than 6)
+INFO  files: pixels changed by the glass material 12994 (mean change 0.70)
+PASS  [files] the glass material changes the picture (rim of the surface)  (12994 pixels differ by more than 6)
+PASS  auto-hide: the top bar stays visible while the dock is hidden  (top bar differs from the always-visible one by 0.00, contrast 31.8)
+PASS  auto-hide: reveal shows the dock  (dock change 39.13)
+PASS  auto-hide: the top bar does not move on reveal  (top bar change 0.00)
+PASS  auto-hide: the dock hides again by itself  (dock change 0.00)
+PASS  auto-hide: pointer at the bottom edge brings the dock back  (dock change 39.13)
+PASS  auto-hide: the dock left again after the pointer moved to the top  (dock change 0.00)
+PASS  auto-hide: pointer at the top edge changes nothing on the top bar  (top bar change 0.00)
+PASS  auto-hide: the dock is gone after the pointer left  (dock change 0.00)
+PASS  Light and Dark: the session does not force a GTK theme  ()
+PASS  Light and Dark: GTK settings say light in Light  ([Settings]
+gtk-application-prefer-dark-theme=0
+gtk-decoration-layout=close,minim)
+PASS  Light and Dark: GTK settings say dark in Dark  ([Settings]
+gtk-application-prefer-dark-theme=1
+gtk-decoration-layout=close,minim)
+PASS  Icon pack: MacTahoe downloads from its author's repository and installs  (ICONPACK OK)
+PASS  Icon pack: the author's installer produced the application icons  (apps_svg=6372
+Inherits=AVYX-Aura,hicolor
+variants=MacTahoe)
+PASS  Icon pack: icons it does not have come from AVYX Aura  (apps_svg=6372
+Inherits=AVYX-Aura,hicolor
+variants=MacTahoe)
+PASS  Icon pack: only the main variant is kept  (apps_svg=6372
+Inherits=AVYX-Aura,hicolor
+variants=MacTahoe)
+PASS  Image icon pack: installed by the build script as the author's installer makes it  (image_theme=/usr/share/icons/MacTahoe
+variants=0
+start_here=0
+Inherits=AVYX-Aura,hicolor
+apps_svg=6372
+default_pack=MacTahoe
+build=repository https://github.com/vinceliuice/MacTahoe-icon-theme.git com)
+PASS  Image icon pack: the application icons are there (more than 100)  (image_theme=/usr/share/icons/MacTahoe
+variants=0
+start_here=0
+Inherits=AVYX-Aura,hicolor
+apps_svg=6372
+default_pack=MacTahoe
+build=repository https://github.com/vinceliuice/MacTahoe-icon-theme.git com)
+PASS  Image icon pack: no light/dark variants and no Apple-logo icon (start-here)  (image_theme=/usr/share/icons/MacTahoe
+variants=0
+start_here=0
+Inherits=AVYX-Aura,hicolor
+apps_svg=6372
+default_pack=MacTahoe
+build=repository https://github.com/vinceliuice/MacTahoe-icon-theme.git com)
+PASS  Image icon pack: it is the icon pack of a new account (default)  (image_theme=/usr/share/icons/MacTahoe
+variants=0
+start_here=0
+Inherits=AVYX-Aura,hicolor
+apps_svg=6372
+default_pack=MacTahoe
+build=repository https://github.com/vinceliuice/MacTahoe-icon-theme.git com)
+PASS  Window buttons: AVYX Files (Dark): red, yellow, green, round, 8 to 16 px  (widths [np.int64(10), np.int64(10), np.int64(10)] at x=268,y=100)
+PASS  Window buttons: AVYX Files (Light): red, yellow, green, round, 8 to 16 px  (widths [np.int64(10), np.int64(10), np.int64(12)] at x=268,y=100)
+PASS  Window buttons: AVYX Store (Dark): red, yellow, green, round, 8 to 16 px  (widths [np.int64(10), np.int64(10), np.int64(10)] at x=252,y=76)
+PASS  Window buttons: AVYX Store (Light): red, yellow, green, round, 8 to 16 px  (widths [np.int64(10), np.int64(10), np.int64(12)] at x=252,y=76)
+PASS  Window buttons: a program that gets its frame from the compositor (Dark): red, yellow, green, round, 8 to 16 px  (widths [np.int64(10), np.int64(10), np.int64(10)] at x=307,y=85)
+PASS  Window buttons: a program that gets its frame from the compositor (Light): red, yellow, green, round, 8 to 16 px  (widths [np.int64(12), np.int64(10), np.int64(10)] at x=306,y=85)
+PASS  Window buttons: a program with the compositor's frame, stock compositor: red, yellow, green, round, 8 to 16 px  (widths [np.int64(10), np.int64(10), np.int64(10)] at x=307,y=85)
+PASS  Window buttons: a GTK 4 program with its own title bar (Dark): red, yellow, green, round, 8 to 16 px  (widths [np.int64(12), np.int64(12), np.int64(12)] at x=414,y=214)
+PASS  Window buttons: a GTK 4 program with its own title bar (Light): red, yellow, green, round, 8 to 16 px  (widths [np.int64(12), np.int64(12), np.int64(12)] at x=414,y=214)
+PASS  Glass: a GTK 4 program with its own title bar (Light): no copy of the red button at the rim of the glass  (0 red pixels left of the button)
+PASS  Window buttons, pointer over the close button: compositor frame (Dark): no grey square around the round button  (largest corner change 0 with the pointer on the button (at most 12))
+PASS  Window buttons, pointer over the close button: compositor frame (Dark): a symbol shows in the button  (mean change inside the button 9.6)
+PASS  Window buttons, pointer over the close button: compositor frame (Dark): still round  (sizes [(np.int64(10), np.int64(10))])
+PASS  Window buttons, pointer over the close button: compositor frame (Light): no grey square around the round button  (largest corner change 0 with the pointer on the button (at most 12))
+PASS  Window buttons, pointer over the close button: compositor frame (Light): a symbol shows in the button  (mean change inside the button 9.6)
+PASS  Window buttons, pointer over the close button: compositor frame (Light): still round  (sizes [(np.int64(12), np.int64(12))])
+PASS  Window buttons, pointer over the close button: GTK program with its own title bar (Dark): no grey square around the round button  (largest corner change 0 with the pointer on the button (at most 12))
+PASS  Window buttons, pointer over the close button: GTK program with its own title bar (Dark): a symbol shows in the button  (mean change inside the button 4.8)
+PASS  Window buttons, pointer over the close button: GTK program with its own title bar (Dark): still round  (sizes [(np.int64(12), np.int64(12))])
+PASS  Window buttons, pointer over the close button: GTK program with its own title bar (Light): no grey square around the round button  (largest corner change 0 with the pointer on the button (at most 12))
+PASS  Window buttons, pointer over the close button: GTK program with its own title bar (Light): a symbol shows in the button  (mean change inside the button 4.8)
+PASS  Window buttons, pointer over the close button: GTK program with its own title bar (Light): still round  (sizes [(np.int64(12), np.int64(12))])
+PASS  Window buttons, pointer over the close button: AVYX Files (Dark): no grey square around the round button  (largest corner change 2 with the pointer on the button (at most 12))
+PASS  Window buttons, pointer over the close button: AVYX Files (Dark): a symbol shows in the button  (mean change inside the button 9.5)
+PASS  Window buttons, pointer over the close button: AVYX Files (Dark): still round  (sizes [(np.int64(12), np.int64(12))])
+PASS  Window buttons, pointer over the close button: AVYX Files (Light): no grey square around the round button  (largest corner change 2 with the pointer on the button (at most 12))
+PASS  Window buttons, pointer over the close button: AVYX Files (Light): a symbol shows in the button  (mean change inside the button 9.5)
+PASS  Window buttons, pointer over the close button: AVYX Files (Light): still round  (sizes [(np.int64(12), np.int64(12))])
+PASS  Dock: the icons keep their colours, the plate does not veil them (Dark)  (colour strength of the Music icon 0.97, of the Finder icon 0.99 (at least 0.72))
+PASS  Dock: the icons keep their colours, the plate does not veil them (Light)  (colour strength of the Music icon 0.97, of the Finder icon 0.99 (at least 0.72))
+PASS  Window frame: the Dark session uses the dark frame theme, the Light one the light theme  (dark True, light True)
+PASS  Window frame: the buttons are on the left (close, minimise, zoom)  ()
+PASS  Glass: the redraw margin around glass surfaces is large enough for the refraction  ()
+PASS  Window buttons: the shell wrote the traffic-light style sheet for GTK 4 programs  (/* AVYX window buttons (written by AVYX OS; delete this file)
+PASS  Window buttons: GTK settings put the buttons on the left  ()
+PASS  Lock Screen: the settings page opened and drew (no crash)  (see light-settings-lock.png; log: )
+PASS  Lock Screen: the idle timer (swayidle) runs with the chosen time  (19883 swayidle -w timeout 6 avyx-ctl lock before-sleep avyx-ctl lock)
+PASS  Lock Screen: the screen locked by itself after the idle time  (the dock area changed by 160.7 (the lock screen covers it))
+PASS  Glass: the 'win' surface is translucent in Light and in Dark  (alpha [0.66, 0.68])
+PASS  Glass: the 'side' surface is translucent in Light and in Dark  (alpha [0.46, 0.05])
+PASS  Glass: the 'group' surface is translucent in Light and in Dark  (alpha [0.55, 0.1])
+PASS  Glass: the 'menu' surface is translucent in Light and in Dark  (alpha [0.66, 0.64])
+PASS  Motion: the launcher fades in (the first photograph differs from the settled one)  (mean difference 20.87)
+PASS  Motion: the launcher fades out (a photograph while it closes differs from the settled one)  (mean difference 8.14)
+PASS  Light and Dark: [desktop] the light appearance is lighter  (light 69, dark 53)
+PASS  Light and Dark: [settings-wallpaper] the light appearance is lighter  (light 122, dark 51)
+PASS  Light and Dark: [files] the light appearance is lighter  (light 123, dark 48)
+PASS  Light and Dark: [launcher] the light appearance is lighter  (light 140, dark 37)
+PASS  Light and Dark: [panel-volume] the light appearance is lighter  (light 75, dark 54)
+PASS  Light and Dark: [store] the light appearance is lighter  (light 121, dark 58)
+FAIL  Light and Dark: the Settings page is light in Light and dark in Dark  (light 144, dark 45)
+PASS  Light and Dark: the accent colour is blue  (10721 accent pixels)
+PASS  Light and Dark: no orange accent is left in Settings  (26 orange pixels)
+PASS  Search or Ask: the capsule is drawn under the menu bar and the setting removes it  (5217 pixels differ between capsule on and off)
+PASS  Search or Ask: the menu bar does not change with the capsule  (menu bar change 0.00)
+PASS  Search or Ask: a quick action is shown on the capsule  (3156 pixels differ)
+PASS  Search or Ask: [ask-calc] the launcher shows an answer line  (26968 pixels differ from the empty launcher)
+PASS  Search or Ask: [ask-web] the launcher shows an answer line  (27103 pixels differ from the empty launcher)
+PASS  Search or Ask: [ask-run] the launcher shows an answer line  (26919 pixels differ from the empty launcher)
+PASS  menu action over D-Bus (Files: Show Hidden Files) changes the window  (4390 pixels changed)
+INFO  screenshot pill-on: present
+INFO  screenshot ask-calc: present
+INFO  screenshot ask-web: present
+INFO  screenshot ask-run: present
+INFO  screenshot menu-avyx: present
+INFO  screenshot panel-volume: present
+INFO  screenshot panel-brightness: present
+INFO  screenshot panel-bluetooth: present
+INFO  screenshot panel-notifications: present
+INFO  screenshot files-menu: present
+INFO  screenshot settings-firewall: present
+INFO  screenshot settings-encryption: present
+PASS  the session started the AVYX compositor and kept it (no fallback)  (marker: 'glass')
+PASS  the reference session used no glass  (marker: 'stock')
+OVERALL: FAIL

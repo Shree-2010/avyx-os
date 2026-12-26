@@ -1,0 +1,7 @@
+image_theme=/usr/share/icons/MacTahoe
+variants=0
+start_here=0
+Inherits=AVYX-Aura,hicolor
+apps_svg=6372
+default_pack=MacTahoe
+build=repository https://github.com/vinceliuice/MacTahoe-icon-theme.git commit 839848b9a8a38a92a6936e30c4abe35cc6f2546d files 11824 symlinks 16111 size_kib 71392 not kept: start-here* (the Apple logo), the -light and -dark variants 

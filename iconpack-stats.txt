@@ -1,0 +1,3 @@
+apps_svg=6372
+Inherits=AVYX-Aura,hicolor
+variants=MacTahoe 

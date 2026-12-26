@@ -1,0 +1,10 @@
+
+(avyx-shell:16761): Gtk-WARNING **: 04:55:45.872: Unable to acquire the address of the accessibility bus: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files. If you are attempting to run GTK without a11y support, GTK_A11Y should be set to 'none'.
+
+(avyx-shell:16761): Gtk-WARNING **: 04:56:41.398: GtkGizmo 0x562923e4f1c0 (highlight) reported min width -2, but sizes must be >= 0
+
+(avyx-shell:16761): Gtk-WARNING **: 04:56:41.399: GtkGizmo 0x562923e4f1c0 (highlight) reported min width -2, but sizes must be >= 0
+
+(avyx-shell:16761): Gtk-WARNING **: 04:56:46.502: GtkGizmo 0x562923e5acb0 (highlight) reported min width -2, but sizes must be >= 0
+
+(avyx-shell:16761): Gtk-WARNING **: 04:56:46.503: GtkGizmo 0x562923e5acb0 (highlight) reported min width -2, but sizes must be >= 0
