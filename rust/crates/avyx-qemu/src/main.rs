@@ -556,7 +556,8 @@ fn notes(a: &HashMap<String, String>) -> Res<bool> {
             Some(v) => {
                 let ok = v["reached_desktop"].as_bool().unwrap_or(false);
                 let idle = v["idle_ram_used_mb"].as_u64();
-                let t = mark_val(&v, "desktop_idle").and_then(|l| kv(&l, "uptime"));
+                // the time the desktop session was ready (the idle mark comes 25 s later, after the RAM settles, and is not a boot time)
+                let t = mark_val(&v, "shell_ready").and_then(|l| kv(&l, "uptime"));
                 let started: Vec<(String, bool)> = v["marks"].as_object().into_iter().flatten().filter(|(k, _)| k.starts_with("app_")).map(|(k, val)| (k.trim_start_matches("app_").to_string(), val["line"].as_str().unwrap_or("").contains("running=true"))).collect();
                 if !started.is_empty() {
                     let all = started.iter().all(|a| a.1);
@@ -662,7 +663,7 @@ fn notes(a: &HashMap<String, String>) -> Res<bool> {
         o.push_str(&format!("| {n} | {} | {d} |\n", if *ok { "PASS" } else { "**FAIL**" }));
     }
     o.push_str(&format!("\n## Desktop choices in the installer (UEFI, installed to a blank disk, then booted)\n\n| Desktop | Install | Installed disk reaches the desktop | Session |\n|---|---|---|---|\n{desk_rows}\nThe live session is GNOME. Later the desktop can be changed with `sudo apt update && sudo tasksel`. Xfce and KDE Plasma need an internet connection while installing and are not part of the pass/fail verdict above, because they depend on the network of the machine that ran the test.\n"));
-    o.push_str("\n## Measured in the test virtual machine (2 vCPU, 4 GB, no GPU)\n\n| Firmware | Desktop reached | Kernel start to desktop | RAM used at idle | Virtual CPU |\n|---|---|---|---|---|\n");
+    o.push_str("\n## Measured in the test virtual machine (2 vCPU, 4 GB, no GPU)\n\n| Firmware | Desktop reached | Kernel start to desktop session ready | RAM used at idle (25 s later) | Virtual CPU |\n|---|---|---|---|---|\n");
     o.push_str(&mode_rows);
     o.push_str("\nBoot time counts from the start of the kernel; firmware and boot-menu time are not included. The test machine is not an old Intel i3 laptop.\n");
     if !apps.is_empty() {
