@@ -1,0 +1,13 @@
+similarity of every wallpaper of this Plasma version to the owner's screenshot (1.00 = same picture)
+1.000  Next  /usr/share/wallpapers/Next/contents/images/7680x2160.png
+0.527  Kite  /usr/share/wallpapers/Kite/contents/images/2560x1600.jpg
+0.477  Elarun  /usr/share/wallpapers/Elarun/contents/images/2560x1600.png
+0.476  DarkestHour  /usr/share/wallpapers/DarkestHour/contents/images/2560x1600.jpg
+0.449  IceCold  /usr/share/wallpapers/IceCold/contents/images/5120x2880.png
+0.409  Orionids  /usr/share/wallpapers/Orionids/contents/images/7680x2160.png
+0.371  Shell  /usr/share/wallpapers/Shell/contents/images/5120x2880.jpg
+0.351  FlyingKonqui  /usr/share/wallpapers/FlyingKonqui/contents/images/2560x1600.png
+0.340  Altai  /usr/share/wallpapers/Altai/contents/images/5120x2880.png
+0.270  Kay  /usr/share/wallpapers/Kay/contents/images/5120x2880.png
+0.260  Patak  /usr/share/wallpapers/Patak/contents/images/5120x2880.png
+0.253  Cascade  /usr/share/wallpapers/Cascade/contents/images/3840x2160.png

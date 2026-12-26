@@ -1,0 +1,11 @@
+dangling links in MacTahoeLiquidKde-Icons: 15
+MacTahoeLiquidKde-Icons system-file-manager: MacTahoeLiquidKde-Icons/apps/22/system-file-manager.svg MacTahoeLiquidKde-Icons/apps/scalable/system-file-manager.svg 
+MacTahoeLiquidKde-Icons org.kde.dolphin: MacTahoeLiquidKde-Icons/apps/scalable/org.kde.dolphin.svg MacTahoeLiquidKde-Icons/apps@2x/scalable/org.kde.dolphin.svg 
+MacTahoeLiquidKde-Icons file-manager: MacTahoeLiquidKde-Icons/apps/scalable/file-manager.svg MacTahoeLiquidKde-Icons/apps@2x/scalable/file-manager.svg 
+MacTahoeLiquidKde-Icons avyx-files: MacTahoeLiquidKde-Icons/apps/scalable/avyx-files.svg MacTahoeLiquidKde-Icons/apps@2x/scalable/avyx-files.svg 
+MacTahoeLiquidKde-Icons start-here: MacTahoeLiquidKde-Icons/places@2x/scalable/start-here.svg MacTahoeLiquidKde-Icons/places/scalable/start-here.svg 
+MacTahoeLiquidKde-Icons start-here-kde-plasma: MacTahoeLiquidKde-Icons/places@2x/scalable/start-here-kde-plasma.svg MacTahoeLiquidKde-Icons/places/scalable/start-here-kde-plasma.svg 
+MacTahoeLiquidKde-Icons plasma: MacTahoeLiquidKde-Icons/places@2x/scalable/plasma.svg MacTahoeLiquidKde-Icons/preferences/32/plasma.svg 
+MacTahoeLiquidKde-Icons softwarecenter: MacTahoeLiquidKde-Icons/apps/scalable/softwarecenter.svg MacTahoeLiquidKde-Icons/apps@2x/scalable/softwarecenter.svg 
+MacTahoeLiquidKde-Icons systemsettings: MacTahoeLiquidKde-Icons/apps/scalable/systemsettings.svg MacTahoeLiquidKde-Icons/apps@2x/scalable/systemsettings.svg 
+MacTahoeLiquidKde-Icons network-wired-symbolic: MacTahoeLiquidKde-Icons/devices@2x/symbolic/network-wired-symbolic.svg MacTahoeLiquidKde-Icons/devices/symbolic/network-wired-symbolic.svg 

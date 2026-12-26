@@ -1,0 +1,30 @@
+AVYX OS - Tahoe-style KDE Plasma theme: notice, licence and source offer
+=======================================================================
+
+What this is
+  The "KDE Plasma" desktop of AVYX OS uses the theme pack "macos-tahoe-liquid-kde" by lestercorderomurillo
+  (https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde), release v0.116.1, licensed under the
+  GNU General Public License version 3 (see LICENSE-GPL-3.0.txt in this directory; third-party notices in
+  THIRD_PARTY_NOTICES.md and LICENSES/). The commit that was built is in upstream-commit.txt.
+
+Modifications made by AVYX OS (GPL-3.0 section 5a: prominent notice of changes)
+  - The logo in the menu bar is the AVYX wordmark instead of the Apple glyph; the logo button of the global-menu
+    widget was resized for it (the patch is tools/tahoe/avyxify.sh, copied here as avyxify.sh).
+  - The fonts "SF Pro" / "SF Mono" named in the scripts are replaced by "Inter" / the system monospace font. No Apple
+    font, wallpaper, sound or logo is part of AVYX OS; the install steps for wallpapers, fonts and sounds are skipped.
+  - Icons whose name marks them as a distributor/Apple logo (start-here*, distributor-logo*, apple*) are removed from the
+    icon themes; only the icon variant in use (and what it inherits from) is shipped.
+  - The theme is installed once, at image-build time, for a throw-away user in a Debian testing container, and unpacked
+    by the AVYX installer into the new system; the layout (menu bar and dock) is applied at the first sign-in.
+  - The pack's update checker is not shipped. Staged: see staged-at.txt.
+
+Corresponding source
+  The complete corresponding source of the pack is the upstream repository at the commit in upstream-commit.txt, plus
+  tools/tahoe/avyxify.sh from the AVYX OS repository (https://github.com/Shree-2010/avyx-os). The compiled parts
+  (KWin effects, widget plugins, Qt style) are built from that source in the container described by built-against.txt.
+  On request AVYX OS will provide the source on physical media at the cost of the media, as GPL-3.0 section 6 allows.
+
+Trademarks
+  The pack imitates the look of Apple's macOS. "macOS", "Mac" and "Apple" are trademarks of Apple Inc.; AVYX OS and the
+  pack's author are not affiliated with, endorsed or sponsored by Apple Inc. The Apple name and logo are not used for
+  AVYX OS; where the original shows the Apple glyph AVYX OS shows its own wordmark.
