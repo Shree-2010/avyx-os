@@ -220,6 +220,13 @@ fn boot_marker() {
         m(l);
     }
     diag("security_audit", &sh("sudo -n avyx-audit 2>&1 || avyx-audit 2>&1"));
+    // disk encryption and the signed boot chain, as the running system reports them
+    let luks = sh("cryptsetup status avyxroot 2>&1");
+    if luks.contains("is active") {
+        let g = |k: &str| luks.lines().find_map(|l| l.trim().strip_prefix(k)).and_then(|v| v.trim_start_matches(':').split_whitespace().next().map(|s| s.to_string())).unwrap_or_default();
+        m(&format!("luks_status type={} cipher={} keysize={}", g("type"), g("cipher"), g("keysize")));
+    }
+    diag("boot_chain", &sh("mokutil --sb-state 2>&1; echo; cat /sys/kernel/security/lockdown 2>&1; echo; dmesg 2>&1 | grep -i -E 'secure ?boot|lockdown|efi: ' | head -20; echo; cat /etc/crypttab 2>&1; echo; lsblk -o NAME,TYPE,FSTYPE,SIZE,MOUNTPOINT 2>&1; echo; cryptsetup status avyxroot 2>&1; echo; find /boot/efi/EFI -type f 2>&1 | sort | head -40"));
     // the Aura icon theme: installed, complete, selected
     let svgs = sh("find /usr/share/icons/AVYX-Aura -name '*.svg' | wc -l");
     let idx = Path::new("/usr/share/icons/AVYX-Aura/index.theme").exists();
@@ -487,7 +494,8 @@ echo "create=$CREATE mount_write_read=$MOUNT plaintext_in_file=$PLAIN"
 fn autoinstall() {
     let s = serial();
     let Some(rest) = s.strip_prefix("AVYX-CI-INSTALL-") else { return };
-    // "<user>" or "<user>@<desktop>" (gnome, avyx, xfce, kde)
+    // "<user>", "<user>@<desktop>" (gnome, avyx, xfce, kde), either with "+luks" appended to ask for an encrypted disk
+    let (rest, flags) = rest.split_once('+').unwrap_or((rest, ""));
     let (user, desktop) = rest.split_once('@').unwrap_or((rest, "gnome"));
     let _ = fs::create_dir_all("/run/avyx");
     let _ = fs::write("/run/avyx-ci", "");
@@ -526,9 +534,13 @@ fn autoinstall() {
             diag("install_network", &sh("ip -br addr 2>&1; ip route 2>&1; echo; cat /etc/resolv.conf 2>&1; echo; resolvectl status 2>&1 | head -20; echo; nmcli -t general status 2>&1; nmcli -t device 2>&1; echo; ping -c1 -W2 10.0.2.2 2>&1 | tail -2; ping -c1 -W2 1.1.1.1 2>&1 | tail -2; getent hosts deb.debian.org 2>&1; echo; ls -l /etc/resolv.conf 2>&1; systemctl is-active systemd-resolved 2>&1; resolvectl query deb.debian.org 2>&1 | head -5; cat /usr/lib/tmpfiles.d/avyx-resolv.conf 2>&1 | tail -2"));
         }
     }
-    let encrypt = fs::read_to_string("/proc/cmdline").unwrap_or_default().contains("avyx.ci.encrypt=1");
+    let encrypt = flags.split('+').any(|f| f == "luks");
+    if encrypt {
+        m("install_encrypt requested=true");
+    }
+    // the passphrase of the test machine's disk: a public constant of the test (the harness types the same text at the unlock prompt)
     let cfg = format!(
-        "{{\"disk\":\"{disk}\",\"username\":\"{user}\",\"fullname\":\"CI User\",\"password\":\"avyx-ci-pass\",\"hostname\":\"avyx-ci\",\"timezone\":\"Asia/Kolkata\",\"keyboard\":\"us\",\"autologin\":true,\"desktop\":\"{desktop}\",\"encrypt\":{encrypt},\"extra_cmdline\":\"console=ttyS0,115200\"}}"
+        "{{\"disk\":\"{disk}\",\"username\":\"{user}\",\"fullname\":\"CI User\",\"password\":\"avyx-ci-pass\",\"hostname\":\"avyx-ci\",\"timezone\":\"Asia/Kolkata\",\"keyboard\":\"us\",\"autologin\":true,\"desktop\":\"{desktop}\",\"encrypt\":{encrypt},\"luks_passphrase\":\"avyx-ci-luks-pass\",\"extra_cmdline\":\"console=ttyS0,115200\"}}"
     );
     let mut child = Command::new("avyx-install").arg("--run").stdin(Stdio::piped()).stdout(OpenOptions::new().create(true).write(true).truncate(true).open("/run/avyx/install.out").map(Stdio::from).unwrap_or(Stdio::null())).stderr(Stdio::null()).spawn();
     let rc = match child.as_mut() {

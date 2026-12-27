@@ -259,6 +259,9 @@ struct Cfg {
     extra_cmdline: String,
     uefi: bool,
     desktop: Desk,
+    /// whole-disk encryption: the root file system lives in a LUKS2 container, /boot stays readable (the firmware and GRUB need it)
+    encrypt: bool,
+    luks_pass: String,
 }
 
 fn s(v: &Value, k: &str) -> String {
@@ -337,44 +340,134 @@ fn parse_cfg(v: &Value) -> R<Cfg> {
     if !extra.chars().all(|c| c.is_ascii_alphanumeric() || " =,._:/-".contains(c)) {
         return Err("Invalid kernel options".into());
     }
-    Ok(Cfg { disk, username: user, fullname, password, hostname, timezone: tz, keyboard: kb, variant: var, autologin: v["autologin"].as_bool().unwrap_or(true), extra_cmdline: extra, uefi, desktop })
+    let encrypt = v["encrypt"].as_bool().unwrap_or(false);
+    let luks_pass = s(v, "luks_passphrase");
+    if encrypt {
+        if luks_pass.chars().count() < 8 {
+            return Err("Choose a disk passphrase of at least 8 characters".into());
+        }
+        if luks_pass.chars().any(|c| c == '\n' || c == '\r' || c == '\0') {
+            return Err("The disk passphrase must not contain line breaks".into());
+        }
+    }
+    Ok(Cfg { disk, username: user, fullname, password, hostname, timezone: tz, keyboard: kb, variant: var, autologin: v["autologin"].as_bool().unwrap_or(true), extra_cmdline: extra, uefi, desktop, encrypt, luks_pass })
 }
 
 // ------------------------------------------------------------------------------------ steps
-fn partition_and_format(disk: &str, uefi: bool) -> R<(Option<String>, String)> {
-    say(4.0, "Preparing the disk");
-    run(&["wipefs", "-a", "-f", disk])?;
-    let script = if uefi { "label: gpt\n,512M,U\n,,L\n" } else { "label: dos\n,,L,*\n" };
-    let o = run_in(&["sfdisk", "--wipe", "always", "--wipe-partitions", "always", disk], Some(script), &[])?;
-    if !o.ok {
-        return Err(format!("sfdisk failed: {}", o.stderr.trim()));
-    }
-    run_soft(&["blockdev", "--rereadpt", disk]);
-    run_soft(&["udevadm", "settle", "--timeout=20"]);
-    let esp = uefi.then(|| part_path(disk, 1));
-    let root = part_path(disk, if uefi { 2 } else { 1 });
-    let mut seen = false;
-    for _ in 0..40 {
-        if Path::new(&root).exists() && esp.as_ref().map(|e| Path::new(e).exists()).unwrap_or(true) {
-            seen = true;
-            break;
+/// Name of the opened LUKS container (/dev/mapper/avyxroot); it is also the name in the new system's /etc/crypttab.
+const MAPPER: &str = "avyxroot";
+/// GPT partition type of a LUKS container (so tools and people can tell what the partition is)
+const GPT_LUKS: &str = "CA7D7CCB-63ED-4C53-861C-1742536059CC";
+
+/// What the installer made on the disk.
+struct Layout {
+    esp: Option<String>,
+    /// separate /boot (only when the disk is encrypted: GRUB reads the kernel from it)
+    boot: Option<String>,
+    /// the partition that holds the LUKS container (encrypted installs only)
+    luks: Option<String>,
+    /// the device that holds the root file system: a partition, or /dev/mapper/avyxroot when encrypted
+    root: String,
+}
+
+fn wait_for_paths(paths: &[String], secs: u32) -> bool {
+    for _ in 0..secs * 2 {
+        if paths.iter().all(|p| Path::new(p).exists()) {
+            return true;
         }
         std::thread::sleep(std::time::Duration::from_millis(500));
     }
-    if !seen {
+    false
+}
+
+/// Creates the LUKS2 container (AES-256-XTS, argon2id) on `part` and opens it as /dev/mapper/avyxroot.
+/// The passphrase goes in through stdin only: it never appears in an argument list, a log or a file.
+fn luks_setup(part: &str, pass: &str) -> R<()> {
+    say(9.0, "Encrypting the disk");
+    run_soft(&["cryptsetup", "close", MAPPER]); // left over from an earlier attempt in this session
+    let f = run_in(
+        &[
+            "cryptsetup", "luksFormat", "--batch-mode", "--type", "luks2", "--cipher", "aes-xts-plain64", "--key-size", "512", "--hash", "sha256",
+            "--pbkdf", "argon2id", "--pbkdf-memory", "262144", "--iter-time", "2000", "--key-file=-", part,
+        ],
+        Some(pass),
+        &[],
+    )?;
+    if !f.ok {
+        let t = if f.stderr.trim().is_empty() { &f.stdout } else { &f.stderr };
+        return Err(format!("Could not encrypt the disk (cryptsetup luksFormat {}): {}", f.code, t.trim().chars().take(300).collect::<String>()));
+    }
+    let o = run_in(&["cryptsetup", "open", "--type", "luks", "--key-file=-", part, MAPPER], Some(pass), &[])?;
+    if !o.ok {
+        let t = if o.stderr.trim().is_empty() { &o.stdout } else { &o.stderr };
+        return Err(format!("Could not open the encrypted disk (cryptsetup open {}): {}", o.code, t.trim().chars().take(300).collect::<String>()));
+    }
+    run_soft(&["udevadm", "settle", "--timeout=20"]);
+    if !wait_for_paths(&[format!("/dev/mapper/{MAPPER}")], 20) {
+        return Err("The encrypted disk did not appear".into());
+    }
+    Ok(())
+}
+
+fn partition_and_format(cfg: &Cfg, m: &mut Mounts) -> R<Layout> {
+    let (disk, uefi, enc) = (cfg.disk.as_str(), cfg.uefi, cfg.encrypt);
+    say(4.0, "Preparing the disk");
+    run(&["wipefs", "-a", "-f", disk])?;
+    // UEFI: 1 = EFI system partition. Encrypted: then /boot (1 GiB, readable) and the LUKS container; otherwise the root partition.
+    let scripts: Vec<String> = match (uefi, enc) {
+        (true, false) => vec!["label: gpt\n,512M,U\n,,L\n".to_string()],
+        (false, false) => vec!["label: dos\n,,L,*\n".to_string()],
+        (true, true) => vec![format!("label: gpt\n,512M,U\n,1G,L\n,,{GPT_LUKS}\n"), "label: gpt\n,512M,U\n,1G,L\n,,L\n".to_string()],
+        (false, true) => vec!["label: dos\n,1G,L,*\n,,L\n".to_string()],
+    };
+    let mut last_err = String::new();
+    let mut made = false;
+    for script in &scripts {
+        let o = run_in(&["sfdisk", "--wipe", "always", "--wipe-partitions", "always", disk], Some(script), &[])?;
+        if o.ok {
+            made = true;
+            break;
+        }
+        last_err = o.stderr.trim().to_string();
+    }
+    if !made {
+        return Err(format!("sfdisk failed: {last_err}"));
+    }
+    run_soft(&["blockdev", "--rereadpt", disk]);
+    run_soft(&["udevadm", "settle", "--timeout=20"]);
+    let n_parts = (uefi as u32) + if enc { 2 } else { 1 };
+    let parts: Vec<String> = (1..=n_parts).map(|n| part_path(disk, n)).collect();
+    if !wait_for_paths(&parts, 20) {
         return Err("The new partitions did not appear".into());
     }
+    let esp = uefi.then(|| parts[0].clone());
+    let last = parts[parts.len() - 1].clone();
+    let boot = enc.then(|| parts[parts.len() - 2].clone());
     say(8.0, "Formatting");
     if let Some(e) = &esp {
         run(&["mkfs.vfat", "-F", "32", "-n", "AVYXEFI", e])?;
     }
+    if let Some(b) = &boot {
+        run(&["mkfs.ext4", "-F", "-q", "-m", "0", "-L", "AVYXBOOT", b])?;
+    }
+    let (root, luks) = if enc {
+        luks_setup(&last, &cfg.luks_pass)?;
+        m.mapper = Some(MAPPER.to_string());
+        (format!("/dev/mapper/{MAPPER}"), Some(last))
+    } else {
+        (last, None)
+    };
     run(&["mkfs.ext4", "-F", "-q", "-m", "1", "-L", "AVYX", &root])?;
     run_soft(&["udevadm", "settle", "--timeout=20"]);
-    Ok((esp, root))
+    Ok(Layout { esp, boot, luks, root })
 }
 
 #[derive(Default)]
-struct Mounts(Vec<String>);
+struct Mounts {
+    points: Vec<String>,
+    /// an opened LUKS container to close after everything is unmounted
+    mapper: Option<String>,
+}
 
 impl Mounts {
     fn mount(&mut self, args: &[&str], target: &str) -> R<()> {
@@ -383,13 +476,22 @@ impl Mounts {
         v.extend_from_slice(args);
         v.push(target);
         run(&v)?;
-        self.0.push(target.to_string());
+        self.points.push(target.to_string());
         Ok(())
     }
     fn release(&mut self) {
-        for t in self.0.drain(..).rev() {
+        for t in self.points.drain(..).rev() {
             if !run_soft(&["umount", &t]).ok {
                 run_soft(&["umount", "-l", &t]);
+            }
+        }
+        if let Some(name) = self.mapper.take() {
+            for _ in 0..10 {
+                run_soft(&["udevadm", "settle", "--timeout=5"]);
+                if run_soft(&["cryptsetup", "close", &name]).ok {
+                    break;
+                }
+                std::thread::sleep(std::time::Duration::from_millis(700));
             }
         }
     }
@@ -869,7 +971,7 @@ fn configure_desktop(cfg: &Cfg) -> R<()> {
     Ok(())
 }
 
-fn configure(cfg: &Cfg, esp: &Option<String>, root: &str) -> R<()> {
+fn configure(cfg: &Cfg, lay: &Layout) -> R<()> {
     say(82.0, "Setting up your account");
     let (user, host) = (&cfg.username, &cfg.hostname);
 
@@ -917,11 +1019,21 @@ fn configure(cfg: &Cfg, esp: &Option<String>, root: &str) -> R<()> {
     write("/etc/avyx/installed", &format!("installed {}\n", chrono_like_now()), 0o644)?;
     write("/etc/machine-id", "", 0o644)?;
 
-    let mut fstab = format!("# /etc/fstab: written by the AVYX installer\nUUID={} / ext4 defaults,noatime 0 1\n", blkid_value(root, "UUID")?);
-    if let Some(e) = esp {
+    let mut fstab = format!("# /etc/fstab: written by the AVYX installer\nUUID={} / ext4 defaults,noatime 0 1\n", blkid_value(&lay.root, "UUID")?);
+    if let Some(b) = &lay.boot {
+        fstab.push_str(&format!("UUID={} /boot ext4 defaults,noatime 0 2\n", blkid_value(b, "UUID")?));
+    }
+    if let Some(e) = &lay.esp {
         fstab.push_str(&format!("UUID={} /boot/efi vfat umask=0077,shortname=winnt 0 2\n", blkid_value(e, "UUID")?));
     }
     write("/etc/fstab", &fstab, 0o644)?;
+    if let Some(l) = &lay.luks {
+        // the initramfs unlocks the root container: the entry is marked `initramfs` so the hook includes it however it detects the root device,
+        // and CRYPTSETUP=y keeps cryptsetup and the crypto modules in every initramfs of this system
+        let uuid = blkid_value(l, "UUID")?;
+        write("/etc/crypttab", &format!("# written by the AVYX installer; the root file system is unlocked in the initramfs\n{MAPPER} UUID={uuid} none luks,initramfs\n"), 0o644)?;
+        write("/etc/cryptsetup-initramfs/conf-hook", "CRYPTSETUP=y\n", 0o644)?;
+    }
     Ok(())
 }
 
@@ -929,9 +1041,53 @@ fn chrono_like_now() -> String {
     run_soft(&["date", "-u", "+%Y-%m-%dT%H:%M:%SZ"]).stdout.trim().to_string()
 }
 
-fn install_bootloader(cfg: &Cfg, esp: &Option<String>, m: &mut Mounts) -> R<()> {
+/// UEFI with Secure Boot: the firmware starts shim (signed by Microsoft), shim starts the signed GRUB and GRUB starts the signed
+/// kernel (all three come from Debian's signed packages on this image). This puts the signed files where the firmware and the signed GRUB
+/// look for them, whatever `grub-install` did: the removable path (EFI/BOOT), the named entry (EFI/AVYX) and /EFI/debian, where the signed GRUB
+/// takes its configuration from. The fallback program fbx64.efi and its .CSV file are not kept: at the first start they would rewrite the boot
+/// entries and reset the machine.
+fn signed_boot_chain() -> R<()> {
+    let efi = format!("{TARGET}/boot/efi/EFI");
+    let shim = format!("{TARGET}/usr/lib/shim/shimx64.efi.signed");
+    let grub = format!("{TARGET}/usr/lib/grub/x86_64-efi-signed/grubx64.efi.signed");
+    let mm = format!("{TARGET}/usr/lib/shim/mmx64.efi.signed");
+    if !Path::new(&shim).is_file() || !Path::new(&grub).is_file() {
+        log("the signed shim or GRUB is not installed on this image: the installed system will start with Secure Boot off only");
+        return Ok(());
+    }
+    // the stub configuration grub-install wrote: it finds the real /boot/grub/grub.cfg by the file system UUID
+    let stub = ["AVYX", "BOOT", "debian"].iter().map(|d| format!("{efi}/{d}/grub.cfg")).find(|p| Path::new(p).is_file()).and_then(|p| fs::read(p).ok());
+    let Some(stub) = stub else {
+        return Err("grub-install did not write its configuration file into the EFI system partition".into());
+    };
+    let copy = |from: &str, to: &str| -> R<()> {
+        fs::copy(from, to).map(|_| ()).map_err(|e| format!("copy {from} to {to}: {e}"))
+    };
+    for (dir, loader) in [("BOOT", "BOOTX64.EFI"), ("AVYX", "shimx64.efi")] {
+        let d = format!("{efi}/{dir}");
+        fs::create_dir_all(&d).map_err(|e| e.to_string())?;
+        copy(&shim, &format!("{d}/{loader}"))?;
+        copy(&grub, &format!("{d}/grubx64.efi"))?;
+        if Path::new(&mm).is_file() {
+            copy(&mm, &format!("{d}/mmx64.efi"))?;
+        }
+        let _ = fs::remove_file(format!("{d}/fbx64.efi"));
+        let _ = fs::remove_file(format!("{d}/BOOTX64.CSV"));
+    }
+    for dir in ["BOOT", "AVYX", "debian"] {
+        let d = format!("{efi}/{dir}");
+        fs::create_dir_all(&d).map_err(|e| e.to_string())?;
+        fs::write(format!("{d}/grub.cfg"), &stub).map_err(|e| format!("{d}/grub.cfg: {e}"))?;
+        let _ = fs::remove_file(format!("{d}/BOOTX64.CSV"));
+    }
+    let _ = fs::remove_file(format!("{efi}/debian/fbx64.efi"));
+    log("signed boot chain installed: shim, signed GRUB (EFI/BOOT, EFI/AVYX), configuration stub in EFI/BOOT, EFI/AVYX and EFI/debian");
+    Ok(())
+}
+
+fn install_bootloader(cfg: &Cfg, lay: &Layout, m: &mut Mounts) -> R<()> {
     say(88.0, "Installing the boot loader");
-    if let Some(e) = esp {
+    if let Some(e) = &lay.esp {
         fs::create_dir_all(format!("{TARGET}/boot/efi")).map_err(|er| er.to_string())?;
         m.mount(&[e], &format!("{TARGET}/boot/efi"))?;
     }
@@ -941,7 +1097,9 @@ fn install_bootloader(cfg: &Cfg, esp: &Option<String>, m: &mut Mounts) -> R<()> 
     grub.push_str("GRUB_DEFAULT=0\nGRUB_TIMEOUT_STYLE=hidden\nGRUB_TIMEOUT=2\nGRUB_DISTRIBUTOR=\"AVYX\"\n");
     // same kernel hardening as the live image (measured on the installed system by avyx-audit)
     const HARDEN: &str = "slab_nomerge init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off lockdown=integrity";
-    grub.push_str(&format!("GRUB_CMDLINE_LINUX_DEFAULT=\"quiet splash loglevel=3 {HARDEN} {}\"\n", cfg.extra_cmdline));
+    // the passphrase of an encrypted disk is typed at a plain text prompt: the boot splash does not draw one, so an encrypted system starts without it
+    let splash = if cfg.encrypt { "" } else { "splash " };
+    grub.push_str(&format!("GRUB_CMDLINE_LINUX_DEFAULT=\"quiet {splash}loglevel=3 {HARDEN} {}\"\n", cfg.extra_cmdline));
     grub.push_str("GRUB_CMDLINE_LINUX=\"\"\nGRUB_DISABLE_OS_PROBER=true\nGRUB_GFXPAYLOAD_LINUX=keep\n");
     write("/etc/default/grub", &grub, 0o644)?;
     say(90.0, "Building the initial RAM disk");
@@ -952,6 +1110,14 @@ fn install_bootloader(cfg: &Cfg, esp: &Option<String>, m: &mut Mounts) -> R<()> 
     if !has_storage && !cfg.desktop.suite.is_empty() {
         return Err("the initial RAM disk of the new system has no storage driver, so the system would not start".to_string());
     }
+    if cfg.encrypt {
+        // without the unlock program, the crypto modules and the root entry the new system would stop at "waiting for the root device"
+        let has_crypt = chroot_soft(&["sh", "-c", "for f in /boot/initrd.img-*; do l=$(lsinitramfs \"$f\") || exit 1; for k in '^conf/conf.d/cryptroot$' 'sbin/cryptsetup$' 'dm-crypt\\.ko'; do echo \"$l\" | grep -q -E \"$k\" || { echo \"missing in $f: $k\"; exit 1; }; done; done"]);
+        log(&format!("initramfs can unlock the encrypted root: {has_crypt}"));
+        if !has_crypt {
+            return Err("the initial RAM disk of the new system cannot unlock the encrypted disk, so the system would not start".to_string());
+        }
+    }
     say(93.0, "Installing GRUB");
     if cfg.uefi {
         chroot(&["grub-install", "--target=x86_64-efi", "--efi-directory=/boot/efi", "--bootloader-id=AVYX", "--removable", "--no-nvram"])?;
@@ -961,6 +1127,9 @@ fn install_bootloader(cfg: &Cfg, esp: &Option<String>, m: &mut Mounts) -> R<()> 
         chroot(&["grub-install", "--target=i386-pc", "--recheck", &cfg.disk])?;
     }
     chroot(&["update-grub"])?;
+    if cfg.uefi {
+        signed_boot_chain()?;
+    }
     Ok(())
 }
 
@@ -984,9 +1153,12 @@ fn install(cfg_json: &Value) -> R<()> {
     let mut mounts = Mounts::default();
     let res = (|| -> R<()> {
         fs::create_dir_all(RUN).map_err(|e| e.to_string())?;
-        let (esp, root) = partition_and_format(&cfg.disk, cfg.uefi)?;
+        let lay = partition_and_format(&cfg, &mut mounts)?;
         say(12.0, "Mounting");
-        mounts.mount(&[&root], TARGET)?;
+        mounts.mount(&[&lay.root], TARGET)?;
+        if let Some(b) = &lay.boot {
+            mounts.mount(&[b], &format!("{TARGET}/boot"))?;
+        }
         let (src, from_live) = match find_source(&mut mounts) {
             Some(s) => (s, false),
             None => {
@@ -1009,8 +1181,8 @@ fn install(cfg_json: &Value) -> R<()> {
                 tahoe_system();
             }
         }
-        configure(&cfg, &esp, &root)?;
-        install_bootloader(&cfg, &esp, &mut mounts)?;
+        configure(&cfg, &lay)?;
+        install_bootloader(&cfg, &lay, &mut mounts)?;
         say(97.0, "Finishing");
         Ok(())
     })();

@@ -1,0 +1,62 @@
+name: boot-lab
+# Lab (about 15 minutes): the signed boot chain (Secure Boot) and the encrypted root, on a small Debian 13 that is set up the way the AVYX
+# installer sets up a disk, booted in QEMU with the test harness. It tests the method and the harness quickly, so the long ISO build does not
+# have to find out. The evidence goes to the ci-boot branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: [glass-lab]
+    paths:
+      - "tools/lab/**"
+      - "rust/crates/avyx-qemu/**"
+      - ".github/workflows/boot-lab.yml"
+permissions:
+  contents: write
+jobs:
+  boot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends debootstrap debian-archive-keyring qemu-system-x86 qemu-utils ovmf cryptsetup-bin \
+            dosfstools e2fsprogs gdisk parted util-linux mtools grub-common grub-efi-amd64-bin xz-utils python3 binutils
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm || true
+          ls -l /dev/kvm || echo "no /dev/kvm: the tests run under slow software emulation"
+      - name: Build the test harness (Rust)
+        run: cargo build --release --locked --manifest-path rust/Cargo.toml --target-dir /tmp/avyx-qemu-target -p avyx-qemu
+      - name: The unsigned test program
+        run: bash tools/lab/make-unsigned-esp.sh "$PWD/lab-unsigned-esp"
+      - name: Lab
+        id: lab
+        continue-on-error: true
+        run: |
+          mkdir -p "$PWD/lab-boot-out"
+          sudo OUT="$PWD/lab-boot-out" HARNESS=/tmp/avyx-qemu-target/release/avyx-qemu UNSIGNED_ESP="$PWD/lab-unsigned-esp" bash tools/lab/boot-lab.sh
+      - name: Publish the evidence to the ci-boot branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          ev="$(mktemp -d)"
+          sudo chown -R "$USER" lab-boot-out 2>/dev/null
+          cp -r lab-boot-out/. "$ev/" 2>/dev/null
+          rm -f "$ev/disk.raw"
+          find "$ev" -name '*.sock' -delete
+          find "$ev" -name 'OVMF_VARS*' -delete
+          find "$ev" -size +2M -delete
+          echo "run ${{ github.run_number }} commit ${{ github.sha }} at $(date -u +%FT%TZ)" > "$ev/RUN.txt"
+          cd "$ev" && git init -q -b ci-boot \
+            && git config user.name "avyx-ci" && git config user.email "ci@avyx.invalid" \
+            && git add -A && git commit -q -m "boot lab run ${{ github.run_number }}" \
+            && git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-boot
+          exit 0
+      - name: Fail when the lab found a problem
+        if: steps.lab.outcome != 'success'
+        run: |
+          echo "the boot lab did not pass; see the ci-boot branch"
+          exit 1
