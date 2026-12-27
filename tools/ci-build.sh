@@ -19,13 +19,18 @@ apt-get install -y --no-install-recommends \
   cargo rustc pkg-config build-essential libgtk-4-dev libgtk4-layer-shell-dev libwayland-dev binutils
 
 # ---------------------------------------------------------------- Rust programs
+# Build settings that matter for security. Full RELRO and a non-executable stack are the toolchain defaults; they are stated here so that a
+# change of toolchain cannot drop them silently (tools/elf-check.sh measures the result below). The paths of this build machine (the
+# repository, the cargo registry, the Rust sources) are replaced, so the programs do not carry them. Stable Rust has no stack protector.
+export RUSTFLAGS="${RUSTFLAGS:-} -C relro-level=full -C link-arg=-Wl,-z,noexecstack --remap-path-prefix=$PWD=/build --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo --remap-path-prefix=$(rustc --print sysroot)=/rust"
 ( cd rust && cargo build --release --workspace --locked 2>&1 | tee ../build-logs/cargo-build.log ) || \
 ( cd rust && cargo build --release --workspace 2>&1 | tee ../build-logs/cargo-build.log )
 BIN=rust/target/release
 OUT=config/includes.chroot_after_packages
 mkdir -p "$OUT/usr/bin"
-for b in avyx-shell avyx-ctl avyx-install avyx-session avyx-mark avyx-ci avyx-audit avyx-firewall avyx-vault avyx-update avyx-browser avyx-wm \
-         avyx-settings avyx-files avyx-editor avyx-calculator avyx-photos avyx-media avyx-screenshot avyx-installer avyx-monitor avyx-store; do
+RUST_BINS=(avyx-shell avyx-ctl avyx-install avyx-session avyx-mark avyx-ci avyx-audit avyx-firewall avyx-vault avyx-update avyx-browser avyx-wm \
+           avyx-settings avyx-files avyx-editor avyx-calculator avyx-photos avyx-media avyx-screenshot avyx-installer avyx-monitor avyx-store)
+for b in "${RUST_BINS[@]}"; do
   [ -x "$BIN/$b" ] && install -m 0755 "$BIN/$b" "$OUT/usr/bin/$b" || echo "note: $b not built yet"
 done
 # the shipped firewall rules are the ones the helper renders for its default settings (so Settings and boot agree)
@@ -57,14 +62,16 @@ else
 fi
 cat build-logs/compositor-status.txt
 
-# measured hardening of the Rust binaries (PIE, RELRO, NX, stack protector are the toolchain defaults)
-{
-  for f in "$OUT"/usr/bin/avyx-*; do
-    echo "== $(basename "$f")"; readelf -lW "$f" | grep -E 'GNU_RELRO|GNU_STACK' || true
-    readelf -hW "$f" | grep -E 'Type:' || true
-    readelf -dW "$f" | grep -E 'BIND_NOW|FLAGS' || true
-  done
-} > build-logs/elf-hardening.txt 2>&1 || true
+# Measured hardening of the compiled programs (tools/elf-check.sh reads it from the files: PIE, full RELRO, non-executable stack, no RPATH
+# into a build folder, no symbols; the compositor, a C program, must also have the stack protector). The build goes on when a property is
+# missing, so that the evidence exists; the release notes then show the failure and the image is not called verified.
+elfs=(); for b in "${RUST_BINS[@]}"; do [ -x "$OUT/usr/bin/$b" ] && elfs+=("$OUT/usr/bin/$b"); done
+set +e
+bash tools/elf-check.sh --root "$OUT" --report build-logs/elf-hardening.report "${elfs[@]}" 2>&1 | tee build-logs/elf-hardening.txt
+if [ -x "$OUT/opt/avyx/compositor/bin/labwc" ]; then
+  bash tools/elf-check.sh --require-canary --root "$OUT" --report build-logs/elf-hardening-compositor.report "$OUT/opt/avyx/compositor/bin/labwc" 2>&1 | tee -a build-logs/elf-hardening.txt
+fi
+set -e
 
 # ---------------------------------------------------------------- data
 mkdir -p "$OUT/usr/share" "$OUT/usr/share/icons"
@@ -151,6 +158,15 @@ cp -f chroot/usr/share/doc/avyx/FIRMWARE-TRIM.txt build-logs/firmware-trim.txt 2
 cp -f chroot/usr/share/doc/avyx/WINE-STRIP.txt build-logs/wine-strip.txt 2>/dev/null || true
 # the biggest single files of the image (guides the next round of trimming)
 ( cd chroot && find usr opt var lib -xdev -type f -size +12M -printf '%s\t%p\n' 2>/dev/null | sort -rn | head -50 | awk -F'\t' '{ printf "%d MB\t%s\n", $1/1048576, $2 }' ) > build-logs/biggest-files.txt || true
+# secrets: nothing AVYX added to the image (or the build generated) may hold a key, token or password (tools/image-secret-scan.sh); the report
+# goes into the release notes and the image is not called verified when it found something
+set +e
+bash tools/image-secret-scan.sh chroot build-logs/secret-scan-image.txt > /dev/null 2>&1
+set -e
+tail -n 12 build-logs/secret-scan-image.txt || true
+cp -f build-logs/secret-scan-image.txt build-logs/elf-hardening.txt out/ 2>/dev/null || true
+cp -f build-logs/elf-hardening.report out/elf-hardening.report 2>/dev/null || true
+cp -f build-logs/elf-hardening-compositor.report out/elf-hardening-compositor.report 2>/dev/null || true
 iso="$(ls -1 ./*.iso | head -n1)"
 final="out/AVYX-OS-${VER}-amd64.iso"
 mv "$iso" "$final"

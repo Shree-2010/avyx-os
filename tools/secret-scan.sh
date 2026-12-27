@@ -2,8 +2,9 @@
 # Looks for secrets (private keys, API keys, access tokens, passwords inside URLs) in text, never prints a whole secret:
 # a finding shows the file, the line number, the rule and the first four characters of the match.
 #
-#   tools/secret-scan.sh tree DIR [--allow FILE] [--exclude-dir NAME]... [--strings GLOB]...
-#       scans every text file below DIR; with --strings the printable strings of the matching binaries are scanned too
+#   tools/secret-scan.sh tree DIR [--allow FILE] [--exclude-dir NAME]... [--strings GLOB]... [--files LIST]
+#       scans every text file below DIR (with --files LIST: only the files named in LIST, one path relative to DIR per line);
+#       with --strings the printable strings of the matching binaries are scanned too
 #   tools/secret-scan.sh diff RANGE          scans the lines ADDED by the commits of RANGE (e.g. origin/debian..HEAD, or: -1 COMMIT)
 #   tools/secret-scan.sh history             scans the lines added by every commit of every branch
 #
@@ -59,33 +60,43 @@ report() { # rule, lines "file:line:match" on stdin
 
 scan_tree() {
   local dir="$1"; shift
-  local excl=() strs=()
+  local excl=() strs=() flist=""
   ALLOW=""
   while [ $# -gt 0 ]; do
     case "$1" in
       --allow) ALLOW="$2"; shift 2 ;;
       --exclude-dir) excl+=(--exclude-dir="$2"); shift 2 ;;
       --strings) strs+=("$2"); shift 2 ;;
+      --files) flist="$2"; shift 2 ;;
       *) die "unknown option $1" ;;
     esac
   done
   [ -d "$dir" ] || die "not a directory: $dir"
+  [ -z "$flist" ] || [ -f "$flist" ] || die "no such list: $flist"
+  flist="$(realpath -m "$flist" 2>/dev/null || echo "$flist")"
   local r name re
   for r in "${RULES[@]}"; do
     name="${r%%|*}"; re="${r#*|}"
-    ( cd "$dir" && grep -rIEno "${excl[@]}" --exclude-dir=.git -e "$re" . 2>/dev/null ) | sed 's#^\./##' | report "$name"
+    if [ -n "$flist" ]; then
+      ( cd "$dir" && xargs -r -d '\n' -a "$flist" grep -IEnoH -e "$re" -- 2>/dev/null ) | report "$name"
+    else
+      ( cd "$dir" && grep -rIEno "${excl[@]}" --exclude-dir=.git -e "$re" . 2>/dev/null ) | sed 's#^\./##' | report "$name"
+    fi
   done
   # printable strings of binaries (the AVYX programs): a key compiled into a program would be found here
-  local g f
+  local g f st
+  st="$(mktemp)"
   for g in "${strs[@]}"; do
     while IFS= read -r f; do
       [ -f "$f" ] || continue
+      strings -n 12 "$f" > "$st" 2>/dev/null
       for r in "${RULES[@]}"; do
         name="${r%%|*}"; re="${r#*|}"
-        strings -n 12 "$f" 2>/dev/null | grep -Eno -e "$re" | sed "s#^#${f#"$dir"/}:#" | report "$name"
+        grep -Eno -e "$re" "$st" | sed "s#^#${f#"$dir"/}:#" | report "$name"
       done
     done < <(cd "$dir" && compgen -G "$g" | sed "s#^#$dir/#")
   done
+  rm -f "$st"
 }
 
 scan_added() { # git log arguments on the command line; scans the "+" lines of the patches

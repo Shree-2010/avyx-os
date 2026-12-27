@@ -51,9 +51,17 @@ if [ -n "${AVYX_COMPOSITOR_PRE_SETUP:-}" ]; then
     bash "$AVYX_COMPOSITOR_PRE_SETUP" "$WORK/src"
 fi
 
+# Hardening of the compiled code, the flags Debian's own packages are built with: stack protector, stack-clash protection, control-flow
+# protection (IBT/SHSTK), checked libc calls, a position independent executable and full RELRO. tools/elf-check.sh measures the result on
+# the finished program (the build of the image and the glass lab both fail when a property is missing). Warnings never fail this build:
+# the checked libc calls add warnings (ignored results of read/write) that the upstream sources do not have with their own flags.
+HARDEN_C="-fstack-protector-strong -fstack-clash-protection -fcf-protection=full -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3"
+export CFLAGS="${CFLAGS:-} $HARDEN_C" CXXFLAGS="${CXXFLAGS:-} $HARDEN_C"
+export LDFLAGS="${LDFLAGS:-} -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack"
+
 meson setup "$WORK/build" "$WORK/src" -Dxwayland=disabled -Dman-pages=disabled -Dnls=disabled -Dlabnag=disabled \
     -Dsystemd-session=disabled --force-fallback-for=pixman-1 -Ddefault_library=static \
-    --prefix=/opt/avyx/compositor --buildtype=release --strip -Db_lto=false >"$WORK/meson-setup.log" 2>&1 \
+    --prefix=/opt/avyx/compositor --buildtype=release --strip -Db_lto=false -Db_pie=true -Dwerror=false >"$WORK/meson-setup.log" 2>&1 \
     || { tail -60 "$WORK/meson-setup.log"; exit 1; }
 tail -22 "$WORK/meson-setup.log"
 ninja -C "$WORK/build" >"$WORK/ninja.log" 2>&1 || { tail -80 "$WORK/ninja.log"; exit 1; }

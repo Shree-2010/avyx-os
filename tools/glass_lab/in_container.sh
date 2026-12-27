@@ -24,6 +24,12 @@ cp /tmp/avyx-root/usr/share/doc/avyx-compositor/SOURCE.txt "$OUT/compositor-SOUR
 ls -l /tmp/avyx-root/opt/avyx/compositor/bin/labwc | tee "$OUT/compositor-size.txt"
 ln -sf /tmp/avyx-root/opt/avyx/compositor/bin/labwc /usr/local/bin/labwc
 labwc --version
+# the compiled program must be hardened (position independent, full RELRO, non-executable stack, stack protector, no symbols); the lab
+# goes on either way so that its pictures are still produced, and ends red when this failed
+set +e
+bash "$REPO/tools/elf-check.sh" --require-canary --root /tmp/avyx-root --report "$OUT/elf-compositor.report" /tmp/avyx-root/opt/avyx/compositor/bin/labwc 2>&1 | tee "$OUT/elf-compositor.txt"
+ELF_RC="${PIPESTATUS[0]}"
+set -e
 
 # the test client
 mkdir -p /tmp/cb && cd /tmp/cb
@@ -40,3 +46,4 @@ gcc -O2 -o /usr/local/bin/glass_client "$HERE/glass_client.c" ./*-protocol.c -I.
 cd /
 bash "$HERE/run_lab.sh" "$OUT"
 bash "$HERE/shell_in_glass.sh" "$OUT" || true
+[ "$ELF_RC" -eq 0 ] || { echo "the compositor binary is missing a hardening property (see elf-compositor.txt)"; exit 1; }

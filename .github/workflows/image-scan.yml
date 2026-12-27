@@ -1,0 +1,93 @@
+name: image-scan
+
+# LAB, not part of the ISO build. Runs the two security scanners of the build (tools/image-secret-scan.sh and tools/elf-check.sh) against the
+# ISO that is currently published as `debian-latest`, so a false alarm or a real finding shows up now and not after the next 85-minute build.
+# The evidence goes to the ci-scan branch. (The published ISO was built before these scanners existed; it is the real image to try them on.)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [glass-lab]
+    paths:
+      - tools/image-secret-scan.sh
+      - tools/secret-scan.sh
+      - tools/secret-allowlist.txt
+      - tools/elf-check.sh
+      - .github/workflows/image-scan.yml
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends squashfs-tools xorriso zstd binutils
+          df -h / /mnt
+
+      - name: Download the published ISO
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p iso out
+          gh release download debian-latest --repo "$GITHUB_REPOSITORY" --pattern 'AVYX-OS-*.iso' --dir iso
+          ls -l iso
+          sha256sum iso/*.iso | tee out/iso.sha256
+
+      - name: Unpack the image (the live file system)
+        run: |
+          # the folder with the most free space
+          base=/mnt; [ "$(df --output=avail -B1M /mnt | tail -1)" -gt "$(df --output=avail -B1M / | tail -1)" ] || base="$HOME/work-image"
+          sudo mkdir -p "$base"; echo "$base" > base.txt
+          xorriso -osirrox on -indev iso/*.iso -extract /live/filesystem.squashfs fs.squashfs
+          ls -l fs.squashfs
+          sudo unsquashfs -f -no-progress -d "$base/image" fs.squashfs
+          sudo du -sh "$base/image"
+          df -h / /mnt
+
+      - name: Scan the image for secrets
+        id: secrets
+        continue-on-error: true
+        run: |
+          base="$(cat base.txt)"
+          sudo bash tools/image-secret-scan.sh "$base/image" "$PWD/out/secret-scan-image.txt"
+
+      - name: Measure the hardening of the programs
+        run: |
+          base="$(cat base.txt)"
+          set +e
+          # the AVYX programs and the compositor, with the same tool and the same options as the image build
+          sudo bash tools/elf-check.sh --root "$base/image" --report out/elf-avyx.report $(sudo find "$base/image/usr/bin" -maxdepth 1 -name 'avyx-*' -type f | sort) 2>&1 | tee out/elf-avyx.txt
+          if sudo test -x "$base/image/opt/avyx/compositor/bin/labwc"; then
+            sudo bash tools/elf-check.sh --require-canary --root "$base/image" --report out/elf-compositor.report "$base/image/opt/avyx/compositor/bin/labwc" 2>&1 | tee out/elf-compositor.txt
+          fi
+          # for comparison: every executable Debian ships in /usr/bin and /usr/sbin (not gated, informational)
+          sudo bash tools/elf-check.sh --root "$base/image" --report out/elf-system.report $(sudo find "$base/image/usr/bin" "$base/image/usr/sbin" -type f -perm /111 | sort) > out/elf-system.txt 2>&1
+          tail -n 3 out/elf-system.txt
+          exit 0
+
+      - name: Publish the evidence to the ci-scan branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          ev="$(mktemp -d)"
+          cp -r out/* "$ev/" 2>/dev/null
+          echo "run ${{ github.run_number }} commit ${{ github.sha }} at $(date -u +%FT%TZ)" > "$ev/RUN.txt"
+          cd "$ev" && git init -q -b ci-scan \
+            && git config user.name "avyx-ci" && git config user.email "ci@avyx.invalid" \
+            && git add -A && git commit -q -m "image scan run ${{ github.run_number }}" \
+            && git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-scan
+          exit 0
+
+      - name: Fail when the secret scan found something
+        run: |
+          cat out/secret-scan-image.txt
+          grep -q '^RESULT=clean$' out/secret-scan-image.txt

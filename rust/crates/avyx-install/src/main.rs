@@ -1111,8 +1111,9 @@ fn install_bootloader(cfg: &Cfg, lay: &Layout, m: &mut Mounts) -> R<()> {
         return Err("the initial RAM disk of the new system has no storage driver, so the system would not start".to_string());
     }
     if cfg.encrypt {
-        // without the unlock program, the crypto modules and the root entry the new system would stop at "waiting for the root device"
-        let has_crypt = chroot_soft(&["sh", "-c", "for f in /boot/initrd.img-*; do l=$(lsinitramfs \"$f\") || exit 1; for k in '^conf/conf.d/cryptroot$' 'sbin/cryptsetup$' 'dm-crypt\\.ko'; do echo \"$l\" | grep -q -E \"$k\" || { echo \"missing in $f: $k\"; exit 1; }; done; done"]);
+        // without the unlock program, the crypto modules and the root entry the new system would stop at "waiting for the root device".
+        // (cryptsetup-initramfs of Debian 13 keeps the root entry in cryptroot/crypttab; the older name conf/conf.d/cryptroot is accepted too)
+        let has_crypt = chroot_soft(&["sh", "-c", "for f in /boot/initrd.img-*; do l=$(lsinitramfs \"$f\") || exit 1; for k in 'cryptroot/crypttab$|conf/conf.d/cryptroot$' 'sbin/cryptsetup$' 'dm-crypt\\.ko'; do echo \"$l\" | grep -q -E \"$k\" || { echo \"missing in $f: $k\"; exit 1; }; done; done"]);
         log(&format!("initramfs can unlock the encrypted root: {has_crypt}"));
         if !has_crypt {
             return Err("the initial RAM disk of the new system cannot unlock the encrypted disk, so the system would not start".to_string());
@@ -1128,7 +1129,11 @@ fn install_bootloader(cfg: &Cfg, lay: &Layout, m: &mut Mounts) -> R<()> {
     }
     chroot(&["update-grub"])?;
     if cfg.uefi {
-        signed_boot_chain()?;
+        // not fatal: what grub-install wrote already starts under Secure Boot (the boot lab tests that: evidence on the ci-boot branch), this step only
+        // makes sure the signed files and the configuration stub are in every folder that firmware or GRUB look at
+        if let Err(e) = signed_boot_chain() {
+            log(&format!("signed boot chain step failed ({e}); keeping what grub-install wrote"));
+        }
     }
     Ok(())
 }

@@ -138,7 +138,8 @@ note "initramfs (rebuilt after crypttab exists, as the installer does)"
 croot update-initramfs -u -k all 2>&1 | tail -5
 for f in "$MNT"/boot/initrd.img-*; do
   chroot "$MNT" lsinitramfs "/boot/$(basename "$f")" > /tmp/lsinitramfs.txt
-  for k in '^conf/conf.d/cryptroot$' 'sbin/cryptsetup$' 'dm-crypt\.ko'; do
+  grep -i -E 'crypt|dm-' /tmp/lsinitramfs.txt | sort > "$OUT/initramfs-crypt-files.txt" || true
+  for k in 'cryptroot/crypttab$|conf/conf.d/cryptroot$' 'sbin/cryptsetup$' 'dm-crypt\.ko'; do
     if grep -q -E "$k" /tmp/lsinitramfs.txt; then echo "initramfs has $k"; else echo "initramfs MISSING $k"; fail=1; fi
   done
 done
@@ -146,8 +147,8 @@ XDIR=/tmp/initrd-x
 mkdir -p "$MNT$XDIR"
 initrd_name="$(find "$MNT/boot" -maxdepth 1 -name 'initrd.img-*' -printf '%f\n' | head -1)"
 chroot "$MNT" unmkinitramfs "/boot/$initrd_name" "$XDIR" || echo "unmkinitramfs failed ($?)"
-find "$MNT$XDIR" -path '*conf/conf.d/cryptroot' -exec cp {} "$OUT/initramfs-cryptroot.conf" \; || true
-cat "$OUT/initramfs-cryptroot.conf" 2>/dev/null || echo "(no cryptroot configuration found in the initramfs)"
+find "$MNT$XDIR" \( -path '*cryptroot/crypttab' -o -path '*conf/conf.d/cryptroot' \) -exec cp {} "$OUT/initramfs-crypttab.txt" \; || true
+cat "$OUT/initramfs-crypttab.txt" 2>/dev/null || echo "(no crypttab copy found in the initramfs)"
 
 note "GRUB for UEFI (what the installer runs)"
 mkdir -p "$MNT/boot/efi"
