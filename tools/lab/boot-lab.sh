@@ -64,7 +64,7 @@ note "debootstrap Debian 13 (minimal)"
 SCRIPT=/usr/share/debootstrap/scripts/trixie
 [ -e "$SCRIPT" ] || SCRIPT=/usr/share/debootstrap/scripts/sid
 debootstrap --variant=minbase --arch=amd64 \
-  --include=linux-image-amd64,initramfs-tools,cryptsetup,cryptsetup-initramfs,systemd-sysv,udev,kmod,mokutil,util-linux,fdisk \
+  --include=linux-image-amd64,initramfs-tools,cryptsetup,cryptsetup-initramfs,systemd-sysv,udev,kmod,mokutil,util-linux,fdisk,e2fsprogs,cpio,zstd \
   trixie "$MNT" http://deb.debian.org/debian "$SCRIPT" > "$OUT/debootstrap.log" 2>&1 || { tail -30 "$OUT/debootstrap.log"; exit 1; }
 tail -3 "$OUT/debootstrap.log"
 
@@ -137,16 +137,16 @@ echo 'root:lab' | croot chpasswd
 note "initramfs (rebuilt after crypttab exists, as the installer does)"
 croot update-initramfs -u -k all 2>&1 | tail -5
 for f in "$MNT"/boot/initrd.img-*; do
-  l="$(chroot "$MNT" lsinitramfs "/boot/$(basename "$f")")"
+  chroot "$MNT" lsinitramfs "/boot/$(basename "$f")" > /tmp/lsinitramfs.txt
   for k in '^conf/conf.d/cryptroot$' 'sbin/cryptsetup$' 'dm-crypt\.ko'; do
-    if echo "$l" | grep -q -E "$k"; then echo "initramfs has $k"; else echo "initramfs MISSING $k"; fail=1; fi
+    if grep -q -E "$k" /tmp/lsinitramfs.txt; then echo "initramfs has $k"; else echo "initramfs MISSING $k"; fail=1; fi
   done
 done
 XDIR=/tmp/initrd-x
 mkdir -p "$MNT$XDIR"
 initrd_name="$(find "$MNT/boot" -maxdepth 1 -name 'initrd.img-*' -printf '%f\n' | head -1)"
-chroot "$MNT" unmkinitramfs "/boot/$initrd_name" "$XDIR" > /dev/null 2>&1 || true
-find "$MNT$XDIR" -path '*conf/conf.d/cryptroot' -exec cp {} "$OUT/initramfs-cryptroot.conf" \; 2>/dev/null || true
+chroot "$MNT" unmkinitramfs "/boot/$initrd_name" "$XDIR" || echo "unmkinitramfs failed ($?)"
+find "$MNT$XDIR" -path '*conf/conf.d/cryptroot' -exec cp {} "$OUT/initramfs-cryptroot.conf" \; || true
 cat "$OUT/initramfs-cryptroot.conf" 2>/dev/null || echo "(no cryptroot configuration found in the initramfs)"
 
 note "GRUB for UEFI (what the installer runs)"
@@ -166,7 +166,14 @@ cp "$MNT/usr/lib/shim/mmx64.efi.signed" "$OUT/signed/" 2>/dev/null || true
 ls -l "$OUT/signed"
 sync
 umount -R "$MNT"
-cryptsetup close avyxroot
+for i in 1 2 3 4 5 6 7 8 9 10; do
+  udevadm settle
+  if cryptsetup close avyxroot; then break; fi
+  echo "container still in use (try $i):"
+  dmsetup info -c avyxroot || true
+  grep -l -E "avyx-lab-target|avyxroot" /proc/[0-9]*/mountinfo 2>/dev/null | head -5 || true
+  sleep 2
+done
 losetup -d "$LOOP"
 LOOP=""
 ls -l "$IMG"
