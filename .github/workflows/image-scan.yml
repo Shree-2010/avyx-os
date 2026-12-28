@@ -63,7 +63,7 @@ jobs:
                   try:
                       pe = struct.unpack_from("<I", d, 0x3C)[0]
                       magic = struct.unpack_from("<H", d, pe + 24)[0]
-                      off = pe + 24 + (0x90 if magic == 0x20B else 0x80)
+                      off = pe + 24 + (0x70 if magic == 0x20B else 0x60)      # the data directories start here (PE32+ / PE32)
                       va, size = struct.unpack_from("<II", d, off + 4 * 8)   # data directory 4 = certificate table
                       signed = "signed (certificate table %d bytes)" % size if size else "NOT signed"
                   except Exception as e:
@@ -82,6 +82,16 @@ jobs:
           sudo unsquashfs -f -no-progress -d "$base/image" fs.squashfs
           sudo du -sh "$base/image"
           df -h / /mnt
+
+      - name: Compare the ISO's UEFI boot files with the signed files of the Debian packages in the image
+        run: |
+          base="$(cat base.txt)"
+          {
+            echo "ISO boot image files:"; sha256sum efi-extract/EFI/boot/*.efi 2>&1
+            echo; echo "signed files of the packages in the image:"
+            sudo sh -c "sha256sum '$base'/image/usr/lib/shim/*.efi.signed '$base'/image/usr/lib/grub/x86_64-efi-signed/*.signed 2>&1"
+            echo; sudo sh -c "dpkg-query --admindir='$base'/image/var/lib/dpkg -W shim-signed shim-helpers-amd64-signed grub-efi-amd64-signed grub-efi-amd64-bin 2>&1"
+          } | tee out/efi-compare.txt
 
       - name: Scan the image for secrets
         id: secrets

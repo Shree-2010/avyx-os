@@ -90,7 +90,9 @@ fn names() -> Result<Vec<String>, String> {
         .stderr(Stdio::piped())
         .output()
         .map_err(|e| format!("secret-tool could not be started ({e}); the package libsecret-tools is needed"))?;
-    let text = String::from_utf8_lossy(&out.stdout);
+    // libsecret prints the label, the value and the dates on standard output and the attributes on standard error; both streams are read for the
+    // attribute lines and nothing else of them is kept or shown
+    let text = format!("{}\n{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr));
     let mut v: Vec<String> = text.lines().filter_map(|l| l.trim().strip_prefix("attribute.name = ").map(|s| s.trim().to_string())).collect();
     v.sort();
     v.dedup();
