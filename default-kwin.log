@@ -1,0 +1,21 @@
+Failed to gain real time thread priority (See CAP_SYS_NICE in the capabilities(7) man page). error: Operation not permitted
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+Accepting client connections on sockets: QList("wayland-0")
+kwin_core: Configured compositor not supported by Platform. Falling back to defaults
+kwin_decorations: Could not locate decoration plugin "org.kde.breeze"
+kwin_decorations: Could not locate decoration plugin "org.kde.kwin.aurorae"
+kwin_xkbcommon: XKB: [XKB-107] inet:442:58: unrecognized keysym "XF86ElectronicPrivacyScreenOn"
+kwin_xkbcommon: XKB: [XKB-107] inet:443:58: unrecognized keysym "XF86ElectronicPrivacyScreenOff"
+kwin_xkbcommon: XKB: [XKB-107] inet:444:58: unrecognized keysym "XF86ActionOnSelection"
+kwin_xkbcommon: XKB: [XKB-107] inet:445:58: unrecognized keysym "XF86ContextualInsert"
+kwin_xkbcommon: XKB: [XKB-107] inet:446:58: unrecognized keysym "XF86ContextualQuery"
+kwin_core: Failed to load cursor theme "default"
+kwin_core: Failed to load cursor theme "default"
+kwin_core: Unable to load any cursor theme
+[W][23:57:07.614585] pw.conf      | [          conf.c: 1189 try_load_conf()] can't load config client.conf: No such file or directory
+[E][23:57:07.614595] pw.conf      | [          conf.c: 1222 pw_conf_load_conf_for_context()] can't load config client.conf: No such file or directory
+kwin_screencast: Failed to create PipeWire context
+kwin_decorations: Could not locate decoration plugin "org.kde.breeze"

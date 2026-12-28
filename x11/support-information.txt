@@ -1,0 +1,61 @@
+== KWin version
+method return time=1798502240.813649 sender=:1.0 -> destination=:1.2 serial=79 reply_serial=2
+   string "KWin Support Information:
+The following information should be used when requesting support on e.g. https://discuss.kde.org.
+It provides information about the currently running instance, which options are used,
+what OpenGL driver and which effects are running.
+Please post the information provided underneath this introductory text to a paste bin service
+like https://paste.kde.org instead of pasting into support threads.
+
+==========================
+
+Version
+=======
+KWin version: 6.7.4
+Qt Version: 6.11.2
+Qt compile version: 6.11.2
+XCB compile version: 1.17.0
+
+Operation Mode: Wayland
+
+Build Options
+=============
+KWIN_BUILD_DECORATIONS: yes
+KWIN_BUILD_TABBOX: yes
+KWIN_BUILD_ACTIVITIES: yes
+HAVE_X11_XCB: yes
+
+Decoration
+==========
+Plugin: 
+Theme: 
+Plugin recommends border size: No
+onAllDesktopsAvailable: false
+alphaChannelSupported: true
+closeOnDoubleClickOnMenu: false
+alwaysShowExcludeFromCapture: false
+decorationButtonsLeft: 0, 2, 12
+decorationButtonsRight: 6, 3, 4, 5
+borderSize: 3
+gridUnit: 12
+font: DejaVu LGC Sans,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
+smallSpacing: 3
+largeSpacing: 12
+
+LogicalOutput backend
+==============
+Name: KWin::X11WindowedBackend
+
+Cursor
+======
+themeName: default
+themeSize: 24
+
+Options
+=======
+focusPolicy: ClickToFocus
+xwaylandCrashPolicy: 1
+xwaylandMaxCrashCount: 3
+nextFocusPrefersMouse: false
+clickRaise: true
+autoRaise: false

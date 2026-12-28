@@ -1,0 +1,10 @@
+kwin: 4:6.7.4-3
+mesa: 26.3.3-1
+mode default: kwin_wayland exit=0
+mode x11: kwin_wayland exit=0
+== default
+say: liquid motion not kept (kwin alive=1, loaded: none)
+kwin_alive=1 loaded: none
+== x11
+say: liquid motion not kept (kwin alive=1, loaded: none)
+kwin_alive=1 loaded: none

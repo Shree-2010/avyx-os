@@ -1,0 +1,6 @@
+loadEffect magiclamp:
+method return time=1798502234.683674 sender=:1.0 -> destination=:1.19 serial=94 reply_serial=2
+   boolean false
+loadEffect wobblywindows:
+method return time=1798502234.685543 sender=:1.0 -> destination=:1.20 serial=95 reply_serial=2
+   boolean false

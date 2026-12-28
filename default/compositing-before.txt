@@ -1,0 +1,43 @@
+== compositing properties
+method return time=1798502230.636676 sender=:1.0 -> destination=:1.3 serial=82 reply_serial=2
+   array [
+      dict entry(
+         string "active"
+         variant             boolean true
+      )
+      dict entry(
+         string "compositingNotPossibleReason"
+         variant             string ""
+      )
+      dict entry(
+         string "compositingPossible"
+         variant             boolean true
+      )
+      dict entry(
+         string "compositingType"
+         variant             string "qpainter"
+      )
+      dict entry(
+         string "openGLIsBroken"
+         variant             boolean false
+      )
+      dict entry(
+         string "platformRequiresCompositing"
+         variant             boolean true
+      )
+      dict entry(
+         string "supportedOpenGLPlatformInterfaces"
+         variant             array [
+               string "egl"
+            ]
+      )
+   ]
+== loaded effects before
+method return time=1798502230.638068 sender=:1.0 -> destination=:1.4 serial=83 reply_serial=2
+   variant       array [
+         string "outputlocator"
+         string "zoom"
+         string "screenedge"
+         string "highlightwindow"
+         string "kscreen"
+      ]

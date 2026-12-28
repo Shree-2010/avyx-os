@@ -1,0 +1,21 @@
+== ~/.config/avyx/kde-liquid-motion
+kwin_alive=1 loaded: none
+== kwinrc [Plugins]
+[Plugins]
+magiclampEnabled=false
+wobblywindowsEnabled=false
+== loaded effects after
+method return time=1798502234.673523 sender=:1.0 -> destination=:1.13 serial=88 reply_serial=2
+   variant       array [
+         string "outputlocator"
+         string "zoom"
+         string "screenedge"
+         string "highlightwindow"
+         string "kscreen"
+      ]
+== isEffectLoaded
+magiclamp:    boolean false
+wobblywindows:    boolean false
+squash:    boolean false
+blur:    boolean false
+shapecorners:    boolean false
