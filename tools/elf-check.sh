@@ -38,7 +38,7 @@ for t in readelf strings awk grep; do command -v "$t" >/dev/null || { echo "elf-
 
 TMP="$(mktemp -d)"; trap 'rm -rf "${TMP:?}"' EXIT
 # build-machine paths that must not be in a released program
-PATHS_RE='/home/[A-Za-z0-9_.-]+/|/root/|/work/|/github/workspace|/runner/|\.cargo/registry|/tmp/avyx'
+PATHS_RE='/home/[A-Za-z0-9_.-]+/|/root/|/work/|/__w/|/github/workspace|/runner/|\.cargo/registry|/tmp/avyx'
 
 fails=0; total=0; ok_all=0
 [ -n "$REPORT" ] && : > "$REPORT"

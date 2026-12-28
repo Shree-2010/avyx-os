@@ -1,0 +1,95 @@
+name: rust-harden
+
+# LAB, not part of the ISO build. Builds every AVYX Rust program the way tools/ci-build.sh does (the same Debian 13 container packages, the same
+# RUSTFLAGS and the same program list, both read out of tools/ci-build.sh so this lab cannot drift from the real build) and measures the compiled
+# files with tools/elf-check.sh. A hardening gap then shows up in about 20 minutes and not at the end of the ~100 minute image build.
+# The evidence goes to the ci-harden branch.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [glass-lab]
+    paths:
+      - rust/**
+      - tools/elf-check.sh
+      - tools/ci-build.sh
+      - .github/workflows/rust-harden.yml
+
+permissions:
+  contents: write
+
+jobs:
+  harden:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    container: debian:trixie
+    steps:
+      - name: Packages (the Rust packages of tools/ci-build.sh)
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends cargo rustc git ca-certificates pkg-config build-essential \
+            libgtk-4-dev libgtk4-layer-shell-dev libwayland-dev binutils
+
+      - uses: actions/checkout@v4
+
+      - name: Build with the flags of the image build
+        shell: bash
+        run: |
+          set -eo pipefail
+          mkdir -p out
+          # the flags and the program list are taken from the build script itself
+          eval "$(grep '^export RUSTFLAGS=' tools/ci-build.sh)"
+          eval "$(sed -n '/^RUST_BINS=(/,/)$/p' tools/ci-build.sh)"
+          { echo "RUSTFLAGS=$RUSTFLAGS"; echo "programs listed: ${#RUST_BINS[@]}"; rustc --version; cargo --version; } | tee out/build-settings.txt
+          ( cd rust && cargo build --release --workspace --locked 2>&1 | tee ../out/cargo-build.log ) || \
+          ( cd rust && cargo build --release --workspace 2>&1 | tee ../out/cargo-build.log )
+
+      - name: Measure the compiled programs
+        shell: bash
+        run: |
+          set -o pipefail
+          eval "$(sed -n '/^RUST_BINS=(/,/)$/p' tools/ci-build.sh)"
+          BIN=rust/target/release
+          elfs=(); missing=0
+          for b in "${RUST_BINS[@]}"; do
+            if [ -x "$BIN/$b" ]; then elfs+=("$BIN/$b"); else echo "NOT BUILT: $b" | tee -a out/not-built.txt; missing=$((missing + 1)); fi
+          done
+          # programs that were built but are not in the list (these would not be put into the image)
+          for f in "$BIN"/avyx-*; do
+            [ -f "$f" ] && [ -x "$f" ] || continue
+            n="$(basename "$f")"
+            case " ${RUST_BINS[*]} " in *" $n "*) ;; *) echo "built but not in RUST_BINS (not shipped): $n" | tee -a out/not-shipped.txt ;; esac
+          done
+          set +e
+          bash tools/elf-check.sh --root "$BIN" --report out/elf-hardening.report "${elfs[@]}" 2>&1 | tee out/elf-hardening.txt
+          rc=${PIPESTATUS[0]}
+          echo "listed=${#RUST_BINS[@]} built=${#elfs[@]} missing=$missing elf_check_exit=$rc" | tee out/summary.txt
+          exit 0
+
+      - name: Publish the evidence to the ci-harden branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          ev="$(mktemp -d)"
+          cp -r out/* "$ev/" 2>/dev/null
+          echo "run ${{ github.run_number }} commit ${{ github.sha }} at $(date -u +%FT%TZ)" > "$ev/RUN.txt"
+          git config --global --add safe.directory "$ev"
+          cd "$ev" && git init -q -b ci-harden \
+            && git config user.name "avyx-ci" && git config user.email "ci@avyx.invalid" \
+            && git add -A && git commit -q -m "rust hardening run ${{ github.run_number }}" \
+            && git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-harden
+          exit 0
+
+      - name: Fail when a program is missing or a gated property is missing
+        shell: bash
+        run: |
+          cat out/summary.txt
+          grep -q ' missing=0 ' out/summary.txt
+          grep -q ' elf_check_exit=0$' out/summary.txt
+          last="$(tail -n 1 out/elf-hardening.report)"
+          echo "$last"
+          n="$(echo "$last" | sed -n 's/.*total=\([0-9]*\) .*/\1/p')"
+          [ "${n:-0}" -ge 15 ]
+          echo "$last" | grep -Eq 'failing=0$'
