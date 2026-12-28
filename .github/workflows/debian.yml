@@ -8,6 +8,8 @@ on:
       - "rust/Cargo.lock"
       - ".github/workflows/rust-check.yml"
       - "docs/**"
+      - "README.md"
+      - "site/**"
   workflow_dispatch:
 
 permissions:
@@ -56,7 +58,7 @@ jobs:
       - name: Install QEMU and OVMF
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils ovmf imagemagick
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils ovmf imagemagick grub-common grub-efi-amd64-bin xz-utils python3 util-linux
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm || true
           ls -l /dev/kvm || echo "no /dev/kvm: tests run under slow software emulation"
@@ -102,6 +104,20 @@ jobs:
         continue-on-error: true
         run: /tmp/avyx-qemu-target/release/avyx-qemu install --iso out/AVYX-OS-*.iso --out out/install-desktop-kde --mode uefi --user kdeuser --desktop kde --disk-gb 16 --install-timeout 3000 --boot-timeout 900
 
+      - name: Secure Boot test, the ISO started with Secure Boot enforced by the firmware (UEFI)
+        continue-on-error: true
+        run: /tmp/avyx-qemu-target/release/avyx-qemu boot --iso out/AVYX-OS-*.iso --out out/secureboot --mode uefi --secure-boot 1 --timeout 900
+
+      - name: Secure Boot test, a program that is not signed is refused
+        continue-on-error: true
+        run: |
+          bash tools/lab/make-unsigned-esp.sh "$PWD/out/unsigned-esp"
+          /tmp/avyx-qemu-target/release/avyx-qemu sbtest --esp "$PWD/out/unsigned-esp" --out out/secureboot-unsigned
+
+      - name: Install test, whole-disk encryption under Secure Boot; wrong passphrase; right passphrase (UEFI)
+        continue-on-error: true
+        run: /tmp/avyx-qemu-target/release/avyx-qemu install --iso out/AVYX-OS-*.iso --out out/install-encrypted --mode uefi --user luksuser --encrypt 1 --secure-boot 1 --disk-gb 14 --install-timeout 2400 --boot-timeout 900
+
       - name: Publish evidence to the ci-debian branch
         if: always()
         env:
@@ -111,8 +127,8 @@ jobs:
           ev="$(mktemp -d)"
           cp -r out/test "$ev/test" 2>/dev/null
           cp -r out/install "$ev/install" 2>/dev/null
-          for d in out/install-desktop-*; do cp -r "$d" "$ev/$(basename "$d")" 2>/dev/null; done
-          rm -f "$ev"/install/*/*.raw "$ev"/install/*/*.qcow2 "$ev"/install-desktop-*/*/*.raw "$ev"/install-desktop-*/*/*.qcow2
+          for d in out/install-desktop-* out/install-encrypted out/secureboot out/secureboot-unsigned; do cp -r "$d" "$ev/$(basename "$d")" 2>/dev/null; done
+          rm -f "$ev"/install/*/*.raw "$ev"/install/*/*.qcow2 "$ev"/install-desktop-*/*/*.raw "$ev"/install-desktop-*/*/*.qcow2 "$ev"/install-encrypted/*/*.raw
           cp out/dropped-packages.txt out/packages.txt out/*.sha256 "$ev/" 2>/dev/null
           cp -r build-logs "$ev/build-logs" 2>/dev/null
           rm -f "$ev/build-logs/lb-build.log"

@@ -2,6 +2,7 @@
 //!
 //!   avyx-qemu boot    --iso X.iso | --disk D.raw --out DIR --mode uefi|bios [--timeout S] [--mem MB] [--smp N] [--cpu M]
 //!   avyx-qemu install --iso X.iso --out DIR --mode uefi|bios [--user NAME] [--desktop gnome|avyx|xfce|kde] [--disk-gb N] ...
+//!   avyx-qemu sbtest  --esp DIR --out DIR      (an unsigned EFI program must run with plain firmware and be refused under Secure Boot)
 //!   avyx-qemu notes   --results DIR --version V --sha COMMIT --run-url URL --iso X.iso --sha256 HEX --out notes.md
 //!
 //! `boot` starts QEMU (OVMF for UEFI, SeaBIOS for BIOS), takes screenshots over QMP and records the
@@ -18,7 +19,9 @@ use std::io::{BufRead, BufReader, Read, Seek, SeekFrom, Write};
 use std::os::unix::net::UnixStream;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, ExitCode, Stdio};
-use std::thread::sleep;
+use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
+use std::sync::Arc;
+use std::thread::{sleep, JoinHandle};
 use std::time::{Duration, Instant};
 
 type Res<T> = Result<T, String>;
@@ -39,19 +42,29 @@ fn parse_args(argv: &[String]) -> HashMap<String, String> {
     m
 }
 
-fn find_ovmf() -> Res<(String, String)> {
-    let pairs = [
+/// The firmware code and a variable store to copy. With `secure` the build that enforces Secure Boot, with Microsoft's keys already enrolled
+/// (what shim, signed by Microsoft, is checked against on a real PC).
+fn find_ovmf(secure: bool) -> Res<(String, String)> {
+    let plain = [
         ("/usr/share/OVMF/OVMF_CODE_4M.fd", "/usr/share/OVMF/OVMF_VARS_4M.fd"),
         ("/usr/share/OVMF/OVMF_CODE.fd", "/usr/share/OVMF/OVMF_VARS.fd"),
         ("/usr/share/edk2/ovmf/OVMF_CODE.fd", "/usr/share/edk2/ovmf/OVMF_VARS.fd"),
         ("/usr/share/qemu/OVMF_CODE.fd", "/usr/share/qemu/OVMF_VARS.fd"),
     ];
-    for (c, v) in pairs {
+    let signed = [
+        ("/usr/share/OVMF/OVMF_CODE_4M.secboot.fd", "/usr/share/OVMF/OVMF_VARS_4M.ms.fd"),
+        ("/usr/share/OVMF/OVMF_CODE_4M.ms.fd", "/usr/share/OVMF/OVMF_VARS_4M.ms.fd"),
+        ("/usr/share/OVMF/OVMF_CODE.secboot.fd", "/usr/share/OVMF/OVMF_VARS.ms.fd"),
+        ("/usr/share/OVMF/OVMF_CODE.ms.fd", "/usr/share/OVMF/OVMF_VARS.ms.fd"),
+        ("/usr/share/edk2/ovmf/OVMF_CODE.secboot.fd", "/usr/share/edk2/ovmf/OVMF_VARS.secboot.fd"),
+    ];
+    let list: &[(&str, &str)] = if secure { &signed } else { &plain };
+    for &(c, v) in list {
         if Path::new(c).exists() && Path::new(v).exists() {
             return Ok((c.to_string(), v.to_string()));
         }
     }
-    Err("OVMF firmware not found".into())
+    Err(if secure { "OVMF firmware with Secure Boot (OVMF_CODE_4M.secboot.fd and OVMF_VARS_4M.ms.fd) not found".into() } else { "OVMF firmware not found".into() })
 }
 
 fn kvm_usable() -> bool {
@@ -167,25 +180,44 @@ struct VmSpec<'a> {
     sock: &'a Path,
     smbios_serial: String,
     kvm: bool,
+    /// UEFI firmware that enforces Secure Boot (needs SMM in the machine)
+    secure: bool,
+    /// when set, the first serial port is a socket the harness can type into (the log file is still written)
+    ser_sock: Option<&'a Path>,
 }
 
 fn base_cmd(v: &VmSpec) -> Vec<String> {
     let s = |x: &str| x.to_string();
-    vec![
-        s("qemu-system-x86_64"), s("-machine"), s("q35"),
+    let mut c = vec![
+        s("qemu-system-x86_64"), s("-machine"), s(if v.secure { "q35,smm=on" } else { "q35" }),
         s("-accel"), s(if v.kvm { "kvm" } else { "tcg,thread=multi" }),
         s("-cpu"), s(v.cpu), s("-smp"), v.smp.to_string(), s("-m"), v.mem.to_string(),
         s("-display"), s("none"), s("-vga"), s("std"),
-        s("-serial"), format!("file:{}", v.serial.display()),
+    ];
+    if v.secure {
+        c.extend([s("-global"), s("driver=cfi.pflash01,property=secure,value=on"), s("-global"), s("ICH9-LPC.disable_s3=1")]);
+    }
+    match v.ser_sock {
+        Some(sock) => c.extend([
+            s("-chardev"),
+            format!("socket,id=ser0,path={},server=on,wait=off,logfile={}", sock.display(), v.serial.display()),
+            s("-serial"),
+            s("chardev:ser0"),
+        ]),
+        None => c.extend([s("-serial"), format!("file:{}", v.serial.display())]),
+    }
+    c.extend([
         s("-serial"), format!("file:{}", v.marks.display()),
         s("-smbios"), format!("type=1,serial={},family=AVYX-CI", v.smbios_serial),
         s("-qmp"), format!("unix:{},server=on,wait=off", v.sock.display()),
         s("-no-reboot"), s("-nic"), s("user,model=e1000"), s("-device"), s("virtio-rng-pci"),
-    ]
+    ]);
+    c
 }
 
-fn add_uefi(cmd: &mut Vec<String>, out: &Path, tag: &str) -> Res<()> {
-    let (code, vars) = find_ovmf()?;
+fn add_uefi(cmd: &mut Vec<String>, out: &Path, tag: &str, secure: bool) -> Res<()> {
+    let (code, vars) = find_ovmf(secure)?;
+    println!("firmware: {code} + {vars} (Secure Boot enforced: {secure})");
     let copy = out.join(format!("OVMF_VARS-{tag}.fd"));
     fs::copy(&vars, &copy).map_err(|e| format!("copy OVMF vars: {e}"))?;
     cmd.push("-drive".into());
@@ -248,16 +280,105 @@ fn screenshot(qmp: &mut Qmp, dir: &Path, prefix: &str, elapsed: f64, last_hash: 
 struct BootOpts {
     iso: Option<String>,
     disk: Option<String>,
+    /// a directory the guest sees as a FAT disk (QEMU's virtual FAT): starts an EFI program that is on no ISO or disk image
+    esp_dir: Option<String>,
     out: PathBuf,
     mode: String,
     timeout: u64,
     mem: u32,
     smp: u32,
     cpu: String,
+    /// UEFI firmware that enforces Secure Boot (Microsoft's keys enrolled)
+    secure: bool,
+    /// typed (followed by Enter) at every disk-unlock prompt the guest's initramfs shows on its first serial port
+    luks_pass: Option<String>,
+    /// the passphrase typed is a wrong one: the test passes only if the system does NOT start
+    luks_wrong: bool,
+    /// stop as soon as the guest prints this mark
+    stop_mark: Option<String>,
+}
+
+struct BootOutcome {
+    desktop: bool,
+    reached_userspace: bool,
+    marks: Vec<(String, f64, String)>,
+    typed: usize,
+    reason: String,
+}
+
+/// Types a passphrase on the guest's serial console each time the console shows "unlock disk" (the prompt of the initramfs). QEMU keeps writing the
+/// log file by itself; this thread reads the same bytes from the socket (the guest would stall on a full socket if nobody read) and answers prompts.
+struct Typist {
+    stop: Arc<AtomicBool>,
+    typed: Arc<AtomicUsize>,
+    last_ms: Arc<AtomicU64>,
+    th: Option<JoinHandle<()>>,
+}
+
+impl Typist {
+    fn start(sock: PathBuf, pass: String, max: usize, t0: Instant) -> Typist {
+        let stop = Arc::new(AtomicBool::new(false));
+        let typed = Arc::new(AtomicUsize::new(0));
+        let last_ms = Arc::new(AtomicU64::new(0));
+        let (st, ty, la) = (stop.clone(), typed.clone(), last_ms.clone());
+        let th = std::thread::spawn(move || {
+            let until = Instant::now() + Duration::from_secs(120);
+            let mut conn = None;
+            while conn.is_none() && !st.load(Ordering::Relaxed) && Instant::now() < until {
+                match UnixStream::connect(&sock) {
+                    Ok(s) => conn = Some(s),
+                    Err(_) => sleep(Duration::from_millis(300)),
+                }
+            }
+            let Some(mut s) = conn else { return };
+            let _ = s.set_read_timeout(Some(Duration::from_millis(500)));
+            let mut acc = String::new();
+            let mut buf = [0u8; 4096];
+            let mut handled = 0usize;
+            while !st.load(Ordering::Relaxed) {
+                match s.read(&mut buf) {
+                    Ok(0) => break,
+                    Ok(n) => {
+                        acc.push_str(&String::from_utf8_lossy(&buf[..n]));
+                        while let Some(i) = acc.find("unlock disk") {
+                            acc.drain(..i + "unlock disk".len());
+                            if handled < max {
+                                sleep(Duration::from_millis(1500)); // the prompt is still being drawn; the console reads input once it is done
+                                let _ = s.write_all(format!("{pass}\r").as_bytes());
+                                let _ = s.flush();
+                                handled += 1;
+                                ty.store(handled, Ordering::Relaxed);
+                                la.store(t0.elapsed().as_millis() as u64, Ordering::Relaxed);
+                            }
+                        }
+                        if acc.len() > 65536 {
+                            let keep: Vec<char> = acc.chars().rev().take(4096).collect();
+                            acc = keep.into_iter().rev().collect();
+                        }
+                    }
+                    Err(e) if e.kind() == std::io::ErrorKind::WouldBlock || e.kind() == std::io::ErrorKind::TimedOut => continue,
+                    Err(_) => break,
+                }
+            }
+        });
+        Typist { stop, typed, last_ms, th: Some(th) }
+    }
+
+    fn finish(&mut self) -> usize {
+        self.stop.store(true, Ordering::Relaxed);
+        if let Some(h) = self.th.take() {
+            let _ = h.join();
+        }
+        self.typed.load(Ordering::Relaxed)
+    }
 }
 
 fn boot(o: &BootOpts) -> Res<bool> {
-    if o.iso.is_none() && o.disk.is_none() {
+    boot_full(o).map(|r| r.desktop)
+}
+
+fn boot_full(o: &BootOpts) -> Res<BootOutcome> {
+    if o.iso.is_none() && o.disk.is_none() && o.esp_dir.is_none() {
         return Err("need --iso or --disk".into());
     }
     let mode = o.mode.as_str();
@@ -268,18 +389,31 @@ fn boot(o: &BootOpts) -> Res<bool> {
     let serial = out.join(format!("serial-{mode}.log"));
     let marks_log = out.join(format!("marks-{mode}.log"));
     let sock = out.join(format!("qmp-{mode}.sock"));
-    for p in [&serial, &marks_log, &sock] {
+    let ser_sock = out.join(format!("serial-{mode}.sock"));
+    for p in [&serial, &marks_log, &sock, &ser_sock] {
         let _ = fs::remove_file(p);
     }
     let kvm = kvm_usable();
-    let mut cmd = base_cmd(&VmSpec { mode, mem: o.mem, smp: o.smp, cpu: &o.cpu, serial: &serial, marks: &marks_log, sock: &sock, smbios_serial: "AVYX-CI".into(), kvm });
-    if let Some(d) = &o.disk {
-        for a in [
-            "-drive".to_string(), format!("file={d},if=none,id=hd0,format=raw"),
-            "-device".to_string(), "ahci,id=ahci".to_string(),
-            "-device".to_string(), "ide-hd,drive=hd0,bus=ahci.0".to_string(),
-            "-boot".to_string(), "order=c".to_string(),
-        ] {
+    let mut cmd = base_cmd(&VmSpec {
+        mode,
+        mem: o.mem,
+        smp: o.smp,
+        cpu: &o.cpu,
+        serial: &serial,
+        marks: &marks_log,
+        sock: &sock,
+        smbios_serial: "AVYX-CI".into(),
+        kvm,
+        secure: o.secure && mode == "uefi",
+        ser_sock: if o.luks_pass.is_some() { Some(&ser_sock) } else { None },
+    });
+    let hd = match (&o.disk, &o.esp_dir) {
+        (Some(d), _) => Some(format!("file={d},if=none,id=hd0,format=raw")),
+        (None, Some(dir)) => Some(format!("file=fat:rw:{dir},if=none,id=hd0,format=raw")),
+        _ => None,
+    };
+    if let Some(hd) = hd {
+        for a in ["-drive".to_string(), hd, "-device".to_string(), "ahci,id=ahci".to_string(), "-device".to_string(), "ide-hd,drive=hd0,bus=ahci.0".to_string(), "-boot".to_string(), "order=c".to_string()] {
             cmd.push(a);
         }
     } else if let Some(i) = &o.iso {
@@ -288,7 +422,7 @@ fn boot(o: &BootOpts) -> Res<bool> {
         }
     }
     if mode == "uefi" {
-        add_uefi(&mut cmd, out, mode)?;
+        add_uefi(&mut cmd, out, mode, o.secure)?;
     }
 
     let t0 = Instant::now();
@@ -300,6 +434,7 @@ fn boot(o: &BootOpts) -> Res<bool> {
             return Err(e);
         }
     };
+    let mut typist = o.luks_pass.as_ref().map(|p| Typist::start(ser_sock.clone(), p.clone(), 3, t0));
 
     let mut marks: Vec<(String, f64, String)> = Vec::new();
     let has = |marks: &Vec<(String, f64, String)>, n: &str| marks.iter().any(|m| m.0 == n);
@@ -335,6 +470,26 @@ fn boot(o: &BootOpts) -> Res<bool> {
             }
             last_shot = el;
         }
+        if let Some(sm) = &o.stop_mark {
+            if has(&marks, sm) {
+                reason = format!("mark {sm}");
+                break;
+            }
+        }
+        if o.luks_wrong {
+            if has(&marks, "userspace") {
+                reason = "the system started although the passphrase was wrong".into();
+                break;
+            }
+            if let Some(t) = &typist {
+                let n = t.typed.load(Ordering::Relaxed);
+                let last = t.last_ms.load(Ordering::Relaxed) as f64 / 1000.0;
+                if n >= 3 && el - last > 45.0 {
+                    reason = "three wrong passphrases typed and the system did not start".into();
+                    break;
+                }
+            }
+        }
         if has(&marks, "done") && done_at.is_none() {
             done_at = Some(el);
         }
@@ -352,6 +507,7 @@ fn boot(o: &BootOpts) -> Res<bool> {
         screenshot(q, &shots_dir, mode, t0.elapsed().as_secs_f64(), &mut last_hash, &mut shots);
     }
     stop_qemu(&mut qmp, &mut child);
+    let typed = typist.as_mut().map(|t| t.finish()).unwrap_or(0);
 
     let desktop = has(&marks, "shell_ready");
     let line_of = |n: &str| marks.iter().find(|m| m.0 == n).map(|m| m.2.clone()).unwrap_or_default();
@@ -360,6 +516,11 @@ fn boot(o: &BootOpts) -> Res<bool> {
     for (n, w, l) in &marks {
         mm.insert(n.clone(), json!({"wall_s": w, "line": l}));
     }
+    let tail: String = {
+        let s = fs::read_to_string(&serial).unwrap_or_default();
+        let v: Vec<char> = s.chars().rev().take(1500).collect();
+        v.into_iter().rev().collect()
+    };
     let result = json!({
         "mode": mode,
         "accel": if kvm { "kvm" } else { "tcg (software emulation, timings are NOT representative)" },
@@ -368,12 +529,15 @@ fn boot(o: &BootOpts) -> Res<bool> {
         "ram_mb": o.mem,
         "graphics": "QEMU std VGA, no 3D (software rendering in the guest)",
         "gfx_profile": line_of("gfx_profile"),
+        "secure_boot_firmware": o.secure && mode == "uefi",
+        "luks_prompts_answered": typed,
         "reason_stopped": reason,
         "reached_userspace": has(&marks, "userspace"),
         "reached_desktop": desktop,
         "marks": Value::Object(mm),
         "idle_ram_used_mb": num_after(&idle, "mem_used_mb="),
         "screenshots": shots,
+        "serial_tail": tail,
         "wall_seconds_total": round1(t0.elapsed().as_secs_f64()),
     });
     let pretty = serde_json::to_string_pretty(&result).unwrap_or_default();
@@ -381,9 +545,10 @@ fn boot(o: &BootOpts) -> Res<bool> {
     let mut summary = result.clone();
     if let Some(m) = summary.as_object_mut() {
         m.remove("marks");
+        m.remove("serial_tail");
     }
     println!("{}", serde_json::to_string_pretty(&summary).unwrap_or_default());
-    Ok(desktop)
+    Ok(BootOutcome { desktop, reached_userspace: has(&marks, "userspace"), marks, typed, reason })
 }
 
 // ---------------------------------------------------------------- install
@@ -400,6 +565,9 @@ fn install(a: &HashMap<String, String>) -> Res<bool> {
     let disk_gb: u64 = get("disk-gb", "10").parse().map_err(|_| "bad --disk-gb")?;
     let inst_timeout: f64 = get("install-timeout", "1500").parse().map_err(|_| "bad --install-timeout")?;
     let boot_timeout: u64 = get("boot-timeout", "600").parse().map_err(|_| "bad --boot-timeout")?;
+    let encrypt = get("encrypt", "0") == "1"; // install with whole-disk encryption
+    let secure = get("secure-boot", "0") == "1" && mode == "uefi"; // UEFI firmware that enforces Secure Boot, for the installer and the installed system
+    let luks_pass = get("luks-pass", "avyx-ci-luks-pass"); // the test machine's disk passphrase (a public constant, the guest agent uses the same)
     let out = PathBuf::from(get("out", "out")).join(&mode);
     fs::create_dir_all(&out).map_err(|e| e.to_string())?;
 
@@ -415,7 +583,19 @@ fn install(a: &HashMap<String, String>) -> Res<bool> {
         let _ = fs::remove_file(p);
     }
     let kvm = kvm_usable();
-    let mut cmd = base_cmd(&VmSpec { mode: &mode, mem, smp, cpu: &cpu, serial: &serial, marks: &marks_log, sock: &sock, smbios_serial: format!("AVYX-CI-INSTALL-{user}@{desktop}"), kvm });
+    let mut cmd = base_cmd(&VmSpec {
+        mode: &mode,
+        mem,
+        smp,
+        cpu: &cpu,
+        serial: &serial,
+        marks: &marks_log,
+        sock: &sock,
+        smbios_serial: format!("AVYX-CI-INSTALL-{user}@{desktop}{}", if encrypt { "+luks" } else { "" }),
+        kvm,
+        secure,
+        ser_sock: None,
+    });
     for x in [
         "-drive".to_string(), format!("file={},if=none,id=target,format=raw", disk.display()),
         "-device".to_string(), "virtio-blk-pci,drive=target".to_string(),
@@ -424,7 +604,7 @@ fn install(a: &HashMap<String, String>) -> Res<bool> {
         cmd.push(x);
     }
     if mode == "uefi" {
-        add_uefi(&mut cmd, &out, &format!("install-{mode}"))?;
+        add_uefi(&mut cmd, &out, &format!("install-{mode}"), secure)?;
     }
     let t0 = Instant::now();
     let mut child = spawn_qemu(&cmd, &out.join(format!("install-qemu-{mode}.log")))?;
@@ -480,6 +660,8 @@ fn install(a: &HashMap<String, String>) -> Res<bool> {
     result.insert("mode".into(), json!(mode));
     result.insert("user".into(), json!(user));
     result.insert("desktop".into(), json!(desktop));
+    result.insert("encrypted".into(), json!(encrypt));
+    result.insert("secure_boot_firmware".into(), json!(secure));
     result.insert("install_ok".into(), json!(ok));
     result.insert("reason".into(), json!(reason));
     result.insert("wall_seconds".into(), json!(round1(t0.elapsed().as_secs_f64())));
@@ -494,18 +676,62 @@ fn install(a: &HashMap<String, String>) -> Res<bool> {
 
     let mut boot_ok = false;
     if ok {
-        let r = boot(&BootOpts {
+        let disk_s = disk.to_string_lossy().to_string();
+        if encrypt {
+            // 1. the raw disk, looked at from outside the guest
+            result.insert("luks_disk_evidence".into(), luks_disk_evidence(&disk));
+            // 2. a wrong passphrase must not start the system (three wrong ones typed at the prompt)
+            let w = boot_full(&BootOpts {
+                iso: None,
+                disk: Some(disk_s.clone()),
+                esp_dir: None,
+                out: out.join("installed-boot-wrong-passphrase"),
+                mode: mode.clone(),
+                timeout: 420,
+                mem,
+                smp,
+                cpu: cpu.clone(),
+                secure,
+                luks_pass: Some("wrong-passphrase-1234".into()),
+                luks_wrong: true,
+                stop_mark: None,
+            });
+            match w {
+                Ok(b) => {
+                    result.insert("wrong_passphrase_prompts_answered".into(), json!(b.typed));
+                    result.insert("wrong_passphrase_system_started".into(), json!(b.reached_userspace));
+                    result.insert("wrong_passphrase_reason".into(), json!(b.reason));
+                    result.insert("wrong_passphrase_rejected".into(), json!(b.typed >= 3 && !b.reached_userspace));
+                }
+                Err(e) => {
+                    eprintln!("wrong-passphrase boot test error: {e}");
+                    result.insert("wrong_passphrase_error".into(), json!(e));
+                }
+            }
+        }
+        // 3. the installed system, started alone from the disk (typing the right passphrase at the prompt when the disk is encrypted)
+        let r = boot_full(&BootOpts {
             iso: None,
-            disk: Some(disk.to_string_lossy().to_string()),
+            disk: Some(disk_s),
+            esp_dir: None,
             out: out.join("installed-boot"),
             mode: mode.clone(),
             timeout: boot_timeout,
             mem,
             smp,
             cpu: cpu.clone(),
+            secure,
+            luks_pass: if encrypt { Some(luks_pass.clone()) } else { None },
+            luks_wrong: false,
+            stop_mark: None,
         });
         match r {
-            Ok(b) => boot_ok = b,
+            Ok(b) => {
+                boot_ok = b.desktop;
+                if encrypt {
+                    result.insert("installed_boot_prompts_answered".into(), json!(b.typed));
+                }
+            }
             Err(e) => {
                 eprintln!("installed-system boot test error: {e}");
                 result.insert("installed_system_boot_error".into(), json!(e));
@@ -518,6 +744,133 @@ fn install(a: &HashMap<String, String>) -> Res<bool> {
     fs::write(out.join(format!("install-result-{mode}.json")), &pretty).map_err(|e| e.to_string())?;
     println!("{pretty}");
     Ok(ok && boot_ok)
+}
+
+/// Counts how often each needle occurs in `len` bytes of the file starting at `start` (matches that span two read blocks are found too).
+fn count_in_range(f: &mut File, start: u64, len: u64, needles: &[&[u8]]) -> Vec<usize> {
+    let mut hits = vec![0usize; needles.len()];
+    let maxn = needles.iter().map(|n| n.len()).max().unwrap_or(1);
+    let block = 8usize << 20;
+    let mut pos = 0u64;
+    let mut carry: Vec<u8> = Vec::new();
+    while pos < len {
+        let n = block.min((len - pos) as usize);
+        let mut buf = vec![0u8; n];
+        if f.seek(SeekFrom::Start(start + pos)).is_err() || f.read_exact(&mut buf).is_err() {
+            break;
+        }
+        let carry_len = carry.len();
+        let mut data = std::mem::take(&mut carry);
+        data.extend_from_slice(&buf);
+        for (i, nd) in needles.iter().enumerate() {
+            if nd.is_empty() || data.len() < nd.len() {
+                continue;
+            }
+            // a match entirely inside the carried bytes was counted in the previous block
+            hits[i] += data.windows(nd.len()).enumerate().filter(|(k, w)| *w == *nd && *k + nd.len() > carry_len).count();
+        }
+        carry = data[data.len().saturating_sub(maxn.saturating_sub(1))..].to_vec();
+        pos += n as u64;
+    }
+    hits
+}
+
+/// The raw disk image as seen from outside the guest, checked by the harness itself: the last partition starts with a LUKS2 header, carries no ext4
+/// file system, and none of the names of an ordinary Linux root file system appear in its first 256 MiB. The readable /boot partition (the one
+/// before it) is scanned the same way as the control: there the scan must find the kernel's file name.
+fn luks_disk_evidence(disk: &Path) -> Value {
+    let mut r = Map::new();
+    let fail = |mut r: Map<String, Value>, why: &str| {
+        r.insert("error".into(), json!(why));
+        r.insert("verdict_ok".into(), json!(false));
+        Value::Object(r)
+    };
+    let Ok(sf) = Command::new("sfdisk").arg("-J").arg(disk).output() else { return fail(r, "sfdisk is not available") };
+    let js: Value = serde_json::from_slice(&sf.stdout).unwrap_or(Value::Null);
+    let parts = js["partitiontable"]["partitions"].as_array().cloned().unwrap_or_default();
+    r.insert("partitions".into(), json!(parts.len()));
+    r.insert("partition_table".into(), json!(js["partitiontable"]["label"].as_str().unwrap_or("?")));
+    if parts.len() < 2 {
+        return fail(r, "the disk has fewer than two partitions");
+    }
+    let span = |i: usize| (parts[i]["start"].as_u64().unwrap_or(0) * 512, parts[i]["size"].as_u64().unwrap_or(0) * 512);
+    let (lstart, lsize) = span(parts.len() - 1);
+    let (bstart, bsize) = span(parts.len() - 2);
+    let Ok(mut f) = File::open(disk) else { return fail(r, "cannot open the disk image") };
+    let mut read_at = |off: u64, n: usize| -> Vec<u8> {
+        let mut b = vec![0u8; n];
+        if f.seek(SeekFrom::Start(off)).is_err() || f.read_exact(&mut b).is_err() {
+            b.clear();
+        }
+        b
+    };
+    let head = read_at(lstart, 8);
+    let luks_magic = head.len() == 8 && head[..6] == *b"LUKS\xba\xbe";
+    let luks_version = if head.len() == 8 { u16::from_be_bytes([head[6], head[7]]) } else { 0 };
+    let ext4_in_luks = read_at(lstart + 1080, 2) == [0x53, 0xef];
+    let ext4_in_boot = read_at(bstart + 1080, 2) == [0x53, 0xef];
+    r.insert("luks_header_magic".into(), json!(luks_magic));
+    r.insert("luks_version".into(), json!(luks_version));
+    r.insert("ext4_magic_in_last_partition".into(), json!(ext4_in_luks));
+    r.insert("ext4_magic_in_boot_partition".into(), json!(ext4_in_boot));
+    let needles: [&[u8]; 4] = [b"vmlinuz", b"systemd", b"/usr/lib", b"lost+found"];
+    let names = ["vmlinuz", "systemd", "usr_lib", "lost_found"];
+    let scan = lsize.min(256 << 20);
+    let in_luks = count_in_range(&mut f, lstart, scan, &needles);
+    let in_boot = count_in_range(&mut f, bstart, bsize.min(512 << 20), &needles);
+    let mut ml = Map::new();
+    let mut mb = Map::new();
+    for (i, n) in names.iter().enumerate() {
+        ml.insert((*n).into(), json!(in_luks[i]));
+        mb.insert((*n).into(), json!(in_boot[i]));
+    }
+    r.insert("plaintext_names_in_last_partition_first_256mib".into(), Value::Object(ml));
+    r.insert("plaintext_names_in_boot_partition_control".into(), Value::Object(mb));
+    let none_in_luks = in_luks.iter().sum::<usize>() == 0;
+    let control_ok = in_boot[0] > 0; // the readable /boot partition does contain the kernel's file name: the scan works
+    r.insert("verdict_ok".into(), json!(luks_magic && luks_version == 2 && !ext4_in_luks && ext4_in_boot && none_in_luks && control_ok));
+    Value::Object(r)
+}
+
+/// Secure Boot really enforces: the same unsigned EFI program (given as a directory with EFI/BOOT/BOOTX64.EFI that prints the mark
+/// `unsigned_loader_ran` on the second serial port) is started twice, with the plain firmware (it must run: the test program works) and with the
+/// Secure Boot firmware (it must be refused).
+fn sbtest(a: &HashMap<String, String>) -> Res<bool> {
+    let esp = a.get("esp").cloned().ok_or("need --esp DIR (with EFI/BOOT/BOOTX64.EFI, not signed)")?;
+    let out = PathBuf::from(a.get("out").cloned().ok_or("need --out")?);
+    fs::create_dir_all(&out).map_err(|e| e.to_string())?;
+    let mut ran = [false; 2];
+    for (i, (name, secure)) in [("secure-boot-off", false), ("secure-boot-on", true)].into_iter().enumerate() {
+        let r = boot_full(&BootOpts {
+            iso: None,
+            disk: None,
+            esp_dir: Some(esp.clone()),
+            out: out.join(name),
+            mode: "uefi".into(),
+            timeout: 90,
+            mem: 1024,
+            smp: 1,
+            cpu: "SandyBridge".into(),
+            secure,
+            luks_pass: None,
+            luks_wrong: false,
+            stop_mark: Some("unsigned_loader_ran".into()),
+        });
+        match r {
+            Ok(b) => ran[i] = b.marks.iter().any(|m| m.0 == "unsigned_loader_ran"),
+            Err(e) => eprintln!("unsigned-loader test ({name}): {e}"),
+        }
+    }
+    let refused = ran[0] && !ran[1];
+    let v = json!({
+        "unsigned_loader_started_with_secure_boot_off": ran[0],
+        "unsigned_loader_started_with_secure_boot_on": ran[1],
+        "refused_by_secure_boot": refused,
+    });
+    let pretty = serde_json::to_string_pretty(&v).unwrap_or_default();
+    fs::write(out.join("unsigned-loader.json"), &pretty).map_err(|e| e.to_string())?;
+    println!("{pretty}");
+    Ok(refused)
 }
 
 // ------------------------------------------------------------------------------------------------ release notes
@@ -556,7 +909,8 @@ fn notes(a: &HashMap<String, String>) -> Res<bool> {
             Some(v) => {
                 let ok = v["reached_desktop"].as_bool().unwrap_or(false);
                 let idle = v["idle_ram_used_mb"].as_u64();
-                let t = mark_val(&v, "desktop_idle").and_then(|l| kv(&l, "uptime"));
+                // the time the desktop session was ready (the idle mark comes 25 s later, after the RAM settles, and is not a boot time)
+                let t = mark_val(&v, "shell_ready").and_then(|l| kv(&l, "uptime"));
                 let started: Vec<(String, bool)> = v["marks"].as_object().into_iter().flatten().filter(|(k, _)| k.starts_with("app_")).map(|(k, val)| (k.trim_start_matches("app_").to_string(), val["line"].as_str().unwrap_or("").contains("running=true"))).collect();
                 if !started.is_empty() {
                     let all = started.iter().all(|a| a.1);
@@ -585,6 +939,15 @@ fn notes(a: &HashMap<String, String>) -> Res<bool> {
                         ));
                     }
                 }
+                if let Some(w) = mark_val(&v, "wallpapers") {
+                    let n = kv(&w, "files").and_then(|x| x.parse::<u32>().ok()).unwrap_or(0);
+                    let same = |k: &str| kv(&w, k).and_then(|x| x.parse::<u32>().ok()) == Some(n);
+                    checks.push((
+                        format!("Wallpapers: every file is a different picture and every desktop's picker lists all of them, {up}"),
+                        n >= 3 && same("distinct") && same("gnome_xml") && same("kde_packs") && same("xfce_links"),
+                        w.clone(),
+                    ));
+                }
                 if mode == "uefi" {
                     for (k, val) in v["marks"].as_object().into_iter().flatten() {
                         let line = val["line"].as_str().unwrap_or("");
@@ -603,7 +966,7 @@ fn notes(a: &HashMap<String, String>) -> Res<bool> {
                             apps.push_str(&format!("- {k}: **{line}** — this check did not pass in the test VM (details in the evidence branch).\n"));
                         } else if k == "enc_veracrypt_run" && (line.contains("FAIL") || line.contains("FOUND")) {
                             apps.push_str(&format!("- {k}: **{line}** — the VeraCrypt create/mount round trip did not complete in the test VM.\n"));
-                        } else if k.starts_with("compat_") || k.starts_with("fw_") || k.starts_with("enc_") || k.starts_with("brave") || matches!(k.as_str(), "python_packages" | "icon_theme" | "icon_pack_mactahoe" | "password_set" | "mpv_version" | "kernel" | "glass_compositor") {
+                        } else if k.starts_with("compat_") || k.starts_with("fw_") || k.starts_with("enc_") || k.starts_with("brave") || matches!(k.as_str(), "python_packages" | "icon_theme" | "icon_pack_mactahoe" | "password_set" | "mpv_version" | "kernel" | "glass_compositor" | "wallpapers") {
                             apps.push_str(&format!("- {k}: `{line}`\n"));
                         }
                     }
@@ -623,6 +986,106 @@ fn notes(a: &HashMap<String, String>) -> Res<bool> {
             }
         }
     }
+    // Secure Boot: the live ISO started by firmware that enforces it (Microsoft's keys enrolled, as on a PC)
+    let sb_title = "Secure Boot enforced by the firmware: the live ISO starts (UEFI test firmware with Microsoft keys)";
+    match jload(&res.join("secureboot/result-uefi.json")) {
+        None => checks.push((sb_title.into(), false, "no result was produced".into())),
+        Some(v) => {
+            let desktop = v["reached_desktop"].as_bool().unwrap_or(false);
+            let sb = mark_val(&v, "security_secureboot").unwrap_or_default();
+            let lock = mark_val(&v, "security_lockdown").unwrap_or_default();
+            checks.push((
+                sb_title.into(),
+                desktop && sb.starts_with("enabled"),
+                format!("desktop {}; the guest reads Secure Boot: {}; kernel lockdown: {}", if desktop { "reached" } else { "NOT reached" }, if sb.is_empty() { "no report" } else { sb.as_str() }, if lock.is_empty() { "no report" } else { lock.as_str() }),
+            ));
+        }
+    }
+    let un_title = "Secure Boot refuses a program that is not signed (the same program does run with Secure Boot off)";
+    match jload(&res.join("secureboot-unsigned/unsigned-loader.json")) {
+        None => checks.push((un_title.into(), false, "no result was produced".into())),
+        Some(v) => {
+            let off = v["unsigned_loader_started_with_secure_boot_off"].as_bool().unwrap_or(false);
+            let on = v["unsigned_loader_started_with_secure_boot_on"].as_bool().unwrap_or(false);
+            checks.push((un_title.into(), v["refused_by_secure_boot"].as_bool().unwrap_or(false), format!("Secure Boot off: {}; Secure Boot on: {}", if off { "started" } else { "did NOT start (the test program is broken)" }, if on { "STARTED (not enforced)" } else { "refused" })));
+        }
+    }
+    let enc_title = "Install with whole-disk encryption under Secure Boot, then start the installed disk by typing the passphrase (UEFI)";
+    match jload(&res.join("install-encrypted/uefi/install-result-uefi.json")) {
+        None => {
+            checks.push((enc_title.into(), false, "no result was produced".into()));
+            checks.push(("Encrypted disk seen from outside the VM: LUKS2 header, no ext4, no readable file names".into(), false, "no result was produced".into()));
+            checks.push(("Encrypted disk: three wrong passphrases do not start the system".into(), false, "no result was produced".into()));
+        }
+        Some(v) => {
+            let ok = v["install_ok"].as_bool().unwrap_or(false);
+            let boot = v["installed_system_reached_desktop"].as_bool().unwrap_or(false);
+            let ib = jload(&res.join("install-encrypted/uefi/installed-boot/result-uefi.json"));
+            let mk = |n: &str| ib.as_ref().and_then(|b| mark_val(b, n)).unwrap_or_default();
+            let (luks, sb, root) = (mk("luks_status"), mk("security_secureboot"), mk("security_disk_encryption"));
+            checks.push((
+                enc_title.into(),
+                ok && boot && root.starts_with("root_on_luks") && sb.starts_with("enabled"),
+                format!(
+                    "install {}; installed system {}; passphrase prompts answered: {}; the guest reports root on LUKS: {}, {}; Secure Boot: {}",
+                    if ok { "finished" } else { "FAILED" },
+                    if boot { "reached the desktop" } else { "did NOT reach the desktop" },
+                    v["installed_boot_prompts_answered"].as_u64().unwrap_or(0),
+                    if root.is_empty() { "no report" } else { root.as_str() },
+                    if luks.is_empty() { "no cryptsetup report".to_string() } else { luks.clone() },
+                    if sb.is_empty() { "no report" } else { sb.as_str() },
+                ),
+            ));
+            let ev = &v["luks_disk_evidence"];
+            checks.push((
+                "Encrypted disk seen from outside the VM: LUKS2 header, no ext4, no readable file names".into(),
+                ev["verdict_ok"].as_bool().unwrap_or(false),
+                format!(
+                    "LUKS magic {}, version {}, ext4 magic on that partition {}; file names of a Linux system found in its first 256 MiB: {}; the same scan finds the kernel name on the readable /boot partition: {}",
+                    ev["luks_header_magic"], ev["luks_version"], ev["ext4_magic_in_last_partition"],
+                    ev["plaintext_names_in_last_partition_first_256mib"],
+                    ev["plaintext_names_in_boot_partition_control"]["vmlinuz"],
+                ),
+            ));
+            checks.push((
+                "Encrypted disk: three wrong passphrases do not start the system".into(),
+                v["wrong_passphrase_rejected"].as_bool().unwrap_or(false),
+                format!("prompts answered with a wrong passphrase: {}; system started: {}; {}", v["wrong_passphrase_prompts_answered"], v["wrong_passphrase_system_started"], v["wrong_passphrase_reason"].as_str().unwrap_or("")),
+            ));
+        }
+    }
+    // The compiled programs (tools/elf-check.sh reads the properties from the built files): position independent, full RELRO, non-executable stack, no symbols;
+    // the glass compositor (a C program) must also have the stack protector. Stable Rust has no stack protector, so it is not asked of the Rust programs.
+    let elf_title = "Compiled programs are hardened: position independent, full RELRO, non-executable stack, no symbols (the AVYX programs and the glass compositor, measured on the built files)";
+    let elf_rep = fs::read_to_string(res.join("elf-hardening.report")).ok();
+    let comp_rep = fs::read_to_string(res.join("elf-hardening-compositor.report")).ok();
+    match &elf_rep {
+        None => checks.push((elf_title.into(), false, "no result was produced".into())),
+        Some(rep) => {
+            let last = rep.lines().rev().find(|l| l.starts_with("total=")).unwrap_or("");
+            let num = |k: &str| kv(last, k).and_then(|x| x.parse::<u32>().ok());
+            let (n, ok, failing) = (num("total").unwrap_or(0), num("ok").unwrap_or(0), num("failing").unwrap_or(u32::MAX));
+            let comp_ok = comp_rep.as_ref().map(|c| c.lines().any(|l| l == "total=1 ok=1 failing=0"));
+            checks.push((
+                elf_title.into(),
+                n >= 15 && failing == 0 && comp_ok != Some(false),
+                format!(
+                    "{ok} of {n} AVYX programs have every property; glass compositor: {}",
+                    match comp_ok { Some(true) => "hardened, with stack protector", Some(false) => "NOT hardened", None => "not in this image" }
+                ),
+            ));
+        }
+    }
+    let scan_title = "No key, token or password in the files AVYX added to the image or that the build generated (secret scan of the finished image)";
+    match fs::read_to_string(res.join("secret-scan-image.txt")) {
+        Err(_) => checks.push((scan_title.into(), false, "no result was produced".into())),
+        Ok(t) => {
+            let clean = t.lines().any(|l| l == "RESULT=clean");
+            let counts = t.lines().find(|l| l.starts_with("files in the image")).unwrap_or("").to_string();
+            let found: Vec<&str> = t.lines().filter(|l| l.contains("characters)") || l.starts_with("sensitive file name") || l.starts_with("etc/machine-id")).take(5).collect();
+            checks.push((scan_title.into(), clean, if clean { counts } else { format!("FOUND (only the first four characters are shown): {}", found.join(" | ")) }));
+        }
+    }
     checks.push(("ISO size at most 1.98 GB".into(), size > 0 && size <= 1_980_000_000, format!("{:.3} GB ({:.0} MiB)", size as f64 / 1e9, size as f64 / 1048576.0)));
     // the desktops the installer offers: each installed to a blank disk (UEFI) and the installed disk booted. GNOME is
     // the default and is part of the checks above; the others are listed here (Xfce and KDE Plasma are downloaded
@@ -635,8 +1098,14 @@ fn notes(a: &HashMap<String, String>) -> Res<bool> {
             Some(v) => {
                 let ok = v["install_ok"].as_bool().unwrap_or(false);
                 let boot = v["installed_system_reached_desktop"].as_bool().unwrap_or(false);
-                let sess = jload(&res.join(format!("{dir}/uefi/installed-boot/result-uefi.json"))).and_then(|b| mark_val(&b, "desktop_session"));
-                let sess = sess.unwrap_or_else(|| if de == "avyx" { "AVYX desktop (own session)".into() } else { "no desktop_session mark".into() });
+                let ib = jload(&res.join(format!("{dir}/uefi/installed-boot/result-uefi.json")));
+                let sess = ib.as_ref().and_then(|b| mark_val(b, "desktop_session"));
+                let mut sess = sess.unwrap_or_else(|| if de == "avyx" { "AVYX desktop (own session)".into() } else { "no desktop_session mark".into() });
+                if de == "kde" {
+                    // the genie-style minimise and jelly-style window move: whether KWin loaded them in the test VM (the look is not judged by the tests)
+                    let motion = ib.as_ref().and_then(|b| mark_val(b, "kde_motion")).unwrap_or_else(|| "no report".into());
+                    sess.push_str(&format!("`<br>liquid window motion (KWin): `{motion}"));
+                }
                 desk_rows.push_str(&format!(
                     "| {title} | {} ({:.0} s) | {} | `{}` |\n",
                     if ok { "installed" } else { "**FAILED**" },
@@ -662,7 +1131,7 @@ fn notes(a: &HashMap<String, String>) -> Res<bool> {
         o.push_str(&format!("| {n} | {} | {d} |\n", if *ok { "PASS" } else { "**FAIL**" }));
     }
     o.push_str(&format!("\n## Desktop choices in the installer (UEFI, installed to a blank disk, then booted)\n\n| Desktop | Install | Installed disk reaches the desktop | Session |\n|---|---|---|---|\n{desk_rows}\nThe live session is GNOME. Later the desktop can be changed with `sudo apt update && sudo tasksel`. Xfce and KDE Plasma need an internet connection while installing and are not part of the pass/fail verdict above, because they depend on the network of the machine that ran the test.\n"));
-    o.push_str("\n## Measured in the test virtual machine (2 vCPU, 4 GB, no GPU)\n\n| Firmware | Desktop reached | Kernel start to desktop | RAM used at idle | Virtual CPU |\n|---|---|---|---|---|\n");
+    o.push_str("\n## Measured in the test virtual machine (2 vCPU, 4 GB, no GPU)\n\n| Firmware | Desktop reached | Kernel start to desktop session ready | RAM used at idle (25 s later) | Virtual CPU |\n|---|---|---|---|---|\n");
     o.push_str(&mode_rows);
     o.push_str("\nBoot time counts from the start of the kernel; firmware and boot-menu time are not included. The test machine is not an old Intel i3 laptop.\n");
     if !apps.is_empty() {
@@ -671,7 +1140,30 @@ fn notes(a: &HashMap<String, String>) -> Res<bool> {
     if !sec.is_empty() {
         o.push_str(&format!("\n## Security, measured on the running live system\n\n{sec}\nThese are measurements of settings, not a guarantee. No operating system is unhackable.\n"));
     }
-    o.push_str("\n## Not verified\n\n- Booting on real hardware (any real laptop, including old Intel i3 models)\n- Secure Boot (the live boot loader is not signed for it)\n- Wi-Fi, Bluetooth, sound, camera, touchpad gestures, brightness keys, suspend and battery on real devices\n- GPU acceleration, and AVYX Glass (the glass refraction on the dock, top bar and widgets) on real GPUs: the glass compositor starts only on real GPU drivers, the test machine has none and runs the stock compositor. The glass was verified separately in a headless software-GL lab (evidence: branch `ci-glass`), not in this ISO test\n- Programs from other systems: only the tools' presence and a Windows console program under Wine were tested here. Real Windows installers and games, Flathub downloads (they need a network) and Android apps (Waydroid needs a real GPU, kernel support and an Android image downloaded at set-up) were not run. macOS programs cannot run on Linux and are not supported\n- Encryption and the firewall: the firewall and the vault were exercised in the test VM only (network namespace, a 32 MB vault); unlocking a real BitLocker drive was not tested (no BitLocker volume can be made on Linux), and the installer does not offer whole-disk encryption\n- The dock hides and reappears (auto-hide; the top bar never hides), the per-application menus and the desktop widgets: checked in the headless lab with screenshots, not on real hardware\n- Light, Dark and Automatic appearance (Automatic: light from 07:00 to 19:00 by the computer's clock) and the macOS-style look (flat panes, grouped Settings, blue accent): screenshots of both appearances were checked in the headless lab, not on real hardware; the look follows macOS conventions with original artwork, it is not a copy of macOS\n- Search or Ask (the capsule under the menu bar, the launcher's sums, `>` commands and web-search line): drawn and checked in the headless lab with screenshots; the web search needs a network and a browser and was not run, and the microphone button (switches the microphone on or off, no voice assistant, no AI) was not tried with a real microphone\n- Translucent windows and motion: windows, sidebars, cards and menus are translucent AVYX Glass surfaces, and windows, menus, the launcher, toasts and notifications fade in and out, the dock icons ease while the pointer moves and controls fade between their states; this was photographed in the headless lab (the launcher half faded in and out), not on real hardware. Opening and closing windows inside the compositor (scaling, the minimise \"genie\"), switching between desktops and other compositor animations are not done\n- The MacTahoe icon pack (by vinceliuice, GPL-3.0) is the default icon pack: the build fetches the author\u{2019}s repository at one pinned commit and runs the author\u{2019}s own installer, and nothing in it was drawn or edited by AVYX (the two variants that repeat the main one and the icon `start-here`, which is the Apple logo, are not kept). It contains recreations of Apple\u{2019}s own application icons, which are Apple\u{2019}s trademarks; AVYX OS is not affiliated with Apple, and the pack is included because the project owner asked for it exactly as published. The icons that the pack does not draw (AVYX\u{2019}s own applications) come from AVYX Aura. What the booted image contains is listed in the `icon_pack_mactahoe` line above; how it looks in the desktop was checked in the headless lab, not on real hardware\n- The image is trimmed for size: no AMD Radeon GPU firmware, no MediaTek or Wi-Fi 6/7 (Atheros ath11k/ath12k) firmware and none for server network cards (AMD graphics run unaccelerated; those Wi-Fi chips do not work), only English translations, no man pages\n- Anything not listed in the table above\n");
+    if let Some(rep) = &elf_rep {
+        let files: Vec<&str> = rep.lines().filter(|l| l.starts_with("file=")).collect();
+        let count = |k: &str, v: &str| files.iter().filter(|l| kv(l, k).as_deref() == Some(v)).count();
+        let paths: u32 = files.iter().filter_map(|l| kv(l, "paths")).filter_map(|x| x.parse::<u32>().ok()).sum();
+        let n = files.len();
+        o.push_str(&format!(
+            "\n## Security, measured on the built files\n\n- AVYX programs (Rust): {n}; position independent: {}; full RELRO: {}; non-executable stack: {}; without symbols: {}; stack protector: {} (stable Rust does not offer one); Intel CET markers: {}\n- build-machine paths still found in the strings of those programs: {paths}\n",
+            count("pie", "yes"), count("relro", "full"), count("nx", "yes"), count("stripped", "yes"), count("canary", "yes"), count("cet", "yes"),
+        ));
+        if let Some(c) = comp_rep.as_ref().and_then(|c| c.lines().find(|l| l.starts_with("file=")).map(|l| l.to_string())) {
+            o.push_str(&format!("- glass compositor (C): position independent: {}; full RELRO: {}; non-executable stack: {}; without symbols: {}; stack protector: {}; checked libc calls imported: {}; Intel CET markers: {}\n",
+                kv(&c, "pie").unwrap_or_default(), kv(&c, "relro").unwrap_or_default(), kv(&c, "nx").unwrap_or_default(), kv(&c, "stripped").unwrap_or_default(), kv(&c, "canary").unwrap_or_default(), kv(&c, "fortify").unwrap_or_default(), kv(&c, "cet").unwrap_or_default()));
+        }
+        if let Ok(sys) = fs::read_to_string(res.join("elf-system.report")) {
+            let sf: Vec<&str> = sys.lines().filter(|l| l.starts_with("file=")).collect();
+            let c = |k: &str, v: &str| sf.iter().filter(|l| kv(l, k).as_deref() == Some(v)).count();
+            o.push_str(&format!(
+                "- programs of the Debian packages in /usr/bin and /usr/sbin (built by Debian with its own settings, not changed by AVYX): {}; with position independence, full RELRO, non-executable stack and no symbols: {}; with only partial RELRO: {}; not position independent: {}\n",
+                sf.len(), c("ok", "yes"), c("relro", "partial"), c("pie", "no"),
+            ));
+        }
+        o.push_str("- Secret scan of the finished image (files AVYX added and files the build generated; files that Debian packages own come from the Debian archive and are only counted): see the table above\n\nThese make the programs harder to exploit and keep the build machine out of them. They do not make anything unhackable, and they do not hide the programs: AVYX is open source (GPL-3.0), its source is public and anyone can read it, so there is nothing secret in it to protect. Programs of the Debian packages are as hardened as Debian builds them, which the line above measures.\n");
+    }
+    o.push_str("\n## Not verified\n\n- Booting on real hardware (any real laptop, including old Intel i3 models)\n- Secure Boot on real PCs: it was tested only with QEMU's OVMF test firmware that has Microsoft's keys enrolled. A real PC's firmware can differ (older keys, custom keys, vendor quirks). The initial RAM disk is neither signed nor measured (no TPM is used)\n- Wi-Fi, Bluetooth, sound, camera, touchpad gestures, brightness keys, suspend and battery on real devices\n- GPU acceleration, and AVYX Glass (the glass refraction on the dock, top bar and widgets) on real GPUs: the glass compositor starts only on real GPU drivers, the test machine has none and runs the stock compositor. The glass was verified separately in a headless software-GL lab (evidence: branch `ci-glass`), not in this ISO test\n- Programs from other systems: only the tools' presence and a Windows console program under Wine were tested here. Real Windows installers and games, Flathub downloads (they need a network) and Android apps (Waydroid needs a real GPU, kernel support and an Android image downloaded at set-up) were not run. macOS programs cannot run on Linux and are not supported\n- Encryption and the firewall: the firewall and the vault were exercised in the test VM only (network namespace, a 32 MB vault); unlocking a real BitLocker drive was not tested (no BitLocker volume can be made on Linux). The installer's whole-disk encryption (LUKS2) was tested in the VM only: how long the unlock takes on a slow old disk and CPU was not measured, and the kernel and initial RAM disk on the readable /boot partition are not protected against someone who can touch the machine\n- The dock hides and reappears (auto-hide; the top bar never hides), the per-application menus and the desktop widgets: checked in the headless lab with screenshots, not on real hardware\n- Light, Dark and Automatic appearance (Automatic: light from 07:00 to 19:00 by the computer's clock) and the macOS-style look (flat panes, grouped Settings, blue accent): screenshots of both appearances were checked in the headless lab, not on real hardware; the look follows macOS conventions with original artwork, it is not a copy of macOS\n- Search or Ask (the capsule under the menu bar, the launcher's sums, `>` commands and web-search line): drawn and checked in the headless lab with screenshots; the web search needs a network and a browser and was not run, and the microphone button (switches the microphone on or off, no voice assistant, no AI) was not tried with a real microphone\n- Translucent windows and motion: windows, sidebars, cards and menus are translucent AVYX Glass surfaces, and windows, menus, the launcher, toasts and notifications fade in and out, the dock icons ease while the pointer moves and controls fade between their states; this was photographed in the headless lab (the launcher half faded in and out), not on real hardware. Opening and closing windows inside the compositor (scaling, the minimise \"genie\"), switching between desktops and other compositor animations are not done\n- The MacTahoe icon pack (by vinceliuice, GPL-3.0) is the default icon pack: the build fetches the author\u{2019}s repository at one pinned commit and runs the author\u{2019}s own installer, and nothing in it was drawn or edited by AVYX (the two variants that repeat the main one and the icon `start-here`, which is the Apple logo, are not kept). It contains recreations of Apple\u{2019}s own application icons, which are Apple\u{2019}s trademarks; AVYX OS is not affiliated with Apple, and the pack is included because the project owner asked for it exactly as published. The icons that the pack does not draw (AVYX\u{2019}s own applications) come from AVYX Aura. What the booted image contains is listed in the `icon_pack_mactahoe` line above; how it looks in the desktop was checked in the headless lab, not on real hardware\n- The image is trimmed for size: no AMD Radeon GPU firmware, no MediaTek or Wi-Fi 6/7 (Atheros ath11k/ath12k) firmware and none for server network cards (AMD graphics run unaccelerated; those Wi-Fi chips do not work), only English translations, no man pages\n- Security beyond the measurements above: no system can be promised unhackable, and AVYX cannot be made impossible to reverse engineer because its source is public. The image carries no keys or tokens (scanned), but a key that someone types into a program lives in that program\u{2019}s memory and files; protect it with the encrypted disk option and a strong login password. Updates to Debian packages after this build are not covered\n- Anything not listed in the table above\n");
     o.push_str("\n## Licences\n\nThe AVYX programs are written in Rust; their source is in this repository. The system is built from Debian 13 packages, each with its licence in `/usr/share/doc/<package>/copyright`. The source of every Debian package is available from Debian; for any GPL component you can also ask for it in an issue of this repository.\n");
     fs::write(g("out")?, o).map_err(|e| e.to_string())?;
     println!("verdict={}", if verified { "verified" } else { "failed" });
@@ -681,7 +1173,7 @@ fn notes(a: &HashMap<String, String>) -> Res<bool> {
 fn main() -> ExitCode {
     let argv: Vec<String> = std::env::args().skip(1).collect();
     let Some(sub) = argv.first().cloned() else {
-        eprintln!("usage: avyx-qemu boot|install|notes ...");
+        eprintln!("usage: avyx-qemu boot|install|sbtest|notes ...");
         return ExitCode::from(2);
     };
     let a = parse_args(&argv[1..]);
@@ -697,9 +1189,15 @@ fn main() -> ExitCode {
                 mem: get("mem", "4096").parse().map_err(|_| "bad --mem")?,
                 smp: get("smp", "2").parse().map_err(|_| "bad --smp")?,
                 cpu: get("cpu", "SandyBridge"),
+                esp_dir: a.get("esp-dir").cloned(),
+                secure: get("secure-boot", "0") == "1",
+                luks_pass: a.get("luks-pass").cloned(),
+                luks_wrong: get("luks-wrong", "0") == "1",
+                stop_mark: a.get("stop-mark").cloned(),
             })
         })(),
         "install" => install(&a),
+        "sbtest" => sbtest(&a),
         "notes" => notes(&a),
         _ => Err(format!("unknown subcommand {sub}")),
     };

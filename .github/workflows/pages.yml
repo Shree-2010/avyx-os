@@ -1,6 +1,10 @@
 name: pages
-# Publishes the download page (site/) to GitHub Pages. If Pages is not enabled for the repository yet, enable it once in
-# Settings > Pages > Source: GitHub Actions (this workflow cannot change repository settings itself).
+# Publishes the download page (site/) to GitHub Pages.
+# GitHub Pages must be switched on once by the repository owner: Settings > Pages > Source: GitHub Actions. A workflow
+# cannot (and must not) change repository settings, so this one only checks whether Pages is on:
+#   - on  : the page is published;
+#   - off : the run ends green with a visible warning that says what to switch on (instead of a red failure on every
+#           commit that touches site/, which said nothing about the real cause).
 on:
   push:
     branches: [debian]
@@ -14,7 +18,31 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  check:
+    runs-on: ubuntu-24.04
+    outputs:
+      enabled: ${{ steps.pages.outputs.enabled }}
+    steps:
+      - name: Is GitHub Pages switched on, with GitHub Actions as its source?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          bt="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>/tmp/pages.err)"
+          rc=$?
+          if [ "$rc" -eq 0 ] && [ "$bt" = "workflow" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "GitHub Pages is on (source: GitHub Actions)."
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=The download page was not published::GitHub Pages is not switched on for this repository (or its source is not GitHub Actions). The repository owner can fix this in Settings > Pages > Source: GitHub Actions, then run the pages workflow again. (gh api exit code $rc, build_type '${bt}')"
+            { echo "### The download page was not published"; echo; echo "GitHub Pages is not switched on for this repository, or its source is not GitHub Actions."; echo "Owner action: **Settings > Pages > Source: GitHub Actions**, then run the *pages* workflow again."; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit 0
   deploy:
+    needs: check
+    if: needs.check.outputs.enabled == 'true'
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
@@ -22,8 +50,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

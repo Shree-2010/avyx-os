@@ -22,7 +22,7 @@ while [ $i -lt 120 ]; do
   i=$((i+1)); sleep 1
 done
 say "plasmashell on the bus after ${i}s"
-WALL=/usr/share/avyx/wallpapers/daylight.jpg
+WALL=/usr/share/avyx/wallpapers/default.jpg
 wallpaper() {
   command -v plasma-apply-wallpaperimage >/dev/null 2>&1 && [ -r "$WALL" ] && plasma-apply-wallpaperimage "$WALL" >/dev/null 2>&1
 }
@@ -126,6 +126,48 @@ glass_effect() {
   fi
 }
 
+# Liquid motion: the genie-like minimise (Magic Lamp) and the jelly-like window move (Wobbly Windows), both built into KWin. Loaded first without
+# touching the settings, kept (and written to kwinrc, so they are there at the next sign-in) only when KWin is still running a few seconds later and
+# reports them as loaded; the plain minimise animation (Squash) is then switched off, because both animate the same thing. Written for CI to read:
+# ~/.config/avyx/kde-liquid-motion.
+liquid_motion() {
+  [ -n "$AVYX_FIRSTRUN_NO_RESTART" ] && return 0
+  command -v kwriteconfig6 >/dev/null 2>&1 || return 0
+  me=$(id -u)
+  kpid=$(pgrep -u "$me" -x kwin_wayland | head -1)
+  [ -n "$kpid" ] || { say "liquid motion skipped (kwin_wayland is not running)"; return 0; }
+  for e in magiclamp wobblywindows; do
+    dbus-send --session --dest=org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect string:$e >/dev/null 2>&1
+  done
+  sleep 4
+  alive=0
+  kill -0 "$kpid" 2>/dev/null && alive=1
+  kept=""
+  for e in magiclamp wobblywindows; do
+    if dbus-send --session --print-reply=literal --dest=org.kde.KWin /Effects org.kde.kwin.Effects.isEffectLoaded string:$e 2>/dev/null | grep -q true \
+       || dbus-send --session --print-reply=literal --dest=org.kde.KWin /Effects org.freedesktop.DBus.Properties.Get string:org.kde.kwin.Effects string:loadedEffects 2>/dev/null | grep -q "$e"; then
+      kept="$kept $e"
+    fi
+  done
+  if [ $alive -eq 1 ] && [ -n "$kept" ]; then
+    for e in $kept; do kwriteconfig6 --file kwinrc --group Plugins --key "${e}Enabled" true; done
+    case " $kept " in
+      *" magiclamp "*)
+        dbus-send --session --dest=org.kde.KWin /Effects org.kde.kwin.Effects.unloadEffect string:squash >/dev/null 2>&1
+        kwriteconfig6 --file kwinrc --group Plugins --key squashEnabled false ;;
+    esac
+    say "liquid motion kept:$kept"
+  else
+    say "liquid motion not kept (kwin alive=$alive, loaded:${kept:- none})"
+    for e in magiclamp wobblywindows; do
+      dbus-send --session --dest=org.kde.KWin /Effects org.kde.kwin.Effects.unloadEffect string:$e >/dev/null 2>&1
+      kwriteconfig6 --file kwinrc --group Plugins --key "${e}Enabled" false
+    done
+    kept=""
+  fi
+  echo "kwin_alive=$alive loaded:${kept:- none}" > "$HOME/.config/avyx/kde-liquid-motion"
+}
+
 LAYOUT=/usr/share/avyx/kde-theme/layouts/mac-tahoe.js
 done_tahoe=0
 if [ -e "$HOME/.config/avyx/tahoe-staged" ] && [ -r "$LAYOUT" ] && command -v dbus-send >/dev/null 2>&1; then
@@ -156,6 +198,7 @@ else
   fi
   fonts
 fi
+liquid_motion
 sleep 2
 wallpaper
 no_log_shortcut

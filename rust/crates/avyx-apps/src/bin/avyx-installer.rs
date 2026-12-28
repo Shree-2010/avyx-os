@@ -123,6 +123,11 @@ struct Wiz {
     tz: gtk::Entry,
     kb: gtk::DropDown,
     auto: gtk::Switch,
+    /// whole-disk encryption: the switch, the passphrase fields and the box that holds them (shown only while the switch is on)
+    enc: gtk::Switch,
+    luks1: gtk::PasswordEntry,
+    luks2: gtk::PasswordEntry,
+    luks_box: gtk::Box,
     error: gtk::Label,
     review: gtk::Label,
     bar: gtk::ProgressBar,
@@ -241,7 +246,7 @@ impl Wiz {
         let e = |s: &str| glib::markup_escape_text(s).to_string();
         let disk = self.selected_disk().map(|d| format!("{} ({}) - {}", d.title, human(d.size), d.path)).unwrap_or_default();
         format!(
-            "<b>Desktop:</b> {}\n<b>Disk:</b> {}\n<b>Boot mode:</b> {}\n<b>Name:</b> {}   <b>User:</b> {}\n<b>Computer name:</b> {}\n<b>Time zone:</b> {}   <b>Keyboard:</b> {}\n<b>Sign-in:</b> {}\n\n<span foreground='#ff8a7a' weight='bold'>Everything on this disk will be erased. This cannot be undone.</span>",
+            "<b>Desktop:</b> {}\n<b>Disk:</b> {}\n<b>Boot mode:</b> {}\n<b>Name:</b> {}   <b>User:</b> {}\n<b>Computer name:</b> {}\n<b>Time zone:</b> {}   <b>Keyboard:</b> {}\n<b>Sign-in:</b> {}\n<b>Disk encryption:</b> {}\n\n<span foreground='#ff8a7a' weight='bold'>Everything on this disk will be erased. This cannot be undone.</span>",
             e(&{
                 let d = self.desk();
                 if d.downloaded() { format!("{} (downloaded during the installation, about {} MB)", d.title, d.dl_mb) } else { d.title }
@@ -254,6 +259,7 @@ impl Wiz {
             e(&self.tz_text()),
             e(KEYBOARDS.get(self.kb.selected() as usize).map(|k| k.0).unwrap_or("")),
             if self.auto.is_active() { "automatic, the lock screen asks for your password at every start" } else { "ask for the password at the login prompt" },
+            if self.enc.is_active() { "on (LUKS2, AES-256): the disk passphrase is asked at every start; if it is lost the data cannot be recovered" } else { "off" },
         )
     }
 
@@ -289,6 +295,15 @@ impl Wiz {
         if tz.is_empty() || tz.contains("..") || !std::path::Path::new(&format!("/usr/share/zoneinfo/{tz}")).is_file() {
             return Err("Enter a time zone like Asia/Kolkata or Europe/Berlin.".into());
         }
+        if self.enc.is_active() {
+            let (l1, l2) = (self.luks1.text().to_string(), self.luks2.text().to_string());
+            if l1.chars().count() < 8 {
+                return Err("Choose a disk passphrase with at least 8 characters.".into());
+            }
+            if l1 != l2 {
+                return Err("The two disk passphrases are not the same.".into());
+            }
+        }
         Ok(())
     }
 
@@ -303,6 +318,8 @@ impl Wiz {
             "timezone": self.tz_text(),
             "keyboard": self.kb_code(),
             "autologin": self.auto.is_active(),
+            "encrypt": self.enc.is_active(),
+            "luks_passphrase": if self.enc.is_active() { self.luks1.text().to_string() } else { String::new() },
             "desktop": self.desk().id,
             "firmware": if self.uefi.get() { "uefi" } else { "bios" },
         })
@@ -610,6 +627,29 @@ fn account_page(w: &Rc<Wiz>) -> gtk::Box {
     l.set_hexpand(true);
     row.append(&l);
     g.attach(&row, 1, 3, 1, 1);
+    // whole-disk encryption (LUKS2): off by default, the passphrase fields appear when the switch is turned on
+    let erow = gtk::Box::new(gtk::Orientation::Horizontal, px(10));
+    erow.set_valign(gtk::Align::Center);
+    erow.append(&w.enc);
+    let el = label("Encrypt the whole disk. Without the passphrase nobody can read the data, and the passphrase is asked at every start.", "dim-label");
+    el.set_wrap(true);
+    el.set_xalign(0.0);
+    el.set_hexpand(true);
+    erow.append(&el);
+    g.attach(&erow, 0, 4, 2, 1);
+    let pr = gtk::Box::new(gtk::Orientation::Horizontal, px(14));
+    pr.set_homogeneous(true);
+    pr.append(&field("Disk passphrase (8+ characters)", &w.luks1));
+    pr.append(&field("Repeat disk passphrase", &w.luks2));
+    w.luks_box.append(&pr);
+    let lw = label("Keep this passphrase safe: if it is lost, the data on this disk cannot be recovered by anyone, including AVYX.", "dim-label");
+    lw.set_wrap(true);
+    lw.set_xalign(0.0);
+    w.luks_box.append(&lw);
+    w.luks_box.set_visible(false);
+    let lb = w.luks_box.clone();
+    w.enc.connect_active_notify(move |s| lb.set_visible(s.is_active()));
+    g.attach(&w.luks_box, 0, 5, 2, 1);
     b.append(&g);
     b
 }
@@ -712,6 +752,10 @@ fn main() -> glib::ExitCode {
             tz: entry("Region/City", &tz_now),
             kb: gtk::DropDown::from_strings(&kb_names),
             auto: gtk::Switch::new(),
+            enc: gtk::Switch::new(),
+            luks1: gtk::PasswordEntry::builder().show_peek_icon(true).build(),
+            luks2: gtk::PasswordEntry::builder().show_peek_icon(true).build(),
+            luks_box: gtk::Box::new(gtk::Orientation::Vertical, px(8)),
             error: gtk::Label::new(None),
             review: gtk::Label::new(None),
             bar: gtk::ProgressBar::new(),
@@ -721,6 +765,8 @@ fn main() -> glib::ExitCode {
         w.auto.set_active(true);
         w.pass.add_css_class("field");
         w.pass2.add_css_class("field");
+        w.luks1.add_css_class("field");
+        w.luks2.add_css_class("field");
         w.error.set_xalign(0.0);
         w.error.add_css_class("dim-label");
         w.error.set_markup("");

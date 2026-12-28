@@ -37,5 +37,9 @@ path = "src/bin/avyx-firewall.rs"
 name = "avyx-update"
 path = "src/bin/avyx-update.rs"
 
+[[bin]]
+name = "avyx-secret"
+path = "src/bin/avyx-secret.rs"
+
 [dependencies]
 avyx-core.workspace = true
