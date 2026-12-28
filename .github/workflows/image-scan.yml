@@ -58,6 +58,16 @@ jobs:
           base="$(cat base.txt)"
           sudo bash tools/image-secret-scan.sh "$base/image" "$PWD/out/secret-scan-image.txt"
 
+      - name: Show what a program string that looks like a key really is (the AVYX programs are public, their strings are not secret)
+        run: |
+          base="$(cat base.txt)"
+          set +e
+          for f in "$base"/image/usr/bin/avyx-*; do
+            [ -f "$f" ] || continue
+            sudo strings -n 12 "$f" | grep -nE 'sk-[A-Za-z0-9_-]{40,}' | cut -c1-400 | sed "s#^#$(basename "$f"): #"
+          done | tee out/string-matches.txt
+          exit 0
+
       - name: Measure the hardening of the programs
         run: |
           base="$(cat base.txt)"

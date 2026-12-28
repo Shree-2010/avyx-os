@@ -164,6 +164,12 @@ set +e
 bash tools/image-secret-scan.sh chroot build-logs/secret-scan-image.txt > /dev/null 2>&1
 set -e
 tail -n 12 build-logs/secret-scan-image.txt || true
+# for comparison: the programs of the Debian packages in /usr/bin and /usr/sbin (informational: Debian decides how they are built)
+find chroot/usr/bin chroot/usr/sbin -type f -perm /111 2>/dev/null | LC_ALL=C sort > build-logs/elf-system.list || true
+set +e
+bash tools/elf-check.sh --root chroot --report out/elf-system.report --list build-logs/elf-system.list > build-logs/elf-system.txt 2>&1
+set -e
+tail -n 1 build-logs/elf-system.txt || true
 cp -f build-logs/secret-scan-image.txt build-logs/elf-hardening.txt out/ 2>/dev/null || true
 cp -f build-logs/elf-hardening.report out/elf-hardening.report 2>/dev/null || true
 cp -f build-logs/elf-hardening-compositor.report out/elf-hardening-compositor.report 2>/dev/null || true

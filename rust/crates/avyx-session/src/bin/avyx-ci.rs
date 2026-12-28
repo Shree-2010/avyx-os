@@ -176,6 +176,11 @@ fn boot_marker() {
         };
         let got = sh(&format!("su -s /bin/sh {user} -c \"{env} HOME={home} {probe}\" 2>&1")).replace('\n', " | ");
         m(&format!("mac_look de={de} first_run_done={applied} settings=[{}]", got.trim()));
+        if de == "kde" {
+            // the liquid window motion of the first-run script (Magic Lamp, Wobbly Windows): what KWin reported and what was written to kwinrc
+            let motion = sh(&format!("su -s /bin/sh {user} -c \"{env} HOME={home} cat {home}/.config/avyx/kde-liquid-motion; echo -n magiclamp=; kreadconfig6 --file kwinrc --group Plugins --key magiclampEnabled; echo -n wobblywindows=; kreadconfig6 --file kwinrc --group Plugins --key wobblywindowsEnabled; echo -n squash=; kreadconfig6 --file kwinrc --group Plugins --key squashEnabled\" 2>&1")).replace('\n', " ");
+            m(&format!("kde_motion [{}]", motion.trim()));
+        }
         // the top bar, widgets and dock: what is running / loaded
         sleep(Duration::from_secs(if de == "kde" { 30 } else { 10 }));
         if de == "xfce" {
@@ -231,6 +236,8 @@ fn boot_marker() {
     let svgs = sh("find /usr/share/icons/AVYX-Aura -name '*.svg' | wc -l");
     let idx = Path::new("/usr/share/icons/AVYX-Aura/index.theme").exists();
     m(&format!("icon_theme svg_files={} index_theme={} gtk_default={}", svgs.trim(), idx, sh("grep -h icon-theme-name /etc/gtk-4.0/settings.ini").trim()));
+    // wallpapers: the real files, how many are different from each other, the default, and that the pickers of GNOME, KDE and Xfce list every one
+    m(&format!("wallpapers {}", sh("cd /usr/share/avyx/wallpapers 2>/dev/null || exit 0; n=0; for f in *.jpg; do [ -L \"$f\" ] || n=$((n+1)); done; d=$(for f in *.jpg; do [ -L \"$f\" ] || sha256sum \"$f\"; done | cut -d' ' -f1 | sort -u | wc -l); echo \"files=$n distinct=$d default=$(readlink default.jpg) gnome_xml=$(grep -c '<wallpaper ' /usr/share/gnome-background-properties/avyx-wallpapers.xml 2>/dev/null) kde_packs=$(ls -d /usr/share/wallpapers/AVYX-* 2>/dev/null | wc -l) xfce_links=$(ls /usr/share/backgrounds/avyx 2>/dev/null | wc -l)\"").trim()));
     // MacTahoe (the author's repository at a pinned commit) is part of the image and is the default pack
     m(&format!(
         "icon_pack_mactahoe svg_files={} apps_svg={} index_theme={} inherits=[{}] light_dark_variants_kept={} apple_logo_start_here_files={} icon_cache={} build=[{}]",

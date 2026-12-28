@@ -20,7 +20,7 @@ RULES=(
   'aws-access-key|(AKIA|ASIA)[0-9A-Z]{16}'
   'google-api-key|AIza[0-9A-Za-z_-]{35}'
   'anthropic-key|sk-ant-[A-Za-z0-9_-]{20,}'
-  'openai-style-key|sk-(proj-)?[A-Za-z0-9_-]{40,}'
+  'openai-style-key|\bsk-(proj|svcacct|admin)-[A-Za-z0-9_-]{40,}|\bsk-[A-Za-z0-9]{48}\b'
   'slack-token|xox[baprs]-[A-Za-z0-9-]{10,}'
   'gitlab-token|glpat-[A-Za-z0-9_-]{20,}'
   'npm-token|npm_[A-Za-z0-9]{36}'

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Measures the hardening of compiled programs (ELF files) and says so with numbers, so no claim is needed.
 #
-#   tools/elf-check.sh [--report FILE] [--require-canary] [--root DIR] FILE...
+#   tools/elf-check.sh [--report FILE] [--require-canary] [--root DIR] [--list LISTFILE] FILE...
 #
 # For every file it reports (what a PROGRAM must have to be hard to exploit, read from the file itself):
 #   pie       position independent executable (the program is loaded at a random address)             gated
@@ -16,7 +16,7 @@
 #   cet       IBT/SHSTK markers (Intel control-flow protection) present; informational
 #   paths     number of build-machine paths found in the file (/home/, /root/, /work/, the cargo registry); informational
 #
-# --root DIR shortens the printed names (DIR/usr/bin/x is shown as usr/bin/x).
+# --root DIR shortens the printed names (DIR/usr/bin/x is shown as usr/bin/x). --list LISTFILE names more files, one per line.
 # --report FILE also writes one `key=value` line per file and a total (used by the release notes).
 # Exit status: 0 every gated property holds for every file, 1 at least one does not, 2 usage or tool error.
 set -uo pipefail
@@ -27,12 +27,13 @@ while [ $# -gt 0 ]; do
     --report) REPORT="$2"; shift 2 ;;
     --require-canary) CANARY=1; shift ;;
     --root) ROOT="${2%/}"; shift 2 ;;
+    --list) [ -f "$2" ] || { echo "elf-check: no such list: $2" >&2; exit 2; }; while IFS= read -r l; do [ -n "$l" ] && FILES+=("$l"); done < "$2"; shift 2 ;;
     -h|--help) sed -n '2,25p' "$0"; exit 0 ;;
     -*) echo "elf-check: unknown option $1" >&2; exit 2 ;;
     *) FILES+=("$1"); shift ;;
   esac
 done
-[ ${#FILES[@]} -gt 0 ] || { echo "usage: $0 [--report FILE] [--require-canary] [--root DIR] FILE..." >&2; exit 2; }
+[ ${#FILES[@]} -gt 0 ] || { echo "usage: $0 [--report FILE] [--require-canary] [--root DIR] [--list LISTFILE] FILE..." >&2; exit 2; }
 for t in readelf strings awk grep; do command -v "$t" >/dev/null || { echo "elf-check: $t is needed" >&2; exit 2; }; done
 
 TMP="$(mktemp -d)"; trap 'rm -rf "${TMP:?}"' EXIT
