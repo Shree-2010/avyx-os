@@ -8,6 +8,8 @@ on:
       - "rust/Cargo.lock"
       - ".github/workflows/rust-check.yml"
       - "docs/**"
+      - "README.md"
+      - "site/**"
   workflow_dispatch:
 
 permissions:
