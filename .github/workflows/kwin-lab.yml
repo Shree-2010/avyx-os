@@ -1,0 +1,56 @@
+name: kwin-lab
+
+# LAB, not part of the ISO build. The image test VM has no 3D graphics, so there KWin cannot show whether KDE's Magic Lamp and Wobbly Windows
+# effects work. This lab starts a real kwin_wayland (virtual backend) on Mesa's software OpenGL in a Debian testing container (the suite the
+# KDE packages of the image come from), runs the image's own first-run function liquid_motion() against it and records what KWin
+# composes with, which effects it loaded and what the function kept. Evidence: branch ci-kwin.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [glass-lab]
+    paths:
+      - config/includes.chroot_after_packages/usr/libexec/avyx-kde-firstrun
+      - tools/lab/kwin-lab.sh
+      - .github/workflows/kwin-lab.yml
+
+permissions:
+  contents: write
+
+jobs:
+  lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    container: debian:forky
+    steps:
+      - name: Packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends kwin-wayland libgl1-mesa-dri libegl1 libegl-mesa0 dbus dbus-bin libkf6config-bin procps git ca-certificates
+
+      - uses: actions/checkout@v4
+
+      - name: Run KWin on software OpenGL and the first-run function
+        shell: bash
+        run: |
+          mkdir -p out
+          OUT="$PWD/out" bash tools/lab/kwin-lab.sh 2>&1 | tee out/lab.log
+          true
+
+      - name: Publish the evidence to the ci-kwin branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          ev="$(mktemp -d)"
+          cp -r out/* "$ev/" 2>/dev/null
+          echo "run ${{ github.run_number }} commit ${{ github.sha }} at $(date -u +%FT%TZ)" > "$ev/RUN.txt"
+          git config --global --add safe.directory "$ev"
+          cd "$ev" && git init -q -b ci-kwin \
+            && git config user.name "avyx-ci" && git config user.email "ci@avyx.invalid" \
+            && git add -A && git commit -q -m "kwin lab run ${{ github.run_number }}" \
+            && git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-kwin 2> "$RUNNER_TEMP/push.err"
+          rc=$?
+          [ "$rc" -eq 0 ] || echo "::warning title=evidence push failed::exit $rc: $(head -c 600 "$RUNNER_TEMP/push.err" | tr '\n' ' ' | sed "s#${GH_TOKEN}#***#g")"
+          exit 0
