@@ -495,6 +495,26 @@ echo "create=$CREATE mount_write_read=$MOUNT plaintext_in_file=$PLAIN"
         .filter_map(|l| l.strip_prefix("ii ").map(|s| s.trim().to_string()))
         .collect();
     m(&format!("python_packages count={} [{}]", py.len(), py.join(" ")));
+    // Networking software, tried as far as a virtual machine allows (these marks do not decide whether the boot test passes):
+    // the Flathub repository answers a metadata request over the VM's network (the signature of the repository is checked by Flatpak),
+    // and the Wi-Fi stack (kernel wireless layer, NetworkManager, wpa_supplicant) sees and manages a virtual radio (mac80211_hwsim).
+    m(&format!(
+        "compat_flathub_metadata {}",
+        sh("timeout 45 flatpak remote-info --system flathub org.gnome.Calculator 2>&1 | head -5 | sed 's/^ *//' | tr '\\n' '|'").trim()
+    ));
+    let hw_err = sh("modprobe mac80211_hwsim radios=1 2>&1 | head -2 | tr '\\n' ' '");
+    let hw_loaded = sh("lsmod | grep -c '^mac80211_hwsim'").trim() == "1";
+    if hw_loaded {
+        sleep(Duration::from_secs(5)); // NetworkManager notices the new device
+    }
+    m(&format!(
+        "wifi_stack hwsim_module={} devices=[{}] wpa_supplicant=[{}] scan=[{}] error=[{}]",
+        if hw_loaded { "loaded" } else { "NOT_LOADED" },
+        sh("nmcli -t -f DEVICE,TYPE,STATE device status 2>&1 | grep ':wifi:' | tr '\\n' ' '").trim(),
+        sh("systemctl is-active wpa_supplicant 2>&1 | head -1").trim(),
+        sh("timeout 25 nmcli -t -f SSID device wifi list --rescan yes 2>&1 | head -3 | tr '\\n' ' '").trim(),
+        hw_err.trim()
+    ));
     m("done");
 }
 

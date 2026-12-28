@@ -60,6 +60,13 @@ jobs:
             n="$(basename "$f")"
             case " ${RUST_BINS[*]} " in *" $n "*) ;; *) echo "built but not in RUST_BINS (not shipped): $n" | tee -a out/not-shipped.txt ;; esac
           done
+          # the strings that count as build-machine paths, shown (they are text of the source code, nothing secret)
+          eval "$(grep '^PATHS_RE=' tools/elf-check.sh)"
+          for f in "${elfs[@]}"; do
+            hits="$(strings -n 6 "$f" | grep -E "$PATHS_RE" | sort -u || true)"
+            [ -z "$hits" ] || { echo "== $(basename "$f")"; echo "$hits"; } >> out/path-strings.txt
+          done
+          [ -f out/path-strings.txt ] || echo "none" > out/path-strings.txt
           set +e
           bash tools/elf-check.sh --root "$BIN" --report out/elf-hardening.report "${elfs[@]}" 2>&1 | tee out/elf-hardening.txt
           rc=${PIPESTATUS[0]}
