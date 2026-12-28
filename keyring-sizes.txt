@@ -1,0 +1,5 @@
+total 16
+drwx------ 2 root root 4096 Dec 28 06:50 .
+drwx------ 3 root root 4096 Dec 28 06:49 ..
+-rw------- 1 root root  105 Dec 28 06:50 login.keyring
+-rw------- 1 root root  207 Dec 28 06:49 user.keystore

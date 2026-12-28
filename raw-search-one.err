@@ -1,0 +1,3 @@
+attribute.service = avyx-secret
+attribute.name = lab-api-key
+exit status 0
