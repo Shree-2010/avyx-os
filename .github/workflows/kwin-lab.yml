@@ -26,7 +26,11 @@ jobs:
       - name: Packages
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends kwin-wayland libgl1-mesa-dri libegl1 libegl-mesa0 dbus dbus-bin libkf6config-bin procps git ca-certificates
+          apt-get install -y --no-install-recommends kwin-wayland libgl1-mesa-dri libegl1 libegl-mesa0 dbus dbus-bin libkf6config-bin procps git ca-certificates libcap2-bin
+          # the package gives kwin_wayland a file capability (CAP_SYS_NICE) that a container without that capability cannot exec
+          getcap /usr/bin/kwin_wayland || true
+          setcap -r /usr/bin/kwin_wayland || true
+          getcap /usr/bin/kwin_wayland || true
 
       - uses: actions/checkout@v4
 
