@@ -76,7 +76,8 @@ run_mode() { # name, env assignments...
 cat > /tmp/kwin-x11-outer.sh <<'OUTER'
 #!/bin/bash
 OUT="$1"
-Xvfb :77 -screen 0 1280x800x24 +extension GLX +extension RANDR +render -noreset > "$OUT/Xvfb.log" 2>&1 &
+mkdir -p "$OUT/x11"
+Xvfb :77 -screen 0 1280x800x24 +extension GLX +extension RANDR +render -noreset > "$OUT/x11/Xvfb.log" 2>&1 &
 XP=$!
 sleep 3
 export DISPLAY=:77
