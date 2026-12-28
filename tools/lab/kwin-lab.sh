@@ -71,11 +71,32 @@ run_mode() { # name, env assignments...
     > "$OUT/$mode-kwin.log" 2>&1
   echo "mode $mode: kwin_wayland exit=$?" | tee -a "$OUT/summary.txt"
 }
+# KWin's virtual backend only composes with QPainter (no OpenGL), so a third mode runs KWin windowed inside an X server (Xvfb) whose OpenGL comes
+# from Mesa's software renderer: there KWin can use OpenGL compositing, which is what the two effects need.
+cat > /tmp/kwin-x11-outer.sh <<'OUTER'
+#!/bin/bash
+OUT="$1"
+Xvfb :77 -screen 0 1280x800x24 +extension GLX +extension RANDR +render -noreset > "$OUT/Xvfb.log" 2>&1 &
+XP=$!
+sleep 3
+export DISPLAY=:77
+kwin_wayland --x11-display :77 --width 1280 --height 800 --no-lockscreen --exit-with-session "/tmp/kwin-inner.sh x11 $OUT"
+rc=$?
+kill "$XP" 2>/dev/null
+exit "$rc"
+OUTER
+chmod 755 /tmp/kwin-x11-outer.sh
+run_x11() {
+  local rt="/tmp/xdg-x11"; mkdir -p "$rt"; chown tester:tester "$rt"; chmod 700 "$rt"
+  mkdir -p "$OUT/x11"; chown -R tester:tester "$OUT/x11"
+  su tester -c "env XDG_RUNTIME_DIR=$rt LIBGL_ALWAYS_SOFTWARE=1 KWIN_COMPOSE=O2 timeout 150 dbus-run-session -- /tmp/kwin-x11-outer.sh $OUT" > "$OUT/x11-kwin.log" 2>&1
+  echo "mode x11: kwin_wayland exit=$?" | tee -a "$OUT/summary.txt"
+}
 : > "$OUT/summary.txt"
 { echo "kwin: $(dpkg-query -W -f='${Version}' kwin-wayland 2>/dev/null)"; echo "mesa: $(dpkg-query -W -f='${Version}' libgl1-mesa-dri 2>/dev/null)"; } | tee -a "$OUT/summary.txt"
 run_mode default "KWIN_FOO=1"
-run_mode o2      "KWIN_COMPOSE=O2"
-for m in default o2; do
+run_x11
+for m in default x11; do
   echo "== $m" | tee -a "$OUT/summary.txt"
   grep -h 'liquid motion\|kwin_alive' "$OUT/$m/liquid-motion-output.txt" "$OUT/$m/result.txt" 2>/dev/null | tee -a "$OUT/summary.txt"
 done
