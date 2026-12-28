@@ -6,7 +6,7 @@ members = ["crates/avyx-wm", "crates/avyx-session", "crates/avyx-core", "crates/
 version = "27.1.0"
 edition = "2021"
 rust-version = "1.85"
-license = "GPL-3.0-or-later"
+license = "MIT"
 repository = "https://github.com/Shree-2010/avyx-os"
 
 [workspace.dependencies]
