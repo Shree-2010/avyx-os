@@ -34,6 +34,11 @@ inner() {
   got="$("$BIN" get lab-api-key 2>> "$LOG")"
   if [ "$got" = "$VALUE" ]; then ok "get: the value comes back unchanged"; else bad "get: got a different value (${#got} characters)"; fi
 
+  say "== raw output of secret-tool search (throw-away random value; for finding out the real output format)"
+  secret-tool search --all service avyx-secret > "$OUT/raw-search-all.out" 2> "$OUT/raw-search-all.err"; echo "exit status $?" >> "$OUT/raw-search-all.err"
+  secret-tool search service avyx-secret > "$OUT/raw-search-one.out" 2> "$OUT/raw-search-one.err"; echo "exit status $?" >> "$OUT/raw-search-one.err"
+  secret-tool --version >> "$OUT/raw-search-all.err" 2>&1 || true
+
   say "== list shows the name and no value"
   "$BIN" list > "$OUT/list.txt" 2>> "$LOG"
   if grep -qx 'lab-api-key' "$OUT/list.txt"; then ok "list: the name is listed"; else bad "list: the name is missing"; fi
@@ -47,7 +52,9 @@ inner() {
   say "== the value is not in the command line of any process while a program runs with it"
   "$BIN" run lab-api-key -- sh -c 'sleep 3' &
   sleep 1
-  if ps -eo args | grep -q "$VALUE"; then bad "the value shows in a process list"; else ok "the value is not in any process command line"; fi
+  # (the pattern has one character in brackets so that the grep process itself, whose command line holds the pattern, does not match)
+  pat="${VALUE:0:1}[${VALUE:1:1}]${VALUE:2}"
+  if ps -eo args | grep -q "$pat"; then bad "the value shows in a process list"; else ok "the value is not in any process command line"; fi
   wait
 
   say "== the keyring file on the disk does not hold the value in plain text"
