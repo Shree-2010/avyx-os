@@ -28,7 +28,7 @@ export RUSTFLAGS="${RUSTFLAGS:-} -C relro-level=full -C link-arg=-Wl,-z,noexecst
 BIN=rust/target/release
 OUT=config/includes.chroot_after_packages
 mkdir -p "$OUT/usr/bin"
-RUST_BINS=(avyx-shell avyx-ctl avyx-install avyx-session avyx-mark avyx-ci avyx-audit avyx-firewall avyx-vault avyx-update avyx-browser avyx-wm \
+RUST_BINS=(avyx-shell avyx-ctl avyx-install avyx-session avyx-mark avyx-ci avyx-audit avyx-firewall avyx-vault avyx-update avyx-secret avyx-browser avyx-wm \
            avyx-settings avyx-files avyx-editor avyx-calculator avyx-photos avyx-media avyx-screenshot avyx-installer avyx-monitor avyx-store)
 for b in "${RUST_BINS[@]}"; do
   [ -x "$BIN/$b" ] && install -m 0755 "$BIN/$b" "$OUT/usr/bin/$b" || echo "note: $b not built yet"
