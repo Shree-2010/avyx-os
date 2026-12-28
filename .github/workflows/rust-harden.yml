@@ -63,7 +63,8 @@ jobs:
           # the strings that count as build-machine paths, shown (they are text of the source code, nothing secret)
           eval "$(grep '^PATHS_RE=' tools/elf-check.sh)"
           for f in "${elfs[@]}"; do
-            hits="$(strings -n 6 "$f" | grep -E "$PATHS_RE" | sort -u || true)"
+            # only the text around each match (the strings of a Rust program are long runs of joined literals)
+            hits="$(strings -n 6 "$f" | grep -oE ".{0,40}($PATHS_RE).{0,50}" | sort -u || true)"
             [ -z "$hits" ] || { echo "== $(basename "$f")"; echo "$hits"; } >> out/path-strings.txt
           done
           [ -f out/path-strings.txt ] || echo "none" > out/path-strings.txt
@@ -86,7 +87,9 @@ jobs:
           cd "$ev" && git init -q -b ci-harden \
             && git config user.name "avyx-ci" && git config user.email "ci@avyx.invalid" \
             && git add -A && git commit -q -m "rust hardening run ${{ github.run_number }}" \
-            && git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-harden
+            && git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-harden 2> "$RUNNER_TEMP/push.err"
+          rc=$?
+          [ "$rc" -eq 0 ] || echo "::warning title=evidence push failed::exit $rc: $(head -c 600 "$RUNNER_TEMP/push.err" | tr '\n' ' ' | sed "s#${GH_TOKEN}#***#g")"
           exit 0
 
       - name: Fail when a program is missing or a gated property is missing
