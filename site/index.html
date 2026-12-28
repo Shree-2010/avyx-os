@@ -66,7 +66,7 @@ a { color:var(--accent); }
       <li>The live session has no password; the installed system uses the password you choose.</li>
       <li>Disk encryption (optional, LUKS2, passphrase asked at every start) is tested in a virtual machine only; <code>/boot</code> stays unencrypted so the machine can start, and a forgotten passphrase cannot be recovered.</li>
       <li>No system is unhackable, and AVYX is open source, so it cannot be hidden from reverse engineering; the release notes show what was measured.</li>
-      <li>The glass look uses translucency; true background blur needs a compositor build that is not done yet.</li>
+      <li>AVYX Glass (blur and refraction behind windows, dock and top bar) is drawn by the glass compositor, which starts only with a real GPU driver. It was checked in a software-rendered lab, not on real graphics hardware; without it (in a virtual machine, say) windows are translucent but not blurred.</li>
     </ul>
   </section>
   <p class="mute">Source code and licences: <a href="https://github.com/Shree-2010/avyx-os">github.com/Shree-2010/avyx-os</a>. AVYX code is MIT; every other part keeps its own licence.</p>
