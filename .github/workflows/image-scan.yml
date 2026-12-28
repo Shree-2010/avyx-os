@@ -40,6 +40,38 @@ jobs:
           ls -l iso
           sha256sum iso/*.iso | tee out/iso.sha256
 
+      - name: Look at the boot images of the ISO (is the UEFI boot path signed?)
+        run: |
+          sudo apt-get install -y -qq --no-install-recommends mtools python3 > /dev/null
+          xorriso -indev iso/*.iso -report_el_torito plain 2>&1 | tee out/el-torito.txt | head -30
+          xorriso -indev iso/*.iso -find / -maxdepth 3 -type f -name '*.efi' -exec lsdir 2>/dev/null | head -20 || true
+          # the EFI boot image (a FAT image inside the ISO)
+          xorriso -osirrox on -indev iso/*.iso -extract /boot/grub/efi.img efi.img 2>&1 | tail -2 || true
+          ls -l efi.img || true
+          if [ -f efi.img ]; then
+            mdir -i efi.img -/ :: 2>&1 | tee out/efi-img-listing.txt | head -40
+            mkdir -p efi-extract && mcopy -s -n -i efi.img :: efi-extract/ 2>&1 | tail -3
+            python3 - <<'PY' | tee out/efi-img-signatures.txt
+          import os, struct, hashlib
+          for dp, dn, fn in os.walk("efi-extract"):
+              for f in sorted(fn):
+                  p = os.path.join(dp, f)
+                  if not f.lower().endswith(".efi"):
+                      print("%-45s %8d bytes" % (p[len("efi-extract/"):], os.path.getsize(p))); continue
+                  d = open(p, "rb").read()
+                  signed = "unknown"
+                  try:
+                      pe = struct.unpack_from("<I", d, 0x3C)[0]
+                      magic = struct.unpack_from("<H", d, pe + 24)[0]
+                      off = pe + 24 + (0x90 if magic == 0x20B else 0x80)
+                      va, size = struct.unpack_from("<II", d, off + 4 * 8)   # data directory 4 = certificate table
+                      signed = "signed (certificate table %d bytes)" % size if size else "NOT signed"
+                  except Exception as e:
+                      signed = "not a PE file (%s)" % e
+                  print("%-45s %8d bytes  sha256 %s  %s" % (p[len("efi-extract/"):], len(d), hashlib.sha256(d).hexdigest()[:16], signed))
+          PY
+          fi
+
       - name: Unpack the image (the live file system)
         run: |
           # the folder with the most free space
