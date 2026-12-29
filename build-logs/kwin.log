@@ -1,0 +1,16 @@
+Failed to gain real time thread priority (See CAP_SYS_NICE in the capabilities(7) man page). error: Operation not permitted
+Accepting client connections on sockets: QList("wayland-0")
+kwin_core: Configured compositor not supported by Platform. Falling back to defaults
+kwin_xkbcommon: XKB: [XKB-107] inet:442:58: unrecognized keysym "XF86ElectronicPrivacyScreenOn"
+kwin_xkbcommon: XKB: [XKB-107] inet:443:58: unrecognized keysym "XF86ElectronicPrivacyScreenOff"
+kwin_xkbcommon: XKB: [XKB-107] inet:444:58: unrecognized keysym "XF86ActionOnSelection"
+kwin_xkbcommon: XKB: [XKB-107] inet:445:58: unrecognized keysym "XF86ContextualInsert"
+kwin_xkbcommon: XKB: [XKB-107] inet:446:58: unrecognized keysym "XF86ContextualQuery"
+kwin_core: Failed to load cursor theme "default"
+kwin_core: Failed to load cursor theme "default"
+qt.dbus.integration: QDBusConnection: couldn't handle call to loadedEffects, no slot matched
+qt.dbus.integration: QDBusConnection: couldn't handle call to loadedEffects, no slot matched
+qt.dbus.integration: Could not find slot EffectsAdaptor::loadedEffects
+qt.dbus.integration: QDBusConnection: couldn't handle call to listOfEffects, no slot matched
+qt.dbus.integration: QDBusConnection: couldn't handle call to listOfEffects, no slot matched
+qt.dbus.integration: Could not find slot EffectsAdaptor::listOfEffects

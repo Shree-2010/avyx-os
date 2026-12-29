@@ -1,0 +1,23 @@
+{
+  "accel": "kvm",
+  "cpu_model": "SandyBridge",
+  "gfx_profile": "",
+  "graphics": "QEMU std VGA, no 3D (software rendering in the guest)",
+  "idle_ram_used_mb": null,
+  "luks_prompts_answered": 0,
+  "marks": {},
+  "mode": "uefi",
+  "ram_mb": 1024,
+  "reached_desktop": false,
+  "reached_userspace": false,
+  "reason_stopped": "timeout",
+  "screenshots": [
+    "uefi-0001s.png",
+    "uefi-0002s.png",
+    "uefi-0061s.png"
+  ],
+  "secure_boot_firmware": true,
+  "serial_tail": "\u001b[2J\u001b[01;01H\u001b[=3h\u001b[2J\u001b[01;01H\u001b[2J\u001b[01;01H\u001b[=3h\u001b[2J\u001b[01;01H\u001b[2J\u001b[01;01H\u001b[=3h\u001b[2J\u001b[01;01HBdsDxe: loading Boot0001 \"UEFI QEMU HARDDISK QM00013 \" from PciRoot(0x0)/Pci(0x4,0x0)/Sata(0x0,0xFFFF,0x0)\r\nBdsDxe: failed to load Boot0001 \"UEFI QEMU HARDDISK QM00013 \" from PciRoot(0x0)/Pci(0x4,0x0)/Sata(0x0,0xFFFF,0x0): Access Denied\r\n\r\n>>Start PXE over IPv4.\r\n  PXE-E16: No valid offer received.\r\nBdsDxe: failed to load Boot0002 \"UEFI PXEv4 (MAC:525400123456)\" from PciRoot(0x0)/Pci(0x2,0x0)/MAC(525400123456,0x1)/IPv4(0.0.0.0,0x0,DHCP,0.0.0.0,0.0.0.0,0.0.0.0): Not Found\r\n\r\n>>Start PXE over IPv6.",
+  "vcpus": 1,
+  "wall_seconds_total": 90.9
+}

@@ -1,0 +1,44 @@
+{
+  "accel": "kvm",
+  "desktop": "gnome",
+  "encrypted": true,
+  "install_marks": {
+    "install_disk": "AVYX_MARK install_disk /dev/vda",
+    "install_done": "AVYX_MARK install_done",
+    "install_encrypt": "AVYX_MARK install_encrypt requested=true",
+    "install_start": "AVYX_MARK install_start user=luksuser desktop=gnome firmware=uefi"
+  },
+  "install_ok": true,
+  "installed_boot_prompts_answered": 3,
+  "installed_system_reached_desktop": true,
+  "luks_disk_evidence": {
+    "ext4_magic_in_boot_partition": true,
+    "ext4_magic_in_last_partition": false,
+    "luks_header_magic": true,
+    "luks_version": 2,
+    "partition_table": "gpt",
+    "partitions": 3,
+    "plaintext_names_in_boot_partition_control": {
+      "lost_found": 1,
+      "systemd": 0,
+      "usr_lib": 2,
+      "vmlinuz": 7
+    },
+    "plaintext_names_in_last_partition_first_256mib": {
+      "lost_found": 0,
+      "systemd": 0,
+      "usr_lib": 0,
+      "vmlinuz": 0
+    },
+    "verdict_ok": true
+  },
+  "mode": "uefi",
+  "reason": "guest powered off",
+  "secure_boot_firmware": true,
+  "user": "luksuser",
+  "wall_seconds": 87.9,
+  "wrong_passphrase_prompts_answered": 3,
+  "wrong_passphrase_reason": "three wrong passphrases typed and the system did not start",
+  "wrong_passphrase_rejected": true,
+  "wrong_passphrase_system_started": false
+}

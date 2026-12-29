@@ -1,0 +1,132 @@
+{
+  "accel": "kvm",
+  "cpu_model": "SandyBridge",
+  "gfx_profile": "AVYX_MARK gfx_profile",
+  "graphics": "QEMU std VGA, no 3D (software rendering in the guest)",
+  "idle_ram_used_mb": 1250,
+  "luks_prompts_answered": 0,
+  "marks": {
+    "app_dolphin": {
+      "line": "AVYX_MARK app_dolphin running=true processes=1",
+      "wall_s": 105.2
+    },
+    "app_files": {
+      "line": "AVYX_MARK app_files running=true processes=1",
+      "wall_s": 97.1
+    },
+    "app_store": {
+      "line": "AVYX_MARK app_store running=true processes=1",
+      "wall_s": 91.1
+    },
+    "cmdline": {
+      "line": "AVYX_MARK cmdline BOOT_IMAGE=/boot/vmlinuz-6.12.122+deb13-amd64 root=UUID=bbc85955-d2ee-4852-8866-ce443adae1ae ro quiet splash loglevel=3 slab_nomerge init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off lockdown=integrity console=ttyS0,115200",
+      "wall_s": 16.9
+    },
+    "compositor_in_use": {
+      "line": "AVYX_MARK compositor_in_use",
+      "wall_s": 18.9
+    },
+    "desktop_choice": {
+      "line": "AVYX_MARK desktop_choice kde installed=true",
+      "wall_s": 16.9
+    },
+    "desktop_files": {
+      "line": "AVYX_MARK desktop_files de=kde default_dm=[/usr/bin/sddm] graphical_target=[graphical.target]",
+      "wall_s": 44.9
+    },
+    "desktop_idle": {
+      "line": "AVYX_MARK desktop_idle mem_used_mb=1250 mem_total_mb=3915 uptime=37.11",
+      "wall_s": 44.3
+    },
+    "desktop_session": {
+      "line": "AVYX_MARK desktop_session de=kde dm=sddm dm_active=active process=plasmashell found=true user=kdeuser uptime=11.84",
+      "wall_s": 18.9
+    },
+    "diag_begin": {
+      "line": "AVYX_MARK diag_begin glass_compositor",
+      "wall_s": 18.9
+    },
+    "diag_end": {
+      "line": "AVYX_MARK diag_end glass_compositor",
+      "wall_s": 18.9
+    },
+    "done": {
+      "line": "AVYX_MARK done",
+      "wall_s": 115.2
+    },
+    "gfx_profile": {
+      "line": "AVYX_MARK gfx_profile",
+      "wall_s": 18.9
+    },
+    "glass_compositor": {
+      "line": "AVYX_MARK glass_compositor present=true version=[labwc 0.20.2 (-xwayland -nls +rsvg +libsfdo) wlroots-0.20.3] missing_libs=0",
+      "wall_s": 18.9
+    },
+    "kde_motion": {
+      "line": "AVYX_MARK kde_motion [kwin_alive=1 loaded: none magiclamp=false wobblywindows=false squash=]",
+      "wall_s": 46.9
+    },
+    "kernel": {
+      "line": "AVYX_MARK kernel 6.12.122+deb13-amd64",
+      "wall_s": 16.9
+    },
+    "mac_look": {
+      "line": "AVYX_MARK mac_look de=kde first_run_done=true settings=[org.kde.mac-tahoe-liquid-kde.light | MacTahoeLight | MacTahoeLiquidKde-Icons | MacTahoeLiquidKdeLight | __aurorae__svg__MacTahoeLiquidKde-Light | MacTahoeLiquidKde |]",
+      "wall_s": 46.9
+    },
+    "rootfs": {
+      "line": "AVYX_MARK rootfs ext4 /dev/sda2",
+      "wall_s": 16.9
+    },
+    "shell_ready": {
+      "line": "AVYX_MARK shell_ready uptime=11.84 de=kde session=Display=1 State=active",
+      "wall_s": 18.9
+    },
+    "userspace": {
+      "line": "AVYX_MARK userspace uptime=9.77",
+      "wall_s": 16.9
+    }
+  },
+  "mode": "uefi",
+  "ram_mb": 4096,
+  "reached_desktop": true,
+  "reached_userspace": true,
+  "reason_stopped": "marker done",
+  "screenshots": [
+    "uefi-0001s.png",
+    "uefi-0002s.png",
+    "uefi-0004s.png",
+    "uefi-0006s.png",
+    "uefi-0008s.png",
+    "uefi-0009s.png",
+    "uefi-0019s.png",
+    "uefi-0022s.png",
+    "uefi-0025s.png",
+    "uefi-0028s.png",
+    "uefi-0034s.png",
+    "uefi-0038s.png",
+    "uefi-0041s.png",
+    "uefi-0044s.png",
+    "uefi-0047s.png",
+    "uefi-0050s.png",
+    "uefi-0053s.png",
+    "uefi-0056s.png",
+    "uefi-0059s.png",
+    "uefi-0062s.png",
+    "uefi-0066s.png",
+    "uefi-0069s.png",
+    "uefi-0072s.png",
+    "uefi-0075s.png",
+    "uefi-0078s.png",
+    "uefi-0081s.png",
+    "uefi-0084s.png",
+    "uefi-0087s.png",
+    "uefi-0103s.png",
+    "uefi-0118s.png",
+    "uefi-0123s.png"
+  ],
+  "secure_boot_firmware": false,
+  "serial_tail": "Starting \u001b[0;1;39mNetworkManager-dispatcher…\u001b[0manager Script Dispatcher Service...\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Started \u001b[0;1;39mNetworkManager.service\u001b[0m - Network Manager.\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Reached target \u001b[0;1;39mnetwork.target\u001b[0m - Network.\r\r\r\n         Starting \u001b[0;1;39mcups.service\u001b[0m - CUPS Scheduler...\r\r\r\n         Starting \u001b[0;1;39msystemd-user-sessions.service\u001b[0m - Permit User Sessions...\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Started \u001b[0;1;39mNetworkManager-dispatcher.…\u001b[0m Manager Script Dispatcher Service.\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Finished \u001b[0;1;39msystemd-user-sessions.service\u001b[0m - Permit User Sessions.\r\r\r\n         Starting \u001b[0;1;39mplymouth-quit-wait.servic…\u001b[0md until boot process finishes up...\r\r\r\n         Starting \u001b[0;1;39mplymouth-quit.service\u001b[0m - Terminate Plymouth Boot Screen...\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Started \u001b[0;1;39msddm.service\u001b[0m - Simple Desktop Display Manager.\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Started \u001b[0;1;39mcups.service\u001b[0m - CUPS Scheduler.\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Reached target \u001b[0;1;39mprinter.target\u001b[0m - Printer Support.\r\r\r\n\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b7\u001b[32766;32766H\u001b[6n\u001b8\u001b[!p\u001b]104\u001b\\\u001b[0m\u001b[?7h\u001b[1G\u001b[0J\u001b7\u001b[32766;32766H\u001b[6n\u001b8\u001b]3008;start=03463db0d9354eb6b43b20ce744d1cc3;user=root;hostname=avyx-ci;machineid=695e8207430948648c75d327581d3692;bootid=e1a017e1b3db4e378800ac134f0f7ee6;pid=1186;pidfdid=1486;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=88fc40e61ebd40688ac565c5e1acc98d;type=service\u001b\\\u001bP+q6E616D65\u001b\\\r\r\nAVYX OS avyx-ci ttyS0\r\n\r\navyx-ci login: ",
+  "vcpus": 2,
+  "wall_seconds_total": 123.8
+}

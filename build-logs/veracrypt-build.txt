@@ -1,0 +1,3 @@
+signature: valid, made with the key 5069A233D55A0EEB174A5FC3821ACD02680D16DE
+veracrypt: 1.26.31-1~deb13-1 from https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_1.26.31/veracrypt-1.26.31-Debian-13-amd64.deb
+size_kib: 37122

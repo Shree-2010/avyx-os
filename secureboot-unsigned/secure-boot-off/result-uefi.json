@@ -1,0 +1,27 @@
+{
+  "accel": "kvm",
+  "cpu_model": "SandyBridge",
+  "gfx_profile": "",
+  "graphics": "QEMU std VGA, no 3D (software rendering in the guest)",
+  "idle_ram_used_mb": null,
+  "luks_prompts_answered": 0,
+  "marks": {
+    "unsigned_loader_ran": {
+      "line": "AVYX_MARK unsigned_loader_ran",
+      "wall_s": 2.5
+    }
+  },
+  "mode": "uefi",
+  "ram_mb": 1024,
+  "reached_desktop": false,
+  "reached_userspace": false,
+  "reason_stopped": "mark unsigned_loader_ran",
+  "screenshots": [
+    "uefi-0001s.png",
+    "uefi-0002s.png"
+  ],
+  "secure_boot_firmware": false,
+  "serial_tail": "\u001b[2J\u001b[01;01H\u001b[=3h\u001b[2J\u001b[01;01H\u001b[2J\u001b[01;01H\u001b[=3h\u001b[2J\u001b[01;01H\u001b[2J\u001b[01;01H\u001b[=3h\u001b[2J\u001b[01;01H\u001b[2J\u001b[01;01H\u001b[=3h\u001b[2J\u001b[01;01H\u001b[2J\u001b[01;01H\u001b[=3h\u001b[2J\u001b[01;01HBdsDxe: loading Boot0001 \"UEFI QEMU HARDDISK QM00013 \" from PciRoot(0x0)/Pci(0x4,0x0)/Sata(0x0,0xFFFF,0x0)\r\nBdsDxe: starting Boot0001 \"UEFI QEMU HARDDISK QM00013 \" from PciRoot(0x0)/Pci(0x4,0x0)/Sata(0x0,0xFFFF,0x0)\r\n",
+  "vcpus": 1,
+  "wall_seconds_total": 3.1
+}

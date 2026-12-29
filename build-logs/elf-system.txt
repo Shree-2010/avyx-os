@@ -1,0 +1,1175 @@
+file                                         pie  relro   nx  rpath  stripped canary fortify cet  paths
+usr/bin/7z: not an ELF file, skipped
+usr/bin/7za: not an ELF file, skipped
+usr/bin/7zr: not an ELF file, skipped
+usr/bin/Xwayland                             yes  full    yes none   yes      yes    13      no   0
+usr/bin/[                                    yes  full    yes none   yes      yes    3       no   0
+usr/bin/aa-enabled                           yes  full    yes none   yes      yes    2       no   0
+usr/bin/aa-exec                              yes  full    yes none   yes      yes    4       no   0
+usr/bin/aa-features-abi                      yes  full    yes none   yes      yes    5       no   0
+usr/bin/aconnect                             yes  full    yes none   yes      yes    3       no   0
+usr/bin/acyclic                              yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/airscan-discover                     yes  full    yes none   yes      yes    9       no   0
+usr/bin/alsabat                              yes  full    yes none   yes      yes    1       no   0
+usr/bin/alsaloop                             yes  full    yes none   yes      yes    5       no   0
+usr/bin/alsamixer                            yes  full    yes none   yes      yes    5       no   0
+usr/bin/alsatplg                             yes  full    yes none   yes      yes    3       no   0
+usr/bin/alsaucm                              yes  full    yes none   yes      yes    3       no   0
+usr/bin/amidi                                yes  full    yes none   yes      yes    3       no   0
+usr/bin/amixer                               yes  full    yes none   yes      yes    4       no   0
+usr/bin/aplay                                yes  full    yes none   yes      yes    5       no   0
+usr/bin/aplaymidi                            yes  full    yes none   yes      yes    2       no   0
+usr/bin/aplaymidi2                           yes  full    yes none   yes      yes    3       no   0
+usr/bin/appres                               yes  partial yes none   yes      yes    1       no   0   <-- FAILS: relro
+usr/bin/apt                                  yes  full    yes none   yes      yes    0       no   0
+usr/bin/apt-cache                            yes  full    yes none   yes      yes    1       no   0
+usr/bin/apt-cdrom                            yes  full    yes none   yes      yes    0       no   0
+usr/bin/apt-config                           yes  full    yes none   yes      yes    0       no   0
+usr/bin/apt-ftparchive                       yes  full    yes none   yes      yes    1       no   0
+usr/bin/apt-get                              yes  full    yes none   yes      yes    0       no   0
+usr/bin/apt-mark                             yes  full    yes none   yes      yes    0       no   0
+usr/bin/apt-sortpkgs                         yes  full    yes none   yes      yes    0       no   0
+usr/bin/arch                                 yes  full    yes none   yes      yes    3       no   0
+usr/bin/arecordmidi                          yes  full    yes none   yes      yes    4       no   0
+usr/bin/arecordmidi2                         yes  full    yes none   yes      yes    4       no   0
+usr/bin/aseqdump                             yes  full    yes none   yes      yes    4       no   0
+usr/bin/aseqnet                              yes  full    yes none   yes      yes    2       no   0
+usr/bin/aseqsend                             yes  full    yes none   yes      yes    2       no   0
+usr/bin/audacity                             yes  full    yes ok     yes      yes    3       no   0
+usr/bin/avyx-audit                           yes  full    yes none   yes      no     0       no   0
+usr/bin/avyx-browser                         yes  full    yes none   yes      no     0       no   0
+usr/bin/avyx-calculator                      yes  full    yes none   yes      no     0       no   0
+usr/bin/avyx-ci                              yes  full    yes none   yes      no     0       no   9
+usr/bin/avyx-ctl                             yes  full    yes none   yes      no     0       no   0
+usr/bin/avyx-editor                          yes  full    yes none   yes      no     0       no   0
+usr/bin/avyx-files                           yes  full    yes none   yes      no     0       no   0
+usr/bin/avyx-firewall                        yes  full    yes none   yes      no     0       no   0
+usr/bin/avyx-install                         yes  full    yes none   yes      no     0       no   3
+usr/bin/avyx-installer                       yes  full    yes none   yes      no     0       no   1
+usr/bin/avyx-mark                            yes  full    yes none   yes      no     0       no   0
+usr/bin/avyx-media                           yes  full    yes none   yes      no     0       no   0
+usr/bin/avyx-monitor                         yes  full    yes none   yes      no     0       no   0
+usr/bin/avyx-photos                          yes  full    yes none   yes      no     0       no   0
+usr/bin/avyx-screenshot                      yes  full    yes none   yes      no     0       no   0
+usr/bin/avyx-secret                          yes  full    yes none   yes      no     0       no   0
+usr/bin/avyx-session                         yes  full    yes none   yes      no     0       no   0
+usr/bin/avyx-settings                        yes  full    yes none   yes      no     0       no   0
+usr/bin/avyx-shell                           yes  full    yes none   yes      no     0       no   0
+usr/bin/avyx-store                           yes  full    yes none   yes      no     0       no   0
+usr/bin/avyx-update                          yes  full    yes none   yes      no     0       no   0
+usr/bin/avyx-vault                           yes  full    yes none   yes      no     0       no   0
+usr/bin/avyx-wm                              yes  full    yes none   yes      no     0       no   0
+usr/bin/axfer                                yes  full    yes none   yes      yes    5       no   0
+usr/bin/b2sum                                yes  full    yes none   yes      yes    4       no   0
+usr/bin/baobab                               yes  full    yes none   yes      yes    0       no   0
+usr/bin/base32                               yes  full    yes none   yes      yes    4       no   0
+usr/bin/base64                               yes  full    yes none   yes      yes    4       no   0
+usr/bin/basename                             yes  full    yes none   yes      yes    3       no   0
+usr/bin/basenc                               yes  full    yes none   yes      yes    4       no   0
+usr/bin/bash                                 yes  full    yes none   yes      yes    13      no   0
+usr/bin/bashbug: not an ELF file, skipped
+usr/bin/bc                                   yes  full    yes none   yes      yes    4       no   0
+usr/bin/bcomps                               yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/bdftopcf                             yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/bdftruncate                          yes  partial yes none   yes      yes    2       no   0   <-- FAILS: relro
+usr/bin/bluemoon                             yes  full    yes none   yes      yes    3       no   0
+usr/bin/bluetoothctl                         yes  full    yes none   yes      yes    9       no   0
+usr/bin/btattach                             yes  full    yes none   yes      yes    2       no   0
+usr/bin/btmgmt                               yes  full    yes none   yes      yes    9       no   0
+usr/bin/btmon                                yes  full    yes none   yes      yes    10      no   0
+usr/bin/btrfs                                yes  full    yes none   yes      yes    14      no   0
+usr/bin/btrfs-convert                        yes  full    yes none   yes      yes    13      no   0
+usr/bin/btrfs-find-root                      yes  full    yes none   yes      yes    11      no   0
+usr/bin/btrfs-image                          yes  full    yes none   yes      yes    11      no   0
+usr/bin/btrfs-map-logical                    yes  full    yes none   yes      yes    11      no   0
+usr/bin/btrfs-select-super                   yes  full    yes none   yes      yes    11      no   0
+usr/bin/btrfstune                            yes  full    yes none   yes      yes    11      no   0
+usr/bin/busctl                               yes  full    yes ok     yes      yes    2       no   0
+usr/bin/busybox                              yes  full    yes none   yes      yes    18      no   0
+usr/bin/bwrap                                yes  full    yes none   yes      yes    7       no   0
+usr/bin/bzdiff: not an ELF file, skipped
+usr/bin/bzexe: not an ELF file, skipped
+usr/bin/bzgrep: not an ELF file, skipped
+usr/bin/bzip2                                yes  full    yes none   yes      yes    3       no   0
+usr/bin/bzip2recover                         yes  full    yes none   yes      no     5       no   0
+usr/bin/bzmore: not an ELF file, skipped
+usr/bin/c_rehash: not an ELF file, skipped
+usr/bin/cabextract                           yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/cancel                               yes  full    yes none   yes      yes    1       no   0
+usr/bin/cat                                  yes  full    yes none   yes      yes    3       no   0
+usr/bin/ccomps                               yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/cd-create-profile                    yes  full    yes none   yes      yes    0       no   0
+usr/bin/cd-fix-profile                       yes  full    yes none   yes      yes    0       no   0
+usr/bin/cd-iccdump                           yes  full    yes none   yes      yes    0       no   0
+usr/bin/cd-it8                               yes  full    yes none   yes      yes    0       no   0
+usr/bin/chacl                                yes  full    yes none   yes      yes    3       no   0
+usr/bin/chage                                yes  full    yes none   yes      yes    10      no   0
+usr/bin/chattr                               yes  full    yes none   yes      yes    3       no   0
+usr/bin/chcon                                yes  full    yes none   yes      yes    4       no   0
+usr/bin/chfn                                 yes  full    yes none   yes      yes    10      no   0
+usr/bin/chgrp                                yes  full    yes none   yes      yes    3       no   0
+usr/bin/chmod                                yes  full    yes none   yes      yes    3       no   0
+usr/bin/choom                                yes  full    yes none   yes      yes    8       no   0
+usr/bin/chown                                yes  full    yes none   yes      yes    3       no   0
+usr/bin/chrt                                 yes  full    yes none   yes      yes    8       no   0
+usr/bin/chsh                                 yes  full    yes none   yes      yes    9       no   0
+usr/bin/chvt                                 yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/ciptool                              yes  full    yes none   yes      yes    5       no   0
+usr/bin/ckbcomp: not an ELF file, skipped
+usr/bin/cksum                                yes  full    yes none   yes      yes    5       no   0
+usr/bin/clear                                yes  full    yes none   yes      no     1       no   0
+usr/bin/clear_console                        yes  full    yes none   yes      yes    1       no   0
+usr/bin/cluster                              yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/cmp                                  yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/codepage                             yes  partial yes none   yes      no     2       no   0   <-- FAILS: relro
+usr/bin/colormgr                             yes  full    yes none   yes      yes    0       no   0
+usr/bin/comm                                 yes  full    yes none   yes      yes    4       no   0
+usr/bin/corelist: not an ELF file, skipped
+usr/bin/cp                                   yes  full    yes none   yes      yes    3       no   0
+usr/bin/cpan: not an ELF file, skipped
+usr/bin/cpan5.40-x86_64-linux-gnu: not an ELF file, skipped
+usr/bin/cpio                                 yes  partial yes none   yes      yes    10      no   0   <-- FAILS: relro
+usr/bin/crontab                              yes  full    yes none   yes      yes    6       no   0
+usr/bin/csplit                               yes  full    yes none   yes      yes    6       no   0
+usr/bin/cups-calibrate                       yes  full    yes none   yes      yes    5       no   0
+usr/bin/cupstestppd                          yes  full    yes none   yes      yes    2       no   0
+usr/bin/curl                                 yes  full    yes none   yes      yes    1       no   0
+usr/bin/cut                                  yes  full    yes none   yes      yes    4       no   0
+usr/bin/cvlc: not an ELF file, skipped
+usr/bin/cvtsudoers                           yes  full    yes ok     yes      yes    8       no   0
+usr/bin/dash                                 yes  full    yes none   yes      yes    2       no   0
+usr/bin/date                                 yes  full    yes none   yes      yes    6       no   0
+usr/bin/dbus-cleanup-sockets                 yes  full    yes none   yes      yes    2       no   0
+usr/bin/dbus-daemon                          yes  full    yes none   yes      yes    5       no   0
+usr/bin/dbus-monitor                         yes  full    yes none   yes      yes    3       no   0
+usr/bin/dbus-run-session                     yes  full    yes none   yes      yes    3       no   0
+usr/bin/dbus-send                            yes  full    yes none   yes      yes    2       no   0
+usr/bin/dbus-update-activation-environment   yes  full    yes none   yes      yes    3       no   0
+usr/bin/dbus-uuidgen                         yes  full    yes none   yes      no     2       no   0
+usr/bin/dconf                                yes  full    yes none   yes      yes    0       no   0
+usr/bin/dd                                   yes  full    yes none   yes      yes    6       no   0
+usr/bin/deallocvt                            yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/deb-systemd-helper: not an ELF file, skipped
+usr/bin/deb-systemd-invoke: not an ELF file, skipped
+usr/bin/debconf: not an ELF file, skipped
+usr/bin/debconf-apt-progress: not an ELF file, skipped
+usr/bin/debconf-communicate: not an ELF file, skipped
+usr/bin/debconf-copydb: not an ELF file, skipped
+usr/bin/debconf-escape: not an ELF file, skipped
+usr/bin/debconf-set-selections: not an ELF file, skipped
+usr/bin/debconf-show: not an ELF file, skipped
+usr/bin/desktop-file-install                 yes  full    yes none   yes      yes    0       no   0
+usr/bin/desktop-file-validate                yes  full    yes none   yes      yes    0       no   0
+usr/bin/df                                   yes  full    yes none   yes      yes    6       no   0
+usr/bin/dh_installxmlcatalogs: not an ELF file, skipped
+usr/bin/diff                                 yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/bin/diff3                                yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/diffimg                              yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/dijkstra                             yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/dir                                  yes  full    yes none   yes      yes    6       no   0
+usr/bin/dircolors                            yes  full    yes none   yes      yes    3       no   0
+usr/bin/dirmngr                              yes  full    yes none   yes      yes    7       no   0
+usr/bin/dirmngr-client                       yes  full    yes none   yes      yes    4       no   0
+usr/bin/dirname                              yes  full    yes none   yes      yes    3       no   0
+usr/bin/dmesg                                yes  full    yes none   yes      yes    10      no   0
+usr/bin/dot_builtins                         yes  partial yes ok     yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/dotty: not an ELF file, skipped
+usr/bin/dpkg                                 yes  full    yes none   yes      yes    10      no   0
+usr/bin/dpkg-deb                             yes  full    yes none   yes      yes    9       no   0
+usr/bin/dpkg-divert                          yes  full    yes none   yes      yes    9       no   0
+usr/bin/dpkg-maintscript-helper: not an ELF file, skipped
+usr/bin/dpkg-query                           yes  full    yes none   yes      yes    9       no   0
+usr/bin/dpkg-realpath                        yes  full    yes none   yes      yes    8       no   0
+usr/bin/dpkg-split                           yes  full    yes none   yes      yes    9       no   0
+usr/bin/dpkg-statoverride                    yes  full    yes none   yes      yes    8       no   0
+usr/bin/dpkg-trigger                         yes  full    yes none   yes      yes    8       no   0
+usr/bin/du                                   yes  full    yes none   yes      yes    5       no   0
+usr/bin/dumpkeys                             yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/bin/dvipdf: not an ELF file, skipped
+usr/bin/earlyoom                             yes  full    yes none   yes      yes    4       no   0
+usr/bin/echo                                 yes  full    yes none   yes      yes    3       no   0
+usr/bin/edgepaint                            yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/editres                              yes  partial yes none   yes      yes    6       no   0   <-- FAILS: relro
+usr/bin/efibootdump                          yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/bin/efibootmgr                           yes  partial yes none   yes      yes    6       no   0   <-- FAILS: relro
+usr/bin/egrep: not an ELF file, skipped
+usr/bin/eject                                yes  full    yes none   yes      yes    9       no   0
+usr/bin/enc2xs: not an ELF file, skipped
+usr/bin/encguess: not an ELF file, skipped
+usr/bin/env                                  yes  full    yes none   yes      yes    5       no   0
+usr/bin/envsubst                             yes  full    yes none   yes      yes    3       no   0
+usr/bin/eps2eps: not an ELF file, skipped
+usr/bin/expand                               yes  full    yes none   yes      yes    4       no   0
+usr/bin/expiry                               yes  full    yes none   yes      yes    7       no   0
+usr/bin/expr                                 yes  full    yes ok     yes      yes    3       no   0
+usr/bin/factor                               yes  full    yes ok     yes      yes    4       no   0
+usr/bin/fallocate                            yes  full    yes none   yes      yes    4       no   0
+usr/bin/false                                yes  full    yes none   yes      yes    3       no   0
+usr/bin/fc-cache                             yes  full    yes none   yes      yes    2       no   0
+usr/bin/fc-cat                               yes  full    yes none   yes      yes    2       no   0
+usr/bin/fc-conflist                          yes  full    yes none   yes      yes    2       no   0
+usr/bin/fc-list                              yes  full    yes none   yes      no     2       no   0
+usr/bin/fc-match                             yes  full    yes none   yes      yes    2       no   0
+usr/bin/fc-pattern                           yes  full    yes none   yes      no     2       no   0
+usr/bin/fc-query                             yes  full    yes none   yes      no     2       no   0
+usr/bin/fc-scan                              yes  full    yes none   yes      no     2       no   0
+usr/bin/fc-validate                          yes  full    yes none   yes      yes    2       no   0
+usr/bin/fgconsole                            yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/fgrep: not an ELF file, skipped
+usr/bin/file-roller                          yes  full    yes none   yes      yes    1       no   0
+usr/bin/find                                 yes  full    yes none   yes      yes    7       no   0
+usr/bin/findmnt                              yes  full    yes none   yes      yes    6       no   0
+usr/bin/flatpak                              yes  full    yes none   yes      yes    5       no   1
+usr/bin/flock                                yes  full    yes none   yes      yes    4       no   0
+usr/bin/fmt                                  yes  full    yes none   yes      yes    5       no   0
+usr/bin/fold                                 yes  full    yes none   yes      yes    4       no   0
+usr/bin/fonttosfnt                           yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/foot                                 yes  full    yes none   yes      yes    9       no   0
+usr/bin/footclient                           yes  full    yes none   yes      yes    6       no   0
+usr/bin/free                                 yes  full    yes none   yes      yes    3       no   0
+usr/bin/funzip                               yes  partial yes none   yes      yes    1       no   0   <-- FAILS: relro
+usr/bin/fuser                                yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/bin/fusermount3                          yes  full    yes none   yes      yes    5       no   0
+usr/bin/gapplication                         yes  full    yes none   yes      yes    0       no   0
+usr/bin/gatttool                             yes  full    yes none   yes      yes    7       no   0
+usr/bin/gc                                   yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/gcalccmd                             yes  full    yes none   yes      yes    1       no   0
+usr/bin/gcr-viewer                           yes  full    yes none   yes      yes    0       no   0
+usr/bin/gcr-viewer-gtk4                      yes  full    yes none   yes      yes    0       no   0
+usr/bin/gdbus                                yes  full    yes none   yes      yes    0       no   0
+usr/bin/gdctl: not an ELF file, skipped
+usr/bin/gdk-pixbuf-csource                   yes  full    yes none   yes      yes    0       no   0
+usr/bin/gdk-pixbuf-pixdata                   yes  full    yes none   yes      yes    0       no   0
+usr/bin/gdk-pixbuf-thumbnailer               yes  full    yes none   yes      yes    0       no   0
+usr/bin/gdm-config                           yes  full    yes none   yes      yes    0       no   0
+usr/bin/gdmflexiserver                       yes  full    yes none   yes      yes    1       no   0
+usr/bin/getconf                              yes  full    yes none   yes      no     2       no   0
+usr/bin/getent                               yes  full    yes none   yes      yes    3       no   0
+usr/bin/getfacl                              yes  full    yes none   yes      yes    3       no   0
+usr/bin/getkeycodes                          yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/getopt                               yes  full    yes none   yes      yes    4       no   0
+usr/bin/gettext                              yes  full    yes none   yes      yes    3       no   0
+usr/bin/gettext.sh: not an ELF file, skipped
+usr/bin/gimp-3.0                             yes  full    yes none   yes      yes    3       no   0
+usr/bin/gimp-console-3.0                     yes  full    yes none   yes      yes    2       no   0
+usr/bin/gimp-script-fu-interpreter-3.0       yes  full    yes none   yes      no     0       no   0
+usr/bin/gimp-test-clipboard-3.0              yes  full    yes none   yes      yes    0       no   0
+usr/bin/gio                                  yes  full    yes none   yes      yes    0       no   0
+usr/bin/git                                  yes  partial yes none   yes      yes    9       no   0   <-- FAILS: relro
+usr/bin/git-shell                            yes  partial yes none   yes      yes    6       no   0   <-- FAILS: relro
+usr/bin/gjs-console                          yes  full    yes none   yes      yes    0       no   0
+usr/bin/gml2gv                               yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/gnome-calculator                     yes  full    yes none   yes      yes    1       no   0
+usr/bin/gnome-control-center                 yes  full    yes none   yes      yes    1       no   9
+usr/bin/gnome-disk-image-mounter             yes  full    yes none   yes      yes    0       no   0
+usr/bin/gnome-disks                          yes  full    yes none   yes      yes    1       no   0
+usr/bin/gnome-extensions                     yes  full    yes none   yes      yes    0       no   0
+usr/bin/gnome-keyring-3                      yes  full    yes none   yes      yes    0       no   0
+usr/bin/gnome-keyring-daemon                 yes  full    yes ok     yes      yes    5       no   0
+usr/bin/gnome-session: not an ELF file, skipped
+usr/bin/gnome-session-inhibit                yes  full    yes none   yes      yes    0       no   0
+usr/bin/gnome-session-quit                   yes  full    yes none   yes      yes    0       no   0
+usr/bin/gnome-shell                          yes  full    yes ok     yes      yes    0       no   0
+usr/bin/gnome-shell-extension-tool: not an ELF file, skipped
+usr/bin/gnome-shell-test-tool: not an ELF file, skipped
+usr/bin/gnome-system-monitor                 yes  full    yes none   yes      yes    1       no   0
+usr/bin/gnome-terminal                       yes  full    yes none   yes      yes    0       no   0
+usr/bin/gnome-terminal.wrapper: not an ELF file, skipped
+usr/bin/gnome-text-editor                    yes  full    yes none   yes      yes    0       no   0
+usr/bin/gnome-tweaks: not an ELF file, skipped
+usr/bin/gpasswd                              yes  full    yes none   yes      yes    10      no   0
+usr/bin/gpg                                  yes  full    yes none   yes      yes    9       no   0
+usr/bin/gpg-agent                            yes  full    yes none   yes      yes    6       no   0
+usr/bin/gpg-connect-agent                    yes  full    yes none   yes      yes    5       no   0
+usr/bin/gpgconf                              yes  full    yes none   yes      yes    4       no   0
+usr/bin/gpgsm                                yes  full    yes none   yes      yes    7       no   0
+usr/bin/gprofng                              yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/gprofng-archive                      yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/gprofng-collect-app                  yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/gprofng-display-html: not an ELF file, skipped
+usr/bin/gprofng-display-src                  yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/gprofng-display-text                 yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/graphml2gv                           yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/grep                                 yes  full    yes none   yes      yes    5       no   0
+usr/bin/gresource                            yes  full    yes none   yes      yes    0       no   0
+usr/bin/grim                                 yes  full    yes none   yes      yes    5       no   0
+usr/bin/groups                               yes  full    yes none   yes      yes    3       no   0
+usr/bin/grub-editenv                         yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/bin/grub-file                            yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/bin/grub-fstest                          yes  partial yes none   yes      yes    6       no   0   <-- FAILS: relro
+usr/bin/grub-glue-efi                        yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/bin/grub-kbdcomp: not an ELF file, skipped
+usr/bin/grub-menulst2cfg                     yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/bin/grub-mkfont                          yes  partial yes none   yes      yes    7       no   0   <-- FAILS: relro
+usr/bin/grub-mkimage                         yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/bin/grub-mklayout                        yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/bin/grub-mknetdir                        yes  partial yes none   yes      yes    6       no   0   <-- FAILS: relro
+usr/bin/grub-mkpasswd-pbkdf2                 yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/bin/grub-mkrelpath                       yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/bin/grub-mkrescue                        yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/bin/grub-mkstandalone                    yes  partial yes none   yes      yes    7       no   0   <-- FAILS: relro
+usr/bin/grub-mount                           yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/bin/grub-render-label                    yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/bin/grub-script-check                    yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/bin/grub-syslinux2cfg                    yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/bin/gs                                   yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/gsbj: not an ELF file, skipped
+usr/bin/gsdj: not an ELF file, skipped
+usr/bin/gsdj500: not an ELF file, skipped
+usr/bin/gsettings                            yes  full    yes none   yes      yes    0       no   0
+usr/bin/gslj: not an ELF file, skipped
+usr/bin/gslp: not an ELF file, skipped
+usr/bin/gsnd: not an ELF file, skipped
+usr/bin/gtk4-broadwayd                       yes  full    yes none   yes      yes    0       no   0
+usr/bin/gtk4-builder-tool                    yes  full    yes none   yes      yes    0       no   0
+usr/bin/gtk4-encode-symbolic-svg             yes  full    yes none   yes      yes    6       no   6
+usr/bin/gtk4-image-tool                      yes  full    yes none   yes      yes    0       no   0
+usr/bin/gtk4-launch                          yes  full    yes none   yes      yes    0       no   0
+usr/bin/gtk4-path-tool                       yes  full    yes none   yes      yes    0       no   0
+usr/bin/gtk4-query-settings                  yes  full    yes none   yes      yes    1       no   0
+usr/bin/gtk4-rendernode-tool                 yes  full    yes none   yes      yes    0       no   0
+usr/bin/gtk4-update-icon-cache               yes  full    yes none   yes      yes    0       no   0
+usr/bin/gunzip: not an ELF file, skipped
+usr/bin/gv2gml                               yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/gvcolor                              yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/gvgen                                yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/gvmap                                yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/gvmap.sh: not an ELF file, skipped
+usr/bin/gvpack                               yes  partial yes ok     yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/gvpr                                 yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/gxl2gv                               yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/gzexe: not an ELF file, skipped
+usr/bin/gzip                                 yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/bin/h2ph: not an ELF file, skipped
+usr/bin/h2xs: not an ELF file, skipped
+usr/bin/hardlink                             yes  full    yes none   yes      yes    5       no   0
+usr/bin/hciattach                            yes  full    yes none   yes      yes    5       no   0
+usr/bin/hciconfig                            yes  full    yes none   yes      yes    6       no   0
+usr/bin/hcitool                              yes  full    yes none   yes      yes    5       no   0
+usr/bin/head                                 yes  full    yes none   yes      yes    3       no   0
+usr/bin/heif-thumbnailer                     yes  full    yes none   yes      yes    2       no   0
+usr/bin/helpztags: not an ELF file, skipped
+usr/bin/hex2hcd                              yes  full    yes none   yes      yes    3       no   0
+usr/bin/hostid                               yes  full    yes none   yes      yes    3       no   0
+usr/bin/hostname                             yes  full    yes none   yes      yes    1       no   0
+usr/bin/hostnamectl                          yes  full    yes ok     yes      yes    1       no   0
+usr/bin/htop                                 yes  full    yes none   yes      yes    8       no   0
+usr/bin/iceauth                              yes  partial yes none   yes      yes    2       no   0   <-- FAILS: relro
+usr/bin/iconv                                yes  full    yes none   yes      yes    10      no   0
+usr/bin/id                                   yes  full    yes none   yes      yes    3       no   0
+usr/bin/iecset                               yes  full    yes none   yes      yes    3       no   0
+usr/bin/infocmp                              yes  full    yes none   yes      yes    7       no   0
+usr/bin/inkscape                             yes  full    yes ok     yes      yes    0       no   0
+usr/bin/inkview                              yes  full    yes ok     yes      yes    0       no   0
+usr/bin/install                              yes  full    yes none   yes      yes    3       no   0
+usr/bin/instmodsh: not an ELF file, skipped
+usr/bin/ionice                               yes  full    yes none   yes      yes    4       no   0
+usr/bin/ip                                   yes  full    yes none   yes      yes    9       no   0
+usr/bin/ipcmk                                yes  full    yes none   yes      yes    4       no   0
+usr/bin/ipcrm                                yes  full    yes none   yes      yes    8       no   0
+usr/bin/ipcs                                 yes  full    yes none   yes      yes    8       no   0
+usr/bin/ippfind                              yes  full    yes none   yes      yes    5       no   0
+usr/bin/ipptool                              yes  full    yes none   yes      yes    5       no   0
+usr/bin/ischroot                             yes  full    yes none   yes      yes    0       no   0
+usr/bin/ispell-wrapper: not an ELF file, skipped
+usr/bin/join                                 yes  full    yes none   yes      yes    4       no   0
+usr/bin/journalctl                           yes  full    yes ok     yes      yes    3       no   0
+usr/bin/json_pp: not an ELF file, skipped
+usr/bin/kbd_mode                             yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/kbdinfo                              yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/keepassxc                            yes  full    yes none   yes      yes    1       no   0
+usr/bin/keepassxc-cli                        yes  full    yes none   yes      yes    1       no   0
+usr/bin/keepassxc-proxy                      yes  full    yes none   yes      yes    0       no   0
+usr/bin/kernel-install                       yes  full    yes ok     yes      yes    1       no   0
+usr/bin/kill                                 yes  full    yes none   yes      yes    4       no   0
+usr/bin/killall                              yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/kmod                                 yes  full    yes none   yes      yes    8       no   0
+usr/bin/l2ping                               yes  full    yes none   yes      no     3       no   0
+usr/bin/l2test                               yes  full    yes none   yes      yes    5       no   0
+usr/bin/labwc                                yes  full    yes none   yes      yes    4       no   0
+usr/bin/ldd: not an ELF file, skipped
+usr/bin/lefty                                yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/less                                 yes  full    yes none   yes      yes    8       no   0
+usr/bin/lessecho                             yes  full    yes none   yes      yes    2       no   0
+usr/bin/lesskey                              yes  full    yes none   yes      yes    3       no   0
+usr/bin/lesspipe: not an ELF file, skipped
+usr/bin/libnetcfg: not an ELF file, skipped
+usr/bin/link                                 yes  full    yes none   yes      yes    3       no   0
+usr/bin/linux-check-removal: not an ELF file, skipped
+usr/bin/linux-run-hooks: not an ELF file, skipped
+usr/bin/linux-update-symlinks: not an ELF file, skipped
+usr/bin/linux-version: not an ELF file, skipped
+usr/bin/listres                              yes  partial yes none   yes      no     2       no   0   <-- FAILS: relro
+usr/bin/live-boot: not an ELF file, skipped
+usr/bin/live-config: not an ELF file, skipped
+usr/bin/live-config-update: not an ELF file, skipped
+usr/bin/live-swapfile: not an ELF file, skipped
+usr/bin/ln                                   yes  full    yes none   yes      yes    3       no   0
+usr/bin/lneato: not an ELF file, skipped
+usr/bin/lnstat                               yes  full    yes none   yes      yes    3       no   0
+usr/bin/loadkeys                             yes  partial yes none   yes      yes    7       no   0   <-- FAILS: relro
+usr/bin/loadunimap                           yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/bin/localc: not an ELF file, skipped
+usr/bin/locale                               yes  full    yes none   yes      yes    6       no   0
+usr/bin/localectl                            yes  full    yes ok     yes      yes    1       no   0
+usr/bin/localedef                            yes  full    yes none   yes      yes    13      no   0
+usr/bin/localsearch                          yes  full    yes none   yes      yes    0       no   0
+usr/bin/lodraw: not an ELF file, skipped
+usr/bin/loffice: not an ELF file, skipped
+usr/bin/lofromtemplate: not an ELF file, skipped
+usr/bin/logger                               yes  full    yes none   yes      yes    4       no   0
+usr/bin/login                                yes  full    yes none   yes      yes    9       no   0
+usr/bin/loginctl                             yes  full    yes ok     yes      yes    2       no   0
+usr/bin/logname                              yes  full    yes none   yes      yes    3       no   0
+usr/bin/loimpress: not an ELF file, skipped
+usr/bin/loupe                                yes  full    yes none   no       no     0       no   0   <-- FAILS: stripped
+usr/bin/loweb: not an ELF file, skipped
+usr/bin/lowntfs-3g                           yes  full    yes none   yes      yes    4       no   0
+usr/bin/lowriter: not an ELF file, skipped
+usr/bin/lp                                   yes  full    yes none   yes      yes    1       no   0
+usr/bin/lpoptions                            yes  full    yes none   yes      yes    2       no   0
+usr/bin/lpstat                               yes  full    yes none   yes      yes    2       no   0
+usr/bin/ls                                   yes  full    yes none   yes      yes    6       no   0
+usr/bin/lsattr                               yes  full    yes none   yes      yes    3       no   0
+usr/bin/lsblk                                yes  full    yes none   yes      yes    9       no   0
+usr/bin/lscpu                                yes  full    yes none   yes      yes    11      no   0
+usr/bin/lsinitramfs: not an ELF file, skipped
+usr/bin/lsipc                                yes  full    yes none   yes      yes    8       no   0
+usr/bin/lslocks                              yes  full    yes none   yes      yes    8       no   0
+usr/bin/lslogins                             yes  full    yes none   yes      yes    9       no   0
+usr/bin/lsmem                                yes  full    yes none   yes      yes    9       no   0
+usr/bin/lsns                                 yes  full    yes none   yes      yes    8       no   0
+usr/bin/lsof                                 yes  full    yes none   yes      yes    5       no   0
+usr/bin/lspci                                yes  full    yes none   yes      yes    5       no   0
+usr/bin/lsusb                                yes  full    yes none   yes      yes    6       no   0
+usr/bin/lxc-attach                           yes  full    yes none   yes      yes    4       no   0
+usr/bin/lxc-autostart                        yes  full    yes none   yes      yes    5       no   0
+usr/bin/lxc-cgroup                           yes  full    yes none   yes      yes    5       no   0
+usr/bin/lxc-checkconfig: not an ELF file, skipped
+usr/bin/lxc-checkpoint                       yes  full    yes none   yes      yes    4       no   0
+usr/bin/lxc-config                           yes  full    yes none   yes      yes    5       no   0
+usr/bin/lxc-console                          yes  full    yes none   yes      yes    4       no   0
+usr/bin/lxc-copy                             yes  full    yes none   yes      yes    5       no   0
+usr/bin/lxc-create                           yes  full    yes none   yes      yes    4       no   0
+usr/bin/lxc-destroy                          yes  full    yes none   yes      yes    4       no   0
+usr/bin/lxc-device                           yes  full    yes none   yes      yes    4       no   0
+usr/bin/lxc-execute                          yes  full    yes none   yes      yes    4       no   0
+usr/bin/lxc-freeze                           yes  full    yes none   yes      yes    4       no   0
+usr/bin/lxc-info                             yes  full    yes none   yes      yes    7       no   0
+usr/bin/lxc-ls                               yes  full    yes none   yes      yes    5       no   0
+usr/bin/lxc-monitor                          yes  full    yes none   yes      yes    6       no   0
+usr/bin/lxc-snapshot                         yes  full    yes none   yes      yes    5       no   0
+usr/bin/lxc-start                            yes  full    yes none   yes      yes    5       no   0
+usr/bin/lxc-stop                             yes  full    yes none   yes      yes    4       no   0
+usr/bin/lxc-top                              yes  full    yes none   yes      yes    6       no   0
+usr/bin/lxc-unfreeze                         yes  full    yes none   yes      yes    4       no   0
+usr/bin/lxc-unpriv-attach: not an ELF file, skipped
+usr/bin/lxc-unpriv-start: not an ELF file, skipped
+usr/bin/lxc-unshare                          yes  full    yes none   yes      yes    4       no   0
+usr/bin/lxc-update-config: not an ELF file, skipped
+usr/bin/lxc-usernsexec                       yes  full    yes none   yes      yes    6       no   0
+usr/bin/lxc-wait                             yes  full    yes none   yes      yes    4       no   0
+usr/bin/lzmainfo                             yes  full    yes none   yes      yes    3       no   0
+usr/bin/mapscrn                              yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/bin/mawk                                 yes  full    yes none   yes      yes    5       no   0
+usr/bin/mcookie                              yes  full    yes none   yes      yes    4       no   0
+usr/bin/md5sum                               yes  full    yes none   yes      yes    4       no   0
+usr/bin/mingle                               yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/mk_modmap: not an ELF file, skipped
+usr/bin/mkdir                                yes  full    yes none   yes      yes    3       no   0
+usr/bin/mkfifo                               yes  full    yes none   yes      yes    3       no   0
+usr/bin/mkfontdir: not an ELF file, skipped
+usr/bin/mkfontscale                          yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/bin/mknod                                yes  full    yes none   yes      yes    3       no   0
+usr/bin/mksquashfs                           yes  partial yes none   yes      yes    6       no   0   <-- FAILS: relro
+usr/bin/mktemp                               yes  full    yes none   yes      yes    3       no   0
+usr/bin/mm2gv                                yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/more                                 yes  full    yes none   yes      yes    5       no   0
+usr/bin/mount                                yes  full    yes none   yes      yes    4       no   0
+usr/bin/mountpoint                           yes  full    yes none   yes      yes    3       no   0
+usr/bin/mpris-proxy                          yes  full    yes none   yes      yes    4       no   0
+usr/bin/mpv                                  yes  full    yes none   yes      yes    10      no   1
+usr/bin/mt-gnu                               yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/bin/mv                                   yes  full    yes none   yes      yes    3       no   0
+usr/bin/namei                                yes  full    yes none   yes      yes    5       no   0
+usr/bin/nano                                 yes  full    yes none   yes      yes    7       no   0
+usr/bin/nautilus                             yes  full    yes none   yes      yes    0       no   0
+usr/bin/nautilus-autorun-software            yes  full    yes none   yes      yes    0       no   0
+usr/bin/networkctl                           yes  full    yes ok     yes      yes    3       no   0
+usr/bin/newgrp                               yes  full    yes none   yes      no     3       no   0
+usr/bin/ngettext                             yes  full    yes none   yes      yes    3       no   0
+usr/bin/nhlt-dmic-info                       yes  full    yes none   yes      yes    4       no   0
+usr/bin/nice                                 yes  full    yes none   yes      yes    3       no   0
+usr/bin/nl                                   yes  full    yes none   yes      yes    4       no   0
+usr/bin/nm-online                            yes  full    yes none   yes      yes    0       no   0
+usr/bin/nmcli                                yes  full    yes none   yes      yes    3       no   0
+usr/bin/nmtui                                yes  full    yes none   yes      yes    2       no   0
+usr/bin/nohup                                yes  full    yes none   yes      yes    3       no   0
+usr/bin/nop                                  yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/nproc                                yes  full    yes none   yes      yes    3       no   0
+usr/bin/nsenter                              yes  full    yes none   yes      yes    8       no   0
+usr/bin/nstat                                yes  full    yes none   yes      yes    8       no   0
+usr/bin/ntfs-3g                              yes  full    yes none   yes      yes    4       no   0
+usr/bin/ntfs-3g.probe                        yes  full    yes none   yes      no     0       no   0
+usr/bin/ntfscat                              yes  full    yes none   yes      yes    1       no   0
+usr/bin/ntfscluster                          yes  full    yes none   yes      yes    1       no   0
+usr/bin/ntfscmp                              yes  full    yes none   yes      yes    4       no   0
+usr/bin/ntfsdecrypt                          yes  full    yes none   yes      yes    1       no   0
+usr/bin/ntfsfallocate                        yes  full    yes none   yes      yes    3       no   0
+usr/bin/ntfsfix                              yes  full    yes none   yes      yes    1       no   0
+usr/bin/ntfsinfo                             yes  full    yes none   yes      yes    2       no   0
+usr/bin/ntfsls                               yes  full    yes none   yes      yes    3       no   0
+usr/bin/ntfsmove                             yes  full    yes none   yes      yes    1       no   0
+usr/bin/ntfsrecover                          yes  full    yes none   yes      yes    4       no   0
+usr/bin/ntfssecaudit                         yes  full    yes none   yes      yes    6       no   0
+usr/bin/ntfstruncate                         yes  full    yes none   yes      yes    4       no   0
+usr/bin/ntfsusermap                          yes  full    yes none   yes      yes    5       no   0
+usr/bin/ntfswipe                             yes  full    yes none   yes      yes    1       no   0
+usr/bin/numfmt                               yes  full    yes none   yes      yes    5       no   0
+usr/bin/nvlc: not an ELF file, skipped
+usr/bin/obexctl                              yes  full    yes none   yes      yes    6       no   0
+usr/bin/od                                   yes  full    yes none   yes      yes    7       no   0
+usr/bin/openssl                              yes  full    yes none   yes      yes    8       no   0
+usr/bin/openvt                               yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/bin/p11-kit                              yes  full    yes none   yes      yes    7       no   0
+usr/bin/p7zip: not an ELF file, skipped
+usr/bin/papers                               yes  full    yes none   no       no     0       no   0   <-- FAILS: stripped
+usr/bin/papers-previewer                     yes  full    yes none   yes      yes    0       no   0
+usr/bin/papers-thumbnailer                   yes  full    yes none   yes      yes    0       no   0
+usr/bin/partx                                yes  full    yes none   yes      yes    9       no   0
+usr/bin/passwd                               yes  full    yes none   yes      yes    10      no   0
+usr/bin/paste                                yes  full    yes none   yes      yes    4       no   0
+usr/bin/pathchk                              yes  full    yes none   yes      yes    3       no   0
+usr/bin/pcilmr                               yes  full    yes none   yes      yes    4       no   0
+usr/bin/pdf2dsc: not an ELF file, skipped
+usr/bin/pdf2ps: not an ELF file, skipped
+usr/bin/pdfattach                            yes  full    yes none   yes      yes    1       no   0
+usr/bin/pdfdetach                            yes  full    yes none   yes      yes    2       no   0
+usr/bin/pdffonts                             yes  full    yes none   yes      yes    2       no   0
+usr/bin/pdfimages                            yes  full    yes none   yes      yes    3       no   0
+usr/bin/pdfinfo                              yes  full    yes none   yes      yes    3       no   0
+usr/bin/pdfseparate                          yes  full    yes none   yes      yes    3       no   0
+usr/bin/pdfsig                               yes  full    yes none   yes      yes    2       no   0
+usr/bin/pdftocairo                           yes  full    yes none   yes      yes    3       no   0
+usr/bin/pdftohtml                            yes  full    yes none   yes      yes    3       no   0
+usr/bin/pdftoppm                             yes  full    yes none   yes      yes    2       no   0
+usr/bin/pdftops                              yes  full    yes none   yes      yes    1       no   0
+usr/bin/pdftotext                            yes  full    yes none   yes      yes    2       no   0
+usr/bin/pdfunite                             yes  full    yes none   yes      yes    1       no   0
+usr/bin/peekfd                               yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/perl                                 yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/bin/perl5.40-x86_64-linux-gnu            yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/perl5.40.1                           yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/bin/perlbug: not an ELF file, skipped
+usr/bin/perldoc: not an ELF file, skipped
+usr/bin/perlivp: not an ELF file, skipped
+usr/bin/perlthanks: not an ELF file, skipped
+usr/bin/pf2afm: not an ELF file, skipped
+usr/bin/pfbtopfa: not an ELF file, skipped
+usr/bin/pgrep                                yes  full    yes none   yes      yes    5       no   0
+usr/bin/piconv: not an ELF file, skipped
+usr/bin/pidwait                              yes  full    yes none   yes      yes    5       no   0
+usr/bin/pinentry-curses                      yes  full    yes none   yes      yes    4       no   0
+usr/bin/pinentry-gnome3                      yes  full    yes none   yes      yes    4       no   0
+usr/bin/ping                                 yes  partial yes none   yes      yes    6       no   0   <-- FAILS: relro
+usr/bin/pinky                                yes  full    yes none   yes      yes    6       no   0
+usr/bin/pipewire                             yes  full    yes none   yes      yes    3       no   0
+usr/bin/pkaction                             yes  full    yes none   yes      yes    0       no   0
+usr/bin/pkcheck                              yes  full    yes none   yes      yes    0       no   0
+usr/bin/pkexec                               yes  full    yes none   yes      yes    1       no   0
+usr/bin/pkttyagent                           yes  full    yes none   yes      yes    0       no   0
+usr/bin/pl2pm: not an ELF file, skipped
+usr/bin/pldd                                 yes  full    yes none   yes      yes    0       no   0
+usr/bin/plymouth                             yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/pmap                                 yes  full    yes none   yes      yes    4       no   0
+usr/bin/pod2html: not an ELF file, skipped
+usr/bin/pod2man: not an ELF file, skipped
+usr/bin/pod2text: not an ELF file, skipped
+usr/bin/pod2usage: not an ELF file, skipped
+usr/bin/podchecker: not an ELF file, skipped
+usr/bin/ppdc                                 yes  full    yes none   yes      yes    2       no   0
+usr/bin/ppdhtml                              yes  full    yes none   yes      yes    3       no   0
+usr/bin/ppdi                                 yes  full    yes none   yes      yes    2       no   0
+usr/bin/ppdmerge                             yes  full    yes none   yes      yes    1       no   0
+usr/bin/ppdpo                                yes  full    yes none   yes      yes    2       no   0
+usr/bin/pphs: not an ELF file, skipped
+usr/bin/pr                                   yes  full    yes none   yes      yes    5       no   0
+usr/bin/printafm: not an ELF file, skipped
+usr/bin/printenv                             yes  full    yes none   yes      yes    3       no   0
+usr/bin/printf                               yes  full    yes none   yes      yes    4       no   0
+usr/bin/prlimit                              yes  full    yes none   yes      yes    4       no   0
+usr/bin/prove: not an ELF file, skipped
+usr/bin/prtstat                              yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/bin/prune                                yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/ps                                   yes  full    yes none   yes      yes    6       no   0
+usr/bin/ps2ascii: not an ELF file, skipped
+usr/bin/ps2epsi: not an ELF file, skipped
+usr/bin/ps2pdf: not an ELF file, skipped
+usr/bin/ps2pdf12: not an ELF file, skipped
+usr/bin/ps2pdf13: not an ELF file, skipped
+usr/bin/ps2pdf14: not an ELF file, skipped
+usr/bin/ps2pdfwr: not an ELF file, skipped
+usr/bin/ps2ps: not an ELF file, skipped
+usr/bin/ps2ps2: not an ELF file, skipped
+usr/bin/psfxtable                            yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/bin/pslog                                yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/pstree                               yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/ptar: not an ELF file, skipped
+usr/bin/ptardiff: not an ELF file, skipped
+usr/bin/ptargrep: not an ELF file, skipped
+usr/bin/ptx                                  yes  full    yes none   yes      yes    5       no   0
+usr/bin/pw-cat                               yes  full    yes none   yes      yes    4       no   0
+usr/bin/pw-cli                               yes  full    yes none   yes      yes    6       no   0
+usr/bin/pw-config                            yes  full    yes none   yes      yes    3       no   0
+usr/bin/pw-container                         yes  full    yes none   yes      yes    3       no   0
+usr/bin/pw-dot                               yes  full    yes none   yes      yes    4       no   0
+usr/bin/pw-dump                              yes  full    yes none   yes      yes    5       no   0
+usr/bin/pw-link                              yes  full    yes none   yes      yes    4       no   0
+usr/bin/pw-loopback                          yes  full    yes none   yes      yes    5       no   0
+usr/bin/pw-metadata                          yes  full    yes none   yes      yes    2       no   0
+usr/bin/pw-mididump                          yes  full    yes none   yes      yes    2       no   0
+usr/bin/pw-mon                               yes  full    yes none   yes      yes    5       no   0
+usr/bin/pw-profiler                          yes  full    yes none   yes      yes    3       no   0
+usr/bin/pw-reserve                           yes  full    yes none   yes      yes    3       no   0
+usr/bin/pw-top                               yes  full    yes none   yes      yes    5       no   0
+usr/bin/pwd                                  yes  full    yes none   yes      yes    3       no   0
+usr/bin/pwdx                                 yes  full    yes none   yes      yes    3       no   0
+usr/bin/py3clean: not an ELF file, skipped
+usr/bin/py3compile: not an ELF file, skipped
+usr/bin/pydoc3.13: not an ELF file, skipped
+usr/bin/pygettext3.13: not an ELF file, skipped
+usr/bin/python3.13                           no   partial yes none   yes      yes    15      no   0   <-- FAILS: pie relro
+usr/bin/pzstd                                yes  full    yes none   yes      yes    1       no   0
+usr/bin/qvlc: not an ELF file, skipped
+usr/bin/rctest                               yes  full    yes none   yes      yes    4       no   0
+usr/bin/rdma                                 yes  full    yes none   yes      yes    10      no   0
+usr/bin/readlink                             yes  full    yes none   yes      yes    3       no   0
+usr/bin/realpath                             yes  full    yes none   yes      yes    3       no   0
+usr/bin/remmina                              yes  full    yes ok     yes      yes    5       no   0
+usr/bin/remmina-file-wrapper: not an ELF file, skipped
+usr/bin/remmina-gnome: not an ELF file, skipped
+usr/bin/rename.ul                            yes  full    yes none   yes      yes    5       no   0
+usr/bin/renice                               yes  full    yes none   yes      yes    2       no   0
+usr/bin/resizecons                           yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/bin/resolvectl                           yes  full    yes ok     yes      yes    5       no   0
+usr/bin/rev                                  yes  full    yes none   yes      no     2       no   0
+usr/bin/rfcomm                               yes  full    yes none   yes      yes    5       no   0
+usr/bin/rgrep: not an ELF file, skipped
+usr/bin/rm                                   yes  full    yes none   yes      yes    3       no   0
+usr/bin/rmdir                                yes  full    yes none   yes      yes    3       no   0
+usr/bin/routel: not an ELF file, skipped
+usr/bin/rrsync: not an ELF file, skipped
+usr/bin/rsync                                yes  full    yes none   yes      yes    12      no   0
+usr/bin/rsync-ssl: not an ELF file, skipped
+usr/bin/run-parts                            yes  full    yes none   yes      yes    4       no   0
+usr/bin/runcon                               yes  full    yes none   yes      yes    3       no   0
+usr/bin/rvlc: not an ELF file, skipped
+usr/bin/savelog: not an ELF file, skipped
+usr/bin/scalar                               yes  partial yes none   yes      yes    6       no   0   <-- FAILS: relro
+usr/bin/sccmap                               yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/scp-dbus-service: not an ELF file, skipped
+usr/bin/screendump                           yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/bin/script                               yes  full    yes none   yes      yes    6       no   0
+usr/bin/scriptlive                           yes  full    yes none   yes      yes    6       no   0
+usr/bin/scriptreplay                         yes  full    yes none   yes      yes    6       no   0
+usr/bin/sdiff                                yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/bin/sdptool                              yes  full    yes none   yes      yes    6       no   0
+usr/bin/seatd-launch                         yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/secret-tool                          yes  full    yes none   yes      yes    0       no   0
+usr/bin/sed                                  yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/bin/select-default-iwrap: not an ELF file, skipped
+usr/bin/select-editor: not an ELF file, skipped
+usr/bin/sensible-browser: not an ELF file, skipped
+usr/bin/sensible-editor: not an ELF file, skipped
+usr/bin/sensible-pager: not an ELF file, skipped
+usr/bin/sensible-terminal: not an ELF file, skipped
+usr/bin/seq                                  yes  full    yes none   yes      yes    5       no   0
+usr/bin/sessreg                              yes  partial yes none   yes      yes    1       no   0   <-- FAILS: relro
+usr/bin/setarch                              yes  full    yes none   yes      yes    9       no   0
+usr/bin/setfacl                              yes  full    yes none   yes      yes    2       no   0
+usr/bin/setfont                              yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/bin/setkeycodes                          yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/setleds                              yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/setlogcons                           yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/setmetamode                          yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/setpci                               yes  full    yes none   yes      yes    4       no   0
+usr/bin/setpriv                              yes  full    yes none   yes      yes    8       no   0
+usr/bin/setsid                               yes  full    yes none   yes      yes    2       no   0
+usr/bin/setterm                              yes  full    yes none   yes      yes    4       no   0
+usr/bin/setupcon: not an ELF file, skipped
+usr/bin/setvtrgb                             yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/setxkbmap                            yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/sha1sum                              yes  full    yes none   yes      yes    4       no   0
+usr/bin/sha224sum                            yes  full    yes none   yes      yes    4       no   0
+usr/bin/sha256sum                            yes  full    yes none   yes      yes    4       no   0
+usr/bin/sha384sum                            yes  full    yes none   yes      yes    4       no   0
+usr/bin/sha512sum                            yes  full    yes none   yes      yes    4       no   0
+usr/bin/shasum: not an ELF file, skipped
+usr/bin/showconsolefont                      yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/bin/showkey                              yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/showrgb                              yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/shred                                yes  full    yes none   yes      yes    7       no   0
+usr/bin/shuf                                 yes  full    yes none   yes      yes    5       no   0
+usr/bin/simple-scan                          yes  full    yes none   yes      yes    1       no   0
+usr/bin/skill                                yes  full    yes none   yes      yes    4       no   0
+usr/bin/slabtop                              yes  full    yes none   yes      yes    2       no   0
+usr/bin/sleep                                yes  full    yes none   yes      yes    3       no   0
+usr/bin/slurp                                yes  full    yes none   yes      yes    3       no   0
+usr/bin/sort                                 yes  full    yes none   yes      yes    7       no   0
+usr/bin/spa-acp-tool                         yes  full    yes none   yes      yes    7       no   0
+usr/bin/spa-inspect                          yes  full    yes none   yes      yes    4       no   0
+usr/bin/spa-json-dump                        yes  full    yes none   yes      yes    2       no   0
+usr/bin/spa-monitor                          yes  full    yes none   yes      yes    5       no   0
+usr/bin/spa-resample                         yes  full    yes none   yes      yes    3       no   0
+usr/bin/speaker-test                         yes  full    yes none   yes      yes    3       no   0
+usr/bin/splain: not an ELF file, skipped
+usr/bin/split                                yes  full    yes none   yes      yes    4       no   0
+usr/bin/splitfont                            yes  partial yes none   yes      no     3       no   0   <-- FAILS: relro
+usr/bin/sqv                                  yes  full    yes none   no       no     0       no   0   <-- FAILS: stripped
+usr/bin/ss                                   yes  full    yes none   yes      yes    12      no   0
+usr/bin/stat                                 yes  full    yes none   yes      yes    6       no   0
+usr/bin/stdbuf                               yes  full    yes none   yes      yes    4       no   0
+usr/bin/streamzip: not an ELF file, skipped
+usr/bin/stty                                 yes  full    yes none   yes      yes    4       no   0
+usr/bin/su                                   yes  full    yes none   yes      yes    6       no   0
+usr/bin/sudo                                 yes  full    yes ok     yes      yes    7       no   0
+usr/bin/sudoreplay                           yes  full    yes ok     yes      yes    5       no   0
+usr/bin/sum                                  yes  full    yes none   yes      yes    5       no   0
+usr/bin/swayidle                             yes  full    yes none   yes      yes    4       no   0
+usr/bin/sync                                 yes  full    yes none   yes      yes    3       no   0
+usr/bin/systemctl                            yes  full    yes ok     yes      yes    3       no   0
+usr/bin/systemd-ac-power                     yes  full    yes ok     yes      no     1       no   0
+usr/bin/systemd-analyze                      yes  full    yes ok     yes      yes    3       no   0
+usr/bin/systemd-ask-password                 yes  full    yes ok     yes      yes    1       no   0
+usr/bin/systemd-cat                          yes  full    yes ok     yes      yes    2       no   0
+usr/bin/systemd-cgls                         yes  full    yes ok     yes      yes    1       no   0
+usr/bin/systemd-cgtop                        yes  full    yes ok     yes      yes    3       no   0
+usr/bin/systemd-creds                        yes  full    yes ok     yes      yes    2       no   0
+usr/bin/systemd-delta                        yes  full    yes ok     yes      yes    1       no   0
+usr/bin/systemd-detect-virt                  yes  full    yes ok     yes      yes    1       no   0
+usr/bin/systemd-escape                       yes  full    yes ok     yes      yes    1       no   0
+usr/bin/systemd-firstboot                    yes  full    yes ok     yes      yes    2       no   0
+usr/bin/systemd-hwdb                         yes  full    yes ok     yes      yes    1       no   0
+usr/bin/systemd-id128                        yes  full    yes ok     yes      yes    1       no   0
+usr/bin/systemd-inhibit                      yes  full    yes ok     yes      yes    1       no   0
+usr/bin/systemd-machine-id-setup             yes  full    yes ok     yes      yes    1       no   0
+usr/bin/systemd-mount                        yes  full    yes ok     yes      yes    1       no   0
+usr/bin/systemd-notify                       yes  full    yes ok     yes      yes    2       no   0
+usr/bin/systemd-path                         yes  full    yes ok     yes      yes    1       no   0
+usr/bin/systemd-run                          yes  full    yes ok     yes      yes    2       no   0
+usr/bin/systemd-socket-activate              yes  full    yes ok     yes      yes    1       no   0
+usr/bin/systemd-stdio-bridge                 yes  full    yes ok     yes      yes    1       no   0
+usr/bin/systemd-sysext                       yes  full    yes ok     yes      yes    2       no   0
+usr/bin/systemd-sysusers                     yes  full    yes ok     yes      yes    3       no   0
+usr/bin/systemd-tmpfiles                     yes  full    yes ok     yes      yes    2       no   0
+usr/bin/systemd-tty-ask-password-agent       yes  full    yes ok     yes      yes    3       no   0
+usr/bin/systemd-vpick                        yes  full    yes ok     yes      yes    1       no   0
+usr/bin/tabs                                 yes  full    yes none   yes      no     3       no   0
+usr/bin/tac                                  yes  full    yes none   yes      yes    4       no   0
+usr/bin/tail                                 yes  full    yes none   yes      yes    3       no   0
+usr/bin/tar                                  yes  partial yes none   yes      yes    11      no   0   <-- FAILS: relro
+usr/bin/tasksel: not an ELF file, skipped
+usr/bin/taskset                              yes  full    yes none   yes      yes    8       no   0
+usr/bin/tecla                                yes  full    yes none   yes      yes    0       no   0
+usr/bin/tee                                  yes  full    yes none   yes      yes    4       no   0
+usr/bin/tempfile                             yes  full    yes none   yes      yes    3       no   0
+usr/bin/test                                 yes  full    yes none   yes      yes    3       no   0
+usr/bin/thunderbird: not an ELF file, skipped
+usr/bin/tic                                  yes  full    yes none   yes      yes    6       no   0
+usr/bin/timedatectl                          yes  full    yes ok     yes      yes    1       no   0
+usr/bin/timeout                              yes  full    yes none   yes      yes    5       no   0
+usr/bin/tinysparql                           yes  full    yes ok     yes      yes    0       no   0
+usr/bin/tload                                yes  full    yes none   yes      yes    4       no   0
+usr/bin/toe                                  yes  full    yes none   yes      yes    3       no   0
+usr/bin/top                                  yes  full    yes none   yes      yes    8       no   0
+usr/bin/touch                                yes  full    yes none   yes      yes    5       no   0
+usr/bin/tput                                 yes  full    yes none   yes      yes    3       no   0
+usr/bin/tr                                   yes  full    yes none   yes      yes    4       no   0
+usr/bin/transmission-gtk                     yes  full    yes none   yes      yes    7       no   0
+usr/bin/tred                                 yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/true                                 yes  full    yes none   yes      yes    3       no   0
+usr/bin/truncate                             yes  full    yes none   yes      yes    3       no   0
+usr/bin/trust                                yes  full    yes none   yes      yes    7       no   0
+usr/bin/tset                                 yes  full    yes none   yes      yes    5       no   0
+usr/bin/tsort                                yes  full    yes none   yes      yes    3       no   0
+usr/bin/tty                                  yes  full    yes none   yes      yes    3       no   0
+usr/bin/tzselect: not an ELF file, skipped
+usr/bin/ucf: not an ELF file, skipped
+usr/bin/ucfq: not an ELF file, skipped
+usr/bin/ucfr: not an ELF file, skipped
+usr/bin/uclampset                            yes  full    yes none   yes      yes    8       no   0
+usr/bin/ucs2any                              yes  partial yes none   yes      no     1       no   0   <-- FAILS: relro
+usr/bin/udevadm                              yes  full    yes ok     yes      yes    8       no   0
+usr/bin/udisksctl                            yes  full    yes none   yes      yes    0       no   0
+usr/bin/umount                               yes  full    yes none   yes      yes    4       no   0
+usr/bin/uname                                yes  full    yes none   yes      yes    3       no   0
+usr/bin/unexpand                             yes  full    yes none   yes      yes    4       no   0
+usr/bin/unflatten                            yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/bin/unicode_start: not an ELF file, skipped
+usr/bin/unicode_stop: not an ELF file, skipped
+usr/bin/uniq                                 yes  full    yes none   yes      yes    3       no   0
+usr/bin/unlink                               yes  full    yes none   yes      yes    3       no   0
+usr/bin/unmkinitramfs                        yes  partial yes none   yes      yes    1       no   0   <-- FAILS: relro
+usr/bin/unopkg: not an ELF file, skipped
+usr/bin/unshare                              yes  full    yes none   yes      yes    8       no   0
+usr/bin/unsquashfs                           yes  partial yes none   yes      yes    7       no   0   <-- FAILS: relro
+usr/bin/unzip                                yes  partial yes none   yes      yes    6       no   0   <-- FAILS: relro
+usr/bin/unzipsfx                             yes  partial yes none   yes      yes    6       no   0   <-- FAILS: relro
+usr/bin/update-alternatives                  yes  full    yes none   yes      yes    5       no   0
+usr/bin/update-desktop-database              yes  full    yes none   yes      yes    0       no   0
+usr/bin/update-mime-database                 yes  full    yes none   yes      yes    0       no   0
+usr/bin/upower                               yes  full    yes none   yes      yes    0       no   0
+usr/bin/uptime                               yes  full    yes none   yes      yes    2       no   0
+usr/bin/usb-devices: not an ELF file, skipped
+usr/bin/usbhid-dump                          yes  full    yes none   yes      yes    2       no   0
+usr/bin/usbreset                             yes  full    yes none   yes      yes    2       no   0
+usr/bin/user-session-migration               yes  full    yes none   yes      yes    0       no   0
+usr/bin/users                                yes  full    yes none   yes      yes    5       no   0
+usr/bin/varlinkctl                           yes  full    yes ok     yes      yes    2       no   0
+usr/bin/vdir                                 yes  full    yes none   yes      yes    6       no   0
+usr/bin/veracrypt                            yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/veracrypt-uninstall.sh: not an ELF file, skipped
+usr/bin/viewres                              yes  partial yes none   yes      yes    1       no   0   <-- FAILS: relro
+usr/bin/vim.tiny                             yes  full    yes none   yes      yes    6       no   0
+usr/bin/vimdot: not an ELF file, skipped
+usr/bin/vlc                                  yes  full    yes none   yes      yes    2       no   0
+usr/bin/vlc-wrapper                          yes  full    yes none   yes      yes    1       no   0
+usr/bin/vmstat                               yes  full    yes none   yes      yes    2       no   0
+usr/bin/w                                    yes  full    yes none   yes      yes    4       no   0
+usr/bin/wall                                 yes  full    yes none   yes      yes    5       no   0
+usr/bin/watch                                yes  full    yes none   yes      yes    4       no   0
+usr/bin/wc                                   yes  full    yes none   yes      yes    5       no   0
+usr/bin/wcurl: not an ELF file, skipped
+usr/bin/wdctl                                yes  full    yes none   yes      yes    8       no   0
+usr/bin/wget                                 yes  full    yes none   yes      yes    11      no   0
+usr/bin/whereis                              yes  full    yes none   yes      yes    6       no   0
+usr/bin/which.debianutils: not an ELF file, skipped
+usr/bin/whiptail                             yes  partial yes none   yes      yes    2       no   0   <-- FAILS: relro
+usr/bin/who                                  yes  full    yes none   yes      yes    7       no   0
+usr/bin/whoami                               yes  full    yes none   yes      yes    3       no   0
+usr/bin/wine-stable: not an ELF file, skipped
+usr/bin/winetricks: not an ELF file, skipped
+usr/bin/wireplumber                          yes  full    yes none   yes      yes    1       no   0
+usr/bin/wl-copy                              yes  full    yes none   yes      yes    3       no   0
+usr/bin/wl-paste                             yes  full    yes none   yes      yes    3       no   0
+usr/bin/wlr-randr                            yes  full    yes none   yes      yes    2       no   0
+usr/bin/wpa_passphrase                       yes  full    yes none   yes      yes    7       no   0
+usr/bin/wpctl                                yes  full    yes none   yes      yes    2       no   0
+usr/bin/wpexec                               yes  full    yes none   yes      yes    1       no   0
+usr/bin/x86_64-linux-gnu-addr2line           yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/x86_64-linux-gnu-ar                  yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/x86_64-linux-gnu-as                  yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/x86_64-linux-gnu-c++filt             yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/x86_64-linux-gnu-cpp-14              no   partial yes none   yes      no     0       no   0   <-- FAILS: pie relro
+usr/bin/x86_64-linux-gnu-elfedit             yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/x86_64-linux-gnu-gprof               yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/x86_64-linux-gnu-ld.bfd              yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/x86_64-linux-gnu-nm                  yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/x86_64-linux-gnu-objcopy             yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/x86_64-linux-gnu-objdump             yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/x86_64-linux-gnu-ranlib              yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/x86_64-linux-gnu-readelf             yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/x86_64-linux-gnu-size                yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/x86_64-linux-gnu-strings             yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/x86_64-linux-gnu-strip               yes  partial yes none   yes      no     0       no   0   <-- FAILS: relro
+usr/bin/xargs                                yes  full    yes none   yes      yes    3       no   0
+usr/bin/xcmsdb                               yes  partial yes none   yes      yes    2       no   0   <-- FAILS: relro
+usr/bin/xdg-dbus-proxy                       yes  full    yes none   yes      yes    1       no   0
+usr/bin/xdg-desktop-icon: not an ELF file, skipped
+usr/bin/xdg-desktop-menu: not an ELF file, skipped
+usr/bin/xdg-email: not an ELF file, skipped
+usr/bin/xdg-icon-resource: not an ELF file, skipped
+usr/bin/xdg-mime: not an ELF file, skipped
+usr/bin/xdg-open: not an ELF file, skipped
+usr/bin/xdg-screensaver: not an ELF file, skipped
+usr/bin/xdg-settings: not an ELF file, skipped
+usr/bin/xdg-user-dir: not an ELF file, skipped
+usr/bin/xdg-user-dirs-gtk-update             yes  full    yes none   yes      yes    0       no   0
+usr/bin/xdg-user-dirs-update                 yes  full    yes none   yes      yes    2       no   0
+usr/bin/xdpyinfo                             yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/xdriinfo                             yes  partial yes none   yes      yes    2       no   0   <-- FAILS: relro
+usr/bin/xev                                  yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/bin/xfd                                  yes  partial yes none   yes      yes    2       no   0   <-- FAILS: relro
+usr/bin/xfontsel                             yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/bin/xgamma                               yes  partial yes none   yes      no     1       no   0   <-- FAILS: relro
+usr/bin/xhost                                yes  partial yes none   yes      yes    2       no   0   <-- FAILS: relro
+usr/bin/xkbbell                              yes  partial yes none   yes      yes    2       no   0   <-- FAILS: relro
+usr/bin/xkbcomp                              yes  partial yes none   yes      yes    6       no   0   <-- FAILS: relro
+usr/bin/xkbevd                               yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/bin/xkbprint                             yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/bin/xkbvleds                             yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/xkbwatch                             yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/xkeystone: not an ELF file, skipped
+usr/bin/xkill                                yes  partial yes none   yes      yes    2       no   0   <-- FAILS: relro
+usr/bin/xlsatoms                             yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/xlsclients                           yes  partial yes none   yes      no     2       no   0   <-- FAILS: relro
+usr/bin/xlsfonts                             yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/bin/xmessage                             yes  partial yes none   yes      yes    1       no   0   <-- FAILS: relro
+usr/bin/xmodmap                              yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/xprop                                yes  partial yes none   yes      yes    7       no   0   <-- FAILS: relro
+usr/bin/xrandr                               yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/bin/xrdb                                 yes  partial yes none   yes      yes    6       no   0   <-- FAILS: relro
+usr/bin/xrefresh                             yes  partial yes none   yes      no     1       no   0   <-- FAILS: relro
+usr/bin/xset                                 yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/bin/xsetmode                             yes  partial yes none   yes      no     1       no   0   <-- FAILS: relro
+usr/bin/xsetpointer                          yes  partial yes none   yes      no     2       no   0   <-- FAILS: relro
+usr/bin/xsetroot                             yes  partial yes none   yes      yes    1       no   0   <-- FAILS: relro
+usr/bin/xstdcmap                             yes  partial yes none   yes      yes    2       no   0   <-- FAILS: relro
+usr/bin/xsubpp: not an ELF file, skipped
+usr/bin/xvidtune                             yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/bin/xvinfo                               yes  partial yes none   yes      yes    2       no   0   <-- FAILS: relro
+usr/bin/xwininfo                             yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/bin/xz                                   yes  full    yes none   yes      yes    6       no   0
+usr/bin/xzdiff: not an ELF file, skipped
+usr/bin/xzgrep: not an ELF file, skipped
+usr/bin/xzless: not an ELF file, skipped
+usr/bin/xzmore: not an ELF file, skipped
+usr/bin/yes                                  yes  full    yes none   yes      yes    3       no   0
+usr/bin/zcat: not an ELF file, skipped
+usr/bin/zcmp: not an ELF file, skipped
+usr/bin/zdiff: not an ELF file, skipped
+usr/bin/zdump                                yes  full    yes none   yes      yes    3       no   0
+usr/bin/zegrep: not an ELF file, skipped
+usr/bin/zfgrep: not an ELF file, skipped
+usr/bin/zforce: not an ELF file, skipped
+usr/bin/zgrep: not an ELF file, skipped
+usr/bin/zipdetails: not an ELF file, skipped
+usr/bin/zipgrep: not an ELF file, skipped
+usr/bin/zipinfo                              yes  partial yes none   yes      yes    6       no   0   <-- FAILS: relro
+usr/bin/zless: not an ELF file, skipped
+usr/bin/zmore: not an ELF file, skipped
+usr/bin/znew: not an ELF file, skipped
+usr/bin/zstd                                 yes  full    yes none   yes      yes    1       no   0
+usr/bin/zstdgrep: not an ELF file, skipped
+usr/bin/zstdless: not an ELF file, skipped
+usr/sbin/NetworkManager                      yes  full    yes none   yes      yes    9       no   0
+usr/sbin/aa-load                             yes  full    yes none   yes      yes    7       no   0
+usr/sbin/aa-remove-unknown: not an ELF file, skipped
+usr/sbin/aa-status                           yes  full    yes none   yes      yes    5       no   0
+usr/sbin/aa-teardown: not an ELF file, skipped
+usr/sbin/add-shell: not an ELF file, skipped
+usr/sbin/adduser: not an ELF file, skipped
+usr/sbin/agetty                              yes  full    yes none   yes      yes    11      no   0
+usr/sbin/alsa-info: not an ELF file, skipped
+usr/sbin/alsabat-test: not an ELF file, skipped
+usr/sbin/alsactl                             yes  full    yes none   yes      yes    9       no   0
+usr/sbin/apparmor_parser                     yes  full    yes none   yes      yes    9       no   0
+usr/sbin/arpd                                yes  full    yes none   yes      yes    9       no   0
+usr/sbin/aspell-autobuildhash: not an ELF file, skipped
+usr/sbin/badblocks                           yes  full    yes none   yes      yes    5       no   0
+usr/sbin/biosdecode                          yes  full    yes none   yes      yes    2       no   0
+usr/sbin/blkdeactivate: not an ELF file, skipped
+usr/sbin/blkdiscard                          yes  full    yes none   yes      yes    4       no   0
+usr/sbin/blkid                               yes  full    yes none   yes      yes    9       no   0
+usr/sbin/blkzone                             yes  full    yes none   yes      yes    9       no   0
+usr/sbin/blockdev                            yes  full    yes none   yes      yes    9       no   0
+usr/sbin/bridge                              yes  full    yes none   yes      yes    7       no   0
+usr/sbin/capsh                               yes  full    yes none   yes      yes    3       no   0
+usr/sbin/cfdisk                              yes  full    yes none   yes      yes    7       no   0
+usr/sbin/cgdisk                              yes  full    yes none   yes      yes    1       no   0
+usr/sbin/chcpu                               yes  full    yes none   yes      yes    8       no   0
+usr/sbin/chgpasswd                           yes  full    yes none   yes      yes    9       no   0
+usr/sbin/chmem                               yes  full    yes none   yes      yes    8       no   0
+usr/sbin/chpasswd                            yes  full    yes none   yes      yes    9       no   0
+usr/sbin/chroot                              yes  full    yes none   yes      yes    3       no   0
+usr/sbin/cron                                yes  full    yes none   yes      yes    6       no   0
+usr/sbin/cryptdisks_start: not an ELF file, skipped
+usr/sbin/cryptdisks_stop: not an ELF file, skipped
+usr/sbin/cryptsetup                          yes  full    yes none   yes      yes    5       no   0
+usr/sbin/cups-genppdupdate: not an ELF file, skipped
+usr/sbin/cupsaccept                          yes  full    yes none   yes      yes    0       no   0
+usr/sbin/cupsctl                             yes  full    yes none   yes      yes    0       no   0
+usr/sbin/cupsd                               yes  full    yes none   yes      yes    9       no   0
+usr/sbin/cupsfilter                          yes  full    yes none   yes      yes    6       no   0
+usr/sbin/dcb                                 yes  full    yes none   yes      yes    7       no   0
+usr/sbin/debugfs                             yes  full    yes none   yes      yes    6       no   0
+usr/sbin/deluser: not an ELF file, skipped
+usr/sbin/devlink                             yes  full    yes none   yes      yes    8       no   0
+usr/sbin/dhcpcd                              yes  full    yes none   yes      yes    9       no   0
+usr/sbin/dmidecode                           yes  full    yes none   yes      yes    5       no   0
+usr/sbin/dmsetup                             yes  full    yes none   yes      yes    0       no   0
+usr/sbin/dnsmasq                             yes  full    yes none   yes      yes    10      no   0
+usr/sbin/dpkg-preconfigure: not an ELF file, skipped
+usr/sbin/dpkg-reconfigure: not an ELF file, skipped
+usr/sbin/dump.exfat                          yes  full    yes none   yes      yes    3       no   0
+usr/sbin/dumpe2fs                            yes  full    yes none   yes      yes    2       no   0
+usr/sbin/e2freefrag                          yes  full    yes none   yes      yes    2       no   0
+usr/sbin/e2fsck                              yes  full    yes none   yes      yes    6       no   0
+usr/sbin/e2image                             yes  full    yes none   yes      yes    4       no   0
+usr/sbin/e2scrub: not an ELF file, skipped
+usr/sbin/e2scrub_all: not an ELF file, skipped
+usr/sbin/e2undo                              yes  full    yes none   yes      yes    4       no   0
+usr/sbin/e4crypt                             yes  full    yes none   yes      yes    4       no   0
+usr/sbin/e4defrag                            yes  full    yes none   yes      yes    7       no   0
+usr/sbin/exfat2img                           yes  full    yes none   yes      yes    3       no   0
+usr/sbin/exfatlabel                          yes  full    yes none   yes      yes    3       no   0
+usr/sbin/faillock                            yes  full    yes none   yes      yes    4       no   0
+usr/sbin/fatlabel                            yes  full    yes none   yes      yes    6       no   0
+usr/sbin/fdisk                               yes  full    yes none   yes      yes    11      no   0
+usr/sbin/filefrag                            yes  full    yes none   yes      yes    4       no   0
+usr/sbin/findfs                              yes  full    yes none   yes      no     2       no   0
+usr/sbin/fixparts                            yes  full    yes none   yes      yes    0       no   0
+usr/sbin/fsck                                yes  full    yes none   yes      yes    6       no   0
+usr/sbin/fsck.btrfs: not an ELF file, skipped
+usr/sbin/fsck.exfat                          yes  full    yes none   yes      yes    4       no   0
+usr/sbin/fsck.fat                            yes  full    yes none   yes      yes    7       no   0
+usr/sbin/fsfreeze                            yes  full    yes none   yes      yes    2       no   0
+usr/sbin/fstab-decode                        yes  full    yes none   yes      no     1       no   0
+usr/sbin/fstrim                              yes  full    yes none   yes      yes    9       no   0
+usr/sbin/gdisk                               yes  full    yes none   yes      yes    1       no   0
+usr/sbin/gdm3                                yes  full    yes none   yes      yes    2       no   0
+usr/sbin/genl                                yes  full    yes none   yes      yes    7       no   0
+usr/sbin/getcap                              yes  full    yes none   yes      yes    2       no   0
+usr/sbin/getpcaps                            yes  full    yes none   yes      yes    2       no   0
+usr/sbin/gnome-menus-blacklist: not an ELF file, skipped
+usr/sbin/gparted: not an ELF file, skipped
+usr/sbin/groupadd                            yes  full    yes none   yes      yes    9       no   0
+usr/sbin/groupdel                            yes  full    yes none   yes      yes    9       no   0
+usr/sbin/groupmod                            yes  full    yes none   yes      yes    9       no   0
+usr/sbin/grpck                               yes  full    yes none   yes      yes    8       no   0
+usr/sbin/grpconv                             yes  full    yes none   yes      yes    8       no   0
+usr/sbin/grpunconv                           yes  full    yes none   yes      yes    8       no   0
+usr/sbin/grub-install                        yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/sbin/grub-macbless                       yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/sbin/grub-mkconfig: not an ELF file, skipped
+usr/sbin/grub-mkdevicemap                    yes  partial yes none   yes      yes    7       no   0   <-- FAILS: relro
+usr/sbin/grub-probe                          yes  partial yes none   yes      yes    6       no   0   <-- FAILS: relro
+usr/sbin/grub-reboot: not an ELF file, skipped
+usr/sbin/grub-set-default: not an ELF file, skipped
+usr/sbin/iconvconfig                         yes  full    yes none   yes      yes    6       no   0
+usr/sbin/ifup                                yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/sbin/init.lxc                            yes  full    yes none   yes      yes    5       no   0
+usr/sbin/init.lxc.static                     no   partial yes none   yes      no     0       no   0   <-- FAILS: pie relro
+usr/sbin/install-sgmlcatalog: not an ELF file, skipped
+usr/sbin/installkernel: not an ELF file, skipped
+usr/sbin/integritysetup                      yes  full    yes none   yes      yes    4       no   0
+usr/sbin/invoke-rc.d: not an ELF file, skipped
+usr/sbin/ippevepcl                           yes  full    yes none   yes      yes    2       no   0
+usr/sbin/ippeveprinter                       yes  full    yes none   yes      yes    7       no   0
+usr/sbin/ippeveps                            yes  full    yes none   yes      yes    7       no   0
+usr/sbin/isosize                             yes  full    yes none   yes      yes    4       no   0
+usr/sbin/ispell-autobuildhash: not an ELF file, skipped
+usr/sbin/iucode_tool                         yes  full    yes none   yes      yes    2       no   0
+usr/sbin/iw                                  yes  full    yes none   yes      yes    4       no   0
+usr/sbin/kbdrate                             yes  partial yes none   yes      yes    3       no   0   <-- FAILS: relro
+usr/sbin/killall5                            yes  full    yes none   yes      yes    7       no   0
+usr/sbin/ldattach                            yes  full    yes none   yes      yes    4       no   0
+usr/sbin/ldconfig                            yes  full    yes none   yes      no     0       no   0
+usr/sbin/libgvc6-config-update               yes  partial yes none   yes      yes    0       no   0   <-- FAILS: relro
+usr/sbin/locale-gen: not an ELF file, skipped
+usr/sbin/logrotate                           yes  full    yes none   yes      yes    7       no   0
+usr/sbin/logsave                             yes  full    yes none   yes      yes    2       no   0
+usr/sbin/losetup                             yes  full    yes none   yes      yes    9       no   0
+usr/sbin/lpadmin                             yes  full    yes none   yes      yes    0       no   0
+usr/sbin/lpinfo                              yes  full    yes none   yes      yes    0       no   0
+usr/sbin/lpmove                              yes  full    yes none   yes      yes    1       no   0
+usr/sbin/luksformat: not an ELF file, skipped
+usr/sbin/make-ssl-cert: not an ELF file, skipped
+usr/sbin/mke2fs                              yes  full    yes none   yes      yes    5       no   0
+usr/sbin/mkfs                                yes  full    yes none   yes      yes    3       no   0
+usr/sbin/mkfs.btrfs                          yes  full    yes none   yes      yes    11      no   0
+usr/sbin/mkfs.exfat                          yes  full    yes none   yes      yes    4       no   0
+usr/sbin/mkfs.fat                            yes  full    yes none   yes      yes    6       no   0
+usr/sbin/mkhomedir_helper                    yes  full    yes none   yes      yes    2       no   0
+usr/sbin/mkinitramfs: not an ELF file, skipped
+usr/sbin/mklost+found                        yes  full    yes none   yes      no     3       no   0
+usr/sbin/mkntfs                              yes  full    yes none   yes      yes    1       no   0
+usr/sbin/mkswap                              yes  full    yes none   yes      yes    9       no   0
+usr/sbin/mount.fuse3                         yes  full    yes none   yes      yes    2       no   0
+usr/sbin/mount.veracrypt: not an ELF file, skipped
+usr/sbin/newusers                            yes  full    yes none   yes      yes    9       no   0
+usr/sbin/nft                                 yes  full    yes none   yes      yes    3       no   0
+usr/sbin/nologin                             yes  full    yes none   yes      yes    5       no   0
+usr/sbin/ntfsclone                           yes  full    yes none   yes      yes    3       no   0
+usr/sbin/ntfscp                              yes  full    yes none   yes      yes    1       no   0
+usr/sbin/ntfslabel                           yes  full    yes none   yes      yes    1       no   0
+usr/sbin/ntfsresize                          yes  full    yes none   yes      yes    4       no   0
+usr/sbin/ntfsundelete                        yes  full    yes none   yes      yes    2       no   0
+usr/sbin/ownership                           yes  full    yes none   yes      yes    2       no   0
+usr/sbin/pam-auth-update: not an ELF file, skipped
+usr/sbin/pam_getenv: not an ELF file, skipped
+usr/sbin/pam_namespace_helper: not an ELF file, skipped
+usr/sbin/pam_timestamp_check                 yes  full    yes none   yes      yes    2       no   0
+usr/sbin/parted                              yes  full    yes none   yes      yes    6       no   0
+usr/sbin/partprobe                           yes  full    yes none   yes      no     2       no   0
+usr/sbin/pivot_root                          yes  full    yes none   yes      no     2       no   0
+usr/sbin/plymouth-set-default-theme: not an ELF file, skipped
+usr/sbin/plymouthd                           yes  partial yes none   yes      yes    4       no   0   <-- FAILS: relro
+usr/sbin/pwck                                yes  full    yes none   yes      yes    8       no   0
+usr/sbin/pwconv                              yes  full    yes none   yes      yes    8       no   0
+usr/sbin/pwhistory_helper                    yes  full    yes none   yes      yes    3       no   0
+usr/sbin/pwunconv                            yes  full    yes none   yes      yes    8       no   0
+usr/sbin/readprofile                         yes  full    yes none   yes      yes    5       no   0
+usr/sbin/remove-default-ispell: not an ELF file, skipped
+usr/sbin/remove-default-wordlist: not an ELF file, skipped
+usr/sbin/remove-shell: not an ELF file, skipped
+usr/sbin/resize2fs                           yes  full    yes none   yes      yes    3       no   0
+usr/sbin/rfkill                              yes  full    yes none   yes      yes    5       no   0
+usr/sbin/rmt-tar                             yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/sbin/rtacct                              yes  full    yes none   yes      yes    7       no   0
+usr/sbin/rtcwake                             yes  full    yes none   yes      yes    4       no   0
+usr/sbin/rtmon                               yes  full    yes none   yes      yes    7       no   0
+usr/sbin/runuser                             yes  full    yes none   yes      yes    6       no   0
+usr/sbin/seatd                               yes  partial yes none   yes      yes    5       no   0   <-- FAILS: relro
+usr/sbin/select-default-ispell: not an ELF file, skipped
+usr/sbin/select-default-wordlist: not an ELF file, skipped
+usr/sbin/service: not an ELF file, skipped
+usr/sbin/setcap                              yes  full    yes none   yes      no     2       no   0
+usr/sbin/setvesablank                        yes  partial yes none   yes      yes    2       no   0   <-- FAILS: relro
+usr/sbin/sfdisk                              yes  full    yes none   yes      yes    11      no   0
+usr/sbin/sgdisk                              yes  full    yes none   yes      yes    1       no   0
+usr/sbin/shadowconfig: not an ELF file, skipped
+usr/sbin/start-stop-daemon                   yes  full    yes none   yes      yes    7       no   0
+usr/sbin/sudo_logsrvd                        yes  full    yes ok     yes      yes    6       no   0
+usr/sbin/sudo_sendlog                        yes  full    yes ok     yes      yes    5       no   0
+usr/sbin/sulogin                             yes  full    yes none   yes      yes    7       no   0
+usr/sbin/swaplabel                           yes  full    yes none   yes      yes    2       no   0
+usr/sbin/swapoff                             yes  full    yes none   yes      yes    8       no   0
+usr/sbin/swapon                              yes  full    yes none   yes      yes    4       no   0
+usr/sbin/switch_root                         yes  full    yes none   yes      yes    3       no   0
+usr/sbin/sysctl                              yes  full    yes none   yes      yes    3       no   0
+usr/sbin/tarcat: not an ELF file, skipped
+usr/sbin/tc                                  yes  full    yes none   yes      yes    10      no   0
+usr/sbin/tipc                                yes  full    yes none   yes      yes    7       no   0
+usr/sbin/tune.exfat                          yes  full    yes none   yes      yes    3       no   0
+usr/sbin/tune2fs                             yes  full    yes none   yes      yes    5       no   0
+usr/sbin/umount.udisks2                      yes  full    yes none   yes      yes    0       no   0
+usr/sbin/unix_chkpwd                         yes  full    yes none   yes      yes    5       no   0
+usr/sbin/unix_update                         yes  full    yes none   yes      yes    4       no   0
+usr/sbin/update-ca-certificates: not an ELF file, skipped
+usr/sbin/update-catalog: not an ELF file, skipped
+usr/sbin/update-default-ispell: not an ELF file, skipped
+usr/sbin/update-default-wordlist: not an ELF file, skipped
+usr/sbin/update-dictcommon-aspell: not an ELF file, skipped
+usr/sbin/update-dictcommon-hunspell: not an ELF file, skipped
+usr/sbin/update-fonts-alias: not an ELF file, skipped
+usr/sbin/update-fonts-dir: not an ELF file, skipped
+usr/sbin/update-fonts-scale: not an ELF file, skipped
+usr/sbin/update-grub: not an ELF file, skipped
+usr/sbin/update-gsfontmap: not an ELF file, skipped
+usr/sbin/update-icon-caches: not an ELF file, skipped
+usr/sbin/update-initramfs: not an ELF file, skipped
+usr/sbin/update-locale: not an ELF file, skipped
+usr/sbin/update-passwd                       yes  full    yes none   yes      yes    3       no   0
+usr/sbin/update-pciids: not an ELF file, skipped
+usr/sbin/update-rc.d: not an ELF file, skipped
+usr/sbin/update-shells: not an ELF file, skipped
+usr/sbin/update-xmlcatalog: not an ELF file, skipped
+usr/sbin/useradd                             yes  full    yes none   yes      yes    10      no   0
+usr/sbin/userdel                             yes  full    yes none   yes      yes    9       no   0
+usr/sbin/usermod                             yes  full    yes none   yes      yes    10      no   0
+usr/sbin/validlocale: not an ELF file, skipped
+usr/sbin/vcstime                             yes  partial yes none   yes      no     1       no   0   <-- FAILS: relro
+usr/sbin/vdpa                                yes  full    yes none   yes      yes    7       no   0
+usr/sbin/veritysetup                         yes  full    yes none   yes      yes    4       no   0
+usr/sbin/vipw                                yes  full    yes none   yes      yes    8       no   0
+usr/sbin/visudo                              yes  full    yes ok     yes      yes    7       no   0
+usr/sbin/vpddecode                           yes  full    yes none   yes      yes    2       no   0
+usr/sbin/wipefs                              yes  full    yes none   yes      yes    4       no   0
+usr/sbin/wpa_action: not an ELF file, skipped
+usr/sbin/wpa_cli                             yes  full    yes none   yes      yes    9       no   0
+usr/sbin/wpa_supplicant                      yes  full    yes none   yes      yes    11      no   0
+usr/sbin/zic                                 yes  full    yes none   yes      yes    8       no   0
+usr/sbin/zramctl                             yes  full    yes none   yes      yes    9       no   0
+usr/sbin/zramswap: not an ELF file, skipped
+elf-check: 926 programs, 739 with every gated property, 187 failing

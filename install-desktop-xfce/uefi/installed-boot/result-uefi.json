@@ -1,0 +1,118 @@
+{
+  "accel": "kvm",
+  "cpu_model": "SandyBridge",
+  "gfx_profile": "AVYX_MARK gfx_profile",
+  "graphics": "QEMU std VGA, no 3D (software rendering in the guest)",
+  "idle_ram_used_mb": 844,
+  "luks_prompts_answered": 0,
+  "marks": {
+    "app_files": {
+      "line": "AVYX_MARK app_files running=true processes=1",
+      "wall_s": 73.2
+    },
+    "app_store": {
+      "line": "AVYX_MARK app_store running=true processes=1",
+      "wall_s": 67.1
+    },
+    "cmdline": {
+      "line": "AVYX_MARK cmdline BOOT_IMAGE=/boot/vmlinuz-6.12.122+deb13-amd64 root=UUID=1a0929e7-e5b0-4f3a-84c7-e7794b4ed4a1 ro quiet splash loglevel=3 slab_nomerge init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off lockdown=integrity console=ttyS0,115200",
+      "wall_s": 15.8
+    },
+    "compositor_in_use": {
+      "line": "AVYX_MARK compositor_in_use",
+      "wall_s": 16.8
+    },
+    "desktop_choice": {
+      "line": "AVYX_MARK desktop_choice xfce installed=true",
+      "wall_s": 15.8
+    },
+    "desktop_files": {
+      "line": "AVYX_MARK desktop_files de=xfce default_dm=[/usr/sbin/lightdm] graphical_target=[graphical.target]",
+      "wall_s": 42.7
+    },
+    "desktop_idle": {
+      "line": "AVYX_MARK desktop_idle mem_used_mb=844 mem_total_mb=3915 uptime=34.51",
+      "wall_s": 41.7
+    },
+    "desktop_session": {
+      "line": "AVYX_MARK desktop_session de=xfce dm=lightdm dm_active=active process=xfce4-session found=true user=xfceuser uptime=9.33",
+      "wall_s": 16.8
+    },
+    "diag_begin": {
+      "line": "AVYX_MARK diag_begin glass_compositor",
+      "wall_s": 16.8
+    },
+    "diag_end": {
+      "line": "AVYX_MARK diag_end glass_compositor",
+      "wall_s": 16.8
+    },
+    "done": {
+      "line": "AVYX_MARK done",
+      "wall_s": 82.9
+    },
+    "gfx_profile": {
+      "line": "AVYX_MARK gfx_profile",
+      "wall_s": 16.8
+    },
+    "glass_compositor": {
+      "line": "AVYX_MARK glass_compositor present=true version=[labwc 0.20.2 (-xwayland -nls +rsvg +libsfdo) wlroots-0.20.3] missing_libs=0",
+      "wall_s": 16.8
+    },
+    "kernel": {
+      "line": "AVYX_MARK kernel 6.12.122+deb13-amd64",
+      "wall_s": 15.8
+    },
+    "mac_look": {
+      "line": "AVYX_MARK mac_look de=xfce first_run_done=true settings=[MacTahoeLiquidKde-Light | MacTahoeLiquidKde-Light | MacTahoe | 1387 plank |]",
+      "wall_s": 42.7
+    },
+    "rootfs": {
+      "line": "AVYX_MARK rootfs ext4 /dev/sda2",
+      "wall_s": 15.8
+    },
+    "shell_ready": {
+      "line": "AVYX_MARK shell_ready uptime=9.34 de=xfce session=Display=1 State=active",
+      "wall_s": 16.8
+    },
+    "userspace": {
+      "line": "AVYX_MARK userspace uptime=8.27",
+      "wall_s": 15.8
+    }
+  },
+  "mode": "uefi",
+  "ram_mb": 4096,
+  "reached_desktop": true,
+  "reached_userspace": true,
+  "reason_stopped": "marker done",
+  "screenshots": [
+    "uefi-0001s.png",
+    "uefi-0002s.png",
+    "uefi-0003s.png",
+    "uefi-0004s.png",
+    "uefi-0006s.png",
+    "uefi-0008s.png",
+    "uefi-0009s.png",
+    "uefi-0016s.png",
+    "uefi-0019s.png",
+    "uefi-0025s.png",
+    "uefi-0028s.png",
+    "uefi-0031s.png",
+    "uefi-0034s.png",
+    "uefi-0037s.png",
+    "uefi-0041s.png",
+    "uefi-0044s.png",
+    "uefi-0047s.png",
+    "uefi-0050s.png",
+    "uefi-0053s.png",
+    "uefi-0056s.png",
+    "uefi-0059s.png",
+    "uefi-0062s.png",
+    "uefi-0066s.png",
+    "uefi-0069s.png",
+    "uefi-0072s.png"
+  ],
+  "secure_boot_firmware": false,
+  "serial_tail": "m] Started \u001b[0;1;39msystemd-hostnamed.service\u001b[0m - Hostname Service.\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Started \u001b[0;1;39mpolkit.service\u001b[0m - Authorization Manager.\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Started \u001b[0;1;39maccounts-daemon.service\u001b[0m - Accounts Service.\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Listening on \u001b[0;1;39msystemd-rfkill.socket\u001b[0m…ll Switch Status /dev/rfkill Watch.\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Started \u001b[0;1;39mudisks2.service\u001b[0m - Disk Manager.\r\r\r\n         Starting \u001b[0;1;39mNetworkManager-dispatcher…\u001b[0manager Script Dispatcher Service...\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Started \u001b[0;1;39mNetworkManager.service\u001b[0m - Network Manager.\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Reached target \u001b[0;1;39mnetwork.target\u001b[0m - Network.\r\r\r\n         Starting \u001b[0;1;39mcups.service\u001b[0m - CUPS Scheduler...\r\r\r\n         Starting \u001b[0;1;39msystemd-user-sessions.service\u001b[0m - Permit User Sessions...\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Started \u001b[0;1;39mNetworkManager-dispatcher.…\u001b[0m Manager Script Dispatcher Service.\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Finished \u001b[0;1;39msystemd-user-sessions.service\u001b[0m - Permit User Sessions.\r\r\r\n         Starting \u001b[0;1;39mlightdm.service\u001b[0m - Light Display Manager...\r\r\r\n         Starting \u001b[0;1;39mplymouth-quit-wait.servic…\u001b[0md until boot process finishes up...\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Started \u001b[0;1;39mcups.service\u001b[0m - CUPS Scheduler.\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Reached target \u001b[0;1;39mprinter.target\u001b[0m - Printer Support.\r\r\r\n\u001b[!p\u001b]104\u0007\u001b[?7h\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u0007\u001b[?7h\u001b[6n\u001b[32766;32766H\u001b[6n\r\r\nAVYX OS avyx-ci ttyS0\r\n\r\navyx-ci login: ",
+  "vcpus": 2,
+  "wall_seconds_total": 91.6
+}

@@ -1,0 +1,18 @@
+{
+  "accel": "kvm",
+  "desktop": "xfce",
+  "encrypted": false,
+  "install_marks": {
+    "install_disk": "AVYX_MARK install_disk /dev/vda",
+    "install_done": "AVYX_MARK install_done",
+    "install_net_up": "AVYX_MARK install_net_up after=2s",
+    "install_start": "AVYX_MARK install_start user=xfceuser desktop=xfce firmware=uefi"
+  },
+  "install_ok": true,
+  "installed_system_reached_desktop": true,
+  "mode": "uefi",
+  "reason": "guest powered off",
+  "secure_boot_firmware": false,
+  "user": "xfceuser",
+  "wall_seconds": 84.9
+}

@@ -1,0 +1,27 @@
+{
+  "accel": "kvm",
+  "cpu_model": "SandyBridge",
+  "gfx_profile": "",
+  "graphics": "QEMU std VGA, no 3D (software rendering in the guest)",
+  "idle_ram_used_mb": null,
+  "luks_prompts_answered": 3,
+  "marks": {},
+  "mode": "uefi",
+  "ram_mb": 4096,
+  "reached_desktop": false,
+  "reached_userspace": false,
+  "reason_stopped": "three wrong passphrases typed and the system did not start",
+  "screenshots": [
+    "uefi-0001s.png",
+    "uefi-0002s.png",
+    "uefi-0003s.png",
+    "uefi-0005s.png",
+    "uefi-0006s.png",
+    "uefi-0008s.png",
+    "uefi-0009s.png"
+  ],
+  "secure_boot_firmware": true,
+  "serial_tail": "xroot:****************\u001b[2K\rPlease unlock disk avyxroot:*****************\u001b[2K\rPlease unlock disk avyxroot:******************\u001b[2K\rPlease unlock disk avyxroot:*******************\u001b[2K\rPlease unlock disk avyxroot:********************\u001b[2K\rPlease unlock disk avyxroot:*********************\r\nNo key available with this passphrase.\r\r\ncryptsetup: ERROR: avyxroot: cryptsetup failed, bad password or options?\r\n\r\nPlease unlock disk avyxroot:\u001b[2K\rPlease unlock disk avyxroot:*\u001b[2K\rPlease unlock disk avyxroot:**\u001b[2K\rPlease unlock disk avyxroot:***\u001b[2K\rPlease unlock disk avyxroot:****\u001b[2K\rPlease unlock disk avyxroot:*****\u001b[2K\rPlease unlock disk avyxroot:******\u001b[2K\rPlease unlock disk avyxroot:*******\u001b[2K\rPlease unlock disk avyxroot:********\u001b[2K\rPlease unlock disk avyxroot:*********\u001b[2K\rPlease unlock disk avyxroot:**********\u001b[2K\rPlease unlock disk avyxroot:***********\u001b[2K\rPlease unlock disk avyxroot:************\u001b[2K\rPlease unlock disk avyxroot:*************\u001b[2K\rPlease unlock disk avyxroot:**************\u001b[2K\rPlease unlock disk avyxroot:***************\u001b[2K\rPlease unlock disk avyxroot:****************\u001b[2K\rPlease unlock disk avyxroot:*****************\u001b[2K\rPlease unlock disk avyxroot:******************\u001b[2K\rPlease unlock disk avyxroot:*******************\u001b[2K\rPlease unlock disk avyxroot:********************\u001b[2K\rPlease unlock disk avyxroot:*********************\r\nNo key available with this passphrase.\r\r\ncryptsetup: ERROR: avyxroot: cryptsetup failed, bad password or options?\r\n\r\nPlease unlock disk avyxroot:",
+  "vcpus": 2,
+  "wall_seconds_total": 59.2
+}

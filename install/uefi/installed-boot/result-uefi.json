@@ -1,0 +1,283 @@
+{
+  "accel": "kvm",
+  "cpu_model": "SandyBridge",
+  "gfx_profile": "AVYX_MARK gfx_profile",
+  "graphics": "QEMU std VGA, no 3D (software rendering in the guest)",
+  "idle_ram_used_mb": 764,
+  "luks_prompts_answered": 0,
+  "marks": {
+    "app_files": {
+      "line": "AVYX_MARK app_files running=true processes=1",
+      "wall_s": 158.2
+    },
+    "app_settings": {
+      "line": "AVYX_MARK app_settings running=true processes=1",
+      "wall_s": 142.1
+    },
+    "app_store": {
+      "line": "AVYX_MARK app_store running=true processes=1",
+      "wall_s": 150.2
+    },
+    "brave_gui": {
+      "line": "AVYX_MARK brave_gui running=true processes=10 after=25s",
+      "wall_s": 243.8
+    },
+    "brave_headless": {
+      "line": "AVYX_MARK brave_headless FAIL",
+      "wall_s": 218.5
+    },
+    "brave_version": {
+      "line": "AVYX_MARK brave_version Brave Browser 159.1.101.68",
+      "wall_s": 158.2
+    },
+    "cmdline": {
+      "line": "AVYX_MARK cmdline BOOT_IMAGE=/boot/vmlinuz-6.12.122+deb13-amd64 root=UUID=bb685f62-a911-4de8-b270-71fecb68cb99 ro quiet splash loglevel=3 slab_nomerge init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off lockdown=integrity console=ttyS0,115200",
+      "wall_s": 36.1
+    },
+    "compat_appimage": {
+      "line": "AVYX_MARK compat_appimage libfuse2=true",
+      "wall_s": 73.6
+    },
+    "compat_build": {
+      "line": "AVYX_MARK compat_build flathub_remote: present (signed repository file from dl.flathub.org, GPG key inside) | flatpak: 1.16.6-1~deb13u4 | wine64: 10.0~repack-6 | wine32: 10.0~repack-6 | waydroid: 1.6.3+ds-3~bpo13+1 (from trixie-backports; the Android image is NOT included, it is downloaded by Waydroid on first set-up)",
+      "wall_s": 73.6
+    },
+    "compat_flathub_metadata": {
+      "line": "AVYX_MARK compat_flathub_metadata ID: org.gnome.Calculator|Ref: app/org.gnome.Calculator/x86_64/stable|Arch: x86_64|Branch: stable|Collection: org.flathub.Stable|",
+      "wall_s": 244.3
+    },
+    "compat_flatpak": {
+      "line": "AVYX_MARK compat_flatpak version=[Flatpak 1.16.6] flathub_file=true system_remotes=[flathub]",
+      "wall_s": 73.6
+    },
+    "compat_sizes_kib": {
+      "line": "AVYX_MARK compat_sizes_kib flatpak=8431 libwine:amd64=742841 libwine:i386=623166 lxc=1619 python3=83 waydroid=474 wine32:i386=804 wine64=739",
+      "wall_s": 73.6
+    },
+    "compat_waydroid": {
+      "line": "AVYX_MARK compat_waydroid installed=true version=[1.6.3] unit_enabled=[disabled] lxc_units=[disabled disabled] kernel_config=[CONFIG_ANDROID_BINDER_IPC=m] binder_module=[/lib/modules/6.12.122+deb13-amd64/kernel/drivers/android/binder_linux.ko.xz] binder_nodes_after_modprobe=[/dev/binder /dev/hwbinder /dev/vndbinder]",
+      "wall_s": 74.6
+    },
+    "compat_wine": {
+      "line": "AVYX_MARK compat_wine version=[wine-10.0 (Debian 10.0~repack-6)] wine32=[ii  10.0~repack-6]",
+      "wall_s": 73.6
+    },
+    "compat_wine_run": {
+      "line": "AVYX_MARK compat_wine_run 64bit=ok seconds=9 32bit=wow64_in_one_prefix",
+      "wall_s": 85.0
+    },
+    "compositor_in_use": {
+      "line": "AVYX_MARK compositor_in_use",
+      "wall_s": 36.6
+    },
+    "desktop_choice": {
+      "line": "AVYX_MARK desktop_choice gnome installed=true",
+      "wall_s": 36.1
+    },
+    "desktop_idle": {
+      "line": "AVYX_MARK desktop_idle mem_used_mb=764 mem_total_mb=3915 uptime=54.27",
+      "wall_s": 61.6
+    },
+    "desktop_session": {
+      "line": "AVYX_MARK desktop_session de=gnome dm=gdm3 dm_active=active process=gnome-shell found=true user=student uptime=29.09",
+      "wall_s": 36.1
+    },
+    "diag_begin": {
+      "line": "AVYX_MARK diag_begin glass_compositor",
+      "wall_s": 36.6
+    },
+    "diag_end": {
+      "line": "AVYX_MARK diag_end glass_compositor",
+      "wall_s": 36.6
+    },
+    "done": {
+      "line": "AVYX_MARK done",
+      "wall_s": 252.3
+    },
+    "enc_bitlocker": {
+      "line": "AVYX_MARK enc_bitlocker cryptsetup=[cryptsetup 2.7.5 flags: UDEV BLKID KEYRING KERNEL_CAPI HW_OPAL] bitlk_support=[4]",
+      "wall_s": 128.0
+    },
+    "enc_vault": {
+      "line": "AVYX_MARK enc_vault result=PASS create=ok open=ok user_write=ok listed_while_open=[citest,] close=ok plaintext_in_file=none wrong_password=rejected reopen_and_read=ok",
+      "wall_s": 128.0
+    },
+    "enc_veracrypt": {
+      "line": "AVYX_MARK enc_veracrypt version=[VeraCrypt 1.26.31] gui_launcher=true",
+      "wall_s": 128.0
+    },
+    "enc_veracrypt_build": {
+      "line": "AVYX_MARK enc_veracrypt_build signature: valid, made with the key 5069A233D55A0EEB174A5FC3821ACD02680D16DE | veracrypt: 1.26.31-1~deb13-1 from https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_1.26.31/veracrypt-1.26.31-Debian-13-amd64.deb",
+      "wall_s": 128.0
+    },
+    "enc_veracrypt_run": {
+      "line": "AVYX_MARK enc_veracrypt_run create=ok mount_write_read=ok plaintext_in_file=none",
+      "wall_s": 134.1
+    },
+    "fw_after_test": {
+      "line": "AVYX_MARK fw_after_test enabled=on stealth=on log=off allow= loaded=yes",
+      "wall_s": 108.3
+    },
+    "fw_loaded": {
+      "line": "AVYX_MARK fw_loaded input_policy_drop=true forward_policy_drop=true",
+      "wall_s": 85.0
+    },
+    "fw_netns": {
+      "line": "AVYX_MARK fw_netns result=PASS default_tcp=blocked default_ping=ignored allow_lan_tcp=open removed_tcp=blocked stealth_off_ping=answered stealth_on_ping=ignored firewall_off_tcp=open firewall_on_again_tcp=blocked",
+      "wall_s": 108.3
+    },
+    "fw_status": {
+      "line": "AVYX_MARK fw_status enabled=on stealth=on log=off allow= loaded=yes",
+      "wall_s": 85.0
+    },
+    "gfx_profile": {
+      "line": "AVYX_MARK gfx_profile",
+      "wall_s": 36.1
+    },
+    "glass_compositor": {
+      "line": "AVYX_MARK glass_compositor present=true version=[labwc 0.20.2 (-xwayland -nls +rsvg +libsfdo) wlroots-0.20.3] missing_libs=0",
+      "wall_s": 36.6
+    },
+    "icon_pack_mactahoe": {
+      "line": "AVYX_MARK icon_pack_mactahoe svg_files=55225 apps_svg=7453 index_theme=true inherits=[Inherits=AVYX-Aura,hicolor] light_dark_variants_kept=0 apple_logo_start_here_files=0 icon_cache=true build=[repository https://github.com/vinceliuice/MacTahoe-icon-theme.git commit 839848b9a8a38a92a6936e30c4abe35cc6f2546d files 11824 symlinks 16111 size_kib 71380 not kept: start-here* (the Apple logo), the -light and -dark variants]",
+      "wall_s": 65.2
+    },
+    "icon_theme": {
+      "line": "AVYX_MARK icon_theme svg_files=76 index_theme=true gtk_default=gtk-icon-theme-name=MacTahoe",
+      "wall_s": 64.7
+    },
+    "kernel": {
+      "line": "AVYX_MARK kernel 6.12.122+deb13-amd64",
+      "wall_s": 36.1
+    },
+    "mpv_version": {
+      "line": "AVYX_MARK mpv_version mpv v0.40.0 Copyright © 2000-2025 mpv/MPlayer/mplayer2 projects",
+      "wall_s": 243.8
+    },
+    "password_set": {
+      "line": "AVYX_MARK password_set as=student passwordless_sudo=false chpasswd_ok=false chpasswd_err=[Wrong password] tee_ok=false stdin_exact=false hash_prefix=[!]",
+      "wall_s": 73.6
+    },
+    "python_packages": {
+      "line": "AVYX_MARK python_packages count=13 [libpython3-stdlib libpython3.13-minimal libpython3.13-stdlib python3 python3-cairo python3-cups python3-cupshelpers python3-dbus python3-gbinder python3-gi python3-minimal python3.13 python3.13-minimal]",
+      "wall_s": 243.8
+    },
+    "rootfs": {
+      "line": "AVYX_MARK rootfs ext4 /dev/sda2",
+      "wall_s": 36.1
+    },
+    "security_accounts": {
+      "line": "AVYX_MARK security_accounts users=1 empty_password=0 root_locked=true live=false",
+      "wall_s": 64.7
+    },
+    "security_apparmor": {
+      "line": "AVYX_MARK security_apparmor enabled=Y profiles=147",
+      "wall_s": 64.7
+    },
+    "security_cmdline": {
+      "line": "AVYX_MARK security_cmdline present=7 missing=0",
+      "wall_s": 64.7
+    },
+    "security_cpu_vulns": {
+      "line": "AVYX_MARK security_cpu_vulns unmitigated=2 [mds,spec_store_bypass]",
+      "wall_s": 64.7
+    },
+    "security_disk_encryption": {
+      "line": "AVYX_MARK security_disk_encryption none",
+      "wall_s": 64.7
+    },
+    "security_firewall": {
+      "line": "AVYX_MARK security_firewall input_drop=true forward_drop=true",
+      "wall_s": 64.7
+    },
+    "security_listeners": {
+      "line": "AVYX_MARK security_listeners count=0 []",
+      "wall_s": 64.7
+    },
+    "security_lockdown": {
+      "line": "AVYX_MARK security_lockdown none_[integrity]_confidentiality",
+      "wall_s": 64.7
+    },
+    "security_secureboot": {
+      "line": "AVYX_MARK security_secureboot unknown",
+      "wall_s": 64.7
+    },
+    "security_sshd": {
+      "line": "AVYX_MARK security_sshd not_running",
+      "wall_s": 64.7
+    },
+    "security_suid": {
+      "line": "AVYX_MARK security_suid count=30",
+      "wall_s": 64.7
+    },
+    "security_sysctl": {
+      "line": "AVYX_MARK security_sysctl pass=22 fail=0",
+      "wall_s": 64.7
+    },
+    "shell_ready": {
+      "line": "AVYX_MARK shell_ready uptime=29.09 de=gnome session=Display=1 State=active",
+      "wall_s": 36.1
+    },
+    "userspace": {
+      "line": "AVYX_MARK userspace uptime=29.05",
+      "wall_s": 36.1
+    },
+    "wallpapers": {
+      "line": "AVYX_MARK wallpapers files=4 distinct=4 default=waterfall.jpg gnome_xml=4 kde_packs=4 xfce_links=4",
+      "wall_s": 64.7
+    },
+    "wifi_stack": {
+      "line": "AVYX_MARK wifi_stack hwsim_module=loaded devices=[wlan0:wifi:disconnected] wpa_supplicant=[active] scan=[] error=[]",
+      "wall_s": 252.3
+    }
+  },
+  "mode": "uefi",
+  "ram_mb": 4096,
+  "reached_desktop": true,
+  "reached_userspace": true,
+  "reason_stopped": "marker done",
+  "screenshots": [
+    "uefi-0001s.png",
+    "uefi-0002s.png",
+    "uefi-0004s.png",
+    "uefi-0006s.png",
+    "uefi-0008s.png",
+    "uefi-0009s.png",
+    "uefi-0019s.png",
+    "uefi-0022s.png",
+    "uefi-0025s.png",
+    "uefi-0028s.png",
+    "uefi-0031s.png",
+    "uefi-0034s.png",
+    "uefi-0038s.png",
+    "uefi-0041s.png",
+    "uefi-0044s.png",
+    "uefi-0047s.png",
+    "uefi-0050s.png",
+    "uefi-0053s.png",
+    "uefi-0056s.png",
+    "uefi-0059s.png",
+    "uefi-0063s.png",
+    "uefi-0066s.png",
+    "uefi-0069s.png",
+    "uefi-0072s.png",
+    "uefi-0075s.png",
+    "uefi-0078s.png",
+    "uefi-0081s.png",
+    "uefi-0084s.png",
+    "uefi-0088s.png",
+    "uefi-0103s.png",
+    "uefi-0118s.png",
+    "uefi-0133s.png",
+    "uefi-0148s.png",
+    "uefi-0163s.png",
+    "uefi-0178s.png",
+    "uefi-0194s.png",
+    "uefi-0209s.png",
+    "uefi-0224s.png"
+  ],
+  "secure_boot_firmware": false,
+  "serial_tail": "d \u001b[0;1;39mudisks2.service\u001b[0m - Disk Manager.\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Started \u001b[0;1;39msystemd-hostnamed.service\u001b[0m - Hostname Service.\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Listening on \u001b[0;1;39msystemd-rfkill.socket\u001b[0m…ll Switch Status /dev/rfkill Watch.\r\r\r\n         Starting \u001b[0;1;39mNetworkManager-dispatcher…\u001b[0manager Script Dispatcher Service...\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Started \u001b[0;1;39mNetworkManager.service\u001b[0m - Network Manager.\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Reached target \u001b[0;1;39mnetwork.target\u001b[0m - Network.\r\r\r\n         Starting \u001b[0;1;39mcups.service\u001b[0m - CUPS Scheduler...\r\r\r\n         Starting \u001b[0;1;39msystemd-user-sessions.service\u001b[0m - Permit User Sessions...\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Started \u001b[0;1;39mNetworkManager-dispatcher.…\u001b[0m Manager Script Dispatcher Service.\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Finished \u001b[0;1;39msystemd-user-sessions.service\u001b[0m - Permit User Sessions.\r\r\r\n         Starting \u001b[0;1;39mgdm.service\u001b[0m - GNOME Display Manager...\r\r\r\n         Starting \u001b[0;1;39mplymouth-quit-wait.servic…\u001b[0md until boot process finishes up...\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Started \u001b[0;1;39mcups.service\u001b[0m - CUPS Scheduler.\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Reached target \u001b[0;1;39mprinter.target\u001b[0m - Printer Support.\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Started \u001b[0;1;39mgdm.service\u001b[0m - GNOME Display Manager.\r\r\r\n[\u001b[0;32m  OK  \u001b[0m] Finished \u001b[0;1;39mavyx-apparmor.service\u001b[0m - Load the AppArmor profiles (AVYX).\r\r\r\n\u001b[!p\u001b]104\u0007\u001b[?7h\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u0007\u001b[?7h\u001b[6n\u001b[32766;32766H\u001b[6n\r\r\nAVYX OS avyx-ci ttyS0\r\n\r\navyx-ci login: ",
+  "vcpus": 2,
+  "wall_seconds_total": 261.0
+}

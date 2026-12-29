@@ -1,0 +1,5 @@
+== bar configuration saved after 0s
+== applets that failed to load (shell log)
+kf.plasma.quick: error when loading applet "org.kde.plasma.volume" QList("qrc:/qt/qml/plasma/applet/org/kde/plasma/volume/main.qml:21:1: module \"org.kde.plasma.private.volume\" is not installed")
+kf.plasma.quick: error when loading applet "org.kde.mac-tahoe-liquid-kde.controlcenter" QList("file:///home/tester/.local/share/plasma/plasmoids/org.kde.mac-tahoe-liquid-kde.controlcenter/contents/ui/main.qml:139:19: Type ControlView unavailable", "file:///home/tester/.local/share/plasma/plasmoids/o
+Panel Colorizer: loaded (hidden helper in the bar)

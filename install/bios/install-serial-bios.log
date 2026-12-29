@@ -1,0 +1,7 @@
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+AVYX OS avyx ttyS0
+
+avyx login: [!p]104[?7h[6n[32766;32766H[6n[   67.533236] (sd-umount)[11100]: Failed to unmount /run/shutdown/mounts/b7d861b3a55e7368: Device or resource busy
+[   67.545298] systemd-shutdown[1]: Could not detach loopback /dev/loop0: Device or resource busy
+[   67.548852] systemd-shutdown[1]: Unable to finalize remaining file systems, loop devices, ignoring.
+[   67.620889] reboot: Power down

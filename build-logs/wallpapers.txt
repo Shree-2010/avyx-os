@@ -1,0 +1,2 @@
+default wallpaper: waterfall.jpg
+registered wallpapers: avyx.jpg daylight-hills.jpg golden-hour.jpg waterfall.jpg  (files=4 gnome=4 kde=4 xfce=4)
