@@ -113,6 +113,19 @@ pub fn liquid(_ctx: &Rc<Ctx>) -> gtk::Widget {
     let s = ui::slider(0.0, 355.0, 5.0, hue as f64, |v| set_int("liquid_hue", v as i64));
     c.append(&ui::row("Liquid colour", "The colour of the liquid. It is also the accent colour of the AVYX programs.", Some(s.upcast_ref())));
     p.append(&c);
+
+    // a preview: what the controls look like, and a slider to drag to see the surface slosh
+    p.append(&ui::head("Preview"));
+    let c = ui::card();
+    let demo = avyx_ui::liquid::slider(0.0, 100.0, 1.0, 62.0);
+    demo.set_width_request(px(240));
+    c.append(&ui::row("Slider", "Drag it: the surface sloshes and the droplet stretches.", Some(demo.root.upcast_ref())));
+    c.append(&ui::switch_row("Switch", "A droplet; the liquid floods the tube from it.", true, |_| {}));
+    let bar = avyx_ui::liquid::progress();
+    bar.set_fraction(0.65);
+    bar.set_size_request(px(240), px(18));
+    c.append(&ui::row("Progress bar", "Liquid whose surface keeps moving.", Some(bar.root.upcast_ref())));
+    p.append(&c);
     p.upcast()
 }
 
