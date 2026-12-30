@@ -1,0 +1,62 @@
+name: ui-lab
+# Draws the liquid controls offscreen (no display needed) and takes pictures of the real Settings under a virtual display.
+# The pictures go to the ci-ui-lab branch; the log says whether every step worked.
+on:
+  push:
+    branches: [glass-lab]
+    paths: ["rust/crates/avyx-ui/**", "rust/crates/avyx-core/**", "rust/crates/avyx-apps/**", "tools/lab/ui-lab.sh", ".github/workflows/ui-lab.yml"]
+  workflow_dispatch:
+jobs:
+  lab:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 60
+    container: debian:trixie
+    steps:
+      - name: Packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends cargo rustc git ca-certificates pkg-config build-essential \
+            libgtk-4-dev libgtk4-layer-shell-dev libwayland-dev libglib2.0-dev libcairo2-dev libpango1.0-dev libgdk-pixbuf-2.0-dev libgraphene-1.0-dev \
+            xvfb xauth imagemagick dbus dbus-x11 fonts-inter fonts-dejavu-core adwaita-icon-theme
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            rust/target
+          key: ui-lab-${{ hashFiles('rust/Cargo.toml', 'rust/crates/*/Cargo.toml') }}
+      - name: Build the picture lab and Settings
+        working-directory: rust
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo build --release -p avyx-ui --example liquid_lab 2>&1 | tail -n 40
+          cargo build --release -p avyx-apps --bin avyx-settings 2>&1 | tail -n 40
+          ls -la target/release/avyx-settings target/release/examples/liquid_lab
+      - name: Offscreen pictures of the controls
+        working-directory: rust
+        shell: bash
+        run: |
+          mkdir -p /tmp/out
+          ./target/release/examples/liquid_lab /tmp/out 2>&1 | tee /tmp/out/liquid-lab.log
+      - name: Settings under a virtual display
+        shell: bash
+        run: |
+          set +e
+          xvfb-run -a -s "-screen 0 1100x760x24" dbus-run-session -- bash tools/lab/ui-lab.sh "$PWD/rust/target/release" /tmp/out 2>&1 | tail -n 20
+          ls -la /tmp/out
+          exit 0
+      - name: Publish the pictures to the ci-ui-lab branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          d="$(mktemp -d)"; cp /tmp/out/* "$d"/ 2>/dev/null
+          cd "$d" && git init -q -b ci-ui-lab && git config user.name avyx-ci && git config user.email ci@avyx.invalid \
+            && git config --global --add safe.directory "$d" && git add -A && git commit -q -m "ui lab pictures of ${GITHUB_SHA}" \
+            && git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-ui-lab \
+            || echo "::warning::the pictures could not be published"
+          exit 0

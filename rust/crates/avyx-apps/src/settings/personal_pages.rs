@@ -90,6 +90,32 @@ fn wallpaper_title(p: &std::path::Path) -> String {
     }
 }
 
+/// The Liquid page: the look of the AVYX controls (sliders, switches, progress bars and ripples are made of liquid).
+pub fn liquid(_ctx: &Rc<Ctx>) -> gtk::Widget {
+    let p = ui::page("Liquid");
+    p.append(&ui::head("Liquid"));
+    let c = ui::card();
+    let (glass_on, ripples_on, wave, hue) = {
+        let st = settings().lock().unwrap();
+        (
+            st.get_bool("glass", true),
+            st.get_bool("liquid_ripples", true),
+            st.get_i64("liquid_wave", avyx_core::liquid::DEFAULT_WAVE as i64),
+            st.get_i64("liquid_hue", avyx_core::liquid::DEFAULT_HUE as i64),
+        )
+    };
+    c.append(&ui::switch_row("AVYX Liquid", "Liquid panels (dock, menus, launcher, windows) that bend what is behind them along their edge. It needs the graphics driver of a real graphics chip, and a slow computer may run smoother with it off. Takes effect at the next sign-in.", glass_on, |v| set_bool("glass", v)));
+    c.append(&ui::switch_row("Ripples", "A ripple spreads from every click.", ripples_on, |v| {
+        settings().lock().unwrap().set("liquid_ripples", serde_json::json!(v));
+    }));
+    let s = ui::slider(0.0, 100.0, 5.0, wave as f64, |v| set_int("liquid_wave", v as i64));
+    c.append(&ui::row("Wave", "How lively the liquid moves in sliders, switches, progress bars and ripples. At 0 everything keeps still.", Some(s.upcast_ref())));
+    let s = ui::slider(0.0, 355.0, 5.0, hue as f64, |v| set_int("liquid_hue", v as i64));
+    c.append(&ui::row("Liquid colour", "The colour of the liquid. It is also the accent colour of the AVYX programs.", Some(s.upcast_ref())));
+    p.append(&c);
+    p.upcast()
+}
+
 pub fn wallpaper(ctx: &Rc<Ctx>) -> gtk::Widget {
     let p = ui::page("Wallpaper & Appearance");
     p.append(&ui::head("Appearance"));
@@ -173,27 +199,6 @@ pub fn wallpaper(ctx: &Rc<Ctx>) -> gtk::Widget {
         });
     });
     p.append(&own);
-
-    p.append(&ui::head("Liquid"));
-    let c = ui::card();
-    let (glass_on, ripples_on, wave, hue) = {
-        let st = settings().lock().unwrap();
-        (
-            st.get_bool("glass", true),
-            st.get_bool("liquid_ripples", true),
-            st.get_i64("liquid_wave", avyx_core::liquid::DEFAULT_WAVE as i64),
-            st.get_i64("liquid_hue", avyx_core::liquid::DEFAULT_HUE as i64),
-        )
-    };
-    c.append(&ui::switch_row("AVYX Liquid", "Liquid panels (dock, menus, launcher, windows) that bend what is behind them along their edge. It needs the graphics driver of a real graphics chip, and a slow computer may run smoother with it off. Takes effect at the next sign-in.", glass_on, |v| set_bool("glass", v)));
-    c.append(&ui::switch_row("Ripples", "A ripple spreads from every click.", ripples_on, |v| {
-        settings().lock().unwrap().set("liquid_ripples", serde_json::json!(v));
-    }));
-    let s = ui::slider(0.0, 100.0, 5.0, wave as f64, |v| set_int("liquid_wave", v as i64));
-    c.append(&ui::row("Wave", "How lively the liquid moves in sliders, switches, progress bars and ripples. At 0 everything keeps still.", Some(s.upcast_ref())));
-    let s = ui::slider(0.0, 355.0, 5.0, hue as f64, |v| set_int("liquid_hue", v as i64));
-    c.append(&ui::row("Liquid colour", "The colour of the liquid. It is also the accent colour of the AVYX programs.", Some(s.upcast_ref())));
-    p.append(&c);
 
     p.append(&ui::head("Icons"));
     let c = ui::card();

@@ -48,6 +48,20 @@ fn amplitude() -> f64 {
     settings::current().wave as f64 / 100.0
 }
 
+/// How the controls are painted right now: the appearance, the colour of the liquid and how lively it is.
+#[derive(Clone, Copy)]
+struct Paint {
+    light: bool,
+    accent: Rgb,
+    amp: f64,
+}
+
+impl Paint {
+    fn now() -> Paint {
+        Paint { light: crate::theme::is_light(), accent: liquid_rgb(), amp: amplitude() }
+    }
+}
+
 // ------------------------------------------------------------------------------------------------ motion
 
 #[derive(Clone, Copy)]
@@ -96,8 +110,7 @@ impl Look {
     }
 
     /// Moves the liquid by `dt` seconds. Returns true while anything is still moving (the caller draws again).
-    fn advance(&self, dt: f64) -> bool {
-        let amp = amplitude();
+    fn advance(&self, dt: f64, amp: f64) -> bool {
         let target = self.target.get();
         if amp <= 0.0 {
             self.pos.set(target);
@@ -254,11 +267,9 @@ fn draw_drop(cr: &cairo::Context, x: f64, cy: f64, rx: f64, ry: f64, body: Rgb, 
 
 // ------------------------------------------------------------------------------------------------ slider
 
-fn draw_slider(cr: &cairo::Context, w: i32, h: i32, look: &Look, focus_ring: bool) {
+fn draw_slider(cr: &cairo::Context, w: i32, h: i32, look: &Look, focus_ring: bool, paint: &Paint) {
     let (w, h) = (w as f64, h as f64);
-    let light = crate::theme::is_light();
-    let accent = liquid_rgb();
-    let amp = amplitude();
+    let (light, accent, amp) = (paint.light, paint.accent, paint.amp);
     let kd = (px(22) as f64).min(h);
     let r = kd / 2.0;
     let th = (px(12) as f64).min(h);
@@ -343,7 +354,7 @@ pub fn slider(min: f64, max: f64, step: f64, value: f64) -> Liquid<gtk::Scale> {
             if !usable {
                 cr.push_group();
             }
-            draw_slider(cr, w, h, &look, focus);
+            draw_slider(cr, w, h, &look, focus, &Paint::now());
             if !usable {
                 let _ = cr.pop_group_to_source();
                 let _ = cr.paint_with_alpha(0.45);
@@ -360,7 +371,7 @@ pub fn slider(min: f64, max: f64, step: f64, value: f64) -> Liquid<gtk::Scale> {
             if let Some(s) = weak.upgrade() {
                 look.target.set(frac_of(&s.adjustment()));
             }
-            look.advance(dt)
+            look.advance(dt, amplitude())
         })
     };
     {
@@ -407,11 +418,9 @@ pub fn slider(min: f64, max: f64, step: f64, value: f64) -> Liquid<gtk::Scale> {
 
 // ------------------------------------------------------------------------------------------------ switch
 
-fn draw_switch(cr: &cairo::Context, w: i32, h: i32, look: &Look, focus_ring: bool) {
+fn draw_switch(cr: &cairo::Context, w: i32, h: i32, look: &Look, focus_ring: bool, paint: &Paint) {
     let (w, h) = (w as f64, h as f64);
-    let light = crate::theme::is_light();
-    let accent = liquid_rgb();
-    let amp = amplitude();
+    let (light, accent, amp) = (paint.light, paint.accent, paint.amp);
     let pad = (h * 0.11).max(2.0);
     let kd = h - 2.0 * pad;
     let r = kd / 2.0;
@@ -489,7 +498,7 @@ pub fn switch(active: bool) -> Liquid<gtk::Switch> {
             if !usable {
                 cr.push_group();
             }
-            draw_switch(cr, w, h, &look, focus);
+            draw_switch(cr, w, h, &look, focus, &Paint::now());
             if !usable {
                 let _ = cr.pop_group_to_source();
                 let _ = cr.paint_with_alpha(0.45);
@@ -507,7 +516,7 @@ pub fn switch(active: bool) -> Liquid<gtk::Switch> {
                 look.target.set(if s.is_active() { 1.0 } else { 0.0 });
             }
             // a switch is quick: the droplet crosses in a fifth of a second
-            look.advance(dt * 1.25)
+            look.advance(dt * 1.25, amplitude())
         })
     };
     {
@@ -538,11 +547,9 @@ pub fn switch(active: bool) -> Liquid<gtk::Switch> {
 
 // ------------------------------------------------------------------------------------------------ progress bar
 
-fn draw_progress(cr: &cairo::Context, w: i32, h: i32, look: &Look) {
+fn draw_progress(cr: &cairo::Context, w: i32, h: i32, look: &Look, paint: &Paint) {
     let (w, h) = (w as f64, h as f64);
-    let light = crate::theme::is_light();
-    let accent = liquid_rgb();
-    let amp = amplitude();
+    let (light, accent, amp) = (paint.light, paint.accent, paint.amp);
     let r = h / 2.0;
     let _ = cr.save();
     draw_tube(cr, 0.0, 0.0, w, h, light);
@@ -599,7 +606,7 @@ pub fn progress() -> Liquid<gtk::ProgressBar> {
     let look = Look::new(bar.fraction());
     {
         let look = look.clone();
-        area.set_draw_func(move |_, cr, w, h| draw_progress(cr, w, h, &look));
+        area.set_draw_func(move |_, cr, w, h| draw_progress(cr, w, h, &look, &Paint::now()));
     }
     let kick = {
         let (look, weak) = (look.clone(), bar.downgrade());
@@ -641,6 +648,32 @@ struct Ripple {
 
 const RIPPLE_SECONDS: f64 = 0.75;
 
+/// The ripples of the clicks: each is `(x, y, seconds since the click)`. A ring that spreads and fades, a faint wash inside
+/// it, and a second ring that follows.
+fn draw_ripples(cr: &cairo::Context, w: i32, h: i32, drops: &[(f64, f64, f64)], accent: Rgb) {
+    let reach = (px(70) as f64).min(w.min(h) as f64);
+    for &(x, y, age) in drops {
+        let t = (age / RIPPLE_SECONDS).clamp(0.0, 1.0);
+        let ease = 1.0 - (1.0 - t).powi(3);
+        let a = (1.0 - t) * (1.0 - t);
+        cr.set_line_width(2.0);
+        rgba(cr, accent, 0.40 * a);
+        cr.new_path();
+        cr.arc(x, y, reach * ease, 0.0, TAU);
+        let _ = cr.stroke_preserve();
+        rgba(cr, accent, 0.10 * a);
+        let _ = cr.fill();
+        if t > 0.18 {
+            let t2 = ((t - 0.18) / 0.82).clamp(0.0, 1.0);
+            cr.set_line_width(1.4);
+            rgba(cr, accent, 0.22 * (1.0 - t2) * (1.0 - t2));
+            cr.new_path();
+            cr.arc(x, y, reach * 0.82 * (1.0 - (1.0 - t2).powi(3)), 0.0, TAU);
+            let _ = cr.stroke();
+        }
+    }
+}
+
 /// Lets a ripple spread from every click inside the window, over its content. The content of the window moves into an
 /// overlay; clicks go on to it unchanged.
 pub fn ripples(win: &impl IsA<gtk::Window>) {
@@ -659,28 +692,8 @@ pub fn ripples(win: &impl IsA<gtk::Window>) {
     {
         let drops = drops.clone();
         area.set_draw_func(move |_, cr, w, h| {
-            let accent = liquid_rgb();
-            let reach = (px(70) as f64).min(w.min(h) as f64);
-            for d in drops.borrow().iter() {
-                let t = (d.born.elapsed().as_secs_f64() / RIPPLE_SECONDS).clamp(0.0, 1.0);
-                let ease = 1.0 - (1.0 - t).powi(3);
-                let a = (1.0 - t) * (1.0 - t);
-                let rad = reach * ease;
-                // a ring and a faint wash inside it, then a second ring that follows
-                cr.set_line_width(2.0);
-                rgba(cr, accent, 0.40 * a);
-                cr.arc(d.x, d.y, rad, 0.0, TAU);
-                let _ = cr.stroke_preserve();
-                rgba(cr, accent, 0.10 * a);
-                let _ = cr.fill();
-                if t > 0.18 {
-                    let t2 = ((t - 0.18) / 0.82).clamp(0.0, 1.0);
-                    cr.set_line_width(1.4);
-                    rgba(cr, accent, 0.22 * (1.0 - t2) * (1.0 - t2));
-                    cr.arc(d.x, d.y, reach * 0.82 * (1.0 - (1.0 - t2).powi(3)), 0.0, TAU);
-                    let _ = cr.stroke();
-                }
-            }
+            let ages: Vec<(f64, f64, f64)> = drops.borrow().iter().map(|d| (d.x, d.y, d.born.elapsed().as_secs_f64())).collect();
+            draw_ripples(cr, w, h, &ages, liquid_rgb());
         });
     }
     let kick = {
@@ -708,4 +721,186 @@ pub fn ripples(win: &impl IsA<gtk::Window>) {
         kick();
     });
     overlay.add_controller(click);
+}
+
+// ------------------------------------------------------------------------------------------------ the picture lab
+
+/// Plays the liquid forward: `Look` after `seconds` of a spring towards `target` (small steps, like the frames of a screen).
+fn played(from: f64, target: f64, seconds: f64, amp: f64) -> Look {
+    let look = Look { pos: Cell::new(from), vel: Cell::new(0.0), slosh: Cell::new(0.0), phase: Cell::new(0.6), hover: Cell::new(false), focus: Cell::new(false), target: Cell::new(target) };
+    let steps = (seconds * 240.0).round() as i32;
+    for _ in 0..steps {
+        look.advance(1.0 / 240.0, amp);
+    }
+    look
+}
+
+fn sheet(cr: &cairo::Context, paint: &Paint) {
+    let fg = if paint.light { (0.08, 0.08, 0.10) } else { (0.93, 0.93, 0.95) };
+    let text = |cr: &cairo::Context, x: f64, y: f64, size: f64, t: &str| {
+        cr.select_font_face("Sans", cairo::FontSlant::Normal, cairo::FontWeight::Normal);
+        cr.set_font_size(size);
+        rgba(cr, fg, 0.78);
+        cr.move_to(x, y);
+        let _ = cr.show_text(t);
+    };
+    let at = |cr: &cairo::Context, x: f64, y: f64| {
+        let _ = cr.save();
+        cr.translate(x, y);
+    };
+    let (sw, sh) = (260, 28);
+
+    // column 1: the slider
+    text(cr, 24.0, 22.0, 13.0, "Slider at rest: 0, 25, 60, 100 per cent");
+    for (i, f) in [0.0, 0.25, 0.6, 1.0].iter().enumerate() {
+        at(cr, 24.0, 32.0 + i as f64 * 34.0);
+        draw_slider(cr, sw, sh, &played(*f, *f, 0.0, paint.amp), false, paint);
+        let _ = cr.restore();
+    }
+    text(cr, 24.0, 186.0, 13.0, "Under the pointer (the surface is a little restless)");
+    at(cr, 24.0, 196.0);
+    let hover = played(0.6, 0.6, 0.0, paint.amp);
+    hover.hover.set(true);
+    for _ in 0..240 {
+        hover.advance(1.0 / 240.0, paint.amp);
+    }
+    draw_slider(cr, sw, sh, &hover, false, paint);
+    let _ = cr.restore();
+    text(cr, 24.0, 250.0, 13.0, "The value jumps from 12 to 88 per cent");
+    for (i, t) in [0.03, 0.06, 0.10, 0.15, 0.22, 0.35, 0.60].iter().enumerate() {
+        let y = 260.0 + i as f64 * 34.0;
+        at(cr, 24.0, y);
+        draw_slider(cr, sw, sh, &played(0.12, 0.88, *t, paint.amp), false, paint);
+        let _ = cr.restore();
+        text(cr, 296.0, y + 19.0, 11.0, &format!("{} ms", (t * 1000.0).round() as i32));
+    }
+
+    // column 2: the switch, the progress bar, the ripples
+    text(cr, 380.0, 22.0, 13.0, "Switch: off, on");
+    at(cr, 380.0, 32.0);
+    draw_switch(cr, 46, 28, &played(0.0, 0.0, 0.0, paint.amp), false, paint);
+    let _ = cr.restore();
+    at(cr, 450.0, 32.0);
+    draw_switch(cr, 46, 28, &played(1.0, 1.0, 0.0, paint.amp), false, paint);
+    let _ = cr.restore();
+    text(cr, 380.0, 92.0, 13.0, "Turning on: 20, 40, 70, 100, 150, 250 ms");
+    for (i, t) in [0.02, 0.04, 0.07, 0.10, 0.15, 0.25].iter().enumerate() {
+        at(cr, 380.0 + i as f64 * 62.0, 102.0);
+        draw_switch(cr, 46, 28, &played(0.0, 1.0, *t, paint.amp), false, paint);
+        let _ = cr.restore();
+    }
+    text(cr, 380.0, 164.0, 13.0, "Progress bar: 30, 65 and 100 per cent");
+    for (i, f) in [0.3, 0.65, 1.0].iter().enumerate() {
+        at(cr, 380.0, 174.0 + i as f64 * 36.0);
+        let look = played(*f, *f, 0.0, paint.amp);
+        look.phase.set(0.4 + i as f64 * 1.7);
+        draw_progress(cr, 260, 24, &look, paint);
+        let _ = cr.restore();
+    }
+    text(cr, 380.0, 298.0, 13.0, "Click ripples: 50, 200, 400, 600 ms after the click");
+    let _ = cr.save();
+    cr.rectangle(380.0, 308.0, 260.0, 100.0);
+    cr.clip();
+    let drops = [(425.0, 358.0, 0.05), (495.0, 358.0, 0.2), (565.0, 358.0, 0.4), (615.0, 358.0, 0.6)];
+    draw_ripples(cr, 1000, 1000, &drops, paint.accent);
+    let _ = cr.restore();
+
+    // column 3: the colours
+    text(cr, 690.0, 22.0, 13.0, "Liquid colours");
+    for (i, hue) in [0, 40, 120, 160, 211, 270, 300].iter().enumerate() {
+        let c = Paint { accent: settings::rgb(*hue), ..*paint };
+        at(cr, 690.0, 32.0 + i as f64 * 34.0);
+        draw_slider(cr, 150, sh, &played(0.6, 0.6, 0.0, paint.amp), false, &c);
+        let _ = cr.restore();
+    }
+    text(cr, 690.0, 286.0, 13.0, "Still (wave 0)");
+    let still = Paint { amp: 0.0, ..*paint };
+    at(cr, 690.0, 296.0);
+    draw_slider(cr, 150, sh, &played(0.6, 0.6, 0.0, 0.0), false, &still);
+    let _ = cr.restore();
+    at(cr, 690.0, 332.0);
+    draw_switch(cr, 46, 28, &played(1.0, 1.0, 0.0, 0.0), false, &still);
+    let _ = cr.restore();
+}
+
+/// Writes a PNG (RGB, no compression) of the sheet of controls, drawn without a display. `light` and `hue` choose the look
+/// (the hue 211 is the system blue), `amp` how lively it is (0 to 1). The CI lab publishes these pictures.
+pub fn lab_sheet(path: &str, light: bool, hue: i32, amp: f64) -> Result<(), String> {
+    let paint = Paint { light, accent: settings::rgb(hue), amp };
+    let (w, h) = (860i32, 520i32);
+    let mut surface = cairo::ImageSurface::create(cairo::Format::ARgb32, w, h).map_err(|e| e.to_string())?;
+    {
+        let cr = cairo::Context::new(&surface).map_err(|e| e.to_string())?;
+        if light {
+            cr.set_source_rgb(0.95, 0.95, 0.96);
+        } else {
+            cr.set_source_rgb(0.12, 0.12, 0.13);
+        }
+        let _ = cr.paint();
+        sheet(&cr, &paint);
+    }
+    surface.flush();
+    let stride = surface.stride() as usize;
+    let data = surface.data().map_err(|e| e.to_string())?;
+    // the surface holds premultiplied ARGB (bytes B, G, R, A on this machine); the sheet is opaque
+    let mut rgb = Vec::with_capacity((w * h * 3) as usize);
+    for y in 0..h as usize {
+        for x in 0..w as usize {
+            let i = y * stride + x * 4;
+            rgb.extend_from_slice(&[data[i + 2], data[i + 1], data[i]]);
+        }
+    }
+    write_png(path, w as u32, h as u32, &rgb)
+}
+
+fn write_png(path: &str, w: u32, h: u32, rgb: &[u8]) -> Result<(), String> {
+    fn crc32(data: &[u8]) -> u32 {
+        let mut c = 0xFFFF_FFFFu32;
+        for &b in data {
+            c ^= b as u32;
+            for _ in 0..8 {
+                c = if c & 1 != 0 { 0xEDB8_8320 ^ (c >> 1) } else { c >> 1 };
+            }
+        }
+        !c
+    }
+    fn adler32(data: &[u8]) -> u32 {
+        let (mut a, mut b) = (1u32, 0u32);
+        for &x in data {
+            a = (a + x as u32) % 65521;
+            b = (b + a) % 65521;
+        }
+        (b << 16) | a
+    }
+    fn chunk(out: &mut Vec<u8>, kind: &[u8; 4], data: &[u8]) {
+        out.extend_from_slice(&(data.len() as u32).to_be_bytes());
+        let mut body = kind.to_vec();
+        body.extend_from_slice(data);
+        out.extend_from_slice(&body);
+        out.extend_from_slice(&crc32(&body).to_be_bytes());
+    }
+    let mut raw = Vec::with_capacity((w as usize * 3 + 1) * h as usize);
+    for row in rgb.chunks(w as usize * 3) {
+        raw.push(0);
+        raw.extend_from_slice(row);
+    }
+    // zlib with stored (uncompressed) blocks
+    let mut z = vec![0x78, 0x01];
+    let mut blocks = raw.chunks(65535).peekable();
+    while let Some(b) = blocks.next() {
+        z.push(if blocks.peek().is_none() { 1 } else { 0 });
+        z.extend_from_slice(&(b.len() as u16).to_le_bytes());
+        z.extend_from_slice(&(!(b.len() as u16)).to_le_bytes());
+        z.extend_from_slice(b);
+    }
+    z.extend_from_slice(&adler32(&raw).to_be_bytes());
+    let mut out = vec![0x89, b'P', b'N', b'G', 0x0D, 0x0A, 0x1A, 0x0A];
+    let mut ihdr = Vec::new();
+    ihdr.extend_from_slice(&w.to_be_bytes());
+    ihdr.extend_from_slice(&h.to_be_bytes());
+    ihdr.extend_from_slice(&[8, 2, 0, 0, 0]);
+    chunk(&mut out, b"IHDR", &ihdr);
+    chunk(&mut out, b"IDAT", &z);
+    chunk(&mut out, b"IEND", &[]);
+    std::fs::write(path, out).map_err(|e| e.to_string())
 }
