@@ -6,7 +6,7 @@ The live session (the USB stick) runs GNOME with the Mac look (MacTahoe window a
 The installer asks which desktop to install, like the Kali Linux installer does:
 
   GNOME          on the USB stick, needs no internet (the default)
-  AVYX Desktop   on the USB stick, needs no internet: AVYX's own glass desktop
+  AVYX Desktop   on the USB stick, needs no internet: AVYX's own liquid desktop
   Xfce           downloaded from the Debian mirrors while installing (about 400 MB, needs internet)
   KDE Plasma     downloaded from the Debian mirrors while installing (about 900 MB, needs internet)
 

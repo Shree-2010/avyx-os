@@ -19,6 +19,11 @@ pub fn set_bool(key: &str, v: bool) {
     reload_shell();
 }
 
+/// A number setting that every program reads fresh from the file (the liquid colour and wave), so no reload is asked for.
+fn set_int(key: &str, v: i64) {
+    settings().lock().unwrap().set(key, serde_json::json!(v));
+}
+
 fn is_picture(p: &std::path::Path) -> bool {
     p.extension().and_then(|e| e.to_str()).map(|e| matches!(e.to_lowercase().as_str(), "jpg" | "jpeg" | "png" | "webp")).unwrap_or(false)
 }
@@ -169,10 +174,25 @@ pub fn wallpaper(ctx: &Rc<Ctx>) -> gtk::Widget {
     });
     p.append(&own);
 
-    p.append(&ui::head("Glass"));
+    p.append(&ui::head("Liquid"));
     let c = ui::card();
-    let glass_on = settings().lock().unwrap().get_bool("glass", true);
-    c.append(&ui::switch_row("AVYX Glass", "Clear glass panels (dock, menus, launcher, windows) that bend what is behind them along their edge. It needs the graphics driver of a real graphics chip, and a slow computer may run smoother with it off. Takes effect at the next sign-in.", glass_on, |v| set_bool("glass", v)));
+    let (glass_on, ripples_on, wave, hue) = {
+        let st = settings().lock().unwrap();
+        (
+            st.get_bool("glass", true),
+            st.get_bool("liquid_ripples", true),
+            st.get_i64("liquid_wave", avyx_core::liquid::DEFAULT_WAVE as i64),
+            st.get_i64("liquid_hue", avyx_core::liquid::DEFAULT_HUE as i64),
+        )
+    };
+    c.append(&ui::switch_row("AVYX Liquid", "Liquid panels (dock, menus, launcher, windows) that bend what is behind them along their edge. It needs the graphics driver of a real graphics chip, and a slow computer may run smoother with it off. Takes effect at the next sign-in.", glass_on, |v| set_bool("glass", v)));
+    c.append(&ui::switch_row("Ripples", "A ripple spreads from every click.", ripples_on, |v| {
+        settings().lock().unwrap().set("liquid_ripples", serde_json::json!(v));
+    }));
+    let s = ui::slider(0.0, 100.0, 5.0, wave as f64, |v| set_int("liquid_wave", v as i64));
+    c.append(&ui::row("Wave", "How lively the liquid moves in sliders, switches, progress bars and ripples. At 0 everything keeps still.", Some(s.upcast_ref())));
+    let s = ui::slider(0.0, 355.0, 5.0, hue as f64, |v| set_int("liquid_hue", v as i64));
+    c.append(&ui::row("Liquid colour", "The colour of the liquid. It is also the accent colour of the AVYX programs.", Some(s.upcast_ref())));
     p.append(&c);
 
     p.append(&ui::head("Icons"));
@@ -356,7 +376,7 @@ pub fn dock(_ctx: &Rc<Ctx>) -> gtk::Widget {
     p.append(&ui::head("Menu bar"));
     let c = ui::card();
     let pill = settings().lock().unwrap().get_bool("ask_pill", true);
-    c.append(&ui::switch_row("Show Search or Ask under the menu bar", "A glass capsule at the top centre of the screen. Click it to search applications, work out a sum, run a command (start with >) or search the web. Its microphone button switches the microphone on and off; there is no voice assistant.", pill, |v| set_bool("ask_pill", v)));
+    c.append(&ui::switch_row("Show Search or Ask under the menu bar", "A liquid capsule at the top centre of the screen. Click it to search applications, work out a sum, run a command (start with >) or search the web. Its microphone button switches the microphone on and off; there is no voice assistant.", pill, |v| set_bool("ask_pill", v)));
     p.append(&c);
 
     p.append(&ui::head("Pinned applications"));

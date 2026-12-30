@@ -72,7 +72,7 @@ fn clear(b: &gtk::Box) {
     }
 }
 
-fn title_row(title: &str, sw: Option<&gtk::Switch>) -> gtk::Box {
+fn title_row(title: &str, sw: Option<&gtk::Overlay>) -> gtk::Box {
     let r = gtk::Box::new(gtk::Orientation::Horizontal, px(8));
     let t = label(title, "pop-title");
     t.set_hexpand(true);
@@ -111,19 +111,19 @@ fn link(text: &str, cmd: &'static str, pop: &gtk::Popover) -> gtk::Button {
     b
 }
 
-fn slider() -> gtk::Scale {
-    let s = gtk::Scale::with_range(gtk::Orientation::Horizontal, 0.0, 100.0, 1.0);
-    s.add_css_class("cc");
+/// A slider made of liquid (see `avyx_ui::liquid`); put `.root` into the layout.
+fn slider() -> avyx_ui::liquid::Liquid<gtk::Scale> {
+    let s = avyx_ui::liquid::slider(0.0, 100.0, 1.0, 0.0);
+    s.root.set_hexpand(true);
     s.set_hexpand(true);
-    s.set_draw_value(false);
     s
 }
 
 // ------------------------------------------------------------------------------------------------ Wi-Fi
 pub fn wifi(btn: &gtk::Button) -> Panel {
     let (pop, col) = base(btn, 330);
-    let sw = gtk::Switch::new();
-    col.append(&title_row("Wi-Fi", Some(&sw)));
+    let sw = avyx_ui::liquid::switch(false);
+    col.append(&title_row("Wi-Fi", Some(&sw.root)));
     let status = label("", "pop-status");
     col.append(&status);
     let list = gtk::Box::new(gtk::Orientation::Vertical, 2);
@@ -265,8 +265,8 @@ pub fn wifi(btn: &gtk::Button) -> Panel {
 // ------------------------------------------------------------------------------------------------ Bluetooth
 pub fn bluetooth(btn: &gtk::Button) -> Panel {
     let (pop, col) = base(btn, 330);
-    let sw = gtk::Switch::new();
-    col.append(&title_row("Bluetooth", Some(&sw)));
+    let sw = avyx_ui::liquid::switch(false);
+    col.append(&title_row("Bluetooth", Some(&sw.root)));
     let status = label("", "pop-status");
     col.append(&status);
     let list = gtk::Box::new(gtk::Orientation::Vertical, 2);
@@ -357,7 +357,7 @@ pub fn volume(btn: &gtk::Button) -> Panel {
     mute.set_child(Some(&mute_icon));
     let scale = slider();
     row.append(&mute);
-    row.append(&scale);
+    row.append(&scale.root);
     col.append(&row);
     let status = label("", "pop-status");
     col.append(&status);
@@ -436,7 +436,7 @@ pub fn brightness(btn: &gtk::Button) -> Panel {
     let row = gtk::Box::new(gtk::Orientation::Horizontal, px(10));
     row.append(&icon("avyx-brightness", px(22)));
     let scale = slider();
-    row.append(&scale);
+    row.append(&scale.root);
     col.append(&row);
     let status = label("", "pop-status");
     col.append(&status);
@@ -540,14 +540,14 @@ pub fn clock(btn: &gtk::Button) -> Panel {
 // ------------------------------------------------------------------------------------------------ Notifications
 pub fn notifications(btn: &gtk::Button, notes: crate::notify::Notifications) -> Panel {
     let (pop, col) = base(btn, 340);
-    let sw = gtk::Switch::new();
+    let sw = avyx_ui::liquid::switch(false);
     let head = gtk::Box::new(gtk::Orientation::Horizontal, px(8));
     let t = label("Notifications", "pop-title");
     t.set_hexpand(true);
     head.append(&t);
     head.append(&label("Do Not Disturb", "pop-sub"));
-    sw.set_valign(gtk::Align::Center);
-    head.append(&sw);
+    sw.root.set_valign(gtk::Align::Center);
+    head.append(&sw.root);
     col.append(&head);
     let list = gtk::Box::new(gtk::Orientation::Vertical, px(6));
     let scroll = gtk::ScrolledWindow::new();

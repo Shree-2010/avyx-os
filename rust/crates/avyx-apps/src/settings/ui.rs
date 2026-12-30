@@ -63,23 +63,22 @@ pub fn value_row(name: &str, value: &str) -> gtk::Box {
     row(name, "", Some(v.upcast_ref()))
 }
 
+/// A row with a switch made of liquid (a droplet that floods its tube).
 pub fn switch_row(name: &str, hint: &str, active: bool, on_change: impl Fn(bool) + 'static) -> gtk::Box {
-    let sw = gtk::Switch::new();
-    sw.set_active(active);
+    let sw = avyx_ui::liquid::switch(active);
     sw.connect_state_set(move |_, s| {
         on_change(s);
         glib::Propagation::Proceed
     });
-    row(name, hint, Some(sw.upcast_ref()))
+    row(name, hint, Some(sw.root.upcast_ref()))
 }
 
-pub fn slider(min: f64, max: f64, step: f64, value: f64, on_change: impl Fn(f64) + 'static) -> gtk::Scale {
-    let s = gtk::Scale::with_range(gtk::Orientation::Horizontal, min, max, step);
-    s.set_value(value);
+/// A slider made of liquid: its surface is a wave that sloshes when the value changes, its end is a droplet.
+pub fn slider(min: f64, max: f64, step: f64, value: f64, on_change: impl Fn(f64) + 'static) -> gtk::Overlay {
+    let s = avyx_ui::liquid::slider(min, max, step, value);
     s.set_width_request(px(240));
-    s.set_draw_value(false);
     s.connect_value_changed(move |s| on_change(s.value()));
-    s
+    s.root.clone()
 }
 
 pub fn dropdown(items: &[&str], selected: u32, on_change: impl Fn(u32) + 'static) -> gtk::DropDown {

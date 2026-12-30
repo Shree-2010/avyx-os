@@ -345,7 +345,7 @@ progressbar.pill-bar progress { min-height: @5@px; background: #ffffff; border-r
 .ask-row .ask-title { font-size: @16@px; font-weight: 600; }
 .ask-row .ask-sub { font-size: @12@px; color: $fg2; }
 
-/* ---------------------------------------------------------------- sliders and switches: flat track, round white knob */
+/* ---------------------------------------------------------------- sliders and switches (plain controls; the liquid ones below hide these looks) */
 scale { min-height: @24@px; }
 scale trough { min-height: @4@px; border-radius: 99px; background-color: $trough; background-image: none; border: none; box-shadow: none; }
 scale highlight { border-radius: 99px; min-height: @4@px; border: none; background-color: $accent; background-image: none; box-shadow: none; }
@@ -360,6 +360,19 @@ scale.cc slider { background-color: #ffffff; }
 switch { background-color: $sw; background-image: none; border-radius: 99px; min-width: @38@px; min-height: @22@px; border: none; box-shadow: none; }
 switch:checked { background-color: $accent; background-image: none; border: none; }
 switch slider { background-color: #ffffff; background-image: none; border-radius: 99px; min-width: @18@px; min-height: @18@px; margin: @2@px; border: none; box-shadow: 0 @1@px @3@px rgba(0,0,0,0.30); }
+
+/* ---------------------------------------------------------------- AVYX Liquid: the control keeps its size and its input, the liquid is drawn over it (liquid.rs) */
+scale.liquid-scale { min-height: @28@px; padding: 0; margin: 0; }
+scale.liquid-scale trough { min-height: @12@px; background: none; background-color: transparent; background-image: none; border: none; box-shadow: none; outline: none; }
+scale.liquid-scale highlight { min-height: 0; background: none; background-color: transparent; background-image: none; border: none; box-shadow: none; outline: none; }
+scale.liquid-scale slider { min-width: @22@px; min-height: @22@px; margin: 0; padding: 0; background: none; background-color: transparent; background-image: none; border: none; box-shadow: none; outline: none; }
+switch.liquid-switch { min-width: @46@px; min-height: @28@px; margin: 0; padding: 0; background: none; background-color: transparent; background-image: none; border: none; box-shadow: none; outline: none; }
+switch.liquid-switch:checked { background: none; background-color: transparent; background-image: none; }
+switch.liquid-switch slider { min-width: @22@px; min-height: @22@px; margin: 0; background: none; background-color: transparent; background-image: none; border: none; box-shadow: none; outline: none; }
+progressbar.liquid-progress { min-height: @12@px; }
+progressbar.liquid-progress trough { min-height: @12@px; background: none; background-color: transparent; background-image: none; border: none; box-shadow: none; }
+progressbar.liquid-progress text { font-size: @11@px; font-weight: 700; color: #ffffff; text-shadow: 0 @1@px @2@px rgba(0,0,0,0.45); }
+progressbar.liquid-progress progress { min-height: @12@px; min-width: 0; margin: 0; background: none; background-color: transparent; background-image: none; border: none; box-shadow: none; }
 
 window.avyx-layer > box.edge-sensor-test { background: rgba(255, 40, 40, 0.9); }
 

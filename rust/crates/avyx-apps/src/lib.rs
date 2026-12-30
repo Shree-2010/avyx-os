@@ -38,7 +38,9 @@ pub fn run(app_id: &str, title: &str, width: i32, height: i32, build: impl Fn(&g
         win.set_titlebar(Some(&header));
         let content = build(&win);
         win.set_child(Some(&content));
-        // AVYX Glass: the header bar and the content are one glass pane (the compositor bends the backdrop along its rim)
+        // AVYX Liquid: a ripple spreads from every click (the content moves into an overlay that draws it)
+        avyx_ui::liquid::ripples(&win);
+        // AVYX Liquid: the header bar and the content are one liquid pane (the compositor bends the backdrop along its rim)
         avyx_ui::glass::attach(win.upcast_ref::<gtk::Window>(), &[header.clone().upcast::<gtk::Widget>(), content.clone()], px(14));
         // windows fade in when they open and out when they close; the window that does not close (an application that asks
         // first) comes back at once

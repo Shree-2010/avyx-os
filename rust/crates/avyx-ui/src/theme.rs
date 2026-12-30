@@ -1,4 +1,4 @@
-//! The AVYX dark glass theme: CSS (scaled to the screen) and the icon theme.
+//! The AVYX theme (light, dark and the colour of the liquid): CSS (scaled to the screen) and the icon theme.
 use avyx_core::config::{px, scale_for, set_scale};
 use gtk::gdk;
 use gtk::prelude::*;
@@ -99,6 +99,7 @@ const DARK: &[(&str, &str)] = &[
 
 thread_local! {
     static CURRENT: Cell<Appearance> = const { Cell::new(Appearance::Dark) };
+    static CURRENT_HUE: Cell<i32> = const { Cell::new(avyx_core::liquid::DEFAULT_HUE) };
     static PROVIDER: RefCell<Option<gtk::CssProvider>> = const { RefCell::new(None) };
     static ON_CHANGE: RefCell<Vec<Box<dyn Fn()>>> = const { RefCell::new(Vec::new()) };
 }
@@ -137,12 +138,28 @@ pub fn scaled_css() -> String {
     }
     out.push_str(rest);
     let light = is_light();
-    let mut pal: Vec<(&str, &str)> = if light { LIGHT } else { DARK }.to_vec();
+    let mut pal: Vec<(String, String)> = if light { LIGHT } else { DARK }.iter().map(|(n, v)| (n.to_string(), v.to_string())).collect();
+    // the colour of the liquid (Settings, Liquid) is the accent colour of every AVYX program
+    let hue = avyx_core::liquid::current().hue;
+    CURRENT_HUE.with(|c| c.set(hue));
+    if hue != avyx_core::liquid::DEFAULT_HUE {
+        let c = avyx_core::liquid::hsl(hue as f64, 1.0, if light { 0.52 } else { 0.60 });
+        let fresh = [
+            ("accent", avyx_core::liquid::hex(c)),
+            ("accent2", avyx_core::liquid::hex(avyx_core::liquid::shade(c, 0.18))),
+            ("asoft", avyx_core::liquid::rgba(c, if light { 0.16 } else { 0.30 })),
+        ];
+        for (name, value) in pal.iter_mut() {
+            if let Some((_, v)) = fresh.iter().find(|(n, _)| *n == name.as_str()) {
+                *value = v.clone();
+            }
+        }
+    }
     if solid_windows() {
         // GNOME, KDE Plasma and Xfce have no glass compositor: a see-through window would only show the wallpaper behind it
         // (with the logo that the wallpaper has in its middle), so the surfaces of a window are solid there.
         for (name, value) in pal.iter_mut() {
-            let solid = match (*name, light) {
+            let solid = match (name.as_str(), light) {
                 ("win", true) => "#f6f6f8",
                 ("win", false) => "#1e1e20",
                 ("side", true) => "#ececf1",
@@ -153,7 +170,7 @@ pub fn scaled_css() -> String {
                 ("card", false) => "#2a2a2e",
                 _ => continue,
             };
-            *value = solid;
+            *value = solid.to_string();
         }
         return paint(&out, &pal).replace("rgba(28,28,30,0.62)", "#1c1c1e");
     }
@@ -172,8 +189,8 @@ pub fn solid_windows() -> bool {
 }
 
 /// Fills in the colour names (longest first, so that `$fg2` is not read as `$fg` followed by a 2).
-fn paint(css: &str, palette: &[(&str, &str)]) -> String {
-    let mut names: Vec<&(&str, &str)> = palette.iter().collect();
+fn paint(css: &str, palette: &[(String, String)]) -> String {
+    let mut names: Vec<&(String, String)> = palette.iter().collect();
     names.sort_by_key(|(n, _)| std::cmp::Reverse(n.len()));
     let mut out = css.to_string();
     for (n, v) in names {
@@ -215,7 +232,7 @@ pub fn apply() {
 /// Rebuilds the stylesheet when the appearance changed since it was built.
 pub fn refresh() {
     let now = appearance::resolve();
-    if now == current() {
+    if now == current() && avyx_core::liquid::current().hue == CURRENT_HUE.with(|c| c.get()) {
         return;
     }
     CURRENT.with(|c| c.set(now));

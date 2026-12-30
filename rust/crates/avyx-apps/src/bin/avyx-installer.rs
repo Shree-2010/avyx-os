@@ -82,7 +82,7 @@ fn desk_list() -> Vec<Desk> {
 fn desk_look(id: &str) -> (&'static str, &'static str, &'static str) {
     match id {
         "gnome" => ("gnome", "tile-gnome", "Clean and simple, with the AVYX look: a Dock at the bottom and the MacTahoe icons. The desktop of this live session."),
-        "avyx" => ("", "tile-avyx", "AVYX's own glass desktop: top bar, Dock, widgets and AVYX Glass. The lightest on memory, made for older laptops."),
+        "avyx" => ("", "tile-avyx", "AVYX's own liquid desktop: top bar, Dock, widgets and AVYX Liquid. The lightest on memory, made for older laptops."),
         "xfce" => ("xfce", "tile-xfce", "Light and traditional, with panels and a menu. Uses very little memory."),
         "kde" => ("kde", "tile-kde", "Full-featured and endlessly adjustable, a familiar layout for people coming from Windows."),
         _ => ("", "tile-gray", ""),
@@ -122,15 +122,15 @@ struct Wiz {
     host: gtk::Entry,
     tz: gtk::Entry,
     kb: gtk::DropDown,
-    auto: gtk::Switch,
+    auto: avyx_ui::liquid::Liquid<gtk::Switch>,
     /// whole-disk encryption: the switch, the passphrase fields and the box that holds them (shown only while the switch is on)
-    enc: gtk::Switch,
+    enc: avyx_ui::liquid::Liquid<gtk::Switch>,
     luks1: gtk::PasswordEntry,
     luks2: gtk::PasswordEntry,
     luks_box: gtk::Box,
     error: gtk::Label,
     review: gtk::Label,
-    bar: gtk::ProgressBar,
+    bar: avyx_ui::liquid::Liquid<gtk::ProgressBar>,
     status: gtk::Label,
     fail_text: gtk::Label,
 }
@@ -621,7 +621,7 @@ fn account_page(w: &Rc<Wiz>) -> gtk::Box {
     g.attach(&field("Keyboard", &w.kb), 0, 3, 1, 1);
     let row = gtk::Box::new(gtk::Orientation::Horizontal, px(10));
     row.set_valign(gtk::Align::End);
-    row.append(&w.auto);
+    row.append(&w.auto.root);
     let l = label("Sign in automatically (the lock screen still asks for your password)", "dim-label");
     l.set_wrap(true);
     l.set_hexpand(true);
@@ -630,7 +630,7 @@ fn account_page(w: &Rc<Wiz>) -> gtk::Box {
     // whole-disk encryption (LUKS2): off by default, the passphrase fields appear when the switch is turned on
     let erow = gtk::Box::new(gtk::Orientation::Horizontal, px(10));
     erow.set_valign(gtk::Align::Center);
-    erow.append(&w.enc);
+    erow.append(&w.enc.root);
     let el = label("Encrypt the whole disk. Without the passphrase nobody can read the data, and the passphrase is asked at every start.", "dim-label");
     el.set_wrap(true);
     el.set_xalign(0.0);
@@ -669,8 +669,9 @@ fn progress_page(w: &Rc<Wiz>) -> gtk::Box {
     b.set_valign(gtk::Align::Center);
     b.append(&title_block("Installing AVYX OS", "Please keep the computer plugged in. Do not remove the USB stick."));
     w.bar.set_show_text(true);
-    w.bar.set_margin_top(px(16));
-    b.append(&w.bar);
+    w.bar.root.set_margin_top(px(16));
+    w.bar.set_size_request(-1, px(24));
+    b.append(&w.bar.root);
     w.status.set_xalign(0.0);
     w.status.add_css_class("dim-label");
     b.append(&w.status);
@@ -751,14 +752,14 @@ fn main() -> glib::ExitCode {
             host: entry("computer name", "avyx"),
             tz: entry("Region/City", &tz_now),
             kb: gtk::DropDown::from_strings(&kb_names),
-            auto: gtk::Switch::new(),
-            enc: gtk::Switch::new(),
+            auto: avyx_ui::liquid::switch(false),
+            enc: avyx_ui::liquid::switch(false),
             luks1: gtk::PasswordEntry::builder().show_peek_icon(true).build(),
             luks2: gtk::PasswordEntry::builder().show_peek_icon(true).build(),
             luks_box: gtk::Box::new(gtk::Orientation::Vertical, px(8)),
             error: gtk::Label::new(None),
             review: gtk::Label::new(None),
-            bar: gtk::ProgressBar::new(),
+            bar: avyx_ui::liquid::progress(),
             status: gtk::Label::new(None),
             fail_text: gtk::Label::new(None),
         });
