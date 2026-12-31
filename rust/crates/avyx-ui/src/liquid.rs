@@ -1,16 +1,17 @@
-//! AVYX Liquid, the controls: sliders, switches and progress bars that are made of liquid, and a ripple that spreads from
-//! every click.
+//! AVYX Liquid, the controls: sliders, switches and progress bars that are made of liquid glass, and a ripple that spreads
+//! from every click.
 //!
-//! * The slider is a tube. What is filled is liquid: its surface is a wave that sloshes when the value changes and
-//!   settles again, and the end of it is a droplet that stretches while it moves and wobbles into place.
-//! * The switch is a droplet in a tube: when it moves, the liquid floods the tube from the droplet.
-//! * The progress bar is a tube that fills with liquid whose surface keeps moving.
+//! * The slider is a glass tube. What is filled is see-through liquid: its surface is a wave that sloshes when the value
+//!   changes and settles again. The knob is a glass lens that stretches while it moves; it shows the tube and the liquid
+//!   under it larger, like a drop of water on glass.
+//! * The switch is the same lens in a glass tube: when it moves, the liquid floods the tube from the lens.
+//! * The progress bar is a glass tube that fills with liquid whose surface keeps moving and a sheen that runs over it.
 //!
 //! Every control is a normal GTK control (input, keyboard, screen reader) that is made invisible by the style sheet, with a
-//! drawing layer over it that paints the liquid from the control's own value. The liquid moves with springs (it overshoots
-//! and settles), only while something is moving: a control at rest costs nothing. The "Wave" slider of Settings scales
-//! the motion; at 0 the controls are drawn still and never animate. Everything here is drawn by the program itself, so it
-//! looks the same on every desktop and without a graphics chip.
+//! drawing layer over it that paints the liquid glass from the control's own value. The liquid moves with springs (it
+//! overshoots and settles), only while something is moving: a control at rest costs nothing. The "Wave" slider of Settings
+//! scales the motion; at 0 the controls are drawn still and never animate. Everything here is drawn by the program itself,
+//! so it looks the same on every desktop and without a graphics chip.
 use avyx_core::config::px;
 use avyx_core::liquid as settings;
 use gtk::cairo;
@@ -190,24 +191,54 @@ fn vertical(y0: f64, y1: f64, stops: &[(f64, Rgb, f64)]) -> cairo::LinearGradien
     g
 }
 
-/// The stops of the liquid: bright on its surface, the colour in the middle, deeper at the bottom.
+const WHITE: Rgb = (1.0, 1.0, 1.0);
+const BLACK: Rgb = (0.0, 0.0, 0.0);
+
+/// The stops of the liquid: see-through, brighter near its surface and deeper at the bottom.
 fn liquid_stops(c: Rgb) -> [(f64, Rgb, f64); 3] {
-    [(0.0, settings::shade(c, 0.46), 1.0), (0.42, settings::shade(c, 0.10), 1.0), (1.0, settings::shade(c, -0.20), 1.0)]
+    [(0.0, settings::shade(c, 0.40), 0.78), (0.45, settings::shade(c, 0.05), 0.88), (1.0, settings::shade(c, -0.22), 0.96)]
 }
 
-/// The tube itself: its colour and a soft shadow on the inside of its top edge. Leaves the tube as the clip.
+/// The glass tube that holds the liquid: a faint body, the shadow of the rim on its inside top. Leaves the tube as the clip;
+/// `tube_front` and `tube_rim` finish it after the liquid is in.
 fn draw_tube(cr: &cairo::Context, x: f64, y: f64, w: f64, h: f64, light: bool) {
     capsule(cr, x, y, w, h);
     if light {
-        rgba(cr, (0.0, 0.0, 0.0), 0.13);
+        rgba(cr, BLACK, 0.085);
     } else {
-        rgba(cr, (1.0, 1.0, 1.0), 0.17);
+        rgba(cr, WHITE, 0.15);
     }
     let _ = cr.fill_preserve();
     cr.clip();
-    let g = vertical(y, y + h, &[(0.0, (0.0, 0.0, 0.0), if light { 0.20 } else { 0.38 }), (0.55, (0.0, 0.0, 0.0), 0.0)]);
+    let g = vertical(y, y + h, &[(0.0, BLACK, if light { 0.26 } else { 0.46 }), (0.55, BLACK, 0.0)]);
     let _ = cr.set_source(&g);
     let _ = cr.paint();
+}
+
+/// The front of the glass, over the liquid (inside the clip of the tube): a long soft reflection along the top and a thin
+/// line of light along the bottom.
+fn tube_front(cr: &cairo::Context, x: f64, y: f64, w: f64, h: f64) {
+    let r = h / 2.0;
+    capsule(cr, x + r * 0.55, y + h * 0.10, (w - r * 1.1).max(1.0), h * 0.34);
+    let g = vertical(y, y + h * 0.5, &[(0.0, WHITE, 0.55), (1.0, WHITE, 0.04)]);
+    let _ = cr.set_source(&g);
+    let _ = cr.fill();
+    capsule(cr, x + r * 0.9, y + h * 0.80, (w - r * 1.8).max(1.0), h * 0.10);
+    rgba(cr, WHITE, 0.30);
+    let _ = cr.fill();
+}
+
+/// The rim of the glass tube: it catches light on the edge that faces the light.
+fn tube_rim(cr: &cairo::Context, x: f64, y: f64, w: f64, h: f64, light: bool) {
+    capsule(cr, x + 0.5, y + 0.5, w - 1.0, h - 1.0);
+    let g = if light {
+        vertical(y, y + h, &[(0.0, BLACK, 0.30), (0.5, BLACK, 0.06), (1.0, WHITE, 0.95)])
+    } else {
+        vertical(y, y + h, &[(0.0, WHITE, 0.55), (0.5, WHITE, 0.10), (1.0, WHITE, 0.30)])
+    };
+    cr.set_line_width(1.0);
+    let _ = cr.set_source(&g);
+    let _ = cr.stroke();
 }
 
 /// The height of the liquid's surface at `x`: two waves that run along the tube.
@@ -215,47 +246,68 @@ fn surface(x: f64, level: f64, a: f64, wl: f64, phase: f64) -> f64 {
     level + a * ((x / wl) * TAU - phase).sin() + 0.45 * a * ((x / (wl * 0.62)) * TAU + phase * 1.37).sin()
 }
 
-/// A droplet: soft shadow, a body that is bright where the light hits it, a shine on top and a rim.
-fn draw_drop(cr: &cairo::Context, x: f64, cy: f64, rx: f64, ry: f64, body: Rgb, pearl: bool, light: bool) {
-    // the shadow under it
+/// The knob: a lens of glass. It shows what is under it larger (`under` draws the tube and the liquid again, and this
+/// function scales it), is bright at its rim, has a shine on top and throws a soft shadow. `clear` (0 to 1) is how
+/// see-through it is: it clears and magnifies more while it moves, like a lens that is pushed along.
+fn draw_lens(cr: &cairo::Context, x: f64, cy: f64, rx: f64, ry: f64, paint: &Paint, clear: f64, under: &dyn Fn(&cairo::Context)) {
+    let (light, accent) = (paint.light, paint.accent);
+    let (left, top, kw, kh) = (x - rx, cy - ry, rx * 2.0, ry * 2.0);
+    // the shadow it throws
     let _ = cr.save();
-    cr.translate(x, cy + ry * 0.78);
-    cr.scale(rx * 1.05, ry * 0.5);
+    cr.translate(x, cy + ry * 0.85);
+    cr.scale(rx * 1.05, ry * 0.45);
     let g = cairo::RadialGradient::new(0.0, 0.0, 0.0, 0.0, 0.0, 1.0);
-    let sh = settings::shade(body, -0.6);
-    g.add_color_stop_rgba(0.0, sh.0, sh.1, sh.2, if light { 0.34 } else { 0.55 });
-    g.add_color_stop_rgba(1.0, sh.0, sh.1, sh.2, 0.0);
+    g.add_color_stop_rgba(0.0, 0.0, 0.0, 0.0, if light { 0.30 } else { 0.50 });
+    g.add_color_stop_rgba(1.0, 0.0, 0.0, 0.0, 0.0);
     let _ = cr.set_source(&g);
     cr.arc(0.0, 0.0, 1.0, 0.0, TAU);
     let _ = cr.fill();
     let _ = cr.restore();
-    // the body
+
     let _ = cr.save();
+    capsule(cr, left, top, kw, kh);
+    cr.clip();
+    // what is under the lens, larger
+    let _ = cr.save();
+    let m = 1.28 + 0.14 * clear;
     cr.translate(x, cy);
-    cr.scale(rx, ry);
-    let g = cairo::RadialGradient::new(-0.30, -0.38, 0.05, 0.0, 0.0, 1.06);
-    if pearl {
-        g.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, 1.0);
-        g.add_color_stop_rgba(0.55, 0.96, 0.975, 1.0, 1.0);
-        let e = settings::shade(body, 0.55);
-        g.add_color_stop_rgba(1.0, e.0, e.1, e.2, 1.0);
-    } else {
-        g.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, 0.98);
-        let m = settings::shade(body, 0.60);
-        g.add_color_stop_rgba(0.38, m.0, m.1, m.2, 0.97);
-        g.add_color_stop_rgba(1.0, body.0, body.1, body.2, 1.0);
-    }
-    let _ = cr.set_source(&g);
-    cr.arc(0.0, 0.0, 1.0, 0.0, TAU);
-    let _ = cr.fill_preserve();
+    cr.scale(m, m);
+    cr.translate(-x, -cy);
+    under(cr);
     let _ = cr.restore();
+    // the body of the glass: a faint milky veil (less of it when clear)
+    rgba(cr, WHITE, 0.26 - 0.16 * clear);
+    let _ = cr.paint();
+    // brighter on top, where the light comes in, and a coloured glow at the bottom where it comes out
+    let glow = settings::shade(accent, 0.35);
+    let g = vertical(top, top + kh, &[(0.0, WHITE, 0.50), (0.45, WHITE, 0.0), (0.62, glow, 0.0), (1.0, glow, 0.42)]);
+    let _ = cr.set_source(&g);
+    let _ = cr.paint();
+    // the edges are thick: they gather light
+    let g = cairo::LinearGradient::new(left, 0.0, left + kw, 0.0);
+    g.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, 0.42);
+    g.add_color_stop_rgba(0.20, 1.0, 1.0, 1.0, 0.0);
+    g.add_color_stop_rgba(0.80, 1.0, 1.0, 1.0, 0.0);
+    g.add_color_stop_rgba(1.0, 1.0, 1.0, 1.0, 0.36);
+    let _ = cr.set_source(&g);
+    let _ = cr.paint();
+    let _ = cr.restore();
+
+    // the rim: bright on top, a coloured line at the bottom
+    capsule(cr, left + 0.75, top + 0.75, kw - 1.5, kh - 1.5);
+    let g = vertical(top, top + kh, &[(0.0, WHITE, 0.95), (0.35, WHITE, 0.40), (0.70, WHITE, 0.25), (1.0, settings::shade(accent, 0.55), 0.85)]);
+    cr.set_line_width(1.5);
+    let _ = cr.set_source(&g);
+    let _ = cr.stroke();
+    // the thin line outside that separates it from what is behind
+    capsule(cr, left - 0.25, top - 0.25, kw + 0.5, kh + 0.5);
+    rgba(cr, BLACK, if light { 0.16 } else { 0.50 });
     cr.set_line_width(1.0);
-    rgba(cr, settings::shade(body, -0.45), if pearl { 0.35 } else { 0.55 });
     let _ = cr.stroke();
     // the shine
     let _ = cr.save();
-    cr.translate(x - rx * 0.30, cy - ry * 0.46);
-    cr.scale(rx * 0.44, ry * 0.21);
+    cr.translate(x - rx * 0.34, top + kh * 0.27);
+    cr.scale(rx * 0.40, kh * 0.11);
     let g = cairo::RadialGradient::new(0.0, 0.0, 0.0, 0.0, 0.0, 1.0);
     g.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, 0.95);
     g.add_color_stop_rgba(1.0, 1.0, 1.0, 1.0, 0.0);
@@ -267,19 +319,17 @@ fn draw_drop(cr: &cairo::Context, x: f64, cy: f64, rx: f64, ry: f64, body: Rgb, 
 
 // ------------------------------------------------------------------------------------------------ slider
 
-fn draw_slider(cr: &cairo::Context, w: i32, h: i32, look: &Look, focus_ring: bool, paint: &Paint) {
-    let (w, h) = (w as f64, h as f64);
-    let (light, accent, amp) = (paint.light, paint.accent, paint.amp);
-    let kd = (px(22) as f64).min(h);
-    let r = kd / 2.0;
-    let th = (px(12) as f64).min(h);
-    let cy = h / 2.0;
-    let top = cy - th / 2.0;
-    let travel = (w - kd).max(1.0);
-    let x = r + look.pos.get().clamp(-0.04, 1.04) * travel;
-    let slosh = look.slosh.get();
+/// Size of the knob of a slider, in design pixels (the style sheet gives the real knob of the control the same size, so
+/// that what is drawn sits where the control puts it).
+const KNOB_W: i32 = 30;
+const KNOB_H: i32 = 24;
 
-    // the tube and the liquid in it
+/// The glass tube of a slider and the liquid in it, up to the knob at `x`. The lens draws this again, larger.
+fn paint_slider(cr: &cairo::Context, w: f64, h: f64, x: f64, look: &Look, paint: &Paint) {
+    let (light, accent, amp) = (paint.light, paint.accent, paint.amp);
+    let th = (px(12) as f64).min(h);
+    let top = h / 2.0 - th / 2.0;
+    let slosh = look.slosh.get();
     let _ = cr.save();
     draw_tube(cr, 0.0, top, w, th, light);
     let a = th * 0.21 * amp * (0.10 + 0.90 * slosh);
@@ -299,28 +349,42 @@ fn draw_slider(cr: &cairo::Context, w: i32, h: i32, look: &Look, focus_ring: boo
     let g = vertical(top, top + th, &liquid_stops(accent));
     let _ = cr.set_source(&g);
     let _ = cr.fill();
-    // the shine along the surface
-    cr.new_path();
-    cr.move_to(-2.0, surface(-2.0, level, a, wl, phase));
-    let mut sx = 0.0;
-    while sx < x {
-        cr.line_to(sx, surface(sx, level, a, wl, phase));
-        sx += 2.0;
+    // the bright line along the surface, and a darker one under it (the thickness of the liquid)
+    for (dy, c, alpha, width) in [(0.0, WHITE, 0.75, 1.2), (1.6, settings::shade(accent, -0.35), 0.30, 1.0)] {
+        cr.new_path();
+        cr.move_to(-2.0, surface(-2.0, level, a, wl, phase) + dy);
+        let mut sx = 0.0;
+        while sx < x {
+            cr.line_to(sx, surface(sx, level, a, wl, phase) + dy);
+            sx += 2.0;
+        }
+        cr.set_line_width(width);
+        rgba(cr, c, alpha);
+        let _ = cr.stroke();
     }
-    cr.set_line_width(1.2);
-    cr.set_source_rgba(1.0, 1.0, 1.0, 0.55);
-    let _ = cr.stroke();
+    tube_front(cr, 0.0, top, w, th);
     let _ = cr.restore();
+    tube_rim(cr, 0.0, top, w, th, light);
+}
 
-    // the droplet: it stretches along its way and is squeezed a little across
+fn draw_slider(cr: &cairo::Context, w: i32, h: i32, look: &Look, focus_ring: bool, paint: &Paint) {
+    let (w, h) = (w as f64, h as f64);
+    let (accent, amp) = (paint.accent, paint.amp);
+    let (kw, kh) = (px(KNOB_W) as f64, (px(KNOB_H) as f64).min(h));
+    let travel = (w - kw).max(1.0);
+    let x = kw / 2.0 + look.pos.get().clamp(-0.04, 1.04) * travel;
+    let cy = h / 2.0;
+    paint_slider(cr, w, h, x, look, paint);
+    // the lens stretches along its way and is squeezed a little across; it is a little larger under the pointer
     let s = (look.vel.get().abs() / 1.6).min(1.0) * amp;
-    let rx = r * (1.0 + 0.42 * s);
-    let ry = r * (1.0 - 0.15 * s);
-    draw_drop(cr, x, cy, rx, ry, accent, false, light);
+    let up = if look.hover.get() { 0.06 } else { 0.0 };
+    let rx = kw / 2.0 * (1.0 + 0.36 * s + up);
+    let ry = kh / 2.0 * (1.0 - 0.12 * s + up);
+    draw_lens(cr, x, cy, rx, ry, paint, s, &|c| paint_slider(c, w, h, x, look, paint));
     if focus_ring {
         cr.set_line_width(2.0);
-        rgba(cr, accent, 0.55);
-        cr.arc(x, cy, rx + 3.0, 0.0, TAU);
+        rgba(cr, accent, 0.60);
+        capsule(cr, x - rx - 3.0, cy - ry - 3.0, 2.0 * rx + 6.0, 2.0 * ry + 6.0);
         let _ = cr.stroke();
     }
 }
@@ -418,28 +482,17 @@ pub fn slider(min: f64, max: f64, step: f64, value: f64) -> Liquid<gtk::Scale> {
 
 // ------------------------------------------------------------------------------------------------ switch
 
-fn draw_switch(cr: &cairo::Context, w: i32, h: i32, look: &Look, focus_ring: bool, paint: &Paint) {
-    let (w, h) = (w as f64, h as f64);
-    let (light, accent, amp) = (paint.light, paint.accent, paint.amp);
-    let pad = (h * 0.11).max(2.0);
-    let kd = h - 2.0 * pad;
-    let r = kd / 2.0;
-    let cy = h / 2.0;
-    let travel = (w - kd - 2.0 * pad).max(1.0);
-    let pos = look.pos.get().clamp(-0.10, 1.10);
-    let x = pad + r + pos * travel;
-    let phase = look.phase.get();
+/// Size of a switch, in design pixels (the same numbers are in the style sheet).
+const SWITCH_W: i32 = 54;
+const SWITCH_H: i32 = 30;
 
-    // the tube, and the liquid that floods it from the droplet
+/// The glass tube of a switch and the liquid that floods it from the lens at `x`. The lens draws this again, larger.
+fn paint_switch(cr: &cairo::Context, w: f64, h: f64, x: f64, pos: f64, look: &Look, paint: &Paint) {
+    let (light, accent, amp) = (paint.light, paint.accent, paint.amp);
+    let cy = h / 2.0;
+    let phase = look.phase.get();
     let _ = cr.save();
-    capsule(cr, 0.0, 0.0, w, h);
-    if light {
-        rgba(cr, (0.0, 0.0, 0.0), 0.17);
-    } else {
-        rgba(cr, (1.0, 1.0, 1.0), 0.22);
-    }
-    let _ = cr.fill_preserve();
-    cr.clip();
+    draw_tube(cr, 0.0, 0.0, w, h, light);
     let flood = pos.clamp(0.0, 1.0);
     if flood > 0.004 {
         let rad = flood * (w + h) * 0.62;
@@ -460,19 +513,30 @@ fn draw_switch(cr: &cairo::Context, w: i32, h: i32, look: &Look, focus_ring: boo
         let _ = cr.set_source(&g);
         let _ = cr.fill();
     }
-    let g = vertical(0.0, h, &[(0.0, (0.0, 0.0, 0.0), if light { 0.16 } else { 0.30 }), (0.5, (0.0, 0.0, 0.0), 0.0)]);
-    let _ = cr.set_source(&g);
-    let _ = cr.paint();
+    tube_front(cr, 0.0, 0.0, w, h);
     let _ = cr.restore();
+    tube_rim(cr, 0.0, 0.0, w, h, light);
+}
 
-    // the droplet (a pearl in the liquid)
+fn draw_switch(cr: &cairo::Context, w: i32, h: i32, look: &Look, focus_ring: bool, paint: &Paint) {
+    let (w, h) = (w as f64, h as f64);
+    let (accent, amp) = (paint.accent, paint.amp);
+    let pad = (h * 0.10).max(2.0);
+    let kh = h - 2.0 * pad;
+    let kw = kh * 1.28;
+    let cy = h / 2.0;
+    let travel = (w - kw - 2.0 * pad).max(1.0);
+    let pos = look.pos.get().clamp(-0.10, 1.10);
+    let x = pad + kw / 2.0 + pos * travel;
+    paint_switch(cr, w, h, x, pos, look, paint);
+    // the lens: wider and clearer while it moves
     let s = (look.vel.get().abs() / 3.0).min(1.0) * amp;
-    let rx = r * (1.0 + 0.55 * s);
-    let ry = r * (1.0 - 0.17 * s);
-    draw_drop(cr, x, cy, rx, ry, accent, true, light);
+    let rx = kw / 2.0 * (1.0 + 0.30 * s);
+    let ry = kh / 2.0 * (1.0 - 0.10 * s);
+    draw_lens(cr, x, cy, rx, ry, paint, s, &|c| paint_switch(c, w, h, x, pos, look, paint));
     if focus_ring {
         cr.set_line_width(2.0);
-        rgba(cr, accent, 0.55);
+        rgba(cr, accent, 0.60);
         capsule(cr, 1.0, 1.0, w - 2.0, h - 2.0);
         let _ = cr.stroke();
     }
@@ -483,6 +547,7 @@ pub fn switch(active: bool) -> Liquid<gtk::Switch> {
     let sw = gtk::Switch::new();
     sw.set_active(active);
     sw.add_css_class("liquid-switch");
+    sw.set_size_request(px(SWITCH_W), px(SWITCH_H));
     let area = gtk::DrawingArea::new();
     area.set_can_target(false);
     area.set_can_focus(false);
@@ -569,7 +634,7 @@ fn draw_progress(cr: &cairo::Context, w: i32, h: i32, look: &Look, paint: &Paint
         }
         cr.line_to(xe - r, h + 2.0);
         cr.close_path();
-        // the end of the liquid is round, like the droplet of a slider
+        // the end of the liquid is round, like the lens of a slider
         cr.new_sub_path();
         cr.arc(xe - r, r, r, 0.0, TAU);
         let g = vertical(0.0, h, &liquid_stops(accent));
@@ -582,11 +647,32 @@ fn draw_progress(cr: &cairo::Context, w: i32, h: i32, look: &Look, paint: &Paint
             cr.line_to(sx, surface(sx, level, a, wl, phase));
             sx += 2.0;
         }
-        cr.set_line_width(1.0);
-        cr.set_source_rgba(1.0, 1.0, 1.0, 0.5);
+        cr.set_line_width(1.1);
+        rgba(cr, WHITE, 0.70);
         let _ = cr.stroke();
+        // a sheen that runs along the liquid
+        let sheen = ((phase * 7.0) % (w + 80.0)) - 40.0;
+        let g = cairo::LinearGradient::new(sheen - 26.0, 0.0, sheen + 26.0, 0.0);
+        g.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, 0.0);
+        g.add_color_stop_rgba(0.5, 1.0, 1.0, 1.0, 0.34 * (0.3 + 0.7 * amp.min(1.0)));
+        g.add_color_stop_rgba(1.0, 1.0, 1.0, 1.0, 0.0);
+        cr.new_path();
+        cr.rectangle(sheen - 26.0, 0.0, 52.0, h);
+        let _ = cr.clip_preserve();
+        cr.new_path();
+        cr.arc(xe - r, r, r, 0.0, TAU);
+        cr.rectangle(0.0, level + a * 1.5, xe - r, h);
+        let _ = cr.set_source(&g);
+        let _ = cr.fill();
     }
+    cr.reset_clip();
     let _ = cr.restore();
+    let _ = cr.save();
+    capsule(cr, 0.0, 0.0, w, h);
+    cr.clip();
+    tube_front(cr, 0.0, 0.0, w, h);
+    let _ = cr.restore();
+    tube_rim(cr, 0.0, 0.0, w, h, light);
 }
 
 /// A progress bar made of liquid. It is a `gtk::ProgressBar` (`set_fraction` works on the returned value); the surface of
@@ -648,25 +734,38 @@ struct Ripple {
 
 const RIPPLE_SECONDS: f64 = 0.75;
 
-/// The ripples of the clicks: each is `(x, y, seconds since the click)`. A ring that spreads and fades, a faint wash inside
-/// it, and a second ring that follows.
+/// The ripples of the clicks: each is `(x, y, seconds since the click)`. A ring of liquid glass that spreads and fades (a
+/// coloured edge with a bright line inside it, and a faint wash that is stronger towards the edge, like a thick lens), and
+/// a second ring that follows.
 fn draw_ripples(cr: &cairo::Context, w: i32, h: i32, drops: &[(f64, f64, f64)], accent: Rgb) {
     let reach = (px(70) as f64).min(w.min(h) as f64);
     for &(x, y, age) in drops {
         let t = (age / RIPPLE_SECONDS).clamp(0.0, 1.0);
         let ease = 1.0 - (1.0 - t).powi(3);
         let a = (1.0 - t) * (1.0 - t);
-        cr.set_line_width(2.0);
-        rgba(cr, accent, 0.40 * a);
+        let rad = (reach * ease).max(0.5);
+        let g = cairo::RadialGradient::new(x, y, 0.0, x, y, rad);
+        g.add_color_stop_rgba(0.0, accent.0, accent.1, accent.2, 0.0);
+        g.add_color_stop_rgba(0.62, accent.0, accent.1, accent.2, 0.04 * a);
+        g.add_color_stop_rgba(1.0, accent.0, accent.1, accent.2, 0.20 * a);
         cr.new_path();
-        cr.arc(x, y, reach * ease, 0.0, TAU);
-        let _ = cr.stroke_preserve();
-        rgba(cr, accent, 0.10 * a);
+        cr.arc(x, y, rad, 0.0, TAU);
+        let _ = cr.set_source(&g);
         let _ = cr.fill();
+        cr.set_line_width(2.0);
+        rgba(cr, accent, 0.42 * a);
+        cr.new_path();
+        cr.arc(x, y, rad, 0.0, TAU);
+        let _ = cr.stroke();
+        cr.set_line_width(1.0);
+        rgba(cr, WHITE, 0.55 * a);
+        cr.new_path();
+        cr.arc(x, y, (rad - 1.6).max(0.5), 0.0, TAU);
+        let _ = cr.stroke();
         if t > 0.18 {
             let t2 = ((t - 0.18) / 0.82).clamp(0.0, 1.0);
             cr.set_line_width(1.4);
-            rgba(cr, accent, 0.22 * (1.0 - t2) * (1.0 - t2));
+            rgba(cr, accent, 0.24 * (1.0 - t2) * (1.0 - t2));
             cr.new_path();
             cr.arc(x, y, reach * 0.82 * (1.0 - (1.0 - t2).powi(3)), 0.0, TAU);
             let _ = cr.stroke();
@@ -735,6 +834,12 @@ fn played(from: f64, target: f64, seconds: f64, amp: f64) -> Look {
     look
 }
 
+/// The picture of the lab: where the controls sit on a window (the first part) and over a wallpaper (the band at the bottom,
+/// where the see-through glass shows).
+const SHEET_W: i32 = 900;
+const SHEET_H: i32 = 780;
+const BAND_Y: f64 = 530.0;
+
 fn sheet(cr: &cairo::Context, paint: &Paint) {
     let fg = if paint.light { (0.08, 0.08, 0.10) } else { (0.93, 0.93, 0.95) };
     let text = |cr: &cairo::Context, x: f64, y: f64, size: f64, t: &str| {
@@ -748,17 +853,18 @@ fn sheet(cr: &cairo::Context, paint: &Paint) {
         let _ = cr.save();
         cr.translate(x, y);
     };
-    let (sw, sh) = (260, 28);
+    let (sw, sh) = (260, 30);
+    let (bw, bh) = (SWITCH_W, SWITCH_H);
 
     // column 1: the slider
     text(cr, 24.0, 22.0, 13.0, "Slider at rest: 0, 25, 60, 100 per cent");
     for (i, f) in [0.0, 0.25, 0.6, 1.0].iter().enumerate() {
-        at(cr, 24.0, 32.0 + i as f64 * 34.0);
+        at(cr, 24.0, 32.0 + i as f64 * 36.0);
         draw_slider(cr, sw, sh, &played(*f, *f, 0.0, paint.amp), false, paint);
         let _ = cr.restore();
     }
-    text(cr, 24.0, 186.0, 13.0, "Under the pointer (the surface is a little restless)");
-    at(cr, 24.0, 196.0);
+    text(cr, 24.0, 192.0, 13.0, "Under the pointer (the lens is a little larger)");
+    at(cr, 24.0, 202.0);
     let hover = played(0.6, 0.6, 0.0, paint.amp);
     hover.hover.set(true);
     for _ in 0..240 {
@@ -766,60 +872,118 @@ fn sheet(cr: &cairo::Context, paint: &Paint) {
     }
     draw_slider(cr, sw, sh, &hover, false, paint);
     let _ = cr.restore();
-    text(cr, 24.0, 250.0, 13.0, "The value jumps from 12 to 88 per cent");
+    text(cr, 24.0, 256.0, 13.0, "The value jumps from 12 to 88 per cent");
     for (i, t) in [0.03, 0.06, 0.10, 0.15, 0.22, 0.35, 0.60].iter().enumerate() {
-        let y = 260.0 + i as f64 * 34.0;
+        let y = 266.0 + i as f64 * 36.0;
         at(cr, 24.0, y);
         draw_slider(cr, sw, sh, &played(0.12, 0.88, *t, paint.amp), false, paint);
         let _ = cr.restore();
-        text(cr, 296.0, y + 19.0, 11.0, &format!("{} ms", (t * 1000.0).round() as i32));
+        text(cr, 296.0, y + 20.0, 11.0, &format!("{} ms", (t * 1000.0).round() as i32));
     }
 
     // column 2: the switch, the progress bar, the ripples
-    text(cr, 380.0, 22.0, 13.0, "Switch: off, on");
-    at(cr, 380.0, 32.0);
-    draw_switch(cr, 46, 28, &played(0.0, 0.0, 0.0, paint.amp), false, paint);
+    text(cr, 400.0, 22.0, 13.0, "Switch: off, on");
+    at(cr, 400.0, 32.0);
+    draw_switch(cr, bw, bh, &played(0.0, 0.0, 0.0, paint.amp), false, paint);
     let _ = cr.restore();
-    at(cr, 450.0, 32.0);
-    draw_switch(cr, 46, 28, &played(1.0, 1.0, 0.0, paint.amp), false, paint);
+    at(cr, 470.0, 32.0);
+    draw_switch(cr, bw, bh, &played(1.0, 1.0, 0.0, paint.amp), false, paint);
     let _ = cr.restore();
-    text(cr, 380.0, 92.0, 13.0, "Turning on: 20, 40, 70, 100, 150, 250 ms");
+    text(cr, 400.0, 86.0, 13.0, "Turning on: 20, 40, 70 / 100, 150, 250 ms");
     for (i, t) in [0.02, 0.04, 0.07, 0.10, 0.15, 0.25].iter().enumerate() {
-        at(cr, 380.0 + i as f64 * 62.0, 102.0);
-        draw_switch(cr, 46, 28, &played(0.0, 1.0, *t, paint.amp), false, paint);
+        at(cr, 400.0 + (i % 3) as f64 * 70.0, 96.0 + (i / 3) as f64 * 38.0);
+        draw_switch(cr, bw, bh, &played(0.0, 1.0, *t, paint.amp), false, paint);
         let _ = cr.restore();
     }
-    text(cr, 380.0, 164.0, 13.0, "Progress bar: 30, 65 and 100 per cent");
+    text(cr, 400.0, 190.0, 13.0, "Progress bar: 30, 65 and 100 per cent");
     for (i, f) in [0.3, 0.65, 1.0].iter().enumerate() {
-        at(cr, 380.0, 174.0 + i as f64 * 36.0);
+        at(cr, 400.0, 200.0 + i as f64 * 36.0);
         let look = played(*f, *f, 0.0, paint.amp);
         look.phase.set(0.4 + i as f64 * 1.7);
         draw_progress(cr, 260, 24, &look, paint);
         let _ = cr.restore();
     }
-    text(cr, 380.0, 298.0, 13.0, "Click ripples: 50, 200, 400, 600 ms after the click");
+    text(cr, 400.0, 318.0, 13.0, "Click ripples: 50, 200, 400, 600 ms after the click");
     let _ = cr.save();
-    cr.rectangle(380.0, 308.0, 260.0, 100.0);
+    cr.rectangle(400.0, 328.0, 260.0, 100.0);
     cr.clip();
-    let drops = [(425.0, 358.0, 0.05), (495.0, 358.0, 0.2), (565.0, 358.0, 0.4), (615.0, 358.0, 0.6)];
+    let drops = [(445.0, 378.0, 0.05), (515.0, 378.0, 0.2), (585.0, 378.0, 0.4), (635.0, 378.0, 0.6)];
     draw_ripples(cr, 1000, 1000, &drops, paint.accent);
     let _ = cr.restore();
 
     // column 3: the colours
-    text(cr, 690.0, 22.0, 13.0, "Liquid colours");
+    text(cr, 710.0, 22.0, 13.0, "Liquid colours");
     for (i, hue) in [0, 40, 120, 160, 211, 270, 300].iter().enumerate() {
         let c = Paint { accent: settings::rgb(*hue), ..*paint };
-        at(cr, 690.0, 32.0 + i as f64 * 34.0);
-        draw_slider(cr, 150, sh, &played(0.6, 0.6, 0.0, paint.amp), false, &c);
+        at(cr, 710.0, 32.0 + i as f64 * 36.0);
+        draw_slider(cr, 160, sh, &played(0.6, 0.6, 0.0, paint.amp), false, &c);
         let _ = cr.restore();
     }
-    text(cr, 690.0, 286.0, 13.0, "Still (wave 0)");
+    text(cr, 710.0, 296.0, 13.0, "Still (wave 0)");
     let still = Paint { amp: 0.0, ..*paint };
-    at(cr, 690.0, 296.0);
-    draw_slider(cr, 150, sh, &played(0.6, 0.6, 0.0, 0.0), false, &still);
+    at(cr, 710.0, 306.0);
+    draw_slider(cr, 160, sh, &played(0.6, 0.6, 0.0, 0.0), false, &still);
     let _ = cr.restore();
-    at(cr, 690.0, 332.0);
-    draw_switch(cr, 46, 28, &played(1.0, 1.0, 0.0, 0.0), false, &still);
+    at(cr, 710.0, 346.0);
+    draw_switch(cr, bw, bh, &played(1.0, 1.0, 0.0, 0.0), false, &still);
+    let _ = cr.restore();
+
+    // the band over a wallpaper: the glass is see-through, so what is behind it shows
+    text(cr, 24.0, BAND_Y + 22.0, 13.0, "Over a wallpaper");
+    at(cr, 24.0, BAND_Y + 34.0);
+    draw_slider(cr, sw, sh, &played(0.6, 0.6, 0.0, paint.amp), false, paint);
+    let _ = cr.restore();
+    at(cr, 24.0, BAND_Y + 76.0);
+    draw_slider(cr, sw, sh, &played(1.0, 1.0, 0.0, paint.amp), false, paint);
+    let _ = cr.restore();
+    at(cr, 24.0, BAND_Y + 118.0);
+    draw_slider(cr, sw, sh, &played(0.12, 0.88, 0.10, paint.amp), false, paint);
+    let _ = cr.restore();
+    at(cr, 24.0, BAND_Y + 160.0);
+    draw_slider(cr, sw, sh, &played(0.0, 0.0, 0.0, paint.amp), false, paint);
+    let _ = cr.restore();
+    at(cr, 400.0, BAND_Y + 34.0);
+    draw_switch(cr, bw, bh, &played(0.0, 0.0, 0.0, paint.amp), false, paint);
+    let _ = cr.restore();
+    at(cr, 470.0, BAND_Y + 34.0);
+    draw_switch(cr, bw, bh, &played(1.0, 1.0, 0.0, paint.amp), false, paint);
+    let _ = cr.restore();
+    at(cr, 540.0, BAND_Y + 34.0);
+    draw_switch(cr, bw, bh, &played(0.0, 1.0, 0.07, paint.amp), false, paint);
+    let _ = cr.restore();
+    for (i, f) in [0.3, 0.65, 1.0].iter().enumerate() {
+        at(cr, 400.0, BAND_Y + 86.0 + i as f64 * 36.0);
+        let look = played(*f, *f, 0.0, paint.amp);
+        look.phase.set(0.9 + i as f64 * 1.9);
+        draw_progress(cr, 260, 24, &look, paint);
+        let _ = cr.restore();
+    }
+    let _ = cr.save();
+    cr.rectangle(710.0, BAND_Y + 20.0, 170.0, 160.0);
+    cr.clip();
+    let drops = [(750.0, BAND_Y + 70.0, 0.1), (810.0, BAND_Y + 70.0, 0.3), (775.0, BAND_Y + 130.0, 0.5)];
+    draw_ripples(cr, 1000, 1000, &drops, paint.accent);
+    let _ = cr.restore();
+}
+
+/// The wallpaper of the band: a gradient with a few soft light blobs (something to see through the glass).
+fn wallpaper(cr: &cairo::Context, y0: f64, w: f64, h: f64) {
+    let _ = cr.save();
+    cr.rectangle(0.0, y0, w, h - y0);
+    cr.clip();
+    let g = cairo::LinearGradient::new(0.0, y0, w, h);
+    g.add_color_stop_rgb(0.0, 0.04, 0.22, 0.52);
+    g.add_color_stop_rgb(0.5, 0.08, 0.58, 0.66);
+    g.add_color_stop_rgb(1.0, 0.96, 0.62, 0.32);
+    let _ = cr.set_source(&g);
+    let _ = cr.paint();
+    for (x, y, r, c) in [(150.0, y0 + 60.0, 110.0, (1.0, 1.0, 1.0)), (520.0, y0 + 150.0, 140.0, (0.95, 0.35, 0.55)), (800.0, y0 + 50.0, 90.0, (1.0, 0.9, 0.5))] {
+        let g = cairo::RadialGradient::new(x, y, 0.0, x, y, r);
+        g.add_color_stop_rgba(0.0, c.0, c.1, c.2, 0.55);
+        g.add_color_stop_rgba(1.0, c.0, c.1, c.2, 0.0);
+        let _ = cr.set_source(&g);
+        let _ = cr.paint();
+    }
     let _ = cr.restore();
 }
 
@@ -827,7 +991,7 @@ fn sheet(cr: &cairo::Context, paint: &Paint) {
 /// (the hue 211 is the system blue), `amp` how lively it is (0 to 1). The CI lab publishes these pictures.
 pub fn lab_sheet(path: &str, light: bool, hue: i32, amp: f64) -> Result<(), String> {
     let paint = Paint { light, accent: settings::rgb(hue), amp };
-    let (w, h) = (860i32, 520i32);
+    let (w, h) = (SHEET_W, SHEET_H);
     let mut surface = cairo::ImageSurface::create(cairo::Format::ARgb32, w, h).map_err(|e| e.to_string())?;
     {
         let cr = cairo::Context::new(&surface).map_err(|e| e.to_string())?;
@@ -837,6 +1001,7 @@ pub fn lab_sheet(path: &str, light: bool, hue: i32, amp: f64) -> Result<(), Stri
             cr.set_source_rgb(0.12, 0.12, 0.13);
         }
         let _ = cr.paint();
+        wallpaper(&cr, BAND_Y, w as f64, h as f64);
         sheet(&cr, &paint);
     }
     surface.flush();
