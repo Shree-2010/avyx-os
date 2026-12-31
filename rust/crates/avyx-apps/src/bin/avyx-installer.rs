@@ -65,7 +65,7 @@ impl Desk {
     }
 }
 
-/// The offered desktops in the order of the cards: GNOME (the default), AVYX Desktop, Xfce, KDE Plasma.
+/// The offered desktops in the order of the cards: KDE Plasma (the default), GNOME, AVYX Desktop, Xfce.
 fn desk_list() -> Vec<Desk> {
     let all: Vec<Desk> = DESKTOPS_CONF
         .lines()
@@ -75,7 +75,7 @@ fn desk_list() -> Vec<Desk> {
             (f.len() >= 7).then(|| Desk { id: f[0].to_string(), title: f[1].to_string(), dl_mb: f[4].parse().unwrap_or(0), disk_mb: f[5].parse().unwrap_or(0) })
         })
         .collect();
-    ["gnome", "avyx", "xfce", "kde"].iter().filter_map(|id| all.iter().find(|d| d.id == *id).cloned()).collect()
+    ["kde", "gnome", "avyx", "xfce"].iter().filter_map(|id| all.iter().find(|d| d.id == *id).cloned()).collect()
 }
 
 /// Card text, logo and colour of a desktop: (logo file, tile colour class, what it is like)
@@ -84,7 +84,7 @@ fn desk_look(id: &str) -> (&'static str, &'static str, &'static str) {
         "gnome" => ("gnome", "tile-gnome", "Clean and simple, with the AVYX look: a Dock at the bottom and the MacTahoe icons. The desktop of this live session."),
         "avyx" => ("", "tile-avyx", "AVYX's own liquid desktop: top bar, Dock, widgets and AVYX Liquid. The lightest on memory, made for older laptops."),
         "xfce" => ("xfce", "tile-xfce", "Light and traditional, with panels and a menu. Uses very little memory."),
-        "kde" => ("kde", "tile-kde", "Full-featured and endlessly adjustable, a familiar layout for people coming from Windows."),
+        "kde" => ("kde", "tile-kde", "The default. The macOS Tahoe look with AVYX Liquid: top bar, Dock and widgets. Full-featured and endlessly adjustable."),
         _ => ("", "tile-gray", ""),
     }
 }
@@ -214,7 +214,7 @@ impl Wiz {
     }
 
     fn desk(&self) -> Desk {
-        self.desks.borrow().iter().find(|(b, _)| b.is_active()).map(|(_, d)| d.clone()).unwrap_or_else(|| desk_list().into_iter().next().unwrap_or(Desk { id: "gnome".into(), title: "GNOME".into(), dl_mb: 0, disk_mb: 0 }))
+        self.desks.borrow().iter().find(|(b, _)| b.is_active()).map(|(_, d)| d.clone()).unwrap_or_else(|| desk_list().into_iter().next().unwrap_or(Desk { id: "kde".into(), title: "KDE Plasma".into(), dl_mb: 1400, disk_mb: 5000 }))
     }
 
     /// Look for the internet in the background (the Debian mirrors are reached for Xfce and KDE Plasma); updates the note on the desktop page.
@@ -511,7 +511,7 @@ fn welcome_page(w: &Rc<Wiz>) -> gtk::Box {
     let t = gtk::Label::new(None);
     t.set_markup("<span size='x-large'>Welcome</span>");
     b.append(&t);
-    let s = label("This will install AVYX OS on your computer. You will choose the desktop you like (GNOME, AVYX Desktop, Xfce or KDE Plasma), the disk and your account. It takes a few minutes. You can also keep trying it from the USB stick without changing anything.", "dim-label");
+    let s = label("This will install AVYX OS on your computer. You will choose the desktop you like (KDE Plasma, GNOME, AVYX Desktop or Xfce), the disk and your account. It takes a few minutes. You can also keep trying it from the USB stick without changing anything.", "dim-label");
     s.set_wrap(true);
     s.set_max_width_chars(52);
     s.set_justify(gtk::Justification::Center);
@@ -566,7 +566,7 @@ fn desktop_page(w: &Rc<Wiz>) -> gtk::Box {
         col.append(&t);
         let tags = gtk::Box::new(gtk::Orientation::Horizontal, px(6));
         tags.set_margin_top(px(4));
-        if d.id == "gnome" {
+        if d.id == "kde" {
             tags.append(&tag("Default", "accent"));
         }
         if d.downloaded() {

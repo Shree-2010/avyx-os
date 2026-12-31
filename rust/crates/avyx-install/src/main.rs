@@ -293,7 +293,7 @@ fn parse_cfg(v: &Value) -> R<Cfg> {
     if size < MIN_DISK {
         return Err(format!("{disk} is too small ({:.1} GB); at least {} GB is needed", size as f64 / 1e9, MIN_DISK >> 30));
     }
-    let want = if s(v, "desktop").is_empty() { "gnome".to_string() } else { s(v, "desktop") };
+    let want = if s(v, "desktop").is_empty() { "kde".to_string() } else { s(v, "desktop") };
     let desktop = desktops().into_iter().find(|d| d.id == want).ok_or_else(|| format!("Unknown desktop '{want}'"))?;
     if desktop.downloaded() {
         let need = BASE_FOR_DOWNLOADED_DESKTOP + desktop.disk_mb * 1024 * 1024;

@@ -21,7 +21,7 @@ jobs:
             gnome-shell gnome-shell-common gnome-shell-extensions gjs mutter libglib2.0-bin gsettings-desktop-schemas adwaita-icon-theme \
             libgl1-mesa-dri libglx-mesa0 libegl-mesa0 libgbm1 \
             xvfb xauth x11-utils x11-xserver-utils xdotool imagemagick xterm \
-            dbus dbus-x11 python3 fonts-inter fonts-dejavu-core
+            dbus dbus-x11 python3 python3-dbusmock fonts-inter fonts-dejavu-core
       - uses: actions/checkout@v4
       - name: GNOME Shell with the AVYX extension, every top bar button clicked
         id: lab

@@ -3,12 +3,14 @@ Desktops in AVYX OS
 
 The live session (the USB stick) runs GNOME with the Mac look (MacTahoe window and shell theme, Dock at the bottom, window buttons on the left, MacTahoe icons, WhiteSur cursors, Inter font). The installed KDE Plasma and Xfce desktops get the same look on their first sign-in.
 
-The installer asks which desktop to install, like the Kali Linux installer does:
+The installer asks which desktop to install, like the Kali Linux installer does. KDE Plasma is the one it offers first (the default):
 
-  GNOME          on the USB stick, needs no internet (the default)
+  KDE Plasma     the default. Downloaded from the Debian mirrors while installing (about 1.4 GB, needs internet)
+  GNOME          on the USB stick, needs no internet (the desktop of the live session)
   AVYX Desktop   on the USB stick, needs no internet: AVYX's own liquid desktop
   Xfce           downloaded from the Debian mirrors while installing (about 400 MB, needs internet)
-  KDE Plasma     downloaded from the Debian mirrors while installing (about 900 MB, needs internet)
+
+KDE Plasma is not on the USB stick because the image would not fit in 2 GB with it. With no internet, choose GNOME or AVYX Desktop.
 
 The internet is checked before anything on the disk is changed. A downloaded desktop needs a disk of at least 11 GB (Xfce)
 or 12 GB (KDE Plasma).

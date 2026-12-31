@@ -1088,10 +1088,10 @@ fn notes(a: &HashMap<String, String>) -> Res<bool> {
     }
     checks.push(("ISO size at most 1.98 GB".into(), size > 0 && size <= 1_980_000_000, format!("{:.3} GB ({:.0} MiB)", size as f64 / 1e9, size as f64 / 1048576.0)));
     // the desktops the installer offers: each installed to a blank disk (UEFI) and the installed disk booted. GNOME is
-    // the default and is part of the checks above; the others are listed here (Xfce and KDE Plasma are downloaded
+    // part of the checks above (KDE Plasma is the choice the installer offers first); the others are listed here (Xfce and KDE Plasma are downloaded
     // from the Debian mirrors during the installation, so they depend on the network of the test machine)
     let mut desk_rows = String::new();
-    for (de, title) in [("gnome", "GNOME (default, on the ISO)"), ("avyx", "AVYX Desktop (on the ISO)"), ("xfce", "Xfce (downloaded while installing)"), ("kde", "KDE Plasma (downloaded while installing)")] {
+    for (de, title) in [("gnome", "GNOME (on the ISO, the desktop of the live session)"), ("avyx", "AVYX Desktop (on the ISO)"), ("xfce", "Xfce (downloaded while installing)"), ("kde", "KDE Plasma (the default choice; downloaded while installing)")] {
         let dir = if de == "gnome" { "install".to_string() } else { format!("install-desktop-{de}") };
         match jload(&res.join(format!("{dir}/uefi/install-result-uefi.json"))) {
             None => desk_rows.push_str(&format!("| {title} | not run | | |\n")),

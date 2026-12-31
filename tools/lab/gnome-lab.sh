@@ -27,10 +27,49 @@ install -m 644 "$REPO/tools/lab/gnome-lab-legacy.py" /tmp/gnome-lab-legacy.py
 
 {
   echo "== versions"
-  dpkg-query -W -f='${Package} ${Version}\n' gnome-shell mutter gjs 2>&1
+  dpkg-query -W -f='${Package} ${Version}\n' gnome-shell mutter gjs python3-dbusmock 2>&1
   echo "== the extension files"
   ls -la "$EXT"
 } >"$OUT/versions.txt" 2>&1
+# how this GNOME Shell asks for the login manager (for the record)
+gresource extract /usr/share/gnome-shell/org.gnome.Shell.src.gresource /org/gnome/shell/misc/loginManager.js 2>&1 | head -n 140 >"$OUT/loginManager.js.txt"
+
+# GNOME Shell 48 always asks logind (systemd) for the session. This container has no systemd, so a private "system bus" is started and
+# a mock of logind (python3-dbusmock) answers on it, with the session and the user object the shell looks for.
+cat > /tmp/lab-system-bus.conf <<'EOF'
+<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN" "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+<busconfig>
+  <type>system</type>
+  <listen>unix:path=/tmp/lab-system-bus</listen>
+  <auth>EXTERNAL</auth>
+  <policy context="default">
+    <allow user="*"/>
+    <allow own="*"/>
+    <allow send_type="method_call"/>
+    <allow send_type="signal"/>
+    <allow send_type="method_return"/>
+    <allow send_type="error"/>
+    <allow receive_type="method_call"/>
+    <allow receive_type="signal"/>
+    <allow receive_type="method_return"/>
+    <allow receive_type="error"/>
+  </policy>
+</busconfig>
+EOF
+dbus-daemon --config-file=/tmp/lab-system-bus.conf --fork --print-pid >/tmp/lab-system-bus.pid 2>"$OUT/system-bus.log"
+sleep 1
+chmod 777 /tmp/lab-system-bus 2>/dev/null
+export DBUS_SYSTEM_BUS_ADDRESS=unix:path=/tmp/lab-system-bus
+python3 -m dbusmock --system --template logind >"$OUT/logind-mock.log" 2>&1 &
+sleep 4
+LUID=$(id -u lab)
+G="gdbus call --address $DBUS_SYSTEM_BUS_ADDRESS --dest org.freedesktop.login1 --object-path /org/freedesktop/login1"
+{
+  $G --method org.freedesktop.DBus.Mock.AddSeat seat0 2>&1
+  $G --method org.freedesktop.DBus.Mock.AddSession c1 seat0 "$LUID" lab true 2>&1
+  $G --method org.freedesktop.DBus.Mock.AddObject /org/freedesktop/login1/user/self org.freedesktop.login1.User \
+     "{'Display': <('c1', objectpath '/org/freedesktop/login1/session/c1')>, 'State': <'active'>}" "[]" 2>&1
+} >"$OUT/logind-setup.log" 2>&1
 
 # 1. the OLD behaviour
 python3 /tmp/gnome-lab-legacy.py "$EXT/extension.js"
