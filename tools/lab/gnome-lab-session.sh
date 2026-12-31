@@ -18,6 +18,7 @@ welcome-dialog-last-shown-version='999'
 EOF
 
 shot() { import -window root "$OUT/$1.png" >>"$OUT/shots.log" 2>&1 || echo "picture $1 failed" >>"$OUT/shots.log"; }
+PR="$XDG_RUNTIME_DIR/avyx-probe"     # the private folder of the self test (the extension creates it where /run/avyx-ci exists)
 
 Xvfb ":$DNUM" -screen 0 1280x800x24 +extension GLX +extension RANDR +extension RENDER -noreset -nolisten tcp >"$OUT/xvfb.log" 2>&1 &
 XVFB=$!
@@ -25,19 +26,26 @@ sleep 3
 gnome-shell --x11 >"$OUT/gnome-shell.log" 2>&1 &
 GS=$!
 
-# wait until the shell has loaded the extension
+# wait until the extension has built the top bar (it writes <runtime dir>/avyx-probe/ready; the gnome-extensions tool is not used for this:
+# in this container it answers nothing, although the extension is running - the top bar in the picture is the AVYX one)
 ready=0
-for _ in $(seq 1 100); do
+for _ in $(seq 1 120); do
   kill -0 "$GS" 2>/dev/null || { echo "gnome-shell exited early"; break; }
-  if gnome-extensions info avyx-mac@avyx.os 2>/dev/null | grep -q 'State: ACTIVE'; then ready=1; break; fi
+  if [ -e "$PR/ready" ]; then ready=1; break; fi
   sleep 1
 done
 {
-  echo "== extension state"; gnome-extensions info avyx-mac@avyx.os 2>&1
-  echo "== enabled"; gnome-extensions list --enabled 2>&1
+  echo "== ready file"; cat "$PR/ready" 2>&1
+  echo "== names on the session bus"
+  gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus --method org.freedesktop.DBus.ListNames 2>&1
+  echo "== extension info (gdbus)"
+  gdbus call --session --dest org.gnome.Shell.Extensions --object-path /org/gnome/Shell/Extensions --method org.gnome.Shell.Extensions.GetExtensionInfo avyx-mac@avyx.os 2>&1
+  echo "== extension info (gnome-extensions)"
+  timeout 30 gnome-extensions info avyx-mac@avyx.os 2>&1
+  echo "(exit code $?)"
 } >"$OUT/extension-state.txt"
 if [ "$ready" != 1 ]; then
-  echo "FAIL: the extension did not become ACTIVE"; tail -n 40 "$OUT/gnome-shell.log"; shot 00-not-ready
+  echo "FAIL: the extension did not build the top bar"; tail -n 40 "$OUT/gnome-shell.log"; shot 00-not-ready
   echo "RESULT=FAIL extension-not-active" >"$OUT/summary.txt"
   kill "$GS" "$XVFB" 2>/dev/null
   exit 3
@@ -51,7 +59,6 @@ sleep 4
 shot 02-with-window
 
 # ---- pass 1: the self test of the extension
-PR="$XDG_RUNTIME_DIR/avyx-probe"
 mkdir -p -m 700 "$PR"
 : > "$PR/request"
 seen=0; fin=0

@@ -69,6 +69,10 @@ G="gdbus call --address $DBUS_SYSTEM_BUS_ADDRESS --dest org.freedesktop.login1 -
   $G --method org.freedesktop.DBus.Mock.AddSession c1 seat0 "$LUID" lab true 2>&1
   $G --method org.freedesktop.DBus.Mock.AddObject /org/freedesktop/login1/user/self org.freedesktop.login1.User \
      "{'Display': <('c1', objectpath '/org/freedesktop/login1/session/c1')>, 'State': <'active'>}" "[]" 2>&1
+  # the mock (python3-dbusmock 0.34) fails in GetUser(uid): it adds a number to a text. Same answer, written correctly.
+  $G --method org.freedesktop.DBus.Mock.AddMethod org.freedesktop.login1.Manager GetUser u o 'ret = "/org/freedesktop/login1/user/%d" % int(args[0])' 2>&1
+  echo "GetUser($LUID) answers:"
+  $G --method org.freedesktop.login1.Manager.GetUser "$LUID" 2>&1
 } >"$OUT/logind-setup.log" 2>&1
 
 # 1. the OLD behaviour

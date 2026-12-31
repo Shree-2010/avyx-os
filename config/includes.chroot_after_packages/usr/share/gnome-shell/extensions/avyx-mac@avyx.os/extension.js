@@ -76,6 +76,7 @@ export default class AvyxMac extends Extension {
         tryDo('widgets', () => this._widgets());
         tryDo('pill', () => this._pill());
         tryDo('log', () => this._logOpens());
+        tryDo('ready', () => this._readyMark());
         this._timer(1, () => this._probeCheck());
     }
 
@@ -486,6 +487,14 @@ export default class AvyxMac extends Extension {
         watch('quicksettings', Main.panel.statusArea.quickSettings?.menu);
         watch('datemenu', Main.panel.statusArea.dateMenu?.menu);
         this._connect(Main.overview, 'showing', () => note('activities', 'overview'));
+    }
+
+    // In the build machine only: a file that says "the top bar is built and shows N menu buttons". The test agent and the lab wait for it.
+    _readyMark() {
+        if (!GLib.file_test('/run/avyx-ci', GLib.FileTest.EXISTS))
+            return;
+        GLib.mkdir_with_parents(PROBE_DIR, 0o700);
+        writeText(GLib.build_filenamev([PROBE_DIR, 'ready']), `buttons=${(this._buttons ?? []).length}\n`);
     }
 
     // The build machine asks for the self test by creating <runtime dir>/avyx-probe/request. It is only honoured inside the test VM.
