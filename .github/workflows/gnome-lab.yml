@@ -1,0 +1,50 @@
+name: gnome-lab
+# Starts the real GNOME Shell of Debian 13 on a virtual display with the AVYX top bar extension and clicks every button of the top bar
+# (the extension's own self test, then xdotool). Pictures and logs go to the ci-gnome-lab branch; the job is red when a button did not open.
+on:
+  push:
+    branches: [glass-lab]
+    paths: ["config/includes.chroot_after_packages/usr/share/gnome-shell/**", "tools/lab/gnome-lab*.sh", ".github/workflows/gnome-lab.yml"]
+  workflow_dispatch:
+jobs:
+  lab:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 30
+    container: debian:trixie
+    steps:
+      - name: Packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git procps psmisc \
+            gnome-shell gnome-shell-common gnome-shell-extensions gjs mutter libglib2.0-bin gsettings-desktop-schemas adwaita-icon-theme \
+            libgl1-mesa-dri libglx-mesa0 libegl-mesa0 libgbm1 \
+            xvfb xauth x11-utils x11-xserver-utils xdotool imagemagick xterm \
+            dbus dbus-x11 python3 fonts-inter fonts-dejavu-core
+      - uses: actions/checkout@v4
+      - name: GNOME Shell with the AVYX extension, every top bar button clicked
+        id: lab
+        continue-on-error: true
+        shell: bash
+        run: |
+          mkdir -p /tmp/out
+          bash tools/lab/gnome-lab.sh "$PWD" /tmp/out 2>&1 | tail -n 60
+          test "${PIPESTATUS[0]}" -eq 0
+      - name: Publish the pictures to the ci-gnome-lab branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          d="$(mktemp -d)"; cp -r /tmp/out/. "$d"/ 2>/dev/null
+          cd "$d" && git init -q -b ci-gnome-lab && git config user.name avyx-ci && git config user.email ci@avyx.invalid \
+            && git config --global --add safe.directory "$d" && git add -A && git commit -q -m "gnome lab pictures of ${GITHUB_SHA}" \
+            && git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-gnome-lab \
+            || echo "::warning::the pictures could not be published"
+          exit 0
+      - name: Verdict
+        if: steps.lab.outcome != 'success'
+        run: |
+          echo "A top bar button did not open its menu (or the lab did not start). See the ci-gnome-lab branch."
+          exit 1

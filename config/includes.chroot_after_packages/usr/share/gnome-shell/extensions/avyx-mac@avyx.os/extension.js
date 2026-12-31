@@ -7,6 +7,8 @@
 //   4. Desktop widgets: an analogue clock and a month calendar on the right of the desktop.
 //   5. A "Search or Ask" pill under the top bar (it hides itself when a window is under it): it opens the search of the Overview;
 //      its microphone button mutes and unmutes the microphone.
+//   6. In the test virtual machine of the AVYX build only (the file /run/avyx-ci exists there): a self test that clicks every button
+//      of the top bar with a virtual mouse and reports which menus opened (see _probeRun). It does nothing on a real computer.
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -30,6 +32,23 @@ function tryDo(what, f) {
     } catch (e) {
         console.error(`avyx-mac: ${what}: ${e}`);
     }
+}
+
+// ---- the self test of the build machine (talks to the AVYX test agent through files in the private runtime folder of the user)
+const PROBE_DIR = GLib.build_filenamev([GLib.get_user_runtime_dir(), 'avyx-probe']);
+const sleepMs = ms => new Promise(resolve => GLib.timeout_add(GLib.PRIORITY_DEFAULT, ms, () => {
+    resolve();
+    return GLib.SOURCE_REMOVE;
+}));
+
+function appendLine(path, line) {
+    const out = Gio.File.new_for_path(path).append_to(Gio.FileCreateFlags.NONE, null);
+    out.write_all(new TextEncoder().encode(`${line}\n`), null);
+    out.close(null);
+}
+
+function writeText(path, text) {
+    Gio.File.new_for_path(path).replace_contents(new TextEncoder().encode(text), null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, null);
 }
 
 // the name shown for an app: the AVYX apps are listed under their plain names, not under their window class
@@ -56,6 +75,8 @@ export default class AvyxMac extends Extension {
         tryDo('clock', () => this._moveClock());
         tryDo('widgets', () => this._widgets());
         tryDo('pill', () => this._pill());
+        tryDo('log', () => this._logOpens());
+        this._timer(1, () => this._probeCheck());
     }
 
     // ------------------------------------------------------------------------------------------ helpers
@@ -101,14 +122,21 @@ export default class AvyxMac extends Extension {
             const b = new PanelMenu.Button(0.0, role, false);
             const l = new St.Label({text, y_align: Clutter.ActorAlign.CENTER, style: bold ? 'font-weight: 700;' : ''});
             b.add_child(l);
-            b.menu.connect('open-state-changed', (_m, open) => {
-                if (open) {
-                    b.menu.removeAll();
-                    fill(b.menu);
-                }
-            });
+            // GNOME never opens a menu that has no items. The first version put the items in AFTER the menu had opened, so the
+            // menu stayed empty, stayed shut, and none of these buttons did anything. Now the items go in just BEFORE each opening
+            // (also: they always match the app and the window in front).
+            const menu = b.menu;
+            const open = menu.open.bind(menu);
+            menu.open = animate => {
+                tryDo(`${role} items`, () => {
+                    menu.removeAll();
+                    fill(menu);
+                });
+                open(animate);
+            };
             Main.panel.addToStatusArea(`avyx-${role}`, b, 1 + this._buttons.length, 'left');
             this._buttons.push(b);
+            b._avyxRole = role;
             return {b, l};
         };
         const item = (menu, title, f) => menu.addAction(title, () => tryDo(title, f));
@@ -432,6 +460,107 @@ export default class AvyxMac extends Extension {
         this._timer(1, decide);
         this._connect(Main.overview, 'showing', decide);
         this._connect(Main.overview, 'hiding', decide);
+    }
+
+    // ------------------------------------------------------------------------------------------ 6. what the top bar did (journal) and the self test
+    // One journal line each time a top bar menu (or the Overview) opens: the test machine and a person with a problem can see it.
+    _logOpens() {
+        const note = (id, items) => {
+            console.log(`avyx-mac: ${id} opened (${items} items)`);
+            // in the build machine the same line goes to a file too (the journal may be filtered)
+            if (GLib.file_test('/run/avyx-ci', GLib.FileTest.EXISTS))
+                tryDo('opens log', () => {
+                    GLib.mkdir_with_parents(PROBE_DIR, 0o700);
+                    appendLine(GLib.build_filenamev([PROBE_DIR, 'opens.log']), `${id} ${items}`);
+                });
+        };
+        const watch = (id, menu) => {
+            if (menu)
+                this._connect(menu, 'open-state-changed', (_m, open) => {
+                    if (open)
+                        note(id, menu.box?.get_n_children?.() ?? '?');
+                });
+        };
+        for (const b of this._buttons ?? [])
+            watch(b._avyxRole, b.menu);
+        watch('quicksettings', Main.panel.statusArea.quickSettings?.menu);
+        watch('datemenu', Main.panel.statusArea.dateMenu?.menu);
+        this._connect(Main.overview, 'showing', () => note('activities', 'overview'));
+    }
+
+    // The build machine asks for the self test by creating <runtime dir>/avyx-probe/request. It is only honoured inside the test VM.
+    _probeCheck() {
+        if (this._probing)
+            return;
+        const request = GLib.build_filenamev([PROBE_DIR, 'request']);
+        if (!GLib.file_test(request, GLib.FileTest.EXISTS) || !GLib.file_test('/run/avyx-ci', GLib.FileTest.EXISTS))
+            return;
+        tryDo('probe request', () => Gio.File.new_for_path(request).delete(null));
+        this._probing = true;
+        this._probeRun().catch(e => {
+            console.error(`avyx-mac: self test: ${e}`);
+            tryDo('probe result', () => writeText(GLib.build_filenamev([PROBE_DIR, 'result.json']), JSON.stringify({error: `${e}`, results: []})));
+        }).finally(() => {
+            this._probing = false;
+        });
+    }
+
+    // Moves a virtual mouse onto every button of the top bar, clicks it, and records whether its menu (or the Overview) really opened.
+    // The click goes through the same input path as a real mouse (picking, grabs), so a button that is covered or dead fails here.
+    async _probeRun() {
+        GLib.mkdir_with_parents(PROBE_DIR, 0o700);
+        const progress = GLib.build_filenamev([PROBE_DIR, 'progress.log']);
+        tryDo('progress reset', () => writeText(progress, ''));
+        const stage = global.stage;
+        const backend = stage?.context?.get_backend?.() ?? Clutter.get_default_backend();
+        const mouse = backend.get_default_seat().create_virtual_device(Clutter.InputDeviceType.POINTER_DEVICE);
+        const panel = Main.panel;
+        const sa = panel.statusArea;
+        const targets = [
+            {id: 'activities', actor: sa.activities, isOpen: () => Main.overview.visible, close: () => Main.overview.hide()},
+        ];
+        for (const b of this._buttons ?? [])
+            targets.push({id: b._avyxRole, actor: b, isOpen: () => b.menu.isOpen, close: () => b.menu.close(false), items: () => b.menu.box.get_n_children()});
+        for (const id of ['quickSettings', 'dateMenu']) {
+            const a = sa[id];
+            if (a)
+                targets.push({id: id.toLowerCase(), actor: a, isOpen: () => a.menu.isOpen, close: () => a.menu.close(false), items: () => a.menu.box?.get_n_children?.() ?? -1});
+        }
+        const results = [];
+        const click = async (cx, cy) => {
+            mouse.notify_absolute_motion(GLib.get_monotonic_time(), cx, cy);
+            await sleepMs(300);
+            mouse.notify_button(GLib.get_monotonic_time(), Clutter.BUTTON_PRIMARY, Clutter.ButtonState.PRESSED);
+            await sleepMs(60);
+            mouse.notify_button(GLib.get_monotonic_time(), Clutter.BUTTON_PRIMARY, Clutter.ButtonState.RELEASED);
+        };
+        for (const t of targets) {
+            const a = t.actor;
+            const entry = {id: t.id, visible: !!(a && a.visible && a.mapped), opened: false};
+            if (entry.visible) {
+                const [x, y] = a.get_transformed_position();
+                const [w, h] = a.get_transformed_size();
+                entry.x = Math.round(x + w / 2);
+                entry.y = Math.round(y + h / 2);
+                entry.w = Math.round(w);
+                entry.h = Math.round(h);
+                await click(entry.x, entry.y);
+                await sleepMs(1000);
+                entry.opened = !!t.isOpen();
+                entry.items = t.items ? t.items() : -1;
+                appendLine(progress, `${entry.opened ? 'opened' : 'NOT_OPENED'} ${t.id} x=${entry.x} y=${entry.y} items=${entry.items}`);
+                await sleepMs(2200);      // the build machine photographs the open menu now
+                tryDo(`close ${t.id}`, () => t.close());
+                await sleepMs(700);
+            } else {
+                appendLine(progress, `hidden ${t.id}`);
+            }
+            results.push(entry);
+        }
+        const m = Main.layoutManager.primaryMonitor;
+        mouse.notify_absolute_motion(GLib.get_monotonic_time(), Math.round(m.x + m.width / 2), Math.round(m.y + m.height / 2));
+        writeText(GLib.build_filenamev([PROBE_DIR, 'result.json']), JSON.stringify({screen: {w: m.width, h: m.height}, panel_h: panel.height, results}));
+        appendLine(progress, 'finished');
     }
 
     // ------------------------------------------------------------------------------------------ teardown
