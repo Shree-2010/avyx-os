@@ -1,0 +1,24 @@
+file=usr/bin/avyx-audit pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=0 ok=yes
+file=usr/bin/avyx-browser pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=0 ok=yes
+file=usr/bin/avyx-calculator pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=0 ok=yes
+file=usr/bin/avyx-ci pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=9 ok=yes
+file=usr/bin/avyx-ctl pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=0 ok=yes
+file=usr/bin/avyx-editor pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=0 ok=yes
+file=usr/bin/avyx-files pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=0 ok=yes
+file=usr/bin/avyx-firewall pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=0 ok=yes
+file=usr/bin/avyx-install pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=3 ok=yes
+file=usr/bin/avyx-installer pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=1 ok=yes
+file=usr/bin/avyx-mark pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=0 ok=yes
+file=usr/bin/avyx-media pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=0 ok=yes
+file=usr/bin/avyx-monitor pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=0 ok=yes
+file=usr/bin/avyx-photos pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=0 ok=yes
+file=usr/bin/avyx-screenshot pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=0 ok=yes
+file=usr/bin/avyx-secret pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=0 ok=yes
+file=usr/bin/avyx-session pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=0 ok=yes
+file=usr/bin/avyx-settings pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=0 ok=yes
+file=usr/bin/avyx-shell pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=0 ok=yes
+file=usr/bin/avyx-store pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=0 ok=yes
+file=usr/bin/avyx-update pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=0 ok=yes
+file=usr/bin/avyx-vault pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=0 ok=yes
+file=usr/bin/avyx-wm pie=yes relro=full nx=yes rpath=none stripped=yes canary=no fortify=0 cet=no paths=0 ok=yes
+total=23 ok=23 failing=0

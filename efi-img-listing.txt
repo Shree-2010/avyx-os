@@ -1,0 +1,41 @@
+ Volume in drive : has no label
+ Volume Serial Number is 6B32-F801
+Directory for ::/
+
+EFI          <DIR>     2026-12-29   5:30 
+boot         <DIR>     2026-12-29   5:30 
+        2 files                   0 bytes
+
+Directory for ::/EFI
+
+.            <DIR>     2026-12-29   5:30 
+..           <DIR>     2026-12-29   5:30 
+boot         <DIR>     2026-12-29   5:30 
+        3 files                   0 bytes
+
+Directory for ::/EFI/boot
+
+.            <DIR>     2026-12-29   5:30 
+..           <DIR>     2026-12-29   5:30 
+bootx64  efi   1036152 2026-06-23   3:00 
+grubx64  efi   2328000 2026-11-06  17:18 
+        4 files           3 364 152 bytes
+
+Directory for ::/boot
+
+.            <DIR>     2026-12-29   5:30 
+..           <DIR>     2026-12-29   5:30 
+grub         <DIR>     2026-12-29   5:30 
+        3 files                   0 bytes
+
+Directory for ::/boot/grub
+
+.            <DIR>     2026-12-29   5:30 
+..           <DIR>     2026-12-29   5:30 
+grub     cfg       104 2026-12-29   5:30 
+        3 files                 104 bytes
+
+Total files listed:
+       15 files           3 364 256 bytes
+                             10 240 bytes free
+

@@ -1,0 +1,3 @@
+EFI/boot/bootx64.efi                           1036152 bytes  sha256 e103c5d02657879f  signed (certificate table 19360 bytes)
+EFI/boot/grubx64.efi                           2328000 bytes  sha256 2e779e683969feb7  signed (certificate table 1472 bytes)
+boot/grub/grub.cfg                                 104 bytes
