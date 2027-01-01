@@ -1,0 +1,10 @@
+opened activities
+opened appmenu
+opened file
+opened edit
+opened view
+opened go
+opened window
+opened help
+opened quicksettings
+opened datemenu

@@ -1,0 +1,6 @@
+('/org/freedesktop/login1/seat/seat0',)
+('/org/freedesktop/login1/session/c1',)
+()
+()
+GetUser(1000) answers:
+(objectpath '/org/freedesktop/login1/user/1000',)

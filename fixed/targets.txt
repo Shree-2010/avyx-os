@@ -1,0 +1,10 @@
+activities 36 16
+appmenu 110 16
+file 174 16
+edit 229 16
+view 289 16
+go 344 16
+window 412 16
+help 487 16
+quicksettings 1106 16
+datemenu 1205 16

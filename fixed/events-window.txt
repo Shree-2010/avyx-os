@@ -1,0 +1,1 @@
+GNOME Shell-Message: 05:57:36.342: avyx-mac: window opened (4 items)

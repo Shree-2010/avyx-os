@@ -1,0 +1,1 @@
+GNOME Shell-Message: 05:56:04.681: avyx-mac: datemenu opened (1 items)

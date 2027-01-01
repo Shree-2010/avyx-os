@@ -1,0 +1,38 @@
+libmutter-Message: 05:54:27.225: Running GNOME Shell (using mutter 48.7) as a X11 window and compositing manager
+libmutter-Message: 05:54:27.229: Enabling experimental feature 'scale-monitor-framebuffer'
+libmutter-Message: 05:54:27.229: Enabling experimental feature 'xwayland-native-scaling'
+Xlib:  extension "DPMS" missing on display ":78".
+Xlib:  extension "DPMS" missing on display ":78".
+Xlib:  extension "DPMS" missing on display ":78".
+Xlib:  extension "DPMS" missing on display ":78".
+
+(gnome-shell:9685): libmutter-WARNING **: 05:54:27.369: There is no colord server available
+GNOME Shell-Message: 05:54:27.680: Error loading calendars: Error calling StartServiceByName for org.gnome.Shell.CalendarServer: Process org.gnome.Shell.CalendarServer exited with status 1
+GNOME Shell-Message: 05:54:27.689: Failed to launch ibus-daemon: Failed to execute child process ?ibus-daemon? (No such file or directory)
+GNOME Shell-Message: 05:54:27.722: Failed to register AuthenticationAgent
+** Message: 05:54:27.789: Failed to start camera monitor
+GNOME Shell-Message: 05:54:27.809: No permission to control network connections: Gio.DBusError: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.PolicyKit1 was not provided by any .service files
+GNOME Shell-Message: 05:54:27.809: Failed to get PolKit permission: Gio.DBusError: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.PolicyKit1 was not provided by any .service files
+GNOME Shell-Message: 05:54:27.811: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.GeoClue2 was not provided by any .service files
+
+(gnome-shell:9685): accountsservice-WARNING **: 05:54:27.813: ActUserManager: user (null) has no username (uid: -1)
+GNOME Shell-Message: 05:54:27.842: GNOME Shell started at Fri Jan 01 2027 05:54:27 GMT+0000 (Coordinated Universal Time)
+GNOME Shell-Message: 05:54:27.843: Registering session with GDM
+GNOME Shell-Message: 05:54:27.850: Error registering session with GDM: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.DisplayManager was not provided by any .service files
+
+(mutter-x11-frames:9706): Gtk-WARNING **: 05:54:36.968: Unable to acquire the address of the accessibility bus: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files. If you are attempting to run GTK without a11y support, GTK_A11Y should be set to 'none'.
+
+(gnome-shell:9685): GLib-GIO-CRITICAL **: 05:54:41.941: g_file_replace_contents: assertion 'contents != NULL' failed
+GNOME Shell-Message: 05:54:42.319: avyx-mac: activities opened (overview items)
+GNOME Shell-Message: 05:54:52.570: Error connecting to the screencast service
+GNOME Shell-Message: 05:55:16.369: avyx-mac: quicksettings opened (1 items)
+GNOME Shell-Message: 05:55:19.623: avyx-mac: quicksettings closed
+GNOME Shell-Message: 05:55:20.643: avyx-mac: datemenu opened (1 items)
+GNOME Shell-Message: 05:55:23.892: avyx-mac: datemenu closed
+GNOME Shell-Message: 05:55:26.589: avyx-mac: activities opened (overview items)
+GNOME Shell-Message: 05:56:00.448: avyx-mac: quicksettings opened (1 items)
+GNOME Shell-Message: 05:56:03.157: avyx-mac: quicksettings closed
+GNOME Shell-Message: 05:56:04.681: avyx-mac: datemenu opened (1 items)
+GNOME Shell-Message: 05:56:07.303: avyx-mac: datemenu closed
+XIO:  fatal IO error 4 (Interrupted system call) on X server ":78"
+      after 2608 requests (2608 known processed) with 0 events remaining.

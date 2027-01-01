@@ -1,0 +1,1 @@
+GNOME Shell-Message: 05:57:19.396: avyx-mac: file opened (2 items)

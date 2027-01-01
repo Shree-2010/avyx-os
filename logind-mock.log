@@ -1,0 +1,30 @@
+1798782864.136 AddSeat "seat0"
+1798782864.141 AddSession "c1" "seat0" 1000 "lab" True
+1798782864.141 AddUser 1000 "lab" True
+1798782864.141 Get /org/freedesktop/login1/seat/seat0 org.freedesktop.login1.Seat.Sessions
+1798782864.141 GetAll /org/freedesktop/login1/seat/seat0 org.freedesktop.login1.Seat
+1798782864.141 Set /org/freedesktop/login1/seat/seat0 org.freedesktop.login1.Seat.Sessions [(dbus.String('c1'), dbus.ObjectPath('/org/freedesktop/login1/session/c1'))]
+1798782864.141 emit /org/freedesktop/login1/seat/seat0 org.freedesktop.DBus.Properties.PropertiesChanged "org.freedesktop.login1.Seat" {"Sessions": [dbus.Struct((dbus.String('c1'), dbus.ObjectPath('/org/freedesktop/login1/session/c1')), signature=None)]} []
+1798782864.141 Set /org/freedesktop/login1/seat/seat0 org.freedesktop.login1.Seat.ActiveSession (dbus.String('c1'), dbus.ObjectPath('/org/freedesktop/login1/session/c1'))
+1798782864.141 emit /org/freedesktop/login1/seat/seat0 org.freedesktop.DBus.Properties.PropertiesChanged "org.freedesktop.login1.Seat" {"ActiveSession": dbus.Struct((dbus.String('c1'), dbus.ObjectPath('/org/freedesktop/login1/session/c1')), signature=None, variant_level=1)} []
+1798782864.141 Get /org/freedesktop/login1/user/1000 org.freedesktop.login1.User.Sessions
+1798782864.141 GetAll /org/freedesktop/login1/user/1000 org.freedesktop.login1.User
+1798782864.141 Set /org/freedesktop/login1/user/1000 org.freedesktop.login1.User.Sessions [(dbus.String('c1'), dbus.ObjectPath('/org/freedesktop/login1/session/c1'))]
+1798782864.141 emit /org/freedesktop/login1/user/1000 org.freedesktop.DBus.Properties.PropertiesChanged "org.freedesktop.login1.User" {"Sessions": [dbus.Struct((dbus.String('c1'), dbus.ObjectPath('/org/freedesktop/login1/session/c1')), signature=None)]} []
+1798782864.155 GetUser 1000
+1798782867.226 GetAll /org/freedesktop/login1 org.freedesktop.login1.Manager
+1798782867.544 GetAll /org/freedesktop/login1 org.freedesktop.login1.Manager
+1798782867.633 CanSuspend
+1798782867.661 Inhibit "sleep" "GNOME Shell" "GNOME needs to save screen time data" "delay"
+1798782867.691 GetUser 1000
+1798782867.717 GetAll /org/freedesktop/login1/user/1000 org.freedesktop.login1.User
+1798782916.359 CanSuspend
+1798782960.444 CanSuspend
+1798782971.400 GetAll /org/freedesktop/login1 org.freedesktop.login1.Manager
+1798782971.685 GetAll /org/freedesktop/login1 org.freedesktop.login1.Manager
+1798782971.776 CanSuspend
+1798782971.798 Inhibit "sleep" "GNOME Shell" "GNOME needs to save screen time data" "delay"
+1798782971.831 GetUser 1000
+1798782971.849 GetAll /org/freedesktop/login1/user/1000 org.freedesktop.login1.User
+1798783020.574 CanSuspend
+1798783064.786 CanSuspend

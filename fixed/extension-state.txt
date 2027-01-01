@@ -1,0 +1,8 @@
+== ready file
+buttons=7
+== names on the session bus
+(['org.freedesktop.DBus', 'org.freedesktop.Notifications', 'org.gnome.Shell.Notifications', 'org.gtk.MountOperationHandler', 'org.gnome.Shell.Introspect', 'org.gnome.Mutter.DisplayConfig', 'org.gnome.Mutter.IdleMonitor', 'org.gnome.Mutter.InputMapping', 'org.gnome.Mutter.RemoteDesktop', 'org.gnome.Shell.AudioDeviceSelection', 'org.gnome.keyring.SystemPrompter', 'org.gnome.Mutter.X11', 'org.gnome.Shell', ':1.0', 'org.gnome.Shell.Wacom.PadOsd', ':1.1', ':1.3', 'org.gnome.Shell.Screenshot', 'org.gnome.Mutter.ScreenCast', 'org.gnome.Mutter.InputCapture', ':1.5', 'org.gtk.Notifications', ':1.6', 'org.freedesktop.a11y.Manager', 'org.gnome.Mutter.ServiceChannel'],)
+== extension info (gdbus)
+Error: GDBus.Error:org.freedesktop.DBus.Error.Spawn.ChildExited: Process org.gnome.Shell.Extensions exited with status 1
+== extension info (gnome-extensions)
+(exit code 2)

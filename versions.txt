@@ -1,0 +1,11 @@
+== versions
+gjs 1.82.3-1
+gnome-shell 48.7-0+deb13u2
+mutter 48.7-0+deb13u1
+python3-dbusmock 0.34.3-1
+== the extension files
+total 48
+drwxr-xr-x  2 root root  4096 Jan  1 05:54 .
+drwxr-xr-x 16 root root  4096 Jan  1 05:54 ..
+-rw-r--r--  1 root root 34274 Jan  1 05:54 extension.js
+-rw-r--r--  1 root root   253 Jan  1 05:54 metadata.json

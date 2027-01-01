@@ -1,0 +1,10 @@
+opened activities
+NOT_OPENED appmenu
+NOT_OPENED file
+NOT_OPENED edit
+NOT_OPENED view
+NOT_OPENED go
+NOT_OPENED window
+NOT_OPENED help
+opened quicksettings
+opened datemenu

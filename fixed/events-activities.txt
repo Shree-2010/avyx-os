@@ -1,0 +1,1 @@
+GNOME Shell-Message: 05:57:11.030: avyx-mac: activities opened (overview items)

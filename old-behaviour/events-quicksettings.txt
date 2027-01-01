@@ -1,0 +1,1 @@
+GNOME Shell-Message: 05:56:00.448: avyx-mac: quicksettings opened (1 items)

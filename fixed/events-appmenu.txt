@@ -1,0 +1,1 @@
+GNOME Shell-Message: 05:57:15.158: avyx-mac: appmenu opened (4 items)

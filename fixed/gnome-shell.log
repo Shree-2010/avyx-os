@@ -1,0 +1,66 @@
+libmutter-Message: 05:56:11.398: Running GNOME Shell (using mutter 48.7) as a X11 window and compositing manager
+libmutter-Message: 05:56:11.401: Enabling experimental feature 'scale-monitor-framebuffer'
+libmutter-Message: 05:56:11.401: Enabling experimental feature 'xwayland-native-scaling'
+Xlib:  extension "DPMS" missing on display ":77".
+Xlib:  extension "DPMS" missing on display ":77".
+Xlib:  extension "DPMS" missing on display ":77".
+Xlib:  extension "DPMS" missing on display ":77".
+
+(gnome-shell:10352): libmutter-WARNING **: 05:56:11.515: There is no colord server available
+GNOME Shell-Message: 05:56:11.815: Error loading calendars: Error calling StartServiceByName for org.gnome.Shell.CalendarServer: Process org.gnome.Shell.CalendarServer exited with status 1
+GNOME Shell-Message: 05:56:11.827: Failed to launch ibus-daemon: Failed to execute child process ?ibus-daemon? (No such file or directory)
+GNOME Shell-Message: 05:56:11.856: Failed to register AuthenticationAgent
+** Message: 05:56:11.921: Failed to start camera monitor
+GNOME Shell-Message: 05:56:11.940: No permission to control network connections: Gio.DBusError: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.PolicyKit1 was not provided by any .service files
+GNOME Shell-Message: 05:56:11.940: Failed to get PolKit permission: Gio.DBusError: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.PolicyKit1 was not provided by any .service files
+GNOME Shell-Message: 05:56:11.941: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.GeoClue2 was not provided by any .service files
+
+(gnome-shell:10352): accountsservice-WARNING **: 05:56:11.943: ActUserManager: user (null) has no username (uid: -1)
+GNOME Shell-Message: 05:56:11.973: GNOME Shell started at Fri Jan 01 2027 05:56:11 GMT+0000 (Coordinated Universal Time)
+GNOME Shell-Message: 05:56:11.973: Registering session with GDM
+GNOME Shell-Message: 05:56:12.057: Error registering session with GDM: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.DisplayManager was not provided by any .service files
+
+(mutter-x11-frames:10373): Gtk-WARNING **: 05:56:21.060: Unable to acquire the address of the accessibility bus: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files. If you are attempting to run GTK without a11y support, GTK_A11Y should be set to 'none'.
+
+(gnome-shell:10352): GLib-GIO-CRITICAL **: 05:56:26.135: g_file_replace_contents: assertion 'contents != NULL' failed
+GNOME Shell-Message: 05:56:26.511: avyx-mac: activities opened (overview items)
+GNOME Shell-Message: 05:56:30.711: avyx-mac: appmenu opened (4 items)
+GNOME Shell-Message: 05:56:33.972: avyx-mac: appmenu closed
+GNOME Shell-Message: 05:56:34.978: avyx-mac: file opened (2 items)
+GNOME Shell-Message: 05:56:36.710: Error connecting to the screencast service
+GNOME Shell-Message: 05:56:38.238: avyx-mac: file closed
+GNOME Shell-Message: 05:56:39.244: avyx-mac: edit opened (7 items)
+GNOME Shell-Message: 05:56:42.503: avyx-mac: edit closed
+GNOME Shell-Message: 05:56:43.511: avyx-mac: view opened (5 items)
+GNOME Shell-Message: 05:56:46.769: avyx-mac: view closed
+GNOME Shell-Message: 05:56:47.774: avyx-mac: go opened (4 items)
+GNOME Shell-Message: 05:56:51.036: avyx-mac: go closed
+GNOME Shell-Message: 05:56:52.041: avyx-mac: window opened (4 items)
+GNOME Shell-Message: 05:56:55.303: avyx-mac: window closed
+GNOME Shell-Message: 05:56:56.309: avyx-mac: help opened (3 items)
+GNOME Shell-Message: 05:56:59.569: avyx-mac: help closed
+GNOME Shell-Message: 05:57:00.582: avyx-mac: quicksettings opened (1 items)
+GNOME Shell-Message: 05:57:03.836: avyx-mac: quicksettings closed
+GNOME Shell-Message: 05:57:04.858: avyx-mac: datemenu opened (1 items)
+GNOME Shell-Message: 05:57:08.112: avyx-mac: datemenu closed
+GNOME Shell-Message: 05:57:11.030: avyx-mac: activities opened (overview items)
+GNOME Shell-Message: 05:57:15.158: avyx-mac: appmenu opened (4 items)
+GNOME Shell-Message: 05:57:17.870: avyx-mac: appmenu closed
+GNOME Shell-Message: 05:57:19.396: avyx-mac: file opened (2 items)
+GNOME Shell-Message: 05:57:22.108: avyx-mac: file closed
+GNOME Shell-Message: 05:57:23.635: avyx-mac: edit opened (7 items)
+GNOME Shell-Message: 05:57:26.345: avyx-mac: edit closed
+GNOME Shell-Message: 05:57:27.869: avyx-mac: view opened (5 items)
+GNOME Shell-Message: 05:57:30.574: avyx-mac: view closed
+GNOME Shell-Message: 05:57:32.100: avyx-mac: go opened (4 items)
+GNOME Shell-Message: 05:57:34.812: avyx-mac: go closed
+GNOME Shell-Message: 05:57:36.342: avyx-mac: window opened (4 items)
+GNOME Shell-Message: 05:57:39.039: avyx-mac: window closed
+GNOME Shell-Message: 05:57:40.563: avyx-mac: help opened (3 items)
+GNOME Shell-Message: 05:57:43.260: avyx-mac: help closed
+GNOME Shell-Message: 05:57:44.791: avyx-mac: quicksettings opened (1 items)
+GNOME Shell-Message: 05:57:47.481: avyx-mac: quicksettings closed
+GNOME Shell-Message: 05:57:49.004: avyx-mac: datemenu opened (1 items)
+GNOME Shell-Message: 05:57:51.640: avyx-mac: datemenu closed
+XIO:  fatal IO error 4 (Interrupted system call) on X server ":77"
+      after 3845 requests (3845 known processed) with 0 events remaining.
