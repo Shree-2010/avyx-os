@@ -41,5 +41,9 @@ path = "src/bin/avyx-update.rs"
 name = "avyx-secret"
 path = "src/bin/avyx-secret.rs"
 
+[[bin]]
+name = "avyx-appearance"
+path = "src/bin/avyx-appearance.rs"
+
 [dependencies]
 avyx-core.workspace = true

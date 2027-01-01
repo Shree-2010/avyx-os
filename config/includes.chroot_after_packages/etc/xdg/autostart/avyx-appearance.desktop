@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=AVYX Light and Dark
+Comment=Makes the desktop follow Light, Dark or Automatic (Settings > Wallpaper & Appearance)
+Exec=/usr/bin/avyx-appearance daemon
+OnlyShowIn=GNOME;KDE;XFCE;
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

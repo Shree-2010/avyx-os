@@ -22,8 +22,22 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const CITY = {Calcutta: 'Kolkata', Saigon: 'Ho Chi Minh', Katmandu: 'Kathmandu', Rangoon: 'Yangon', UTC: 'UTC'};
 const MONTHS = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
-const CARD = 'background-color: rgba(250,250,252,0.86); border: 1px solid rgba(255,255,255,0.75); border-radius: 22px; ' +
-             'box-shadow: 0 8px 30px rgba(0,0,0,0.30);';
+// The colours of the widgets in Light and in Dark. Which one is used follows the colour scheme of GNOME (`avyx-appearance` sets it,
+// from Settings > Wallpaper & Appearance or by the clock in Automatic).
+const LOOK = {
+    light: {
+        card: 'background-color: rgba(250,250,252,0.86); border: 1px solid rgba(255,255,255,0.75); border-radius: 22px; ' +
+              'box-shadow: 0 8px 30px rgba(0,0,0,0.30);',
+        city: 'rgba(0,0,0,0.55)', weekday: 'rgba(0,0,0,0.45)', weekend: 'rgba(0,0,0,0.36)', day: 'rgba(0,0,0,0.82)',
+        face: [1, 1, 1, 0.92], rim: [0.1, 0.1, 0.12, 0.18], ink: [0.1, 0.1, 0.12],
+    },
+    dark: {
+        card: 'background-color: rgba(38,38,42,0.80); border: 1px solid rgba(255,255,255,0.16); border-radius: 22px; ' +
+              'box-shadow: 0 8px 30px rgba(0,0,0,0.50);',
+        city: 'rgba(255,255,255,0.62)', weekday: 'rgba(255,255,255,0.50)', weekend: 'rgba(255,255,255,0.38)', day: 'rgba(255,255,255,0.90)',
+        face: [0.11, 0.11, 0.13, 0.92], rim: [1, 1, 1, 0.20], ink: [0.96, 0.96, 0.98],
+    },
+};
 const COLUMN = 330;   // width of both widget cards, like the widget column of the AVYX Desktop
 
 function tryDo(what, f) {
@@ -69,6 +83,10 @@ export default class AvyxMac extends Extension {
         this._sources = [];    // GLib source ids
         this._actors = [];     // actors added to the shell
         this._hadOverview = null;
+        tryDo('scheme', () => {
+            this._iface = new Gio.Settings({schema_id: 'org.gnome.desktop.interface'});
+        });
+        this._dark = this._isDark();
 
         tryDo('overview', () => this._noOverview());
         tryDo('menus', () => this._menus());
@@ -90,6 +108,30 @@ export default class AvyxMac extends Extension {
             tryDo('timer', f);
             return GLib.SOURCE_CONTINUE;
         }));
+    }
+
+    _isDark() {
+        try {
+            return this._iface?.get_string('color-scheme') === 'prefer-dark';
+        } catch (_e) {
+            return false;
+        }
+    }
+
+    _look() {
+        return LOOK[this._dark ? 'dark' : 'light'];
+    }
+
+    // The colour scheme changed (Light, Dark): the widgets are drawn again in the other colours.
+    _restyle() {
+        this._dark = this._isDark();
+        const k = this._look();
+        this._clockCard?.set_style(`${k.card} padding: 12px 16px 14px 16px;`);
+        this._calCard?.set_style(`${k.card} padding: 14px 16px 16px 16px;`);
+        this._cityLabel?.set_style(`font-size: 11px; font-weight: 700; color: ${k.city};`);
+        this._dial?.queue_repaint();
+        if (this._grid)
+            this._fillCalendar(GLib.DateTime.new_now_local());
     }
 
     // ------------------------------------------------------------------------------------------ 1. no overview at sign-in
@@ -235,6 +277,11 @@ export default class AvyxMac extends Extension {
         });
 
         const update = () => {
+            // Opening one of these menus takes the keyboard focus away from the app (GNOME's menu grab). Without this line the bar
+            // then read "Desktop" and hid Edit, View and Window: the very button that was being opened, so its menu never showed
+            // (found by the lab: the menu opened and shut within the same moment). While a menu is open the bar stays as it was.
+            if (this._buttons.some(x => x.menu.isOpen))
+                return;
             const app = this._focusApp();
             this._app.l.text = app ? appTitle(app) : 'Desktop';
             // like the AVYX Desktop: with nothing open the bar reads  Desktop  File  Go  Help
@@ -244,6 +291,18 @@ export default class AvyxMac extends Extension {
         };
         this._connect(this._tracker, 'notify::focus-app', update);
         this._connect(global.display, 'notify::focus-window', update);
+        // when a menu has shut, catch up with whatever changed while it was open (focus is given back to the window a moment later)
+        for (const b of this._buttons) {
+            this._connect(b.menu, 'open-state-changed', (_m, open) => {
+                if (open)
+                    return;
+                const id = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 300, () => {
+                    tryDo('catch up', update);
+                    return GLib.SOURCE_REMOVE;
+                });
+                this._sources.push(id);
+            });
+        }
         update();
     }
 
@@ -280,18 +339,20 @@ export default class AvyxMac extends Extension {
     // ------------------------------------------------------------------------------------------ 4. desktop widgets
     _widgets() {
         // ---- analogue clock
-        this._clockCard = new St.BoxLayout({vertical: true, reactive: false, width: COLUMN, style: `${CARD} padding: 12px 16px 14px 16px;`});
+        const k = this._look();
+        this._clockCard = new St.BoxLayout({vertical: true, reactive: false, width: COLUMN, style: `${k.card} padding: 12px 16px 14px 16px;`});
         let zone = 'UTC';
         try { zone = GLib.TimeZone.new_local().get_identifier(); } catch (_e) { /* keep UTC */ }
         let city = zone.split('/').pop().replace(/_/g, ' ');
         city = (CITY[city] ?? city).toUpperCase();
-        this._clockCard.add_child(new St.Label({text: city, style: 'font-size: 11px; font-weight: 700; color: rgba(0,0,0,0.55);'}));
+        this._cityLabel = new St.Label({text: city, style: `font-size: 11px; font-weight: 700; color: ${k.city};`});
+        this._clockCard.add_child(this._cityLabel);
         this._dial = new St.DrawingArea({width: 112, height: 112, x_align: Clutter.ActorAlign.CENTER});
         this._dial.connect('repaint', area => tryDo('dial', () => this._drawDial(area)));
         this._clockCard.add_child(this._dial);
 
         // ---- month calendar
-        this._calCard = new St.BoxLayout({vertical: true, reactive: false, width: COLUMN, style: `${CARD} padding: 14px 16px 16px 16px;`});
+        this._calCard = new St.BoxLayout({vertical: true, reactive: false, width: COLUMN, style: `${k.card} padding: 14px 16px 16px 16px;`});
         this._monthLabel = new St.Label({style: 'font-size: 11px; font-weight: 700; color: #ff3b30; padding-bottom: 6px;'});
         this._calCard.add_child(this._monthLabel);
         this._grid = new St.Widget({layout_manager: new Clutter.GridLayout(), x_align: Clutter.ActorAlign.CENTER});
@@ -305,6 +366,8 @@ export default class AvyxMac extends Extension {
         this._tick();
         this._timer(1, () => this._tick());
         this._connect(Main.layoutManager, 'monitors-changed', () => this._place());
+        if (this._iface)
+            this._connect(this._iface, 'changed::color-scheme', () => tryDo('restyle', () => this._restyle()));
     }
 
     _place() {
@@ -342,7 +405,8 @@ export default class AvyxMac extends Extension {
             const box = new St.Bin({width: 40, height: 26, child: l});
             lay.attach(box, col, row, 1, 1);
         };
-        ['S', 'M', 'T', 'W', 'T', 'F', 'S'].forEach((d, i) => cell(d, i, 0, 'font-weight: 700; color: rgba(0,0,0,0.45);'));
+        const k = this._look();
+        ['S', 'M', 'T', 'W', 'T', 'F', 'S'].forEach((d, i) => cell(d, i, 0, `font-weight: 700; color: ${k.weekday};`));
         const first = GLib.DateTime.new_local(y, mo, 1, 0, 0, 0);
         const lead = first.get_day_of_week() % 7;               // Sunday = 0
         const days = GLib.Date.get_days_in_month(mo, y);
@@ -351,7 +415,7 @@ export default class AvyxMac extends Extension {
             const today = d === now.get_day_of_month();
             cell(`${d}`, i % 7, 1 + Math.floor(i / 7), today
                 ? 'background-color: #ff3b30; color: #ffffff; font-weight: 700;'
-                : (i % 7 === 0 || i % 7 === 6 ? 'color: rgba(0,0,0,0.36);' : 'color: rgba(0,0,0,0.82);'), today);
+                : (i % 7 === 0 || i % 7 === 6 ? `color: ${k.weekend};` : `color: ${k.day};`), today);
         }
     }
 
@@ -363,12 +427,14 @@ export default class AvyxMac extends Extension {
         const sec = now.get_second() + now.get_microsecond() / 1e6;
         const min = now.get_minute() + sec / 60;
         const hr = (now.get_hour() % 12) + min / 60;
+        const k = this._look();
+        const [ir, ig, ib] = k.ink;
         cr.setLineCap(1);
         // face
-        cr.setSourceRGBA(1, 1, 1, 0.92);
+        cr.setSourceRGBA(...k.face);
         cr.arc(cx, cy, r, 0, 2 * Math.PI);
         cr.fill();
-        cr.setSourceRGBA(0.1, 0.1, 0.12, 0.18);
+        cr.setSourceRGBA(...k.rim);
         cr.setLineWidth(1);
         cr.arc(cx, cy, r, 0, 2 * Math.PI);
         cr.stroke();
@@ -377,7 +443,7 @@ export default class AvyxMac extends Extension {
             const a = i * Math.PI / 30, big = i % 5 === 0;
             const r1 = r - (big ? 9 : 4);
             cr.setLineWidth(big ? 2 : 1);
-            cr.setSourceRGBA(0.1, 0.1, 0.12, big ? 0.85 : 0.35);
+            cr.setSourceRGBA(ir, ig, ib, big ? 0.85 : 0.35);
             cr.moveTo(cx + Math.sin(a) * r1, cy - Math.cos(a) * r1);
             cr.lineTo(cx + Math.sin(a) * r, cy - Math.cos(a) * r);
             cr.stroke();
@@ -385,7 +451,7 @@ export default class AvyxMac extends Extension {
         // numerals
         cr.selectFontFace('Inter', 0, 0);
         cr.setFontSize(11);
-        cr.setSourceRGBA(0.1, 0.1, 0.12, 0.9);
+        cr.setSourceRGBA(ir, ig, ib, 0.9);
         for (let n = 1; n <= 12; n++) {
             const a = n * Math.PI / 6, rr = r - 20;
             const t = `${n}`, e = cr.textExtents(t);
@@ -399,8 +465,8 @@ export default class AvyxMac extends Extension {
             cr.lineTo(cx + Math.sin(angle) * len, cy - Math.cos(angle) * len);
             cr.stroke();
         };
-        hand(hr * Math.PI / 6, r * 0.5, 3.5, [0.1, 0.1, 0.12]);
-        hand(min * Math.PI / 30, r * 0.76, 2.5, [0.1, 0.1, 0.12]);
+        hand(hr * Math.PI / 6, r * 0.5, 3.5, k.ink);
+        hand(min * Math.PI / 30, r * 0.76, 2.5, k.ink);
         hand(sec * Math.PI / 30, r * 0.84, 1.3, [1, 0.62, 0.08]);
         cr.setSourceRGBA(1, 0.62, 0.08, 1);
         cr.arc(cx, cy, 3, 0, 2 * Math.PI);
@@ -478,8 +544,13 @@ export default class AvyxMac extends Extension {
         const watch = (id, menu) => {
             if (menu)
                 this._connect(menu, 'open-state-changed', (_m, open) => {
-                    if (open)
+                    if (open) {
                         note(id, menu.box?.get_n_children?.() ?? '?');
+                    } else {
+                        console.log(`avyx-mac: ${id} closed`);
+                        if (GLib.file_test('/run/avyx-ci', GLib.FileTest.EXISTS))
+                            tryDo('closes log', () => appendLine(GLib.build_filenamev([PROBE_DIR, 'opens.log']), `${id} closed`));
+                    }
                 });
         };
         for (const b of this._buttons ?? [])

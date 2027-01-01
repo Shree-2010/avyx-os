@@ -92,12 +92,17 @@ EOF
 : > "$OUT/xdotool.txt"
 while read -r id x y; do
   [ -n "$id" ] || continue
-  before=$(grep -c "avyx-mac: $id opened" "$OUT/gnome-shell.log")
+  mark=$(wc -l < "$OUT/gnome-shell.log"); mark=${mark//[[:space:]]/}
   xdotool mousemove "$x" "$y"; sleep 0.5
-  xdotool click 1; sleep 1.8
+  xdotool click 1; sleep 2.2
   shot "xdotool-$id"
-  after=$(grep -c "avyx-mac: $id opened" "$OUT/gnome-shell.log")
-  if [ "$after" -gt "$before" ]; then echo "opened $id" >>"$OUT/xdotool.txt"; else echo "NOT_OPENED $id" >>"$OUT/xdotool.txt"; fi
+  # what the extension logged since the click: the menu must have opened and must still be open two seconds later
+  # (an earlier version opened Edit, View and Window and shut them again in the same moment)
+  tail -n +"$((mark + 1))" "$OUT/gnome-shell.log" | grep "avyx-mac: $id " >"$OUT/events-$id.txt"
+  last=$(tail -n 1 "$OUT/events-$id.txt" | awk '{print $6}')
+  if ! grep -q " opened" "$OUT/events-$id.txt"; then echo "NOT_OPENED $id" >>"$OUT/xdotool.txt"
+  elif [ "$last" != "opened" ]; then echo "CLOSED_AGAIN $id" >>"$OUT/xdotool.txt"
+  else echo "opened $id" >>"$OUT/xdotool.txt"; fi
   xdotool key Escape; sleep 1
 done <"$OUT/targets.txt"
 
@@ -123,7 +128,7 @@ try:
     for l in open(os.path.join(out, "xdotool.txt")):
         w, i = l.split()
         if w != "opened":
-            bad.append("xdotool-not-opened:" + i)
+            bad.append("xdotool-" + w.lower() + ":" + i)
 except Exception:
     bad.append("xdotool-no-result")
 print("selftest results:", json.dumps(res))

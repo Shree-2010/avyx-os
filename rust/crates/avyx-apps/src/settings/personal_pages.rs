@@ -28,7 +28,7 @@ fn is_picture(p: &std::path::Path) -> bool {
     p.extension().and_then(|e| e.to_str()).map(|e| matches!(e.to_lowercase().as_str(), "jpg" | "jpeg" | "png" | "webp")).unwrap_or(false)
 }
 
-/// Light, Dark and Automatic as three thumbnails (Automatic: light from 07:00 to 19:00).
+/// Light, Dark and Automatic as three thumbnails (Automatic: light from 07:00 to 19:00). Every desktop follows the choice (`avyx-appearance`).
 fn appearance_picker() -> gtk::Widget {
     let row = gtk::Box::new(gtk::Orientation::Horizontal, px(14));
     row.set_margin_top(px(2));
@@ -60,6 +60,8 @@ fn appearance_picker() -> gtk::Widget {
                     pb.remove_css_class("sel");
                 }
             }
+            // GNOME, KDE Plasma and Xfce follow too (the AVYX programs and the AVYX Desktop read the setting themselves)
+            spawn(&["avyx-appearance", "apply"]);
             reload_shell();
         });
         row.append(&b);

@@ -5,6 +5,7 @@ pub mod audio;
 pub mod bluetooth;
 pub mod config;
 pub mod display;
+pub mod gtkfiles;
 pub mod labwc_conf;
 pub mod liquid;
 pub mod net;

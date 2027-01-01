@@ -130,6 +130,9 @@ impl Settings {
             let _ = std::fs::rename(&tmp, &self.path);
         }
     }
+    pub fn set_str(&mut self, k: &str, v: &str) {
+        self.set(k, Value::String(v.to_string()));
+    }
     pub fn set(&mut self, k: &str, v: Value) {
         self.data.insert(k.to_string(), v);
         let _ = std::fs::create_dir_all(self.path.parent().unwrap());
