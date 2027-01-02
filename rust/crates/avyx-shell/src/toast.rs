@@ -51,22 +51,14 @@ pub trait MarginExt {
 }
 
 impl MarginExt for gtk::Window {
+    // (on X11 the margin moves the window: see avyx_ui::x11)
     fn set_margin_bottom_compat(&self, m: i32) {
-        use avyx_ui::layer::LayerShell;
-        if avyx_ui::layer::supported() {
-            self.set_margin(Edge::Bottom, m);
-        }
+        avyx_ui::layer::margin(self, Edge::Bottom, m);
     }
     fn set_margin_top_compat(&self, m: i32) {
-        use avyx_ui::layer::LayerShell;
-        if avyx_ui::layer::supported() {
-            self.set_margin(Edge::Top, m);
-        }
+        avyx_ui::layer::margin(self, Edge::Top, m);
     }
     fn set_margin_right_compat(&self, m: i32) {
-        use avyx_ui::layer::LayerShell;
-        if avyx_ui::layer::supported() {
-            self.set_margin(Edge::Right, m);
-        }
+        avyx_ui::layer::margin(self, Edge::Right, m);
     }
 }

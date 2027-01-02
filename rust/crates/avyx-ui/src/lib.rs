@@ -6,5 +6,6 @@ pub mod liquid;
 pub mod motion;
 pub mod theme;
 pub mod widgets;
+pub mod x11;
 
 pub use gtk;

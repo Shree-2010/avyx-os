@@ -3,7 +3,7 @@ use avyx_core::apps::DEFAULT_DOCK;
 use avyx_core::config::{self, px};
 use avyx_ui::catalog::{self, AppEntry};
 use avyx_ui::gtk::{self, gdk, gio, glib, prelude::*};
-use avyx_ui::layer::{layer_window, Edge, KeyboardMode, Layer, LayerShell};
+use avyx_ui::layer::{layer_window, Edge, KeyboardMode, Layer};
 use avyx_ui::widgets::{icon, menu_popover, mi};
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -59,6 +59,11 @@ fn save_pinned(v: &[String]) {
     config::settings().lock().unwrap().set("dock_pinned", arr);
 }
 
+/// False on an X11 desktop (Xfce) unless the session asks for this dock (AVYX_X11_DOCK=1): Plank is the dock there otherwise.
+pub fn active() -> bool {
+    !avyx_ui::x11::is_x11() || std::env::var_os("AVYX_X11_DOCK").map(|v| v != "0").unwrap_or(false)
+}
+
 impl Dock {
     pub fn new(app: &gtk::Application, tl: Toplevels) -> Self {
         let win = layer_window(app, "avyx-dock", Layer::Top, &[Edge::Bottom], 0, KeyboardMode::None);
@@ -86,7 +91,7 @@ impl Dock {
         win.set_child(Some(&overlay));
         avyx_ui::glass::attach(&win, &[plate.clone().upcast::<gtk::Widget>()], px(24));
         // the dock keeps its place when maximised windows are laid out
-        win.set_exclusive_zone(px(BASE) + px(22) + px(8));
+        avyx_ui::layer::exclusive(&win, px(BASE) + px(22) + px(8));
 
         let profile_basic = config::profile() == "basic";
         let inner = Rc::new(Inner {
@@ -119,7 +124,9 @@ impl Dock {
         motion.connect_leave(move |_| d.magnify_at(None));
         dock.inner.row.add_controller(motion);
         dock.hide.set_enabled(autohide::wanted("dock_autohide"));
-        dock.win.present();
+        if active() {
+            dock.win.present();
+        }
         dock
     }
 

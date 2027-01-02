@@ -44,7 +44,10 @@ impl Desktop {
             menu.popup();
         });
         pic.add_controller(click);
-        win.present();
+        // (on an X11 desktop, Xfce, the wallpaper and the desktop menu belong to xfdesktop)
+        if !avyx_ui::x11::is_x11() {
+            win.present();
+        }
         Desktop { win, pic }
     }
 

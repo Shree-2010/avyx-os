@@ -92,8 +92,10 @@ pub fn start(app: &gtk::Application) {
     let (w, _h) = theme::init_screen();
     theme::apply();
     let wins = Toplevels::new();
-    // resolution / scale chosen in Settings (sign-in time)
-    std::thread::spawn(avyx_core::display::apply_saved);
+    // resolution / scale chosen in Settings (sign-in time); on an X11 desktop (Xfce) the display belongs to Xfce
+    if !avyx_ui::x11::is_x11() {
+        std::thread::spawn(avyx_core::display::apply_saved);
+    }
     let desktop = Desktop::new(app);
     let widgets = Widgets::new(app);
     let topbar = TopBar::new(app, w);
@@ -185,6 +187,9 @@ fn name_static(n: &str) -> &'static str {
 
 /// An installed system that logs in automatically starts on the lock screen, so the password is asked at every boot.
 fn should_lock_at_start() -> bool {
+    if avyx_ui::x11::is_x11() {
+        return false; // (the display manager of Xfce asks for the password)
+    }
     if config::is_test() || config::is_live() || !config::is_installed() {
         return false;
     }
@@ -271,10 +276,18 @@ impl Shell {
             }
             "lock" => {
                 self.panels.close();
-                self.lock.lock(self.notes.history().len());
+                if avyx_ui::x11::is_x11() {
+                    config::spawn(&["xflock4"]);
+                } else {
+                    self.lock.lock(self.notes.history().len());
+                }
             }
             "logout" => {
-                config::spawn(&["labwc", "--exit"]);
+                if avyx_ui::x11::is_x11() {
+                    config::spawn(&["xfce4-session-logout", "--logout"]);
+                } else {
+                    config::spawn(&["labwc", "--exit"]);
+                }
             }
             "poweroff" => {
                 config::spawn(&["systemctl", "poweroff"]);
@@ -283,7 +296,11 @@ impl Shell {
                 config::spawn(&["systemctl", "reboot"]);
             }
             "suspend" => {
-                self.lock.lock(self.notes.history().len());
+                if avyx_ui::x11::is_x11() {
+                    config::spawn(&["xflock4"]);
+                } else {
+                    self.lock.lock(self.notes.history().len());
+                }
                 config::spawn(&["systemctl", "suspend"]);
             }
             "installer" => {

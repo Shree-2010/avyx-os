@@ -1,5 +1,6 @@
 //! avyx-wm: window list and window control for the AVYX shell, through the compositor's
-//! wlr-foreign-toplevel-management protocol. Speaks a tiny line protocol on stdio:
+//! wlr-foreign-toplevel-management protocol (on X11, Xfce: through the window manager's EWMH hints, see x11.rs).
+//! Speaks a tiny line protocol on stdio:
 //!   stdout (one JSON object per line):
 //!     {"ev":"ready"}
 //!     {"id":3,"app_id":"org.avyx.files","title":"Files","active":1,"min":0,"max":0,"full":0}   after every change
@@ -7,6 +8,8 @@
 //!     {"ev":"error","msg":"..."}
 //!   stdin (one command per line):
 //!     activate ID | close ID | minimize ID | unminimize ID | maximize ID | unmaximize ID
+mod x11;
+
 use std::collections::HashMap;
 use std::io::BufRead;
 use std::sync::{Arc, Mutex};
@@ -41,7 +44,7 @@ struct App {
     shared: Arc<Mutex<Shared>>,
 }
 
-fn json_str(s: &str) -> String {
+pub(crate) fn json_str(s: &str) -> String {
     let mut o = String::from("\"");
     for c in s.chars() {
         match c {
@@ -142,6 +145,16 @@ impl Dispatch<ZwlrForeignToplevelHandleV1, ()> for App {
 }
 
 fn main() {
+    // an X11 desktop (no Wayland compositor around) takes the window list from the window manager's hints
+    let set = |k: &str| std::env::var_os(k).map(|v| !v.is_empty()).unwrap_or(false);
+    if std::env::args().any(|a| a == "--x11") || (!set("WAYLAND_DISPLAY") && set("DISPLAY")) {
+        x11::run();
+        return;
+    }
+    wayland_main();
+}
+
+fn wayland_main() {
     let conn = match Connection::connect_to_env() {
         Ok(c) => c,
         Err(e) => {

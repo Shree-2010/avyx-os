@@ -7,7 +7,7 @@
 //! a window which is partly off the screen may never make, which kept the first version of this from coming back.)
 use avyx_core::config;
 use avyx_ui::gtk::{self, glib, prelude::*};
-use avyx_ui::layer::{layer_window, Edge, KeyboardMode, Layer, LayerShell};
+use avyx_ui::layer::{layer_window, Edge, KeyboardMode, Layer};
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::time::{Duration, Instant};
@@ -107,13 +107,15 @@ impl AutoHide {
         i.enabled.set(on);
         self.stop_anim();
         if on {
-            i.win.set_exclusive_zone(0);
+            avyx_ui::layer::exclusive(&i.win, 0);
             i.hold.set(START_TICKS.min(10));
         } else {
             i.shown.set(true);
             i.win.set_opacity(1.0);
-            i.win.set_exclusive_zone(i.zone);
-            i.win.present();
+            avyx_ui::layer::exclusive(&i.win, i.zone);
+            if crate::dock::active() {
+                i.win.present();
+            }
             i.strip.set_visible(false);
         }
     }
@@ -236,7 +238,8 @@ impl AutoHide {
 
 /// Settings switch for the Dock. Auto-hide is on by default.
 pub fn wanted(key: &str) -> bool {
-    if std::env::var_os("AVYX_NO_AUTOHIDE").is_some() {
+    // (on an X11 desktop the Dock stays where it is: its window cannot leave and come back the way a layer surface does)
+    if std::env::var_os("AVYX_NO_AUTOHIDE").is_some() || avyx_ui::x11::is_x11() {
         return false;
     }
     config::settings().lock().map(|s| s.get_bool(key, true)).unwrap_or(true)

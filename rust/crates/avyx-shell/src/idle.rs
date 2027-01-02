@@ -12,6 +12,9 @@ thread_local! {
 /// Starts, restarts or stops the idle timer to match the setting `lock_after` (seconds, 0 = never). Called when the shell
 /// starts and whenever the settings are reloaded.
 pub fn apply() {
+    if avyx_ui::x11::is_x11() {
+        return; // (Xfce has its own screen saver and power manager)
+    }
     let secs = settings().lock().unwrap().get_i64("lock_after", 0).clamp(0, 86_400);
     CHILD.with(|c| {
         if let Some(mut old) = c.borrow_mut().take() {

@@ -486,7 +486,8 @@ else:
         return a[int(h * 0.03):int(h * 0.10), int(w * 0.34):int(w * 0.66)]
     cpx = int((np.abs(cap(pon) - cap(poff)).mean(axis=2) > 6).sum())
     check("Search or Ask: the capsule is drawn under the menu bar and the setting removes it", cpx >= 300, "%d pixels differ between capsule on and off" % cpx)
-    bar_same = float(np.abs(pon[0:int(h * 0.03), :] - poff[0:int(h * 0.03), :]).mean())
+    # (the left 55% of the bar: the clock and the status icons at the right change when a minute passes between the two pictures)
+    bar_same = float(np.abs(pon[0:int(h * 0.03), 0:int(w * 0.55)] - poff[0:int(h * 0.03), 0:int(w * 0.55)]).mean())
     check("Search or Ask: the menu bar does not change with the capsule", bar_same < 2.0, "menu bar change %.2f" % bar_same)
     if pfl is not None:
         fpx = int((np.abs(cap(pfl) - cap(pon)).mean(axis=2) > 6).sum())

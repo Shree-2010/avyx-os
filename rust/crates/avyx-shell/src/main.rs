@@ -51,7 +51,9 @@ fn main() -> glib::ExitCode {
     // compositor with layer-shell (KDE Plasma) they are a layer surface; on X11 (Xfce) an ordinary window that the session script
     // puts on the desktop layer with wmctrl. (`--widgets-x11` is the older name.)
     let widgets_only = std::env::args().any(|a| a == "--widgets" || a == "--widgets-x11");
-    if !widgets_only || std::env::var_os("WAYLAND_DISPLAY").is_some() {
+    // on an X11 desktop (Xfce: no Wayland display) there is no layer shell to load; the windows are placed by avyx_ui::x11
+    let on_x11 = std::env::var_os("WAYLAND_DISPLAY").is_none() && std::env::var_os("DISPLAY").is_some();
+    if !on_x11 && (!widgets_only || std::env::var_os("WAYLAND_DISPLAY").is_some()) {
         preload_layer_shell();
     }
     let id = if widgets_only { "org.avyx.Widgets" } else { "org.avyx.Shell" };

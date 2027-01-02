@@ -2,7 +2,7 @@
 use avyx_core::config::{self, px};
 use avyx_core::{audio, bluetooth, net, power};
 use avyx_ui::gtk::{self, glib, prelude::*};
-use avyx_ui::layer::{layer_window, Edge, KeyboardMode, Layer, LayerShell};
+use avyx_ui::layer::{layer_window, Edge, KeyboardMode, Layer};
 use avyx_ui::widgets::{bg, icon, menu_popover};
 use crate::menus::{self, Items};
 use std::cell::{Cell, RefCell};
@@ -101,7 +101,7 @@ fn attach_menu(b: &gtk::Button, items: Items) -> gtk::Popover {
 impl TopBar {
     pub fn new(app: &gtk::Application, screen_w: i32) -> Self {
         let win = layer_window(app, "avyx-topbar", Layer::Top, &[Edge::Top, Edge::Left, Edge::Right], 0, KeyboardMode::None);
-        win.set_exclusive_zone(px(30));
+        avyx_ui::layer::exclusive(&win, px(30));
         win.set_default_size(screen_w, px(30));
         let bar = gtk::CenterBox::new();
         bar.add_css_class("topbar");

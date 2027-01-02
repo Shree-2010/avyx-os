@@ -19,6 +19,7 @@ pub fn layer_window(app: &gtk::Application, namespace: &str, layer: Layer, ancho
         // X11 (Xfce) or a compositor without wlr-layer-shell: an ordinary borderless window. Its title is the namespace, so
         // that the session script can find it and ask the window manager to put it on the desktop (below, on every workspace).
         win.set_title(Some(namespace));
+        crate::x11::register(&win, namespace, layer, anchors, exclusive, kb);
         return win;
     }
     win.init_layer_shell();
@@ -35,4 +36,22 @@ pub fn layer_window(app: &gtk::Application, namespace: &str, layer: Layer, ancho
 /// True when gtk4-layer-shell could be initialised (needs a compositor with wlr-layer-shell).
 pub fn supported() -> bool {
     layer_shell::is_supported()
+}
+
+/// The distance of a layer window from an edge of the screen (on X11 the window is moved there).
+pub fn margin(win: &gtk::Window, edge: Edge, m: i32) {
+    if supported() {
+        win.set_margin(edge, m);
+    } else {
+        crate::x11::set_margin(win, edge, m);
+    }
+}
+
+/// The exclusive zone of a layer window: the strip of the screen that maximised windows leave free (on X11 a strut).
+pub fn exclusive(win: &gtk::Window, zone: i32) {
+    if supported() {
+        win.set_exclusive_zone(zone);
+    } else {
+        crate::x11::set_exclusive(win, zone);
+    }
 }
