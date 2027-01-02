@@ -13,6 +13,8 @@ bins=(avyx-shell avyx-wm avyx-ctl avyx-mark avyx-appearance avyx-settings avyx-f
 
 stage() {
   local BIN; BIN="$(cd "${3:?programs}" && pwd)"
+  # first: the theme installer below makes a user of its own, which would take uid 1000 (the desktop session's paths are /run/user/1000)
+  id "$U" >/dev/null 2>&1 || useradd -u 1000 -m -s /bin/bash "$U" || { echo "the user $U could not be created"; exit 1; }
   local S=/tmp/stage; rm -rf "$S"; mkdir -p "$S/usr/bin" "$S/usr/share/icons"
   cp -a "$REPO/config/includes.chroot_after_packages/." "$S/"
   cp -a "$REPO/data/share/avyx" "$S/usr/share/"
@@ -27,7 +29,6 @@ stage() {
   done
   # the image is this tree laid over Debian 13 (live-build does the same with includes.chroot)
   cp -a "$S/." /
-  id "$U" >/dev/null 2>&1 || useradd -u 1000 -m -s /bin/bash "$U"
   gtk-update-icon-cache -q -f /usr/share/icons/hicolor 2>/dev/null || true
   ls /usr/share/themes | tr '\n' ' '; echo
 }
@@ -77,6 +78,14 @@ start_session() {
 run() {
   local OUTD="${3:?output}" dock="${4:-avyx}" classic="${5:-}"
   O="$OUTD"; mkdir -p "$O"; O="$(cd "$O" && pwd)"; ROWS="$O/rows.txt"; : > "$ROWS"
+  {
+    echo "== /etc/xdg/autostart"; ls /etc/xdg/autostart
+    echo; echo "== default session channel"; cat /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-session.xml 2>&1
+    echo; echo "== themes"; ls /usr/share/themes
+    echo; echo "== icon themes"; ls /usr/share/icons
+    echo; echo "== packages"; dpkg -l 2>/dev/null | awk '/xfce4|xfwm4|plank|picom|thunar|libgtk-4|libgtk-3/ {print $2, $3}'
+    echo; echo "== user"; id "$U"
+  } > "$O/environment.txt" 2>&1
   start_session "$dock" "$classic"
   if grep -qi xfwm4 "$O/wm.txt"; then row PASS "the window manager of the session is xfwm4" "$(head -n 1 "$O/wm.txt")"; else row FAIL "the window manager of the session is xfwm4" "$(cat "$O/wm.txt")"; fi
 
@@ -102,7 +111,9 @@ run() {
   T xprop -id "$id" _NET_WM_WINDOW_TYPE _NET_WM_STRUT_PARTIAL _NET_WM_STATE WM_CLASS > "$O/bar-properties.txt" 2>&1
   if grep -q "_NET_WM_WINDOW_TYPE_DOCK" "$O/bar-properties.txt"; then row PASS "the bar is a dock window (no focus, no taskbar entry)" "$(grep _NET_WM_WINDOW_TYPE "$O/bar-properties.txt")"; else row FAIL "the bar is a dock window (no focus, no taskbar entry)" "$(cat "$O/bar-properties.txt" | tr '\n' ' ')"; fi
   if grep -Eq "_NET_WM_STRUT_PARTIAL.* = 0, 0, [1-9][0-9]*," "$O/bar-properties.txt"; then row PASS "the bar keeps the top strip free (strut)" "$(grep STRUT "$O/bar-properties.txt")"; else row FAIL "the bar keeps the top strip free (strut)" "$(grep STRUT "$O/bar-properties.txt")"; fi
-  if pgrep -u "$U" -x xfce4-panel >/dev/null; then row FAIL "the Xfce panel is not running next to the AVYX bar" "xfce4-panel is running"; else row PASS "the Xfce panel is not running next to the AVYX bar" "only the AVYX bar"; fi
+  if pgrep -u "$U" -x xfce4-panel >/dev/null; then row FAIL "the Xfce panel is not running next to the AVYX bar" "xfce4-panel is running"
+  elif ! have_win avyx-topbar; then row FAIL "the Xfce panel is not running next to the AVYX bar" "there is no AVYX bar either"
+  else row PASS "the Xfce panel is not running next to the AVYX bar" "only the AVYX bar"; fi
 
   # --- the capsule, the widgets
   if have_win avyx-pill; then
@@ -144,7 +155,8 @@ run() {
   for a in thunar xfce4-terminal org.avyx.files; do
     if grep -qi "\"app_id\":\"$a\"" "$O/wm-events.jsonl"; then row PASS "avyx-wm lists $a" "$(grep -i "\"app_id\":\"$a\"" "$O/wm-events.jsonl" | head -n 1 | cut -c1-120)"; else row FAIL "avyx-wm lists $a" "$(head -c 300 "$O/wm-events.jsonl" | tr '\n' ' ')"; fi
   done
-  if grep -q '"org.avyx.shell"\|"avyx-topbar"' "$O/wm-events.jsonl"; then row FAIL "avyx-wm does not list the shell's own windows" "found"; else row PASS "avyx-wm does not list the shell's own windows" "none listed"; fi
+  if [ ! -s "$O/wm-events.jsonl" ]; then row FAIL "avyx-wm does not list the shell's own windows" "avyx-wm printed nothing"
+  elif grep -q '"org.avyx.shell"\|"avyx-topbar"' "$O/wm-events.jsonl"; then row FAIL "avyx-wm does not list the shell's own windows" "found"; else row PASS "avyx-wm does not list the shell's own windows" "none listed"; fi
   if grep '"app_id":"org.avyx.files"' "$O/wm-events.jsonl" | tail -n 1 | grep -q '"active":1'; then row PASS "avyx-wm marks the window that was brought forward as active" "Files"; else row FAIL "avyx-wm marks the window that was brought forward as active" "$(grep org.avyx.files "$O/wm-events.jsonl" | tail -n 1)"; fi
   shot 03-files-active
 
@@ -154,7 +166,7 @@ run() {
   sleep 2
   shot 04-maximised
   g=$(T wmctrl -lG | awk '/Files/ {print $3, $4, $5, $6; exit}'); set -- $g
-  if [ "${2:-0}" -ge "$bh" ]; then row PASS "a maximised window starts under the bar" "$g (bar height $bh)"; else row FAIL "a maximised window starts under the bar" "$g (bar height $bh)"; fi
+  if [ -n "$g" ] && [ "$bh" -ge 24 ] 2>/dev/null && [ "${2:-0}" -ge "$bh" ]; then row PASS "a maximised window starts under the bar" "$g (bar height $bh)"; else row FAIL "a maximised window starts under the bar" "$g (bar height $bh)"; fi
   T wmctrl -i -r "$fid" -b remove,maximized_vert,maximized_horz
   sleep 1
 
