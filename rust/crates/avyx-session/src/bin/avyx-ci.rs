@@ -90,6 +90,60 @@ fn launch_in_session(user: &str, home: &str, de: &str, avyx_id: &str, argv: &str
     }
 }
 
+/// `"lock_at_start": false` in the shell's settings file of `home` (the value is replaced when the key exists, the key is added otherwise).
+fn lock_at_start_off(home: &str) -> String {
+    let file = format!("{home}/.config/avyx/shell.json");
+    let old = fs::read_to_string(&file).unwrap_or_default();
+    let body = old.trim();
+    let new = if body.is_empty() || body == "{}" {
+        "{\n  \"lock_at_start\": false\n}\n".to_string()
+    } else if let Some(i) = body.find("\"lock_at_start\"") {
+        let after = &body[i..];
+        match after.find(':') {
+            Some(c) => {
+                let value = after[c + 1..].trim_start();
+                let skipped = after[c + 1..].len() - value.len();
+                let end = value.find(|ch: char| ch == ',' || ch == '}' || ch == '\n').unwrap_or(value.len());
+                let head = &body[..i + c + 1 + skipped];
+                format!("{head}false{}", &value[end..])
+            }
+            None => body.to_string(),
+        }
+    } else {
+        body.replacen('{', "{\n  \"lock_at_start\": false,", 1)
+    };
+    let _ = fs::create_dir_all(format!("{home}/.config/avyx"));
+    let _ = fs::write(&file, &new);
+    new
+}
+
+/// The installed AVYX desktop starts on the lock screen (it signs in by itself, so the password is asked at every start). The lock screen
+/// is in the pictures of the first seconds; then the start-up lock is switched off for the test user and the shell restarts (labwc's
+/// autostart loop does that), so that what follows runs on the real, unlocked desktop: two applications, then Dark and Light.
+fn avyx_unlock_and_tour(user: &str, home: &str) {
+    sleep(Duration::from_secs(16));
+    let written = lock_at_start_off(home);
+    sh(&format!("chown -R {user}: '{home}/.config/avyx'"));
+    sh("rm -f /run/avyx/shell-ready; pkill -x avyx-shell");
+    let back = wait_for(|| Path::new("/run/avyx/shell-ready").exists(), 60);
+    m(&format!("shell_unlocked back={back} uptime={} settings=[{}]", uptime(), written.split_whitespace().collect::<Vec<_>>().join(" ")));
+    sleep(Duration::from_secs(17));
+    for (id, bin) in [("store", "avyx-store"), ("files", "avyx-files")] {
+        launch_in_session(user, home, "avyx", id, bin);
+        let up = wait_for(|| sh(&format!("pgrep -x {bin} | head -1")).trim().parse::<u32>().is_ok(), 40);
+        sleep(Duration::from_secs(10));
+        m(&format!("avyx_tour_{id} running={up}"));
+    }
+    sleep(Duration::from_secs(6));
+    let uid = sh(&format!("id -u {user}")).trim().to_string();
+    let env = format!("XDG_RUNTIME_DIR=/run/user/{uid} DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{uid}/bus WAYLAND_DISPLAY=wayland-0");
+    for choice in ["dark", "light"] {
+        let out = sh(&format!("su -s /bin/sh {user} -c \"{env} HOME={home} avyx-appearance set {choice}\" 2>&1"));
+        sleep(Duration::from_secs(18));
+        m(&format!("avyx_tour_{choice} [{}]", out.split_whitespace().collect::<Vec<_>>().join(" ").chars().take(160).collect::<String>()));
+    }
+}
+
 fn boot_marker() {
     let _ = fs::create_dir_all("/run/avyx");
     let _ = fs::write("/run/avyx-ci", "");
@@ -150,6 +204,9 @@ fn boot_marker() {
     diag("drm", &sh("ls /sys/class/drm; for c in /sys/class/drm/card[0-9]; do readlink -f $c/device/driver; done; dmesg | grep -iE 'drm|simpledrm|bochs|fb0|efifb' | tail -15"));
     diag("systemd", &sh("systemd-analyze 2>&1; systemd-analyze blame 2>&1 | head -15; systemctl --failed --no-legend 2>&1"));
     diag("journal_warnings", &sh("journalctl -b -p warning --no-pager 2>&1 | tail -40"));
+    if de == "avyx" && Path::new("/etc/avyx/installed").exists() {
+        avyx_unlock_and_tour(&user, &home);
+    }
     if de == "gnome" {
         // the AVYX top bar extension (menus, widgets, Search pill): is it enabled, did it throw
         let uid = sh(&format!("id -u {user}")).trim().to_string();

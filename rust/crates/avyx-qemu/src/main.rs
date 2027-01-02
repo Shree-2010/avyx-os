@@ -1101,6 +1101,18 @@ fn notes(a: &HashMap<String, String>) -> Res<bool> {
                 let ib = jload(&res.join(format!("{dir}/uefi/installed-boot/result-uefi.json")));
                 let sess = ib.as_ref().and_then(|b| mark_val(b, "desktop_session"));
                 let mut sess = sess.unwrap_or_else(|| if de == "avyx" { "AVYX desktop (own session)".into() } else { "no desktop_session mark".into() });
+                if de == "avyx" {
+                    // the installed AVYX desktop starts locked; the test switches the start-up lock off for its user and restarts the shell, then opens two applications and shows Dark and Light
+                    let g = |n: &str| ib.as_ref().and_then(|b| mark_val(b, n)).unwrap_or_else(|| "no report".into());
+                    sess.push_str(&format!(
+                        "`<br>unlocked for the test: `{}`<br>Store: `{}`, Files: `{}`, Dark: `{}`, Light: `{}",
+                        g("shell_unlocked"),
+                        g("avyx_tour_store"),
+                        g("avyx_tour_files"),
+                        g("avyx_tour_dark"),
+                        g("avyx_tour_light")
+                    ));
+                }
                 if de == "xfce" {
                     // the AVYX shell is the bar, widgets and dock of Xfce; the classic panel and Plank only when it cannot start
                     let bar = ib.as_ref().and_then(|b| mark_val(b, "xfce_bar")).unwrap_or_else(|| "no report".into());

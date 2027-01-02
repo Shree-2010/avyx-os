@@ -34,14 +34,16 @@ stage() {
 }
 
 # ------------------------------------------------------------------------------------------------- the session
-T() { runuser -u "$U" -- env DISPLAY=:99 HOME=/home/$U XDG_RUNTIME_DIR=/run/user/1000 "$@"; }
-# the same, inside the desktop session's message bus
+# (no graphics card in the lab: the applications draw with the CPU, as the session's own programs do)
+LABENV=(GSK_RENDERER=cairo LIBGL_ALWAYS_SOFTWARE=1 NO_AT_BRIDGE=1 LANG=C.UTF-8)
+T() { runuser -u "$U" -- env DISPLAY=:99 HOME=/home/$U XDG_RUNTIME_DIR=/run/user/1000 "${LABENV[@]}" "$@"; }
+# the same, inside the desktop session's message bus (its address is read by the desktop user: root may not look into another user's process)
 B() {
   local pid addr
   pid=$(pgrep -u "$U" -x xfce4-session | head -n 1)
   addr=""
-  [ -n "$pid" ] && addr=$(tr '\0' '\n' < /proc/$pid/environ 2>/dev/null | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p' | head -n 1)
-  runuser -u "$U" -- env DISPLAY=:99 HOME=/home/$U XDG_RUNTIME_DIR=/run/user/1000 XDG_CURRENT_DESKTOP=XFCE DBUS_SESSION_BUS_ADDRESS="$addr" "$@"
+  [ -n "$pid" ] && addr=$(T sh -c "tr '\\0' '\\n' < /proc/$pid/environ 2>/dev/null | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p' | head -n 1")
+  runuser -u "$U" -- env DISPLAY=:99 HOME=/home/$U XDG_RUNTIME_DIR=/run/user/1000 XDG_CURRENT_DESKTOP=XFCE XDG_SESSION_TYPE=x11 "${LABENV[@]}" DBUS_SESSION_BUS_ADDRESS="$addr" "$@"
 }
 
 # id of the window of the AVYX Files application (found by its class)
@@ -178,7 +180,8 @@ run() {
   # --- the menus of the bar: the logo menu with a real click, the application menus through the shell's own command
   T xdotool mousemove 40 14 click 1; sleep 1.5
   shot 05-logo-menu
-  T xdotool key Escape; sleep 1
+  T xdotool key Escape; sleep 2
+  shot 05b-logo-menu-closed
   B avyx-ctl menu:0 >/dev/null 2>&1; sleep 1; B avyx-ctl menu:1 >/dev/null 2>&1; sleep 1.5
   shot 06-app-menu
   B avyx-ctl menu:2 >/dev/null 2>&1; sleep 1.5
