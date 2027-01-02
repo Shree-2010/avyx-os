@@ -1,0 +1,4 @@
+/EFI/debian
+discarded prefix: %d, %d, %d, %d
+grub_gettext_reread_prefix
+prefix

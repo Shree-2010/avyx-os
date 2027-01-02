@@ -1,0 +1,5 @@
+{
+  "refused_by_secure_boot": true,
+  "unsigned_loader_started_with_secure_boot_off": true,
+  "unsigned_loader_started_with_secure_boot_on": false
+}

@@ -1,0 +1,419 @@
+
+=== runner ===
+Linux runnervmdxvd2 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+crw-rw-rw- 1 root kvm 10, 232 Jan  2 11:17 /dev/kvm
+total 8720
+-rw-r--r--+ 1 root root 3653632 Sep 23 15:40 OVMF_CODE_4M.fd
+lrwxrwxrwx  1 root root      23 Sep 23 15:40 OVMF_CODE_4M.ms.fd -> OVMF_CODE_4M.secboot.fd
+-rw-r--r--+ 1 root root 3653632 Sep 23 15:40 OVMF_CODE_4M.secboot.fd
+lrwxrwxrwx  1 root root      23 Sep 23 15:40 OVMF_CODE_4M.snakeoil.fd -> OVMF_CODE_4M.secboot.fd
+-rw-r--r--+ 1 root root  540672 Sep 23 15:40 OVMF_VARS_4M.fd
+-rw-r--r--+ 1 root root  540672 Sep 23 15:40 OVMF_VARS_4M.ms.fd
+-rw-r--r--+ 1 root root  540672 Sep 23 15:40 OVMF_VARS_4M.snakeoil.fd
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+
+=== disk: EFI system partition 512M, /boot 1G, LUKS2 container (the installer's encrypted layout) ===
+Checking that no-one is using this disk right now ... OK
+
+Disk /dev/loop0: 7 GiB, 7516192768 bytes, 14680064 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+>>> Script header accepted.
+>>> Created a new GPT disklabel (GUID: EC631D6C-A204-4744-B294-CBAAA6E3DAEA).
+/dev/loop0p1: Created a new partition 1 of type 'EFI System' and of size 512 MiB.
+/dev/loop0p2: Created a new partition 2 of type 'Linux filesystem' and of size 1 GiB.
+/dev/loop0p3: Created a new partition 3 of type 'unknown' and of size 5.5 GiB.
+/dev/loop0p4: Done.
+
+New situation:
+Disklabel type: gpt
+Disk identifier: EC631D6C-A204-4744-B294-CBAAA6E3DAEA
+
+Device         Start      End  Sectors  Size Type
+/dev/loop0p1    2048  1050623  1048576  512M EFI System
+/dev/loop0p2 1050624  3147775  2097152    1G Linux filesystem
+/dev/loop0p3 3147776 14678015 11530240  5.5G unknown
+
+The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+LUKS header information
+Version:       	2
+Epoch:         	3
+Metadata area: 	16384 [bytes]
+Keyslots area: 	16744448 [bytes]
+UUID:          	da4fa352-96e7-4442-a4f5-b7150c5f265d
+Label:         	(no label)
+Subsystem:     	(no subsystem)
+Flags:       	(no flags)
+
+Data segments:
+  0: crypt
+	offset: 16777216 [bytes]
+	length: (whole device)
+	cipher: aes-xts-plain64
+	sector: 512 [bytes]
+
+Keyslots:
+  0: luks2
+	Key:        512 bits
+	Priority:   normal
+	Cipher:     aes-xts-plain64
+	Cipher key: 512 bits
+	PBKDF:      argon2id
+	Time cost:  28
+	Memory:     262144
+	Threads:    4
+	Salt:       04 16 b7 2d a9 77 9e af bd 4e 9e 84 4c 06 c9 50 
+	            88 23 74 58 ce 43 e4 c5 50 18 5c 88 0e 98 b4 d4 
+	AF stripes: 4000
+	AF hash:    sha256
+	Area offset:32768 [bytes]
+	Area length:258048 [bytes]
+	Digest ID:  0
+Tokens:
+Digests:
+  0: pbkdf2
+	Hash:       sha256
+	Iterations: 229950
+	Salt:       d6 42 1a 19 65 57 10 b8 49 55 83 7f 42 22 e4 01 
+
+=== debootstrap Debian 13 (minimal) ===
+I: Configuring libc-bin...
+I: Configuring initramfs-tools...
+I: Base system installed successfully.
+
+=== signed boot packages (the same ones the ISO carries) ===
+cryptsetup 2:2.7.5-2
+cryptsetup-bin 2:2.7.5-2
+cryptsetup-initramfs 2:2.7.5-2
+grub-common 2.12-9+deb13u4
+grub-efi-amd64-bin 2.12-9+deb13u4
+grub-efi-amd64-signed 1+2.12+9+deb13u4
+grub-efi-amd64-unsigned 2.12-9+deb13u4
+grub2-common 2.12-9+deb13u4
+linux-image-6.12.117+deb13-amd64 6.12.117-1
+linux-image-amd64 6.12.117-1
+mokutil 0.7.2-1
+shim-helpers-amd64-signed 1+16.1+2~deb13u1
+shim-signed:amd64 1.51~1+deb13u1+16.1-2~deb13u1
+shim-signed-common 1.51~1+deb13u1+16.1-2~deb13u1
+shim-unsigned:amd64 16.1-2~deb13u1
+Created symlink '/etc/systemd/system/multi-user.target.wants/avyx-lab-mark.service' -> '/etc/systemd/system/avyx-lab-mark.service'.
+Created symlink '/etc/systemd/system/default.target' -> '/usr/lib/systemd/system/multi-user.target'.
+
+=== initramfs (rebuilt after crypttab exists, as the installer does) ===
+update-initramfs: Generating /boot/initrd.img-6.12.117+deb13-amd64
+setupcon is missing. Please install the 'console-setup' package.
+initramfs has cryptroot/crypttab$|conf/conf.d/cryptroot$
+initramfs has sbin/cryptsetup$
+initramfs has dm-crypt\.ko
+avyxroot UUID=da4fa352-96e7-4442-a4f5-b7150c5f265d none luks,initramfs
+
+=== GRUB for UEFI (what the installer runs) ===
+Installing for x86_64-efi platform.
+Installation finished. No error reported.
+Generating grub configuration file ...
+Found linux image: /boot/vmlinuz-6.12.117+deb13-amd64
+Found initrd image: /boot/initrd.img-6.12.117+deb13-amd64
+Adding boot menu entry for UEFI Firmware Settings ...
+done
+	linux	/vmlinuz-6.12.117+deb13-amd64 root=UUID=3da57152-c28d-41aa-833b-2bffc4fc2533 ro  quiet loglevel=3 slab_nomerge init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off lockdown=integrity console=ttyS0,115200
+		linux	/vmlinuz-6.12.117+deb13-amd64 root=UUID=3da57152-c28d-41aa-833b-2bffc4fc2533 ro  quiet loglevel=3 slab_nomerge init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off lockdown=integrity console=ttyS0,115200
+		linux	/vmlinuz-6.12.117+deb13-amd64 root=UUID=3da57152-c28d-41aa-833b-2bffc4fc2533 ro single dis_ucode_ldr 
+
+=== files on the EFI system partition after grub-install ===
+./EFI/BOOT/BOOTX64.CSV 108
+./EFI/BOOT/BOOTX64.EFI 1036152
+./EFI/BOOT/grub.cfg 112
+./EFI/BOOT/grubx64.efi 2684352
+./EFI/BOOT/mmx64.efi 873904
+e103c5d02657879f141b086ed703584d28bb9e2721b423333be085ee1b4d397b  ./EFI/BOOT/BOOTX64.EFI
+970bccf30d50a10b6f8559474a8de0f61218431c0f969a22231f8c8542573565  ./EFI/BOOT/grubx64.efi
+30ea13138310f0819c1d875fcf3a6cdce8a1607cfd7578053a2df894a41630ae  ./EFI/BOOT/mmx64.efi
+--- /mnt/avyx-lab-target/boot/efi/EFI/BOOT/grub.cfg
+search.fs_uuid 9297b9ec-5ce7-4e14-95d1-3348df5e7ecd root 
+set prefix=($root)'/grub'
+configfile $prefix/grub.cfg
+
+=== what the signed GRUB expects (prefix inside the signed image) ===
+/EFI/debian
+discarded prefix: %d, %d, %d, %d
+grub_gettext_reread_prefix
+prefix
+total 4492
+-rw-r--r-- 1 root root 2684352 Jan  2 11:19 grubx64.efi.signed
+-rw-r--r-- 1 root root  873904 Jan  2 11:19 mmx64.efi.signed
+-rw-r--r-- 1 root root 1036152 Jan  2 11:19 shimx64.efi.signed
+Device avyxroot is still in use.
+container still in use (try 1):
+Name             Maj Min Stat Open Targ Event  UUID                                                 
+avyxroot         252   0 L--w    1    1      0 CRYPT-LUKS2-da4fa35296e74442a4f5b7150c5f265d-avyxroot
+/proc/1060/mountinfo
+/proc/1154/mountinfo
+/proc/1158/mountinfo
+/proc/599/mountinfo
+/proc/9096/mountinfo
+Device avyxroot is still in use.
+container still in use (try 2):
+Name             Maj Min Stat Open Targ Event  UUID                                                 
+avyxroot         252   0 L--w    1    1      0 CRYPT-LUKS2-da4fa35296e74442a4f5b7150c5f265d-avyxroot
+/proc/1060/mountinfo
+/proc/1154/mountinfo
+/proc/1158/mountinfo
+/proc/599/mountinfo
+/proc/9096/mountinfo
+Device avyxroot is still in use.
+container still in use (try 3):
+Name             Maj Min Stat Open Targ Event  UUID                                                 
+avyxroot         252   0 L--w    1    1      0 CRYPT-LUKS2-da4fa35296e74442a4f5b7150c5f265d-avyxroot
+/proc/1060/mountinfo
+/proc/1154/mountinfo
+/proc/1158/mountinfo
+/proc/599/mountinfo
+/proc/9096/mountinfo
+Device avyxroot is still in use.
+container still in use (try 4):
+Name             Maj Min Stat Open Targ Event  UUID                                                 
+avyxroot         252   0 L--w    1    1      0 CRYPT-LUKS2-da4fa35296e74442a4f5b7150c5f265d-avyxroot
+/proc/1060/mountinfo
+/proc/1154/mountinfo
+/proc/1158/mountinfo
+/proc/599/mountinfo
+/proc/9096/mountinfo
+Device avyxroot is still in use.
+container still in use (try 5):
+Name             Maj Min Stat Open Targ Event  UUID                                                 
+avyxroot         252   0 L--w    1    1      0 CRYPT-LUKS2-da4fa35296e74442a4f5b7150c5f265d-avyxroot
+/proc/1060/mountinfo
+/proc/1154/mountinfo
+/proc/1158/mountinfo
+/proc/599/mountinfo
+/proc/9096/mountinfo
+Device avyxroot is still in use.
+container still in use (try 6):
+Name             Maj Min Stat Open Targ Event  UUID                                                 
+avyxroot         252   0 L--w    1    1      0 CRYPT-LUKS2-da4fa35296e74442a4f5b7150c5f265d-avyxroot
+/proc/1060/mountinfo
+/proc/1154/mountinfo
+/proc/1158/mountinfo
+/proc/599/mountinfo
+/proc/9096/mountinfo
+Device avyxroot is still in use.
+container still in use (try 7):
+Name             Maj Min Stat Open Targ Event  UUID                                                 
+avyxroot         252   0 L--w    1    1      0 CRYPT-LUKS2-da4fa35296e74442a4f5b7150c5f265d-avyxroot
+/proc/1060/mountinfo
+/proc/1154/mountinfo
+/proc/1158/mountinfo
+/proc/599/mountinfo
+/proc/9096/mountinfo
+Device avyxroot is still in use.
+container still in use (try 8):
+Name             Maj Min Stat Open Targ Event  UUID                                                 
+avyxroot         252   0 L--w    1    1      0 CRYPT-LUKS2-da4fa35296e74442a4f5b7150c5f265d-avyxroot
+/proc/1060/mountinfo
+/proc/1154/mountinfo
+/proc/1158/mountinfo
+/proc/599/mountinfo
+/proc/9096/mountinfo
+Device avyxroot is still in use.
+container still in use (try 9):
+Name             Maj Min Stat Open Targ Event  UUID                                                 
+avyxroot         252   0 L--w    1    1      0 CRYPT-LUKS2-da4fa35296e74442a4f5b7150c5f265d-avyxroot
+/proc/1060/mountinfo
+/proc/1154/mountinfo
+/proc/1158/mountinfo
+/proc/599/mountinfo
+/proc/9096/mountinfo
+Device avyxroot is still in use.
+container still in use (try 10):
+Name             Maj Min Stat Open Targ Event  UUID                                                 
+avyxroot         252   0 L--w    1    1      0 CRYPT-LUKS2-da4fa35296e74442a4f5b7150c5f265d-avyxroot
+/proc/1060/mountinfo
+/proc/1154/mountinfo
+/proc/1158/mountinfo
+/proc/599/mountinfo
+/proc/9096/mountinfo
+-rw-r--r-- 1 root root 7516192768 Jan  2 11:19 /home/runner/work/avyx-os/avyx-os/lab-boot-out/disk.raw
+
+=== TEST 1: the disk exactly as grub-install left it, Secure Boot firmware, passphrase typed on the serial console ===
+firmware: /usr/share/OVMF/OVMF_CODE_4M.secboot.fd + /usr/share/OVMF/OVMF_VARS_4M.ms.fd (Secure Boot enforced: true)
+QEMU: qemu-system-x86_64 -machine q35,smm=on -accel kvm -cpu SandyBridge -smp 1 -m 1024 -display none -vga std -global driver=cfi.pflash01,property=secure,value=on -global ICH9-LPC.disable_s3=1 -chardev socket,id=ser0,path=/home/runner/work/avyx-os/avyx-os/lab-boot-out/t1-plain-grub-install/serial-uefi.sock,server=on,wait=off,logfile=/home/runner/work/avyx-os/avyx-os/lab-boot-out/t1-plain-grub-install/serial-uefi.log -serial chardev:ser0 -serial file:/home/runner/work/avyx-os/avyx-os/lab-boot-out/t1-plain-grub-install/marks-uefi.log -smbios type=1,serial=AVYX-CI,family=AVYX-CI -qmp unix:/home/runner/work/avyx-os/avyx-os/lab-boot-out/t1-plain-grub-install/qmp-uefi.sock,server=on,wait=off -no-reboot -nic user,model=e1000 -device virtio-rng-pci -drive file=/home/runner/work/avyx-os/avyx-os/lab-boot-out/disk.raw,if=none,id=hd0,format=raw -device ahci,id=ahci -device ide-hd,drive=hd0,bus=ahci.0 -boot order=c -drive if=pflash,format=raw,unit=0,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.secboot.fd -drive if=pflash,format=raw,unit=1,file=/home/runner/work/avyx-os/avyx-os/lab-boot-out/t1-plain-grub-install/OVMF_VARS-uefi.fd
+[   17.3s] AVYX_MARK userspace uptime=11.23
+[   17.3s] AVYX_MARK security_secureboot enabled
+[   17.3s] AVYX_MARK security_lockdown none_[integrity]_confidentiality
+[   17.3s] AVYX_MARK security_disk_encryption root_on_luks
+[   17.3s] AVYX_MARK cmdline BOOT_IMAGE=/vmlinuz-6.12.117+deb13-amd64 root=UUID=3da57152-c28d-41aa-833b-2bffc4fc2533 ro quiet loglevel=3 slab_nomerge init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off lockdown=integrity console=ttyS0,115200
+[   17.3s] AVYX_MARK luks_status /dev/mapper/avyxroot is active and is in use. type: LUKS2 cipher: aes-xts-plain64 keysize: 512 bits key location: keyring device: /dev/sda3 sector size: 512 offset: 32768 sectors size: 11497472 sectors mode: read/write
+[   17.3s] AVYX_MARK shell_ready uptime=11.27 lab=true
+[   17.3s] AVYX_MARK done
+{
+  "accel": "kvm",
+  "cpu_model": "SandyBridge",
+  "gfx_profile": "",
+  "graphics": "QEMU std VGA, no 3D (software rendering in the guest)",
+  "idle_ram_used_mb": null,
+  "luks_prompts_answered": 1,
+  "mode": "uefi",
+  "ram_mb": 1024,
+  "reached_desktop": true,
+  "reached_userspace": true,
+  "reason_stopped": "marker done",
+  "screenshots": [
+    "uefi-0001s.png",
+    "uefi-0002s.png",
+    "uefi-0003s.png",
+    "uefi-0005s.png",
+    "uefi-0007s.png",
+    "uefi-0019s.png",
+    "uefi-0025s.png"
+  ],
+  "secure_boot_firmware": true,
+  "vcpus": 1,
+  "wall_seconds_total": 25.9
+}
+TEST 1 exit: 0
+
+=== the installer's signed-boot-chain step, applied to the EFI system partition (bash twin of signed_boot_chain() in avyx-install) ===
+stub configuration found at: /mnt/avyx-lab-esp/EFI/BOOT/grub.cfg
+./EFI/AVYX/grub.cfg 112
+./EFI/AVYX/grubx64.efi 2684352
+./EFI/AVYX/mmx64.efi 873904
+./EFI/AVYX/shimx64.efi 1036152
+./EFI/BOOT/BOOTX64.EFI 1036152
+./EFI/BOOT/grub.cfg 112
+./EFI/BOOT/grubx64.efi 2684352
+./EFI/BOOT/mmx64.efi 873904
+./EFI/debian/grub.cfg 112
+
+=== TEST 2: the same disk after the signed-boot-chain step ===
+firmware: /usr/share/OVMF/OVMF_CODE_4M.secboot.fd + /usr/share/OVMF/OVMF_VARS_4M.ms.fd (Secure Boot enforced: true)
+QEMU: qemu-system-x86_64 -machine q35,smm=on -accel kvm -cpu SandyBridge -smp 1 -m 1024 -display none -vga std -global driver=cfi.pflash01,property=secure,value=on -global ICH9-LPC.disable_s3=1 -chardev socket,id=ser0,path=/home/runner/work/avyx-os/avyx-os/lab-boot-out/t2-signed-chain/serial-uefi.sock,server=on,wait=off,logfile=/home/runner/work/avyx-os/avyx-os/lab-boot-out/t2-signed-chain/serial-uefi.log -serial chardev:ser0 -serial file:/home/runner/work/avyx-os/avyx-os/lab-boot-out/t2-signed-chain/marks-uefi.log -smbios type=1,serial=AVYX-CI,family=AVYX-CI -qmp unix:/home/runner/work/avyx-os/avyx-os/lab-boot-out/t2-signed-chain/qmp-uefi.sock,server=on,wait=off -no-reboot -nic user,model=e1000 -device virtio-rng-pci -drive file=/home/runner/work/avyx-os/avyx-os/lab-boot-out/disk.raw,if=none,id=hd0,format=raw -device ahci,id=ahci -device ide-hd,drive=hd0,bus=ahci.0 -boot order=c -drive if=pflash,format=raw,unit=0,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.secboot.fd -drive if=pflash,format=raw,unit=1,file=/home/runner/work/avyx-os/avyx-os/lab-boot-out/t2-signed-chain/OVMF_VARS-uefi.fd
+[   17.2s] AVYX_MARK userspace uptime=10.91
+[   17.2s] AVYX_MARK security_secureboot enabled
+[   17.2s] AVYX_MARK security_lockdown none_[integrity]_confidentiality
+[   17.2s] AVYX_MARK security_disk_encryption root_on_luks
+[   17.2s] AVYX_MARK cmdline BOOT_IMAGE=/vmlinuz-6.12.117+deb13-amd64 root=UUID=3da57152-c28d-41aa-833b-2bffc4fc2533 ro quiet loglevel=3 slab_nomerge init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off lockdown=integrity console=ttyS0,115200
+[   17.2s] AVYX_MARK luks_status /dev/mapper/avyxroot is active and is in use. type: LUKS2 cipher: aes-xts-plain64 keysize: 512 bits key location: keyring device: /dev/sda3 sector size: 512 offset: 32768 sectors size: 11497472 sectors mode: read/write
+[   17.2s] AVYX_MARK shell_ready uptime=10.95 lab=true
+[   17.2s] AVYX_MARK done
+{
+  "accel": "kvm",
+  "cpu_model": "SandyBridge",
+  "gfx_profile": "",
+  "graphics": "QEMU std VGA, no 3D (software rendering in the guest)",
+  "idle_ram_used_mb": null,
+  "luks_prompts_answered": 1,
+  "mode": "uefi",
+  "ram_mb": 1024,
+  "reached_desktop": true,
+  "reached_userspace": true,
+  "reason_stopped": "marker done",
+  "screenshots": [
+    "uefi-0001s.png",
+    "uefi-0002s.png",
+    "uefi-0003s.png",
+    "uefi-0005s.png",
+    "uefi-0007s.png",
+    "uefi-0019s.png",
+    "uefi-0022s.png",
+    "uefi-0025s.png"
+  ],
+  "secure_boot_firmware": true,
+  "vcpus": 1,
+  "wall_seconds_total": 25.9
+}
+TEST 2 exit: 0
+
+=== TEST 3: three wrong passphrases: the system must not start ===
+firmware: /usr/share/OVMF/OVMF_CODE_4M.secboot.fd + /usr/share/OVMF/OVMF_VARS_4M.ms.fd (Secure Boot enforced: true)
+QEMU: qemu-system-x86_64 -machine q35,smm=on -accel kvm -cpu SandyBridge -smp 1 -m 1024 -display none -vga std -global driver=cfi.pflash01,property=secure,value=on -global ICH9-LPC.disable_s3=1 -chardev socket,id=ser0,path=/home/runner/work/avyx-os/avyx-os/lab-boot-out/t3-wrong-passphrase/serial-uefi.sock,server=on,wait=off,logfile=/home/runner/work/avyx-os/avyx-os/lab-boot-out/t3-wrong-passphrase/serial-uefi.log -serial chardev:ser0 -serial file:/home/runner/work/avyx-os/avyx-os/lab-boot-out/t3-wrong-passphrase/marks-uefi.log -smbios type=1,serial=AVYX-CI,family=AVYX-CI -qmp unix:/home/runner/work/avyx-os/avyx-os/lab-boot-out/t3-wrong-passphrase/qmp-uefi.sock,server=on,wait=off -no-reboot -nic user,model=e1000 -device virtio-rng-pci -drive file=/home/runner/work/avyx-os/avyx-os/lab-boot-out/disk.raw,if=none,id=hd0,format=raw -device ahci,id=ahci -device ide-hd,drive=hd0,bus=ahci.0 -boot order=c -drive if=pflash,format=raw,unit=0,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.secboot.fd -drive if=pflash,format=raw,unit=1,file=/home/runner/work/avyx-os/avyx-os/lab-boot-out/t3-wrong-passphrase/OVMF_VARS-uefi.fd
+{
+  "accel": "kvm",
+  "cpu_model": "SandyBridge",
+  "gfx_profile": "",
+  "graphics": "QEMU std VGA, no 3D (software rendering in the guest)",
+  "idle_ram_used_mb": null,
+  "luks_prompts_answered": 3,
+  "mode": "uefi",
+  "ram_mb": 1024,
+  "reached_desktop": false,
+  "reached_userspace": false,
+  "reason_stopped": "three wrong passphrases typed and the system did not start",
+  "screenshots": [
+    "uefi-0001s.png",
+    "uefi-0002s.png",
+    "uefi-0003s.png",
+    "uefi-0005s.png",
+    "uefi-0006s.png",
+    "uefi-0007s.png"
+  ],
+  "secure_boot_firmware": true,
+  "vcpus": 1,
+  "wall_seconds_total": 71.0
+}
+TEST 3 exit (non-zero is expected: no desktop): 1
+
+=== TEST 4: an unsigned EFI program: refused with Secure Boot on, started with it off ===
+firmware: /usr/share/OVMF/OVMF_CODE_4M.fd + /usr/share/OVMF/OVMF_VARS_4M.fd (Secure Boot enforced: false)
+QEMU: qemu-system-x86_64 -machine q35 -accel kvm -cpu SandyBridge -smp 1 -m 1024 -display none -vga std -serial file:/home/runner/work/avyx-os/avyx-os/lab-boot-out/t4-unsigned-loader/secure-boot-off/serial-uefi.log -serial file:/home/runner/work/avyx-os/avyx-os/lab-boot-out/t4-unsigned-loader/secure-boot-off/marks-uefi.log -smbios type=1,serial=AVYX-CI,family=AVYX-CI -qmp unix:/home/runner/work/avyx-os/avyx-os/lab-boot-out/t4-unsigned-loader/secure-boot-off/qmp-uefi.sock,server=on,wait=off -no-reboot -nic user,model=e1000 -device virtio-rng-pci -drive file=fat:rw:/home/runner/work/avyx-os/avyx-os/lab-unsigned-esp,if=none,id=hd0,format=raw -device ahci,id=ahci -device ide-hd,drive=hd0,bus=ahci.0 -boot order=c -drive if=pflash,format=raw,unit=0,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,unit=1,file=/home/runner/work/avyx-os/avyx-os/lab-boot-out/t4-unsigned-loader/secure-boot-off/OVMF_VARS-uefi.fd
+[    2.5s] AVYX_MARK unsigned_loader_ran
+{
+  "accel": "kvm",
+  "cpu_model": "SandyBridge",
+  "gfx_profile": "",
+  "graphics": "QEMU std VGA, no 3D (software rendering in the guest)",
+  "idle_ram_used_mb": null,
+  "luks_prompts_answered": 0,
+  "mode": "uefi",
+  "ram_mb": 1024,
+  "reached_desktop": false,
+  "reached_userspace": false,
+  "reason_stopped": "mark unsigned_loader_ran",
+  "screenshots": [
+    "uefi-0001s.png",
+    "uefi-0002s.png",
+    "uefi-0002s.png"
+  ],
+  "secure_boot_firmware": false,
+  "vcpus": 1,
+  "wall_seconds_total": 3.1
+}
+firmware: /usr/share/OVMF/OVMF_CODE_4M.secboot.fd + /usr/share/OVMF/OVMF_VARS_4M.ms.fd (Secure Boot enforced: true)
+QEMU: qemu-system-x86_64 -machine q35,smm=on -accel kvm -cpu SandyBridge -smp 1 -m 1024 -display none -vga std -global driver=cfi.pflash01,property=secure,value=on -global ICH9-LPC.disable_s3=1 -serial file:/home/runner/work/avyx-os/avyx-os/lab-boot-out/t4-unsigned-loader/secure-boot-on/serial-uefi.log -serial file:/home/runner/work/avyx-os/avyx-os/lab-boot-out/t4-unsigned-loader/secure-boot-on/marks-uefi.log -smbios type=1,serial=AVYX-CI,family=AVYX-CI -qmp unix:/home/runner/work/avyx-os/avyx-os/lab-boot-out/t4-unsigned-loader/secure-boot-on/qmp-uefi.sock,server=on,wait=off -no-reboot -nic user,model=e1000 -device virtio-rng-pci -drive file=fat:rw:/home/runner/work/avyx-os/avyx-os/lab-unsigned-esp,if=none,id=hd0,format=raw -device ahci,id=ahci -device ide-hd,drive=hd0,bus=ahci.0 -boot order=c -drive if=pflash,format=raw,unit=0,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.secboot.fd -drive if=pflash,format=raw,unit=1,file=/home/runner/work/avyx-os/avyx-os/lab-boot-out/t4-unsigned-loader/secure-boot-on/OVMF_VARS-uefi.fd
+{
+  "accel": "kvm",
+  "cpu_model": "SandyBridge",
+  "gfx_profile": "",
+  "graphics": "QEMU std VGA, no 3D (software rendering in the guest)",
+  "idle_ram_used_mb": null,
+  "luks_prompts_answered": 0,
+  "mode": "uefi",
+  "ram_mb": 1024,
+  "reached_desktop": false,
+  "reached_userspace": false,
+  "reason_stopped": "timeout",
+  "screenshots": [
+    "uefi-0001s.png",
+    "uefi-0002s.png",
+    "uefi-0061s.png"
+  ],
+  "secure_boot_firmware": true,
+  "vcpus": 1,
+  "wall_seconds_total": 90.7
+}
+{
+  "refused_by_secure_boot": true,
+  "unsigned_loader_started_with_secure_boot_off": true,
+  "unsigned_loader_started_with_secure_boot_on": false
+}
+TEST 4 exit: 0
+
+=== verdict ===
+PASS  1 plain grub-install result: userspace=True secureboot=enabled root=root_on_luks prompts_answered=1 stopped=marker done
+PASS  2 after signed-boot-chain step: userspace=True secureboot=enabled root=root_on_luks prompts_answered=1 stopped=marker done
+PASS  3 wrong passphrase rejected: prompts_answered=3 userspace=False stopped=three wrong passphrases typed and the system did not start
+PASS  4 unsigned loader refused under Secure Boot: {"refused_by_secure_boot": true, "unsigned_loader_started_with_secure_boot_off": true, "unsigned_loader_started_with_secure_boot_on": false}

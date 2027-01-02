@@ -1,0 +1,60 @@
+{
+  "accel": "kvm",
+  "cpu_model": "SandyBridge",
+  "gfx_profile": "",
+  "graphics": "QEMU std VGA, no 3D (software rendering in the guest)",
+  "idle_ram_used_mb": null,
+  "luks_prompts_answered": 1,
+  "marks": {
+    "cmdline": {
+      "line": "AVYX_MARK cmdline BOOT_IMAGE=/vmlinuz-6.12.117+deb13-amd64 root=UUID=3da57152-c28d-41aa-833b-2bffc4fc2533 ro quiet loglevel=3 slab_nomerge init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off lockdown=integrity console=ttyS0,115200",
+      "wall_s": 17.3
+    },
+    "done": {
+      "line": "AVYX_MARK done",
+      "wall_s": 17.3
+    },
+    "luks_status": {
+      "line": "AVYX_MARK luks_status /dev/mapper/avyxroot is active and is in use. type: LUKS2 cipher: aes-xts-plain64 keysize: 512 bits key location: keyring device: /dev/sda3 sector size: 512 offset: 32768 sectors size: 11497472 sectors mode: read/write",
+      "wall_s": 17.3
+    },
+    "security_disk_encryption": {
+      "line": "AVYX_MARK security_disk_encryption root_on_luks",
+      "wall_s": 17.3
+    },
+    "security_lockdown": {
+      "line": "AVYX_MARK security_lockdown none_[integrity]_confidentiality",
+      "wall_s": 17.3
+    },
+    "security_secureboot": {
+      "line": "AVYX_MARK security_secureboot enabled",
+      "wall_s": 17.3
+    },
+    "shell_ready": {
+      "line": "AVYX_MARK shell_ready uptime=11.27 lab=true",
+      "wall_s": 17.3
+    },
+    "userspace": {
+      "line": "AVYX_MARK userspace uptime=11.23",
+      "wall_s": 17.3
+    }
+  },
+  "mode": "uefi",
+  "ram_mb": 1024,
+  "reached_desktop": true,
+  "reached_userspace": true,
+  "reason_stopped": "marker done",
+  "screenshots": [
+    "uefi-0001s.png",
+    "uefi-0002s.png",
+    "uefi-0003s.png",
+    "uefi-0005s.png",
+    "uefi-0007s.png",
+    "uefi-0019s.png",
+    "uefi-0025s.png"
+  ],
+  "secure_boot_firmware": true,
+  "serial_tail": "\u001b[2J\u001b[01;01H\u001b[=3h\u001b[2J\u001b[01;01H\u001b[2J\u001b[01;01H\u001b[=3h\u001b[2J\u001b[01;01H\u001b[2J\u001b[01;01H\u001b[=3h\u001b[2J\u001b[01;01HBdsDxe: loading Boot0001 \"UEFI QEMU HARDDISK QM00013 \" from PciRoot(0x0)/Pci(0x4,0x0)/Sata(0x0,0xFFFF,0x0)\r\nBdsDxe: starting Boot0001 \"UEFI QEMU HARDDISK QM00013 \" from PciRoot(0x0)/Pci(0x4,0x0)/Sata(0x0,0xFFFF,0x0)\r\nPlease unlock disk avyxroot: \r\ncryptsetup: avyxroot: set up successfully\r\nAVYX: recovering journal\r\nAVYX: clean, 15457/359744 files, 225983/1437184 blocks\r\n\u001b[!p\u001b]104\u0007\u001b[?7h\u001b[!p\u001b]104\u0007\u001b[?7h\u001b[6n\u001b[32766;32766H\u001b[6n\u001b[!p\u001b]104\u0007\u001b[?7h\u001b[6n\u001b[32766;32766H\u001b[6n\r\r\nDebian GNU/Linux 13 avyx-lab ttyS0\r\n\r\navyx-lab login: ",
+  "vcpus": 1,
+  "wall_seconds_total": 25.9
+}

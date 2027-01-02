@@ -1,0 +1,4 @@
+--- /mnt/avyx-lab-target/boot/efi/EFI/BOOT/grub.cfg
+search.fs_uuid 9297b9ec-5ce7-4e14-95d1-3348df5e7ecd root 
+set prefix=($root)'/grub'
+configfile $prefix/grub.cfg

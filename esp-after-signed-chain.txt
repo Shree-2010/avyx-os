@@ -1,0 +1,9 @@
+./EFI/AVYX/grub.cfg 112
+./EFI/AVYX/grubx64.efi 2684352
+./EFI/AVYX/mmx64.efi 873904
+./EFI/AVYX/shimx64.efi 1036152
+./EFI/BOOT/BOOTX64.EFI 1036152
+./EFI/BOOT/grub.cfg 112
+./EFI/BOOT/grubx64.efi 2684352
+./EFI/BOOT/mmx64.efi 873904
+./EFI/debian/grub.cfg 112

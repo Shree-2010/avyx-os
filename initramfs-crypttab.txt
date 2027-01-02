@@ -1,0 +1,1 @@
+avyxroot UUID=da4fa352-96e7-4442-a4f5-b7150c5f265d none luks,initramfs
