@@ -1,9 +1,18 @@
 #!/bin/sh
-# Xfce on AVYX OS: the Mac-style dock (Plank), the desktop widgets (clock and calendar) and the wallpaper. The rest of the look
-# (themes, top bar, window buttons) is in the configuration that every new user gets from /etc/skel. First sign-in only: the dock
-# settings and the wallpaper.
-M="$HOME/.config/avyx/xfce-mac-done"
-mkdir -p "$HOME/.config/avyx"
+# Xfce on AVYX OS. The desktop has the look of the AVYX Desktop: the AVYX shell is the top bar (the AVYX wordmark, the name and the
+# menus of the application in front, Search or Ask, the status icons and the clock), the desktop widgets, the notifications and the
+# dock; xfwm4 draws the windows (MacTahoe theme, traffic-light buttons) and xfdesktop the wallpaper. The themes, the icons and the
+# window settings are in the configuration that every new user gets from /etc/skel.
+#
+# If the shell does not come up, the classic Xfce panel and Plank take its place, so that the desktop is never left without a bar.
+#   ~/.config/avyx/xfce-classic   (an empty file) asks for the classic panel and Plank
+#   ~/.config/avyx/xfce-dock      "avyx" (the dock of the shell, the default) or "plank"
+CFG="$HOME/.config/avyx"
+LOGD="$HOME/.cache/avyx"
+mkdir -p "$CFG" "$LOGD"
+
+# ---------------------------------------------------------------- first sign-in: Plank settings and the wallpaper
+M="$CFG/xfce-mac-done"
 if [ ! -e "$M" ]; then
   if command -v gsettings >/dev/null 2>&1; then
     P=net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/
@@ -35,27 +44,93 @@ if [ ! -e "$M" ]; then
   ) &
 fi
 
-# desktop widgets: the AVYX widgets (analogue clock, month calendar) as a window that is put on the desktop layer at the right
-if command -v avyx-shell >/dev/null 2>&1 && command -v wmctrl >/dev/null 2>&1; then
+# ---------------------------------------------------------------- the classic bar (fallback): the Xfce panel, the desktop widgets
+classic_bar() {
+  pgrep -u "$(id -u)" -x xfce4-panel >/dev/null 2>&1 || xfce4-panel >/dev/null 2>&1 &
+  # the desktop widgets (analogue clock, month calendar) as a window that is put on the desktop layer at the right
+  if command -v avyx-shell >/dev/null 2>&1 && command -v wmctrl >/dev/null 2>&1; then
+    (
+      sleep 5
+      avyx-shell --widgets-x11 >/dev/null 2>&1 &
+      i=0; id=""
+      while [ $i -lt 40 ] && [ -z "$id" ]; do
+        id=$(wmctrl -l 2>/dev/null | awk '$NF=="avyx-widgets"{print $1; exit}')
+        [ -n "$id" ] || { sleep 1; i=$((i+1)); }
+      done
+      [ -n "$id" ] || exit 0
+      wmctrl -i -r "$id" -b add,below,sticky,skip_taskbar,skip_pager 2>/dev/null
+      sleep 1
+      set -- $(wmctrl -d 2>/dev/null | awk '/\*/{for(i=1;i<=NF;i++) if($i=="WA:"){print $(i+1), $(i+2); exit}}')
+      wa_pos="$1"; wa_size="$2"
+      [ -n "$wa_pos" ] || exit 0
+      wx=${wa_pos%,*}; wy=${wa_pos#*,}; ww=${wa_size%x*}
+      w=$(wmctrl -lG 2>/dev/null | awk -v i="$id" 'tolower($1)==tolower(i){print $5; exit}')
+      [ -n "$w" ] || w=340
+      wmctrl -i -r "$id" -e "0,$((wx + ww - w - 26)),$((wy + 18)),-1,-1" 2>/dev/null
+    ) &
+  fi
+}
+
+bar_is_up() {
+  xwininfo -name avyx-topbar >/dev/null 2>&1
+}
+
+# ---------------------------------------------------------------- the AVYX bar
+BAR=avyx
+[ -e "$CFG/xfce-classic" ] && BAR=classic
+command -v avyx-shell >/dev/null 2>&1 && command -v avyx-wm >/dev/null 2>&1 || BAR=classic
+DOCK=avyx
+[ -r "$CFG/xfce-dock" ] && DOCK=$(cat "$CFG/xfce-dock")
+[ "$DOCK" = plank ] || DOCK=avyx
+
+if [ "$BAR" = avyx ]; then
+  # the notification service of Xfce would take the name before the shell does (the shell shows the notifications)
+  pkill -u "$(id -u)" -x xfce4-notifyd 2>/dev/null
+  [ "$DOCK" = avyx ] && export AVYX_X11_DOCK=1
   (
-    sleep 5
-    avyx-shell --widgets-x11 >/dev/null 2>&1 &
-    i=0; id=""
-    while [ $i -lt 40 ] && [ -z "$id" ]; do
-      id=$(wmctrl -l 2>/dev/null | awk '$NF=="avyx-widgets"{print $1; exit}')
-      [ -n "$id" ] || { sleep 1; i=$((i+1)); }
+    # the shell comes back when it ends (it ends by itself to apply some settings); three ends within a minute each: give up
+    n=0
+    while [ $n -lt 3 ]; do
+      t0=$(date +%s)
+      avyx-shell >>"$LOGD/shell.log" 2>&1
+      t1=$(date +%s)
+      if [ $((t1 - t0)) -gt 60 ]; then n=0; else n=$((n + 1)); fi
+      sleep 1
     done
-    [ -n "$id" ] || exit 0
-    wmctrl -i -r "$id" -b add,below,sticky,skip_taskbar,skip_pager 2>/dev/null
-    sleep 1
-    set -- $(wmctrl -d 2>/dev/null | awk '/\*/{for(i=1;i<=NF;i++) if($i=="WA:"){print $(i+1), $(i+2); exit}}')
-    wa_pos="$1"; wa_size="$2"
-    [ -n "$wa_pos" ] || exit 0
-    wx=${wa_pos%,*}; wy=${wa_pos#*,}; ww=${wa_size%x*}
-    w=$(wmctrl -lG 2>/dev/null | awk -v i="$id" 'tolower($1)==tolower(i){print $5; exit}')
-    [ -n "$w" ] || w=340
-    wmctrl -i -r "$id" -e "0,$((wx + ww - w - 26)),$((wy + 18)),-1,-1" 2>/dev/null
+    echo "avyx-shell keeps ending: the classic panel takes over" >>"$LOGD/shell.log"
+    classic_bar
+  ) &
+  i=0
+  while [ $i -lt 40 ]; do
+    bar_is_up && break
+    sleep 1; i=$((i + 1))
+  done
+  if ! bar_is_up; then
+    echo "avyx-shell did not show its bar within 40 s: the classic panel takes over" >>"$LOGD/shell.log"
+    pkill -u "$(id -u)" -x avyx-shell 2>/dev/null
+    BAR=classic
+    DOCK=plank
+  fi
+fi
+if [ "$BAR" = avyx ]; then
+  # the session starts the Xfce panel by itself (it is one of its clients); the AVYX bar takes its place
+  (
+    i=0
+    while [ $i -lt 20 ]; do
+      if pgrep -u "$(id -u)" -x xfce4-panel >/dev/null 2>&1; then
+        xfce4-panel --quit >/dev/null 2>&1
+        sleep 1
+        pkill -u "$(id -u)" -x xfce4-panel 2>/dev/null
+        break
+      fi
+      sleep 1; i=$((i + 1))
+    done
   ) &
 fi
-command -v plank >/dev/null 2>&1 && exec plank
+[ "$BAR" = classic ] && { classic_bar; DOCK=plank; }
+
+# ---------------------------------------------------------------- the dock
+if [ "$DOCK" = plank ] && command -v plank >/dev/null 2>&1; then
+  exec plank
+fi
 exit 0

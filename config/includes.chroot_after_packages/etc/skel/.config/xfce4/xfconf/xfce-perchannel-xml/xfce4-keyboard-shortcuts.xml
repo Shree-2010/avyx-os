@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The same keys as on the AVYX Desktop. Every program start goes through the shell (avyx-ctl). -->
+<channel name="xfce4-keyboard-shortcuts" version="1.0">
+  <property name="commands" type="empty">
+    <property name="custom" type="empty">
+      <property name="&lt;Super&gt;space" type="string" value="avyx-ctl launcher"/>
+      <property name="&lt;Super&gt;a" type="string" value="avyx-ctl launcher"/>
+      <property name="&lt;Super&gt;r" type="string" value="avyx-ctl run"/>
+      <property name="&lt;Super&gt;l" type="string" value="avyx-ctl lock"/>
+      <property name="&lt;Super&gt;e" type="string" value="avyx-ctl open:files"/>
+      <property name="&lt;Super&gt;t" type="string" value="avyx-ctl open:terminal"/>
+      <property name="&lt;Super&gt;Return" type="string" value="avyx-ctl open:terminal"/>
+      <property name="&lt;Super&gt;comma" type="string" value="avyx-ctl open:settings"/>
+      <property name="&lt;Shift&gt;&lt;Super&gt;s" type="string" value="avyx-ctl screenshot-area"/>
+      <property name="Print" type="string" value="avyx-ctl screenshot-screen"/>
+      <property name="XF86AudioRaiseVolume" type="string" value="avyx-ctl volume-up"/>
+      <property name="XF86AudioLowerVolume" type="string" value="avyx-ctl volume-down"/>
+      <property name="XF86AudioMute" type="string" value="avyx-ctl volume-mute"/>
+      <property name="XF86MonBrightnessUp" type="string" value="avyx-ctl brightness-up"/>
+      <property name="XF86MonBrightnessDown" type="string" value="avyx-ctl brightness-down"/>
+    </property>
+  </property>
+  <property name="xfwm4" type="empty">
+    <property name="custom" type="empty">
+      <property name="&lt;Super&gt;q" type="string" value="close_window_key"/>
+      <property name="&lt;Super&gt;Up" type="string" value="maximize_window_key"/>
+      <property name="&lt;Super&gt;Left" type="string" value="tile_left_key"/>
+      <property name="&lt;Super&gt;Right" type="string" value="tile_right_key"/>
+    </property>
+  </property>
+</channel>

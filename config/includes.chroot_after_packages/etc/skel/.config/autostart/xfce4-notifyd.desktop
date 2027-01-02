@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Notification Daemon
+Comment=Off on AVYX OS: the AVYX shell shows the notifications. The classic panel session starts it on demand (D-Bus).
+Hidden=true

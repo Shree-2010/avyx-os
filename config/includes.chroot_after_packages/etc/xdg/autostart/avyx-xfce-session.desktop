@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=AVYX Dock
-Comment=The dock of the Xfce desktop on AVYX OS
+Name=AVYX Desktop on Xfce
+Comment=Starts the AVYX top bar, widgets and dock on the Xfce desktop (the classic panel and Plank when they cannot start)
 Exec=/usr/libexec/avyx-xfce-session
 OnlyShowIn=XFCE;
 NoDisplay=true

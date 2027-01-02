@@ -1,5 +1,6 @@
-//! AVYX Screenshot: whole screen or a selected area (grim + slurp), optional delay. The picture is saved to
-//! ~/Pictures/Screenshots and copied to the clipboard. `avyx-screenshot --screen` / `--area` capture immediately.
+//! AVYX Screenshot: whole screen or a selected area (grim + slurp; on the Xfce desktop, which runs on X11, the screenshot tool of Xfce),
+//! optional delay. The picture is saved to ~/Pictures/Screenshots and copied to the clipboard.
+//! `avyx-screenshot --screen` / `--area` capture immediately.
 use avyx_apps::{args, button, run};
 use avyx_core::config::{home, px};
 use avyx_ui::widgets::{bg, label};
@@ -15,8 +16,38 @@ fn stamp() -> String {
     o.map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string()).filter(|s| !s.is_empty()).unwrap_or_else(|| "now".into())
 }
 
+/// True on the Xfce desktop (X11): there is no Wayland compositor to ask, so grim and slurp cannot work.
+fn on_x11() -> bool {
+    std::env::var_os("WAYLAND_DISPLAY").map_or(true, |v| v.is_empty()) && std::env::var_os("DISPLAY").map_or(false, |v| !v.is_empty())
+}
+
+/// The picture on X11: the screenshot tool of Xfce takes it (for an area it lets the person draw the rectangle).
+fn capture_x11(area: bool, delay: u64) -> Result<PathBuf, String> {
+    if delay > 0 {
+        std::thread::sleep(std::time::Duration::from_secs(delay));
+    }
+    let dir = home().join("Pictures/Screenshots");
+    std::fs::create_dir_all(&dir).map_err(|e| format!("Cannot create {}: {e}", dir.display()))?;
+    let file = dir.join(format!("Screenshot_{}.png", stamp()));
+    let st = Command::new("xfce4-screenshooter")
+        .arg(if area { "-r" } else { "-f" })
+        .arg("-s")
+        .arg(&file)
+        .status()
+        .map_err(|_| "xfce4-screenshooter is not installed".to_string())?;
+    if !st.success() || !file.exists() {
+        return Err(if area { "Selection cancelled".into() } else { "The screenshot was not taken".into() });
+    }
+    // clipboard (best effort)
+    let _ = Command::new("xclip").args(["-selection", "clipboard", "-t", "image/png", "-i"]).arg(&file).status();
+    Ok(file)
+}
+
 /// Takes the picture; returns the saved file or an error text.
 fn capture(area: bool, delay: u64) -> Result<PathBuf, String> {
+    if on_x11() {
+        return capture_x11(area, delay);
+    }
     let geometry = if area {
         let o = Command::new("slurp").output().map_err(|_| "slurp is not installed".to_string())?;
         if !o.status.success() {
