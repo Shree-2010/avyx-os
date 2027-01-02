@@ -1,0 +1,1 @@
+-rwxr-xr-x 1 root root 3799336 Jan  2 11:19 /tmp/avyx-root/opt/avyx/compositor/bin/labwc

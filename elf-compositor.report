@@ -1,0 +1,2 @@
+file=opt/avyx/compositor/bin/labwc pie=yes relro=full nx=yes rpath=none stripped=yes canary=yes fortify=13 cet=no paths=0 ok=yes
+total=1 ok=1 failing=0

@@ -1,0 +1,11 @@
+compositor
+gfx-profile
+shell-ready
+avyx-labwc
+avyx-shell.log
+dbus-1
+labwc
+labwc-color-wayland-0.ini
+labwc.log
+wayland-0
+wayland-0.lock
