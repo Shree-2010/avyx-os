@@ -1,0 +1,26 @@
+== avyx-install
+es=3Acquire::http::Timeout=30update (0%)/tmp/avyx-apt.outsh-cexec "$@" 3>&1 >>/tmp/avyx-apt.out-y--
+ldDpkg::Options::=--force-confdefinstall/tmp/avyx-apt.errInstalling  (the installation of the deskt
+ntuserdel-rpasswdshadowgroupgshadow/etc//home/avyxvideoaudioinputrenderplugdevnetdevusersbluetoothcdromuseradd/bin/bash-GCould not set the password: usermod-p/et
+ry/alloc/src/collections/btree/map.rs@@ /tmp/avyx-install.log$ crates/avyx-install/src/main.rsrequi
+== avyx-ci
+ -c "sh /tmp/avyx-wine-test.sh Windowspgrep -f /opt/brave.com/brave
+' 2>&1/tmp/avyx-input-testgrep '^avyxpwtest:' /etc/shadow | cut -
+VC=/tmp/avyx-vc-test.vc; MP=/tmp/avyx-vc-mount
+_prefix=[userdel avyxpwtest 2>&1; rm -f /tmp/avyx-input-test/usr/share/doc/avyx/COMPAT-BUILD.txt | 
+acrypt version=[] gui_launcher=VeraCrypt/tmp/avyx-vc-test.sh#!/bin/sh
+brave-ok</p>chmod 644 /tmp/avyx-brave.html--headless=new --no-first-run --disable
+cat > /tmp/avyx-fw-listener.py <<'PY'
+erver -k" 2>&1; rm -rf /.avyx-ci-wine64 /tmp/avyx-fw-test.sh#!/bin/sh
+inder_nodes_after_modprobe=[compat_build/tmp/avyx-wine-test.sh#!/bin/sh
+nstall_doneinstall_failed rc=tail -n 80 /tmp/avyx-install.log 2>/dev/nullsystemctl poweroffinstall_
+python3 /tmp/avyx-fw-listener.py &
+r --version 2>&1 | head -2brave_version /tmp/avyx-brave.html<!doctype html><title>t</title><p id=a>
+rop= forward_policy_drop=timeout 150 sh /tmp/avyx-fw-test.sh 2>&1 | tail -4fw_netns fw_after_test /
+sh /tmp/avyx-vault-test.sh '' 'enc_vault enc_vaultcryptsetup -
+sh /tmp/avyx-vc-test.sh 2>&1 | tail -4NO_OUTPUTenc_veracrypt_r
+ta-dir=/tmp/brave-ci- --dump-dom file:///tmp/avyx-brave.html" 2>&1 | tail -12--- variant s
+usr/sbin/nologin avyxpwtest 2>&1; rm -f /tmp/avyx-input-test -c '/usr/bin/avyx-ci --sudo-input-test
+== avyx-installer
+ing is hidden here:A detailed log is in /tmp/avyx-install.logTry againorg.avyx.installer-p--valueti
+ler stopped unexpectedly (). The log is /tmp/avyx-install.log.Could not start the installer: %brand

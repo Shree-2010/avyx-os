@@ -1,0 +1,4 @@
+RUSTFLAGS= -C relro-level=full -C link-arg=-Wl,-z,noexecstack --remap-path-prefix=/__w/avyx-os/avyx-os=/build --remap-path-prefix=/github/home/.cargo=/cargo --remap-path-prefix=/usr=/rust
+programs listed: 24
+rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+cargo 1.85.1 (d73d2caf9 2024-12-31)
