@@ -1,0 +1,16 @@
+sh: 1: cannot open /proc/11757/environ: Permission denied
+
+(avyx-files:13367): Gtk-WARNING **: 11:21:04.141: Theme parser error: gtk.css:1302:45-52: Unexpected data at end of color-mix() argument
+
+(avyx-files:13367): Gtk-WARNING **: 11:21:04.141: Theme parser error: gtk.css:1319:45-52: Unexpected data at end of color-mix() argument
+
+(avyx-files:13367): Gtk-WARNING **: 11:21:04.141: Theme parser error: gtk.css:1328:45-52: Unexpected data at end of color-mix() argument
+
+(avyx-files:13367): Gtk-WARNING **: 11:21:04.141: Theme parser error: gtk.css:1352:45-52: Unexpected data at end of color-mix() argument
+
+(avyx-files:13367): Gtk-WARNING **: 11:21:04.141: Theme parser error: gtk.css:1369:45-52: Unexpected data at end of color-mix() argument
+
+(avyx-files:13367): Gtk-WARNING **: 11:21:04.141: Theme parser error: gtk.css:1378:45-52: Unexpected data at end of color-mix() argument
+
+(avyx-files:13367): Gtk-WARNING **: 11:21:04.266: Unable to acquire session bus: The given address is empty
+Killed

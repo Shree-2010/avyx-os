@@ -1,0 +1,5 @@
+0x00800008 -1 0    0    1366 768  09d02c645eeb Desktop
+0x00e00004 -1 1089 42   257  324  09d02c645eeb avyx-widgets
+0x00e00008 -1 0    0    1366 23   09d02c645eeb avyx-topbar
+0x00e0000c -1 386  681  594  87   09d02c645eeb avyx-dock
+0x00e00010 -1 576  28   213  25   09d02c645eeb avyx-pill

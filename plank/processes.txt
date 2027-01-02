@@ -1,0 +1,40 @@
+    PID   RSS COMMAND
+  13029 136676 avyx-shell
+  12939 125400 xfwm4
+  13367 124792 avyx-files
+  12909 87696 xfce4-session
+  12977 58896 xfdesktop
+  13360 52968 xfce4-terminal
+  13359 49584 thunar /home/tester
+  12983 47504 plank
+  13101 34220 /usr/libexec/bamf/bamfdaemon
+  12961 29980 xfsettingsd
+  12971 29116 Thunar --daemon
+  12944  8128 /usr/libexec/gvfsd
+  13107  6696 /usr/libexec/gvfsd-metadata
+  12927  6604 /usr/lib/x86_64-linux-gnu/xfce4/xfconf/xfconfd
+  13383  6332 /usr/lib/x86_64-linux-gnu/xfce4/xfconf/xfconfd
+  12967  6168 /usr/libexec/dconf-service
+  12907  4616 dbus-daemon --nofork --print-address 4 --session
+  13405  4056 bash
+  13100  3488 /bin/bash /usr/libexec/bamf/bamfdaemon-dbus-runner
+  12985  3120 /usr/bin/avyx-appearance daemon
+  13053  2860 /usr/bin/avyx-wm
+  13374  2584 /usr/bin/dbus-daemon --syslog-only --fork --print-pid 5 --print-address 7 --session
+  13373  2548 dbus-launch --autolaunch=06d9d6028ab24949ba5dde4a90ed292f --binary-syntax --close-stderr
+  12938  2504 /usr/bin/gpg-agent --sh --daemon
+  12905  2420 dbus-run-session -- startxfce4
+  13026  1144 /bin/sh /usr/libexec/avyx-xfce-session
+  11755     0 [dbus-daemon] <defunct>
+  11757     0 [xfce4-session] <defunct>
+  11775     0 [xfconfd] <defunct>
+  11786     0 [gpg-agent] <defunct>
+  11787     0 [xfwm4] <defunct>
+  11792     0 [gvfsd] <defunct>
+  11798     0 [gvfsd] <defunct>
+  11809     0 [xfsettingsd] <defunct>
+  11815     0 [dconf-service] <defunct>
+  11819     0 [Thunar] <defunct>
+  11825     0 [xfdesktop] <defunct>
+  11833     0 [avyx-appearance] <defunct>
+  11871     0 [touch] <defunct>

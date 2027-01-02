@@ -1,0 +1,3 @@
+PASS  the window manager of the session is xfwm4  (Name: Xfwm4)
+PASS  classic: the Xfce panel is the top bar  (xfce4-panel is running)
+failures: 0

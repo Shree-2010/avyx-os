@@ -1,0 +1,4 @@
+xfce4-terminal-Message: 11:21:04.113: Your Terminal settings have been migrated to Xfconf. The config file "/home/tester/.config/xfce4/terminal/terminalrc" is not used anymore.
+
+(xfce4-terminal:13360): xfce4-terminal-WARNING **: 11:21:04.153: Failed to connect to session manager: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+Killed

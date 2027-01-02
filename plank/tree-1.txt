@@ -1,0 +1,131 @@
+
+xwininfo: Window id: 0x21f (the root window) (has no name)
+
+  Root window id: 0x21f (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     23 children:
+     0x1600001 "bamfdaemon": ("bamfdaemon" "Bamfdaemon")  10x10+10+10  +10+10
+     0x1400001 "plank": ("plank" "Plank")  10x10+10+10  +10+10
+     0xc00002 "avyx-shell": ("avyx-shell" "avyx-shell")  1x1+0+0  +0+0
+        1 child:
+        0xc00003 (has no name): ()  1x1+-1+-1  +-1+-1
+     0x400a20 (has no name): ()  1366x176+0+0  +0+0
+     0x800004 "Xfdesktop Manager Selection": ("xfdesktop" "Xfdesktop")  1x1+-100+-100  +-100+-100
+        1 child:
+        0x800005 (has no name): ()  1x1+-1+-1  +-101+-101
+     0x800001 "xfdesktop": ("xfdesktop" "Xfdesktop")  10x10+10+10  +10+10
+     0xa00001 "Thunar": ("Thunar" "Thunar")  10x10+10+10  +10+10
+     0x600003 (has no name): ()  10x10+0+0  +0+0
+     0x600002 (has no name): ()  1x1+-1+-1  +-1+-1
+     0x600001 "xfsettingsd": ("xfsettingsd" "Xfsettingsd")  10x10+10+10  +10+10
+     0x400032 "Xfwm4": ("xfwm4" "Xfwm4")  5x5+-1000+-1000  +-1000+-1000
+        1 child:
+        0x400033 (has no name): ()  1x1+-1+-1  +-1001+-1001
+     0x400030 (has no name): ()  10x10+-100+-100  +-100+-100
+     0x400001 "xfwm4": ("xfwm4" "Xfwm4")  10x10+10+10  +10+10
+     0x200001 "xfce4-session": ("xfce4-session" "Xfce4-session")  10x10+10+10  +10+10
+     0x400036 (has no name): ()  1x768+-1+0  +-1+0
+     0x400037 (has no name): ()  1x768+1366+0  +1366+0
+     0x400038 (has no name): ()  1366x1+0+-1  +0+-1
+     0x400039 (has no name): ()  1366x1+0+768  +0+768
+     0x400ac7 (has no name): ()  213x25+576+28  +576+28
+        16 children:
+        0xc0000c "avyx-pill": ("avyx-shell" "avyx-shell")  213x25+0+0  +576+28
+           1 child:
+           0xc0000d (has no name): ()  1x1+-1+-1  +575+27
+        0x400ad6 (has no name): ()  1x1+0+0  +576+28
+        0x400ad5 (has no name): ()  1x1+0+0  +576+28
+        0x400ad4 (has no name): ()  1x1+0+0  +576+28
+        0x400ad3 (has no name): ()  1x1+0+0  +576+28
+        0x400ad2 (has no name): ()  1x1+0+0  +576+28
+        0x400ad1 (has no name): ()  1x1+0+0  +576+28
+        0x400ad0 (has no name): ()  1x1+0+0  +576+28
+        0x400acf (has no name): ()  1x1+0+0  +576+28
+        0x400ace (has no name): ()  1x1+0+0  +576+28
+        0x400acd (has no name): ()  1x1+0+0  +576+28
+        0x400acc (has no name): ()  1x1+0+0  +576+28
+        0x400acb (has no name): ()  1x1+0+0  +576+28
+        0x400aca (has no name): ()  1x1+0+0  +576+28
+        0x400ac9 (has no name): ()  1x1+0+0  +576+28
+        0x400ac8 (has no name): ()  1x1+0+0  +576+28
+     0x400a76 (has no name): ()  1366x23+0+0  +0+0
+        16 children:
+        0xc00008 "avyx-topbar": ("avyx-shell" "avyx-shell")  1366x23+0+0  +0+0
+           1 child:
+           0xc00009 (has no name): ()  1x1+-1+-1  +-1+-1
+        0x400a85 (has no name): ()  1x1+0+0  +0+0
+        0x400a84 (has no name): ()  1x1+0+0  +0+0
+        0x400a83 (has no name): ()  1x1+0+0  +0+0
+        0x400a82 (has no name): ()  1x1+0+0  +0+0
+        0x400a81 (has no name): ()  1x1+0+0  +0+0
+        0x400a80 (has no name): ()  1x1+0+0  +0+0
+        0x400a7f (has no name): ()  1x1+0+0  +0+0
+        0x400a7e (has no name): ()  1x1+0+0  +0+0
+        0x400a7d (has no name): ()  1x1+0+0  +0+0
+        0x400a7c (has no name): ()  1x1+0+0  +0+0
+        0x400a7b (has no name): ()  1x1+0+0  +0+0
+        0x400a7a (has no name): ()  1x1+0+0  +0+0
+        0x400a79 (has no name): ()  1x1+0+0  +0+0
+        0x400a78 (has no name): ()  1x1+0+0  +0+0
+        0x400a77 (has no name): ()  1x1+0+0  +0+0
+     0x400b7f (has no name): ()  1366x176+0+592  +0+592
+        16 children:
+        0x1400003 "plank": ("plank" "Plank")  1366x176+0+0  +0+592
+           1 child:
+           0x1400004 (has no name): ()  1x1+-1+-1  +-1+591
+        0x400b8e (has no name): ()  1x1+0+0  +0+592
+        0x400b8d (has no name): ()  1x1+0+0  +0+592
+        0x400b8c (has no name): ()  1x1+0+0  +0+592
+        0x400b8b (has no name): ()  1x1+0+0  +0+592
+        0x400b8a (has no name): ()  1x1+0+0  +0+592
+        0x400b89 (has no name): ()  1x1+0+0  +0+592
+        0x400b88 (has no name): ()  1x1+0+0  +0+592
+        0x400b87 (has no name): ()  1x1+0+0  +0+592
+        0x400b86 (has no name): ()  1x1+0+0  +0+592
+        0x400b85 (has no name): ()  1x1+0+0  +0+592
+        0x400b84 (has no name): ()  1x1+0+0  +0+592
+        0x400b83 (has no name): ()  1x1+0+0  +0+592
+        0x400b82 (has no name): ()  1x1+0+0  +0+592
+        0x400b81 (has no name): ()  1x1+0+0  +0+592
+        0x400b80 (has no name): ()  1x1+0+0  +0+592
+     0x400a41 (has no name): ()  257x324+1089+42  +1089+42
+        16 children:
+        0xc00004 "avyx-widgets": ("avyx-shell" "avyx-shell")  257x324+0+0  +1089+42
+           1 child:
+           0xc00005 (has no name): ()  1x1+-1+-1  +1088+41
+        0x400a50 (has no name): ()  1x1+0+0  +1089+42
+        0x400a4f (has no name): ()  1x1+0+0  +1089+42
+        0x400a4e (has no name): ()  1x1+0+0  +1089+42
+        0x400a4d (has no name): ()  1x1+0+0  +1089+42
+        0x400a4c (has no name): ()  1x1+0+0  +1089+42
+        0x400a4b (has no name): ()  1x1+0+0  +1089+42
+        0x400a4a (has no name): ()  1x1+0+0  +1089+42
+        0x400a49 (has no name): ()  1x1+0+0  +1089+42
+        0x400a48 (has no name): ()  1x1+0+0  +1089+42
+        0x400a47 (has no name): ()  1x1+0+0  +1089+42
+        0x400a46 (has no name): ()  1x1+0+0  +1089+42
+        0x400a45 (has no name): ()  1x1+0+0  +1089+42
+        0x400a44 (has no name): ()  1x1+0+0  +1089+42
+        0x400a43 (has no name): ()  1x1+0+0  +1089+42
+        0x400a42 (has no name): ()  1x1+0+0  +1089+42
+     0x4009f8 (has no name): ()  1366x768+0+0  +0+0
+        16 children:
+        0x800008 "Desktop": ("xfdesktop" "Xfdesktop")  1366x768+0+0  +0+0
+           1 child:
+           0x800009 (has no name): ()  1x1+-1+-1  +-1+-1
+        0x400a07 (has no name): ()  1x1+0+0  +0+0
+        0x400a06 (has no name): ()  1x1+0+0  +0+0
+        0x400a05 (has no name): ()  1x1+0+0  +0+0
+        0x400a04 (has no name): ()  1x1+0+0  +0+0
+        0x400a03 (has no name): ()  1x1+0+0  +0+0
+        0x400a02 (has no name): ()  1x1+0+0  +0+0
+        0x400a01 (has no name): ()  1x1+0+0  +0+0
+        0x400a00 (has no name): ()  1x1+0+0  +0+0
+        0x4009ff (has no name): ()  1x1+0+0  +0+0
+        0x4009fe (has no name): ()  1x1+0+0  +0+0
+        0x4009fd (has no name): ()  1x1+0+0  +0+0
+        0x4009fc (has no name): ()  1x1+0+0  +0+0
+        0x4009fb (has no name): ()  1x1+0+0  +0+0
+        0x4009fa (has no name): ()  1x1+0+0  +0+0
+        0x4009f9 (has no name): ()  1x1+0+0  +0+0
+

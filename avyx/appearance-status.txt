@@ -1,0 +1,6 @@
+choice=dark
+resolved=dark
+desktop=xfce
+xfce.gtk-theme=MacTahoe-Dark
+xfce.window-theme=MacTahoe-Dark
+consistent=yes

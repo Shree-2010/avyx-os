@@ -1,0 +1,30 @@
+/usr/bin/startxfce4: X server already running on display :99
+dbus-daemon[11755]: [session uid=1000 pid=11755 pidfd=5] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=11757 comm="xfce4-session" label="docker-default (enforce)")
+dbus-daemon[11755]: [session uid=1000 pid=11755 pidfd=5] Successfully activated service 'org.xfce.Xfconf'
+
+(xfce4-session:11757): libxfce4util-WARNING **: 11:19:23.031: Failed to get a systemd proxy: Could not connect: No such file or directory
+** Message: 11:19:23.034: Failed to fetch _NET_NUMBER_OF_DESKTOPS; assuming 1
+** Message: 11:19:23.034: Failed to get _NET_WORKAREA; using full screen dimensions
+** Message: 11:19:23.034: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+** Message: 11:19:23.034: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+_IceTransmkdir: ERROR: euid != 0,directory /tmp/.ICE-unix will not be created.
+/usr/bin/iceauth:  creating new authority file /run/user/1000/ICEauthority
+
+(xfce4-session:11757): xfce4-session-WARNING **: 11:19:23.036: No SSH authentication agent found
+gpg-agent[11785]: directory '/home/tester/.gnupg' created
+gpg-agent[11785]: directory '/home/tester/.gnupg/private-keys-v1.d' created
+gpg-agent[11786]: gpg-agent (GnuPG) 2.4.7 started
+dbus-daemon[11755]: [session uid=1000 pid=11755 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.3' (uid=1000 pid=11787 comm="xfwm4" label="docker-default (enforce)")
+dbus-daemon[11755]: [session uid=1000 pid=11755 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+** Message: 11:19:23.125: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+
+(xfwm4:11787): xfwm4-WARNING **: 11:19:23.271: Unsupported GL renderer (llvmpipe (LLVM 19.1.7, 256 bits)).
+dbus-daemon[11755]: [session uid=1000 pid=11755 pidfd=5] Activating service name='ca.desrt.dconf' requested by ':1.5' (uid=1000 pid=11809 comm="xfsettingsd" label="docker-default (enforce)")
+dbus-daemon[11755]: [session uid=1000 pid=11755 pidfd=5] Successfully activated service 'ca.desrt.dconf'
+env: ‘avyx-installer’: No such file or directory
+
+** (xfdesktop:11825): WARNING **: 11:19:23.684: Failed to get system bus: Could not connect: No such file or directory
+Xlib:  extension "DPMS" missing on display ":99".
+
+** (xfdesktop:11825): WARNING **: 11:19:29.665: Failed to get system bus: Could not connect: No such file or directory
+Killed

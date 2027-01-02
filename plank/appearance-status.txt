@@ -1,0 +1,7 @@
+sh: 1: cannot open /proc/11757/environ: Permission denied
+choice=dark
+resolved=dark
+desktop=xfce
+xfce.gtk-theme=
+xfce.window-theme=
+consistent=no

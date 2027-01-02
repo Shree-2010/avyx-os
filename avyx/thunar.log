@@ -1,0 +1,3 @@
+
+(thunar:12205): thunar-WARNING **: 11:19:44.990: ThunarThumbnailer: Failed to retrieve supported types: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.thumbnails.Thumbnailer1 was not provided by any .service files
+Killed

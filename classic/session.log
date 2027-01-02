@@ -1,0 +1,39 @@
+/usr/bin/startxfce4: X server already running on display :99
+dbus-daemon[14037]: [session uid=1000 pid=14037 pidfd=5] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=14039 comm="xfce4-session" label="docker-default (enforce)")
+dbus-daemon[14037]: [session uid=1000 pid=14037 pidfd=5] Successfully activated service 'org.xfce.Xfconf'
+
+(xfce4-session:14039): libxfce4util-WARNING **: 11:22:02.437: Failed to get a systemd proxy: Could not connect: No such file or directory
+** Message: 11:22:02.440: Failed to fetch _NET_NUMBER_OF_DESKTOPS; assuming 1
+** Message: 11:22:02.440: Failed to get _NET_WORKAREA; using full screen dimensions
+** Message: 11:22:02.440: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+** Message: 11:22:02.440: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+_IceTransmkdir: Owner of /tmp/.ICE-unix should be set to root
+
+(xfce4-session:14039): xfce4-session-WARNING **: 11:22:02.443: No SSH authentication agent found
+gpg-agent[14067]: directory '/home/tester/.gnupg' created
+gpg-agent[14067]: directory '/home/tester/.gnupg/private-keys-v1.d' created
+gpg-agent[14068]: gpg-agent (GnuPG) 2.4.7 started
+dbus-daemon[14037]: [session uid=1000 pid=14037 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.3' (uid=1000 pid=14069 comm="xfwm4" label="docker-default (enforce)")
+dbus-daemon[14037]: [session uid=1000 pid=14037 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+** Message: 11:22:02.527: Failed to fetch _NET_CURRENT_DESKTOP; assuming 0
+
+(xfwm4:14069): xfwm4-WARNING **: 11:22:02.616: Unsupported GL renderer (llvmpipe (LLVM 19.1.7, 256 bits)).
+dbus-daemon[14037]: [session uid=1000 pid=14037 pidfd=5] Activating service name='ca.desrt.dconf' requested by ':1.5' (uid=1000 pid=14091 comm="xfsettingsd" label="docker-default (enforce)")
+dbus-daemon[14037]: [session uid=1000 pid=14037 pidfd=5] Successfully activated service 'ca.desrt.dconf'
+env: ‘avyx-installer’: No such file or directory
+
+** (xfdesktop:14107): WARNING **: 11:22:03.036: Failed to get system bus: Could not connect: No such file or directory
+dbus-daemon[14037]: [session uid=1000 pid=14037 pidfd=5] Activating service name='org.ayatana.bamf' requested by ':1.17' (uid=1000 pid=14113 comm="plank" label="docker-default (enforce)")
+dbus-daemon[14037]: [session uid=1000 pid=14037 pidfd=5] Successfully activated service 'org.ayatana.bamf'
+dbus-daemon[14037]: [session uid=1000 pid=14037 pidfd=5] Activating service name='org.gtk.vfs.Metadata' requested by ':1.17' (uid=1000 pid=14113 comm="plank" label="docker-default (enforce)")
+dbus-daemon[14037]: [session uid=1000 pid=14037 pidfd=5] Successfully activated service 'org.gtk.vfs.Metadata'
+dbus-daemon[14037]: [session uid=1000 pid=14037 pidfd=5] Activating service name='org.freedesktop.Notifications' requested by ':1.25' (uid=1000 pid=14205 comm="/usr/lib/x86_64-linux-gnu/xfce4/panel/wrapper-2.0" label="docker-default (enforce)")
+dbus-daemon[14037]: [session uid=1000 pid=14037 pidfd=5] Successfully activated service 'org.freedesktop.Notifications'
+Xlib:  extension "DPMS" missing on display ":99".
+
+** (xfdesktop:14107): WARNING **: 11:22:09.027: Failed to get system bus: Could not connect: No such file or directory
+Killed
+
+** (bamfdaemon:14181): CRITICAL **: 11:22:29.074: Lost the name org.ayatana.bamf, another BAMF daemon is currently running
+Another notification daemon is running, exiting
+Another notification daemon is running, exiting

@@ -1,0 +1,40 @@
+    PID   RSS COMMAND
+  14069 122832 xfwm4
+  14257 112468 avyx-shell --widgets-x11
+  14039 84408 xfce4-session
+  14107 59508 xfdesktop
+  14194 48640 /usr/lib/x86_64-linux-gnu/xfce4/panel/wrapper-2.0 /usr/lib/x86_64-linux-gnu/xfce4/panel/plugins/libwhiskermenu.so 1 14680073 whiskermenu Whisker Menu Show a menu to easily access installed applications
+  14157 43564 xfce4-panel
+  14205 43312 /usr/lib/x86_64-linux-gnu/xfce4/panel/wrapper-2.0 /usr/lib/x86_64-linux-gnu/xfce4/panel/plugins/libpulseaudio-plugin.so 4 14680075 pulseaudio PulseAudio Plugin Adjust the audio volume of the PulseAudio sound system
+  14113 41312 plank
+  14192 32664 /usr/lib/x86_64-linux-gnu/xfce4/panel/wrapper-2.0 /usr/lib/x86_64-linux-gnu/xfce4/panel/plugins/libgenmon.so 7 14680071 genmon Generic Monitor Show output of a command.
+  14193 32232 /usr/lib/x86_64-linux-gnu/xfce4/panel/wrapper-2.0 /usr/lib/x86_64-linux-gnu/xfce4/panel/plugins/libgenmon.so 8 14680072 genmon Generic Monitor Show output of a command.
+  14181 29212 /usr/libexec/bamf/bamfdaemon
+  14204 28972 /usr/lib/x86_64-linux-gnu/xfce4/panel/wrapper-2.0 /usr/lib/x86_64-linux-gnu/xfce4/panel/plugins/libsystray.so 3 14680074 systray Status Tray Plugin Provides status notifier items (application indicators) and legacy systray items
+  14091 28640 xfsettingsd
+  14101 27676 Thunar --daemon
+  14223 19804 /usr/lib/x86_64-linux-gnu/xfce4/notifyd/xfce4-notifyd
+  14074  8404 /usr/libexec/gvfsd
+  14057  6620 /usr/lib/x86_64-linux-gnu/xfce4/xfconf/xfconfd
+  14187  6580 /usr/libexec/gvfsd-metadata
+  14097  6224 /usr/libexec/dconf-service
+  14037  4736 dbus-daemon --nofork --print-address 4 --session
+  14180  3564 /bin/bash /usr/libexec/bamf/bamfdaemon-dbus-runner
+  14114  2820 /usr/bin/avyx-appearance daemon
+  14035  2452 dbus-run-session -- startxfce4
+  14068  2304 /usr/bin/gpg-agent --sh --daemon
+  11755     0 [dbus-daemon] <defunct>
+  11757     0 [xfce4-session] <defunct>
+  11775     0 [xfconfd] <defunct>
+  11786     0 [gpg-agent] <defunct>
+  11787     0 [xfwm4] <defunct>
+  11792     0 [gvfsd] <defunct>
+  11798     0 [gvfsd] <defunct>
+  11809     0 [xfsettingsd] <defunct>
+  11815     0 [dconf-service] <defunct>
+  11819     0 [Thunar] <defunct>
+  11825     0 [xfdesktop] <defunct>
+  11833     0 [avyx-appearance] <defunct>
+  11871     0 [touch] <defunct>
+  11874     0 [avyx-xfce-sessi] <defunct>
+  11877     0 [avyx-shell] <defunct>

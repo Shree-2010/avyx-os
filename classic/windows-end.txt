@@ -1,0 +1,5 @@
+0x00800008 -1 0    0    1366 768  09d02c645eeb Desktop
+0x00c00003 -1 0    592  1366 176  09d02c645eeb plank
+0x00e00003 -1 0    0    1366 29   09d02c645eeb xfce4-panel
+0x00e0000d -1 324  320  721  196  09d02c645eeb Plugin loading failure
+0x01e00004 -1 1083 47   257  324  09d02c645eeb avyx-widgets

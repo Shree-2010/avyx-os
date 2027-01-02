@@ -1,0 +1,12 @@
+11:19:32 first sign-in set-up finished after 9 s
+11:19:32 applying Light on xfce
+11:20:27 applying Dark on xfce
+11:20:27 xfconf-query -c xsettings -p /Net/ThemeName -n -t string -s MacTahoe-Dark: ok
+11:20:27 xfconf-query -c xfwm4 -p /general/theme -n -t string -s MacTahoe-Dark: ok
+11:20:27 gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ theme 'MacTahoe-Dark': ok
+11:20:27 applying Dark on xfce
+11:20:33 applying Light on xfce
+11:20:33 xfconf-query -c xsettings -p /Net/ThemeName -n -t string -s MacTahoe-Light: ok
+11:20:33 xfconf-query -c xfwm4 -p /general/theme -n -t string -s MacTahoe-Light: ok
+11:20:33 gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ theme 'MacTahoe-Light': ok
+11:20:37 applying Light on xfce

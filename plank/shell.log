@@ -1,0 +1,55 @@
+
+(avyx-shell:13029): Gtk-WARNING **: 11:20:42.878: Theme parser error: gtk.css:1302:45-52: Unexpected data at end of color-mix() argument
+
+(avyx-shell:13029): Gtk-WARNING **: 11:20:42.878: Theme parser error: gtk.css:1319:45-52: Unexpected data at end of color-mix() argument
+
+(avyx-shell:13029): Gtk-WARNING **: 11:20:42.878: Theme parser error: gtk.css:1328:45-52: Unexpected data at end of color-mix() argument
+
+(avyx-shell:13029): Gtk-WARNING **: 11:20:42.878: Theme parser error: gtk.css:1352:45-52: Unexpected data at end of color-mix() argument
+
+(avyx-shell:13029): Gtk-WARNING **: 11:20:42.878: Theme parser error: gtk.css:1369:45-52: Unexpected data at end of color-mix() argument
+
+(avyx-shell:13029): Gtk-WARNING **: 11:20:42.878: Theme parser error: gtk.css:1378:45-52: Unexpected data at end of color-mix() argument
+
+(avyx-shell:13029): Gtk-WARNING **: 11:20:42.973: Unable to acquire the address of the accessibility bus: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files. If you are attempting to run GTK without a11y support, GTK_A11Y should be set to 'none'.
+
+** (avyx-shell:13029): CRITICAL **: 11:20:42.973: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:13029): CRITICAL **: 11:20:42.980: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:13029): CRITICAL **: 11:20:42.980: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:13029): CRITICAL **: 11:20:42.980: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:13029): CRITICAL **: 11:20:42.987: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:13029): CRITICAL **: 11:20:42.987: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:13029): CRITICAL **: 11:20:42.998: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:13029): CRITICAL **: 11:20:42.998: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:13029): CRITICAL **: 11:20:43.000: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:13029): CRITICAL **: 11:20:43.002: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:13029): CRITICAL **: 11:20:43.006: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:13029): CRITICAL **: 11:20:43.006: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:13029): CRITICAL **: 11:20:43.006: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:13029): CRITICAL **: 11:20:43.009: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:13029): CRITICAL **: 11:20:43.016: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:13029): CRITICAL **: 11:20:43.016: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:13029): CRITICAL **: 11:20:43.016: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:13029): CRITICAL **: 11:20:43.016: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:13029): CRITICAL **: 11:20:43.020: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+avyx-x11: avyx-widgets -> 1089,42 257x324 (was 257x324, margins [42, 20, 0, 0], exclusive -1)
+avyx-x11: avyx-topbar -> 0,0 1366x23 (was 1366x23, margins [0, 0, 0, 0], exclusive 23)
+avyx-x11: avyx-pill -> 576,28 213x25 (was 213x25, margins [5, 0, 0, 0], exclusive 0)

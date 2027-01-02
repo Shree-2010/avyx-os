@@ -1,0 +1,18 @@
+PASS  the window manager of the session is xfwm4  (Name: Xfwm4)
+PASS  the AVYX top bar is a window of the session  (avyx-topbar)
+PASS  the bar is at the top edge and as wide as the screen  (0,0 1366x23)
+PASS  the bar is a dock window (no focus, no taskbar entry)  (_NET_WM_WINDOW_TYPE(ATOM) = _NET_WM_WINDOW_TYPE_DOCK)
+PASS  the bar keeps the top strip free (strut)  (_NET_WM_STRUT_PARTIAL(CARDINAL) = 0, 0, 23, 0, 0, 0, 0, 0, 0, 1365, 0, 0)
+PASS  the Xfce panel is not running next to the AVYX bar  (only the AVYX bar)
+PASS  the Search-or-Ask capsule is centred under the bar  (576 28 213 25)
+PASS  the desktop widgets are at the right edge, under the bar  (1089 42 257 324)
+PASS  Plank is the dock  (plank runs)
+PASS  avyx-wm lists thunar  ({"id":33554436,"app_id":"Thunar","title":"tester - Thunar","active":0,"min":0,"max":0,"full":0})
+PASS  avyx-wm lists xfce4-terminal  ({"id":27262979,"app_id":"Xfce4-terminal","title":"Terminal - tester@09d02c645eeb: /__w/avyx-os/avyx-os","active":0,"min")
+PASS  avyx-wm lists org.avyx.files  ({"id":31457284,"app_id":"org.avyx.files","title":"tester","active":1,"min":0,"max":0,"full":0})
+PASS  avyx-wm does not list the shell's own windows  (none listed)
+PASS  avyx-wm marks the window that was brought forward as active  (Files)
+PASS  a maximised window starts under the bar  (0 23 1366 673 (bar height 23))
+FAIL  the AVYX shell shows the notifications (it owns org.freedesktop.Notifications)  (sh: 1: cannot open /proc/11757/environ: Permission denied
+Error connecting: The given address is empty)
+failures: 1

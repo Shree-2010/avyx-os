@@ -1,0 +1,8 @@
+0x00800008 -1 0    0    1366 768  09d02c645eeb Desktop
+0x00c00004 -1 1089 42   257  324  09d02c645eeb avyx-widgets
+0x00c00008 -1 0    0    1366 23   09d02c645eeb avyx-topbar
+0x01400003 -1 0    592  1366 176  09d02c645eeb plank
+0x01a00003  0 2    109  866  506  09d02c645eeb Terminal - tester@09d02c645eeb: /__w/avyx-os/avyx-os
+0x02000004  0 726  109  640  480  09d02c645eeb tester - Thunar
+0x01e00004  0 -66  -26  896  631  09d02c645eeb tester
+0x00c0000c -1 576  28   213  25   09d02c645eeb avyx-pill

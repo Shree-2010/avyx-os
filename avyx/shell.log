@@ -1,0 +1,68 @@
+
+(avyx-shell:11877): Gtk-WARNING **: 11:19:23.669: Theme parser error: gtk.css:1302:45-52: Unexpected data at end of color-mix() argument
+
+(avyx-shell:11877): Gtk-WARNING **: 11:19:23.669: Theme parser error: gtk.css:1319:45-52: Unexpected data at end of color-mix() argument
+
+(avyx-shell:11877): Gtk-WARNING **: 11:19:23.669: Theme parser error: gtk.css:1328:45-52: Unexpected data at end of color-mix() argument
+
+(avyx-shell:11877): Gtk-WARNING **: 11:19:23.669: Theme parser error: gtk.css:1352:45-52: Unexpected data at end of color-mix() argument
+
+(avyx-shell:11877): Gtk-WARNING **: 11:19:23.669: Theme parser error: gtk.css:1369:45-52: Unexpected data at end of color-mix() argument
+
+(avyx-shell:11877): Gtk-WARNING **: 11:19:23.669: Theme parser error: gtk.css:1378:45-52: Unexpected data at end of color-mix() argument
+
+(avyx-shell:11877): Gtk-WARNING **: 11:19:23.764: Unable to acquire the address of the accessibility bus: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files. If you are attempting to run GTK without a11y support, GTK_A11Y should be set to 'none'.
+
+** (avyx-shell:11877): CRITICAL **: 11:19:23.764: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:11877): CRITICAL **: 11:19:23.771: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:11877): CRITICAL **: 11:19:23.771: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:11877): CRITICAL **: 11:19:23.771: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:11877): CRITICAL **: 11:19:23.778: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:11877): CRITICAL **: 11:19:23.778: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:11877): CRITICAL **: 11:19:23.788: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:11877): CRITICAL **: 11:19:23.788: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:11877): CRITICAL **: 11:19:23.790: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:11877): CRITICAL **: 11:19:23.799: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:11877): CRITICAL **: 11:19:23.803: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:11877): CRITICAL **: 11:19:23.803: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:11877): CRITICAL **: 11:19:23.803: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:11877): CRITICAL **: 11:19:23.806: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:11877): CRITICAL **: 11:19:23.813: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:11877): CRITICAL **: 11:19:23.813: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:11877): CRITICAL **: 11:19:23.813: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:11877): CRITICAL **: 11:19:23.813: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+
+** (avyx-shell:11877): CRITICAL **: 11:19:23.817: gtk_wayland_init_if_needed: assertion 'GDK_IS_WAYLAND_DISPLAY (gdk_display)' failed
+avyx-x11: avyx-widgets -> 1089,42 257x324 (was 257x324, margins [42, 20, 0, 0], exclusive -1)
+avyx-x11: avyx-topbar -> 0,0 1366x23 (was 1366x23, margins [0, 0, 0, 0], exclusive 23)
+avyx-x11: avyx-dock -> 386,681 594x87 (was 594x87, margins [0, 0, 0, 0], exclusive 68)
+avyx-x11: avyx-pill -> 576,28 213x25 (was 213x25, margins [5, 0, 0, 0], exclusive 0)
+avyx-x11: avyx-dock -> 360,681 645x87 (was 645x87, margins [0, 0, 0, 0], exclusive 68)
+avyx-x11: avyx-dock -> 335,681 696x87 (was 696x87, margins [0, 0, 0, 0], exclusive 68)
+
+(avyx-shell:11877): Gtk-WARNING **: 11:20:13.214: GtkImage 0x556f8520c7a0 reported baselines of minimum -2147483648 and natural -2147483648, but sizes of minimum 16 and natural 16. Baselines must be inside the widget size.
+
+(avyx-shell:11877): Gtk-WARNING **: 11:20:13.214: GtkImage 0x556f8520da10 reported baselines of minimum -2147483648 and natural -2147483648, but sizes of minimum 16 and natural 16. Baselines must be inside the widget size.
+
+(avyx-shell:11877): Gtk-WARNING **: 11:20:13.219: GtkImage 0x556f8520c7a0 reported baselines of minimum -2147483648 and natural -2147483648, but sizes of minimum 16 and natural 16. Baselines must be inside the widget size.
+
+(avyx-shell:11877): Gtk-WARNING **: 11:20:13.219: GtkImage 0x556f8520da10 reported baselines of minimum -2147483648 and natural -2147483648, but sizes of minimum 16 and natural 16. Baselines must be inside the widget size.
+avyx-x11: avyx-notifications -> 1092,54 265x57 (was 265x57, margins [31, 9, 0, 0], exclusive 0)
+avyx-x11: avyx-notifications -> 1092,54 265x120 (was 265x120, margins [31, 9, 0, 0], exclusive 0)

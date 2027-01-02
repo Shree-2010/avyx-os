@@ -1,0 +1,26 @@
+    PID   RSS COMMAND
+  11877 146868 avyx-shell
+  11787 125608 xfwm4
+  12213 122648 avyx-files
+  11757 86128 xfce4-session
+  11825 59268 xfdesktop
+  12206 53032 xfce4-terminal
+  12205 49224 thunar /home/tester
+  11809 29612 xfsettingsd
+  11819 28552 Thunar --daemon
+  11792  8388 /usr/libexec/gvfsd
+  12230  6588 /usr/lib/x86_64-linux-gnu/xfce4/xfconf/xfconfd
+  11775  6516 /usr/lib/x86_64-linux-gnu/xfce4/xfconf/xfconfd
+  11815  6052 /usr/libexec/dconf-service
+  11755  4620 dbus-daemon --nofork --print-address 4 --session
+  12256  4068 bash
+  11833  3116 /usr/bin/avyx-appearance daemon
+  11901  2804 /usr/bin/avyx-wm
+  12223  2680 /usr/bin/dbus-daemon --syslog-only --fork --print-pid 5 --print-address 7 --session
+  11754  2480 dbus-run-session -- startxfce4
+  11786  2428 /usr/bin/gpg-agent --sh --daemon
+  12219  2416 dbus-launch --autolaunch=06d9d6028ab24949ba5dde4a90ed292f --binary-syntax --close-stderr
+  11874  1060 /bin/sh /usr/libexec/avyx-xfce-session
+  11798     0 [gvfsd] <defunct>
+  11871     0 [touch] <defunct>
+  11942     0 [avyx-xfce-sessi] <defunct>
