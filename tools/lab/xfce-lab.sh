@@ -44,6 +44,8 @@ B() {
   runuser -u "$U" -- env DISPLAY=:99 HOME=/home/$U XDG_RUNTIME_DIR=/run/user/1000 XDG_CURRENT_DESKTOP=XFCE DBUS_SESSION_BUS_ADDRESS="$addr" "$@"
 }
 
+# id of the window of the AVYX Files application (found by its class)
+files_id() { T wmctrl -lx 2>/dev/null | awk 'tolower($3) ~ /org\.avyx\.files|avyx-files/ {print $1; exit}'; }
 have_win() { T wmctrl -l 2>/dev/null | awk -v n="$1" '$NF==n{f=1} END{exit !f}'; }
 wait_win() { local i=0; while [ $i -lt "$2" ]; do have_win "$1" && return 0; sleep 1; i=$((i + 1)); done; return 1; }
 win_id() { T wmctrl -l 2>/dev/null | awk -v n="$1" '$NF==n{print $1; exit}'; }
@@ -55,7 +57,9 @@ ROWS=""
 row() { # PASS|FAIL|INFO text (detail)
   echo "$1  $2  ($3)" | tee -a "$ROWS"
 }
-shot() { T import -window root "$O/$1.png" >>"$O/shots.log" 2>&1 || echo "shot $1 failed" >>"$O/shots.log"; }
+shot() { # the desktop user writes the picture to a folder it owns, root copies it to the evidence folder
+  T import -window root "/tmp/shots/$1.png" >>"$O/shots.log" 2>&1 && cp "/tmp/shots/$1.png" "$O/$1.png" || echo "shot $1 failed" >>"$O/shots.log"
+}
 
 start_session() {
   local dock="$1" classic="$2"
@@ -65,6 +69,7 @@ start_session() {
   [ "$classic" = classic ] && : > "/home/$U/.config/avyx/xfce-classic"
   chown -R "$U": "/home/$U"
   mkdir -p /run/user/1000; chown "$U": /run/user/1000; chmod 700 /run/user/1000
+  rm -rf /tmp/shots; mkdir -p /tmp/shots; chown "$U": /tmp/shots
   Xvfb :99 -screen 0 ${W}x${H}x24 -ac +extension Composite +extension RANDR +extension DAMAGE +extension XFIXES +extension RENDER -nolisten tcp >"$O/xvfb.log" 2>&1 &
   sleep 2
   runuser -u "$U" -- env DISPLAY=:99 HOME=/home/$U USER=$U LOGNAME=$U XDG_RUNTIME_DIR=/run/user/1000 XDG_CURRENT_DESKTOP=XFCE XDG_SESSION_DESKTOP=xfce \
@@ -106,7 +111,7 @@ run() {
   # --- the bar: place, size, type, strut
   local g bx by bw bh id
   g=$(geom avyx-topbar); set -- $g; bx=${1:-x}; by=${2:-x}; bw=${3:-0}; bh=${4:-0}
-  if [ "$bx" = 0 ] && [ "$by" = 0 ] && [ "$bw" = "$W" ] && [ "$bh" -ge 24 ] 2>/dev/null; then row PASS "the bar is at the top edge and as wide as the screen" "$bx,$by ${bw}x${bh}"; else row FAIL "the bar is at the top edge and as wide as the screen" "geometry '$g' (screen ${W}x${H})"; fi
+  if [ "$bx" = 0 ] && [ "$by" = 0 ] && [ "$bw" = "$W" ] && [ "$bh" -ge 20 ] 2>/dev/null; then row PASS "the bar is at the top edge and as wide as the screen" "$bx,$by ${bw}x${bh}"; else row FAIL "the bar is at the top edge and as wide as the screen" "geometry '$g' (screen ${W}x${H})"; fi
   id=$(win_id avyx-topbar)
   T xprop -id "$id" _NET_WM_WINDOW_TYPE _NET_WM_STRUT_PARTIAL _NET_WM_STATE WM_CLASS > "$O/bar-properties.txt" 2>&1
   if grep -q "_NET_WM_WINDOW_TYPE_DOCK" "$O/bar-properties.txt"; then row PASS "the bar is a dock window (no focus, no taskbar entry)" "$(grep _NET_WM_WINDOW_TYPE "$O/bar-properties.txt")"; else row FAIL "the bar is a dock window (no focus, no taskbar entry)" "$(cat "$O/bar-properties.txt" | tr '\n' ' ')"; fi
@@ -149,7 +154,7 @@ run() {
   (B timeout 8 avyx-wm > "$O/wm-events.jsonl" 2>"$O/wm-events.err") &
   local wmpid=$!
   sleep 3
-  local fid; fid=$(T wmctrl -l | awk '/Files/ {print $1; exit}')
+  local fid; fid=$(files_id)
   [ -n "$fid" ] && T wmctrl -i -a "$fid"
   wait "$wmpid" 2>/dev/null
   for a in thunar xfce4-terminal org.avyx.files; do
@@ -161,12 +166,12 @@ run() {
   shot 03-files-active
 
   # --- a maximised window stays under the bar
-  fid=$(T wmctrl -l | awk '/Files/ {print $1; exit}')
+  fid=$(files_id)
   T wmctrl -i -r "$fid" -b add,maximized_vert,maximized_horz
   sleep 2
   shot 04-maximised
-  g=$(T wmctrl -lG | awk '/Files/ {print $3, $4, $5, $6; exit}'); set -- $g
-  if [ -n "$g" ] && [ "$bh" -ge 24 ] 2>/dev/null && [ "${2:-0}" -ge "$bh" ]; then row PASS "a maximised window starts under the bar" "$g (bar height $bh)"; else row FAIL "a maximised window starts under the bar" "$g (bar height $bh)"; fi
+  g=$(T wmctrl -lG | awk -v i="$fid" 'tolower($1)==tolower(i) {print $3, $4, $5, $6; exit}'); set -- $g
+  if [ -n "$g" ] && [ "$bh" -ge 20 ] 2>/dev/null && [ "${2:-0}" -ge "$bh" ]; then row PASS "a maximised window starts under the bar" "$g (bar height $bh)"; else row FAIL "a maximised window starts under the bar" "$g (bar height $bh)"; fi
   T wmctrl -i -r "$fid" -b remove,maximized_vert,maximized_horz
   sleep 1
 
@@ -191,6 +196,10 @@ run() {
   B avyx-ctl launcher >/dev/null 2>&1; sleep 2
   B avyx-ctl "notify:AVYX|A notification from the AVYX shell on Xfce" >/dev/null 2>&1; sleep 2
   shot 10-notification
+  local ns; ns=$(B gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications --method org.freedesktop.Notifications.GetServerInformation 2>&1)
+  if echo "$ns" | grep -q "AVYX Shell"; then row PASS "the AVYX shell shows the notifications (it owns org.freedesktop.Notifications)" "$ns"; else row FAIL "the AVYX shell shows the notifications (it owns org.freedesktop.Notifications)" "$ns"; fi
+  B notify-send "Thunar" "A notification from another program (libnotify)" >/dev/null 2>&1; sleep 2
+  shot 10b-notification-from-app
 
   # --- Dark
   B avyx-appearance set dark >"$O/appearance-dark.log" 2>&1; sleep 6

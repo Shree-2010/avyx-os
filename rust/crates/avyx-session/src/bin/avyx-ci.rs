@@ -184,6 +184,15 @@ fn boot_marker() {
         // the top bar, widgets and dock: what is running / loaded
         sleep(Duration::from_secs(if de == "kde" { 30 } else { 10 }));
         if de == "xfce" {
+            // which bar and dock the Xfce desktop really shows: the AVYX shell's (bar window "avyx-topbar") or the classic panel and Plank
+            let bar = sh(&format!(
+                "export DISPLAY=:0 XAUTHORITY={home}/.Xauthority; if wmctrl -l 2>/dev/null | awk '$NF==\"avyx-topbar\"{{f=1}} END{{exit !f}}'; then echo bar=avyx; else echo bar=none; fi; \
+                 if wmctrl -l 2>/dev/null | awk '$NF==\"avyx-dock\"{{f=1}} END{{exit !f}}'; then echo dock=avyx; elif pgrep -x plank >/dev/null; then echo dock=plank; else echo dock=none; fi; \
+                 if wmctrl -l 2>/dev/null | awk '$NF==\"avyx-widgets\"{{f=1}} END{{exit !f}}'; then echo widgets=yes; else echo widgets=no; fi; \
+                 if pgrep -x xfce4-panel >/dev/null; then echo classic_panel=running; else echo classic_panel=off; fi; \
+                 if pgrep -x avyx-shell >/dev/null; then echo shell=running; else echo shell=off; fi"
+            ));
+            m(&format!("xfce_bar {}", bar.split_whitespace().collect::<Vec<_>>().join(" ")));
             diag("xfce_bar_widgets_dock", &sh(&format!(
                 "export DISPLAY=:0 XAUTHORITY={home}/.Xauthority; wmctrl -l 2>&1; echo; pgrep -a 'plank|avyx-shell|xfce4-panel|genmon' 2>&1; echo; /usr/libexec/avyx-xfce-activeapp 2>&1; echo; ls -la {home}/.config/xfce4/panel 2>&1; cat {home}/.config/xfce4/panel/genmon-8.rc 2>&1; tail -25 {home}/.xsession-errors 2>&1 | cut -c1-200; echo; xfconf-query -c xfce4-panel -l 2>&1 | head -40; echo; dpkg -l xfce4-genmon-plugin wmctrl x11-utils 2>&1 | tail -3"
             )));

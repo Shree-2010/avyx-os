@@ -36,15 +36,19 @@ jobs:
             xfce4 xfce4-terminal xfce4-notifyd plank xfce4-whiskermenu-plugin xfce4-genmon-plugin xfce4-pulseaudio-plugin \
             wmctrl x11-utils x11-xserver-utils xdotool xvfb xauth xinit imagemagick dbus dbus-x11 dbus-user-session \
             dconf-gsettings-backend dconf-service gvfs libglib2.0-bin libgtk-3-bin libgtk-4-bin adwaita-icon-theme fonts-inter fonts-dejavu-core \
-            procps psmisc util-linux xserver-xorg-core libgl1-mesa-dri libglx-mesa0 librsvg2-common sassc libxml2-utils libglib2.0-dev-bin
+            procps psmisc util-linux libnotify-bin xserver-xorg-core libgl1-mesa-dri libglx-mesa0 librsvg2-common sassc libxml2-utils libglib2.0-dev-bin
           dbus-uuidgen --ensure
       - uses: actions/checkout@v4
-      - uses: actions/cache@v4
+      - name: Restore the build cache
+        id: cache
+        uses: actions/cache/restore@v4
         with:
           path: |
             ~/.cargo/registry
             rust/target
-          key: xfce-lab-${{ hashFiles('rust/Cargo.toml', 'rust/crates/*/Cargo.toml') }}
+          key: xfce-lab-${{ hashFiles('rust/Cargo.toml', 'rust/crates/*/Cargo.toml') }}-${{ github.run_id }}
+          restore-keys: |
+            xfce-lab-${{ hashFiles('rust/Cargo.toml', 'rust/crates/*/Cargo.toml') }}-
       - name: Build the shell and the applications (quick profile, this is a picture lab)
         working-directory: rust
         shell: bash
@@ -59,6 +63,13 @@ jobs:
             --bin avyx-shell --bin avyx-wm --bin avyx-ctl --bin avyx-mark --bin avyx-appearance \
             --bin avyx-settings --bin avyx-files --bin avyx-store --bin avyx-editor --bin avyx-calculator --bin avyx-monitor 2>&1 | tail -n 40
           ls -la target/release/avyx-shell target/release/avyx-wm
+      - name: Save the build cache (also when a later step fails)
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            rust/target
+          key: xfce-lab-${{ hashFiles('rust/Cargo.toml', 'rust/crates/*/Cargo.toml') }}-${{ github.run_id }}
       - name: Stage the image's desktop files, themes and icons
         shell: bash
         run: |

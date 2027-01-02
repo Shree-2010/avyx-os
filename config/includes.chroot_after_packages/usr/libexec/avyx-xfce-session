@@ -10,6 +10,8 @@
 CFG="$HOME/.config/avyx"
 LOGD="$HOME/.cache/avyx"
 mkdir -p "$CFG" "$LOGD"
+log() { echo "$(date +%T) $*" >>"$LOGD/xfce-session.log"; }
+log "start (bar=$([ -e "$CFG/xfce-classic" ] && echo classic || echo avyx))"
 
 # ---------------------------------------------------------------- first sign-in: Plank settings and the wallpaper
 M="$CFG/xfce-mac-done"
@@ -46,6 +48,8 @@ fi
 
 # ---------------------------------------------------------------- the classic bar (fallback): the Xfce panel, the desktop widgets
 classic_bar() {
+  : >"$LOGD/classic-active"
+  log "the classic panel and Plank are the bar and the dock"
   pgrep -u "$(id -u)" -x xfce4-panel >/dev/null 2>&1 || xfce4-panel >/dev/null 2>&1 &
   # the desktop widgets (analogue clock, month calendar) as a window that is put on the desktop layer at the right
   if command -v avyx-shell >/dev/null 2>&1 && command -v wmctrl >/dev/null 2>&1; then
@@ -84,8 +88,6 @@ DOCK=avyx
 [ "$DOCK" = plank ] || DOCK=avyx
 
 if [ "$BAR" = avyx ]; then
-  # the notification service of Xfce would take the name before the shell does (the shell shows the notifications)
-  pkill -u "$(id -u)" -x xfce4-notifyd 2>/dev/null
   [ "$DOCK" = avyx ] && export AVYX_X11_DOCK=1
   (
     # the shell comes back when it ends (it ends by itself to apply some settings); three ends within a minute each: give up
@@ -113,16 +115,23 @@ if [ "$BAR" = avyx ]; then
   fi
 fi
 if [ "$BAR" = avyx ]; then
-  # the session starts the Xfce panel by itself (it is one of its clients); the AVYX bar takes its place
+  log "the AVYX bar is up"
+  # The Xfce notification service (started on demand by programs that send a notification before the shell owns the name) hands the
+  # name to the shell when it ends: the shell asked for it and waits in the queue. The Xfce panel is not part of the session
+  # (skel xfce4-session.xml) but an older saved session can start it: it is stopped as well.
   (
     i=0
-    while [ $i -lt 20 ]; do
-      if pgrep -u "$(id -u)" -x xfce4-panel >/dev/null 2>&1; then
-        xfce4-panel --quit >/dev/null 2>&1
-        sleep 1
-        pkill -u "$(id -u)" -x xfce4-panel 2>/dev/null
-        break
-      fi
+    rm -f "$LOGD/classic-active"
+    while [ $i -lt 30 ]; do
+      [ -e "$LOGD/classic-active" ] && break
+      for p in xfce4-notifyd xfce4-panel; do
+        if pgrep -u "$(id -u)" -x "$p" >/dev/null 2>&1; then
+          [ "$p" = xfce4-panel ] && xfce4-panel --quit >/dev/null 2>&1
+          sleep 1
+          pkill -u "$(id -u)" -x "$p" 2>/dev/null
+          log "stopped $p"
+        fi
+      done
       sleep 1; i=$((i + 1))
     done
   ) &
@@ -130,6 +139,7 @@ fi
 [ "$BAR" = classic ] && { classic_bar; DOCK=plank; }
 
 # ---------------------------------------------------------------- the dock
+log "bar=$BAR dock=$DOCK"
 if [ "$DOCK" = plank ] && command -v plank >/dev/null 2>&1; then
   exec plank
 fi

@@ -1101,6 +1101,11 @@ fn notes(a: &HashMap<String, String>) -> Res<bool> {
                 let ib = jload(&res.join(format!("{dir}/uefi/installed-boot/result-uefi.json")));
                 let sess = ib.as_ref().and_then(|b| mark_val(b, "desktop_session"));
                 let mut sess = sess.unwrap_or_else(|| if de == "avyx" { "AVYX desktop (own session)".into() } else { "no desktop_session mark".into() });
+                if de == "xfce" {
+                    // the AVYX shell is the bar, widgets and dock of Xfce; the classic panel and Plank only when it cannot start
+                    let bar = ib.as_ref().and_then(|b| mark_val(b, "xfce_bar")).unwrap_or_else(|| "no report".into());
+                    sess.push_str(&format!("`<br>top bar, dock, widgets: `{bar}"));
+                }
                 if de == "kde" {
                     // the genie-style minimise and jelly-style window move: whether KWin loaded them in the test VM (the look is not judged by the tests)
                     let motion = ib.as_ref().and_then(|b| mark_val(b, "kde_motion")).unwrap_or_else(|| "no report".into());
